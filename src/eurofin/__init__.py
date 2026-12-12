@@ -1,3 +1,31 @@
-"""eurofin: European company financial statements from ESEF (XBRL) filings."""
+"""eurofin: European company financial statements from ESEF (XBRL) filings.
+
+Example:
+    >>> from eurofin import Company
+    >>> Company("Vinci").financials().income_statement()  # doctest: +SKIP
+"""
 
 __version__ = "0.1.0"
+
+from eurofin.company import Company, Financials  # noqa: E402
+from eurofin.exceptions import (  # noqa: E402
+    AmbiguousCompany,
+    CompanyNotFound,
+    EurofinError,
+    NoFilingsFound,
+)
+from eurofin.filing import Fact, Filing  # noqa: E402
+from eurofin.statements import Statement  # noqa: E402
+
+__all__ = [
+    "AmbiguousCompany",
+    "Company",
+    "CompanyNotFound",
+    "EurofinError",
+    "Fact",
+    "Filing",
+    "Financials",
+    "NoFilingsFound",
+    "Statement",
+    "__version__",
+]

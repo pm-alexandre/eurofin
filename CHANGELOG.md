@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Public API: `Company`, `Financials`, `Filing`, `Fact`, `Statement`.
+- `Company(name_or_lei, country=None)`: case-insensitive name search, LEI lookup,
+  helpful `CompanyNotFound` / `AmbiguousCompany` errors.
+- `income_statement()`, `balance_sheet()`, `cash_flow()` with ~50 IFRS line items
+  (`eurofin.concepts`), explicit sign conventions and full provenance in `Statement.details`.
+- Exports: `to_df()`, `to_csv()`, `to_excel()` (statement + details sheets), `to_json()`.
+- On-disk cache of downloaded filings; polite rate limiting and retries on transient errors.
+- Offline tests on trimmed real filings (Vinci, Bouygues, Eiffage) and VCR cassettes.
 - Project skeleton: uv, `src/` layout, ruff, mypy, pytest, MIT licence.
 - Minimal filings.xbrl.org client (`eurofin.sources.xbrl_filings`): entity search,
   filing list, xBRL-JSON download, consolidated fact lookup.

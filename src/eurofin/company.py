@@ -1,0 +1,139 @@
+"""Company lookup and access to its filings and financial statements."""
+
+from __future__ import annotations
+
+import logging
+import re
+
+from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
+from eurofin.filing import Filing
+from eurofin.sources.xbrl_filings import XbrlFilingsClient
+from eurofin.statements import Statement, build_statement
+
+logger = logging.getLogger(__name__)
+
+_LEI_RE = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
+
+
+class Company:
+    """A listed company, identified by its LEI on filings.xbrl.org.
+
+    Args:
+        query: Company name (or part of it, case-insensitive) or 20-character LEI.
+        country: Optional ISO country code (``"FR"``) to narrow a name search.
+        client: Optional client (custom cache, tests).
+
+    Raises:
+        CompanyNotFound: Nothing matches; the error lists close names when it can.
+        AmbiguousCompany: Several companies match; the error lists them with their LEI.
+
+    Example:
+        >>> vinci = Company("Vinci")  # doctest: +SKIP
+        >>> vinci.name, vinci.lei  # doctest: +SKIP
+        ('VINCI', '213800WFQ334R8UXUG83')
+    """
+
+    def __init__(
+        self, query: str, *, country: str | None = None, client: XbrlFilingsClient | None = None
+    ) -> None:
+        self._client = client or XbrlFilingsClient()
+        self.lei, self.name = self._resolve(query.strip(), country)
+        self._filings: list[Filing] | None = None
+
+    def _resolve(self, query: str, country: str | None) -> tuple[str, str]:
+        if _LEI_RE.match(query.upper()):
+            entity = self._client.get_entity(query.upper())
+            if entity is None:
+                raise CompanyNotFound(query)
+            return entity["lei"], entity["name"]
+
+        matches = self._client.search_entities(query, country=country)
+        if not matches:
+            raise CompanyNotFound(query, self._suggest(query, country))
+        exact = [m for m in matches if m["name"].casefold() == query.casefold()]
+        if len(exact) == 1:
+            return exact[0]["lei"], exact[0]["name"]
+        if len(matches) == 1:
+            return matches[0]["lei"], matches[0]["name"]
+        raise AmbiguousCompany(query, [(m["lei"], m["name"]) for m in matches])
+
+    def _suggest(self, query: str, country: str | None) -> list[str]:
+        words = [w for w in re.split(r"\W+", query) if len(w) >= 3]
+        if not words:
+            return []
+        stem = max(words, key=len)[:4]
+        return [m["name"] for m in self._client.search_entities(stem, country=country)][:5]
+
+    def filings(self) -> list[Filing]:
+        """Return annual filings, most recent first, one per closing date.
+
+        When a period was filed several times (e.g. a corrected version), the most recently
+        added filing is kept.
+
+        Example:
+            >>> [f.fiscal_year for f in Company("Vinci").filings()]  # doctest: +SKIP
+            [2025, 2024, 2023, 2022]
+        """
+        if self._filings is None:
+            by_period: dict[str, Filing] = {}
+            for attrs in self._client.list_filings(self.lei):
+                if not attrs.get("json_url"):
+                    continue
+                filing = Filing.from_api(self.lei, attrs, self._client)
+                key = filing.period_end.isoformat()
+                current = by_period.get(key)
+                if current is None or (filing.date_added or "") > (current.date_added or ""):
+                    by_period[key] = filing
+            self._filings = sorted(by_period.values(), key=lambda f: f.period_end, reverse=True)
+        return list(self._filings)
+
+    def financials(self, years: int = 3) -> Financials:
+        """Return the financial statements of the last ``years`` annual filings.
+
+        Args:
+            years: Number of fiscal years (most recent first).
+
+        Raises:
+            NoFilingsFound: The company has no filing with an xBRL-JSON report.
+
+        Example:
+            >>> Company("Vinci").financials(years=2).income_statement()  # doctest: +SKIP
+        """
+        if years < 1:
+            raise ValueError("years must be at least 1")
+        filings = self.filings()[:years]
+        if not filings:
+            raise NoFilingsFound(
+                f"{self.name} (LEI {self.lei}) has no annual filing with data on filings.xbrl.org."
+            )
+        if len(filings) < years:
+            logger.info("%s: only %d filing(s) available out of %d requested", self.name, len(filings), years)
+        return Financials(self.name, filings)
+
+    def __repr__(self) -> str:
+        return f"Company(name={self.name!r}, lei={self.lei!r})"
+
+
+class Financials:
+    """The three main statements of a company over several fiscal years.
+
+    Example:
+        >>> fin = Company("Vinci").financials()  # doctest: +SKIP
+        >>> fin.balance_sheet().to_excel("vinci.xlsx")  # doctest: +SKIP
+    """
+
+    def __init__(self, company: str, filings: list[Filing]) -> None:
+        self.company = company
+        self.filings = filings
+
+    def income_statement(self, *, include_empty: bool = False) -> Statement:
+        """Income statement (duration items). See :func:`eurofin.statements.build_statement`."""
+        return build_statement("income", self.company, self.filings, include_empty=include_empty)
+
+    def balance_sheet(self, *, include_empty: bool = False) -> Statement:
+        """Balance sheet at each closing date. See :func:`eurofin.statements.build_statement`."""
+        return build_statement("balance", self.company, self.filings, include_empty=include_empty)
+
+    def cash_flow(self, *, include_empty: bool = False) -> Statement:
+        """Cash flow statement. See :func:`eurofin.statements.build_statement`."""
+        return build_statement("cash_flow", self.company, self.filings, include_empty=include_empty)
