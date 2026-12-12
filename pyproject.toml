@@ -1,7 +1,7 @@
 [project]
 name = "eurofin"
 version = "0.1.0"
-description = "Données financières des sociétés cotées européennes depuis les rapports ESEF/XBRL"
+description = "European company financial statements (ESEF/XBRL annual reports) as clean pandas tables, a CLI and an MCP server"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -9,6 +9,22 @@ authors = [
     { name = "Alexandre", email = "111090208+pm-alexandre@users.noreply.github.com" }
 ]
 requires-python = ">=3.10"
+keywords = ["finance", "financial statements", "xbrl", "esef", "ifrs", "europe", "pandas", "mcp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Typing :: Typed",
+]
 dependencies = [
     "httpx>=0.29.0",
     "mcp",
@@ -19,6 +35,12 @@ dependencies = [
     "rich",
     "typer",
 ]
+
+[project.urls]
+Homepage = "https://github.com/pm-alexandre/eurofin"
+Documentation = "https://github.com/pm-alexandre/eurofin/tree/main/docs"
+Changelog = "https://github.com/pm-alexandre/eurofin/blob/main/CHANGELOG.md"
+Issues = "https://github.com/pm-alexandre/eurofin/issues"
 
 [project.scripts]
 eurofin = "eurofin.cli:app"

@@ -24,6 +24,17 @@ The GIF in the README is rendered from the real CLI output; regenerate it when t
 uv run python scripts/make_demo_gif.py
 ```
 
+## Releasing to PyPI
+
+Publishing is automatic and needs no password or token (PyPI "trusted publishing"):
+
+1. Set the version in `pyproject.toml` (`uv version 0.2.0`) and move the `[Unreleased]`
+   entries of `CHANGELOG.md` under that version; merge.
+2. On GitHub: **Releases → Draft a new release**, tag `v0.2.0` (the version with a `v`),
+   then **Publish release**.
+3. The `Release` workflow runs the tests, checks that the tag matches the version, builds the
+   package and uploads it to PyPI.
+
 ## Conventions
 
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), one branch per feature.

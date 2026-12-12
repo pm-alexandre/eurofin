@@ -8,7 +8,7 @@
 [filings.xbrl.org](https://filings.xbrl.org) and turns them into clean pandas tables:
 income statement, balance sheet and cash flow, with the source XBRL concept kept next to every number.
 
-![eurofin in a terminal: an income statement, a comparison of three companies and a data check](docs/assets/demo.gif)
+![eurofin in a terminal: an income statement, a comparison of three companies and a data check](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/demo.gif)
 
 ```python
 from eurofin import Company
@@ -33,11 +33,21 @@ eps_diluted                          8.18    8.43    8.65
 
 Printing shows millions for readability; `.to_df()` and exports always use full units.
 
-> Status: early development (v0.1, not yet on PyPI).
+> Status: early development (v0.1). Feedback and issues welcome.
 
 ## Installation
 
-From source, with [uv](https://docs.astral.sh/uv/) (it installs Python itself):
+```powershell
+pip install eurofin
+```
+
+Or run the command line without installing anything, with [uv](https://docs.astral.sh/uv/):
+
+```powershell
+uvx eurofin show vinci
+```
+
+From source:
 
 ```powershell
 git clone https://github.com/pm-alexandre/eurofin
