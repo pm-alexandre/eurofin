@@ -6,18 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
-- CSV exports no longer write `.0` on whole numbers, and are UTF-8 with BOM so Excel
-  shows accented company names correctly.
-- Company search ignores accents and typographic apostrophes: `Company("L’Oréal")` finds
-  L'OREAL, and `Company("Industria de Diseno Textil")` finds Inditex.
-- Interim (quarterly, half-year) reports were treated as annual reports: only reports covering
-  a full year are now used (`Company.annual_filings()`).
-- Fiscal years ending in January or February (52/53-week years, retail years) are labelled with
-  the previous year, so a company never gets two columns for the same year.
-- Reports that filings.xbrl.org dates on their publication day (Unilever) are matched to the
-  fiscal year they actually cover, instead of being dropped.
-- Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
+## [0.1.0] - 2026-12-12
+
+First public release.
 
 ### Added
 - Choose fiscal years: `financials(start=2021, end=2024)`, `--from`/`--to` in the CLI,
@@ -51,3 +42,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Minimal filings.xbrl.org client (`eurofin.sources.xbrl_filings`): entity search,
   filing list, xBRL-JSON download, consolidated fact lookup.
 - Prototype notebook: Vinci revenue and net income over 3 fiscal years.
+
+### Fixed (during development)
+- CSV exports no longer write `.0` on whole numbers, and are UTF-8 with BOM so Excel
+  shows accented company names correctly.
+- Company search ignores accents and typographic apostrophes: `Company("L’Oréal")` finds
+  L'OREAL, and `Company("Industria de Diseno Textil")` finds Inditex.
+- Interim (quarterly, half-year) reports were treated as annual reports: only reports covering
+  a full year are now used (`Company.annual_filings()`).
+- Fiscal years ending in January or February (52/53-week years, retail years) are labelled with
+  the previous year, so a company never gets two columns for the same year.
+- Reports that filings.xbrl.org dates on their publication day (Unilever) are matched to the
+  fiscal year they actually cover, instead of being dropped.
+- Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
+
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/pm-alexandre/eurofin/releases/tag/v0.1.0
