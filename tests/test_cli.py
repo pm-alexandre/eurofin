@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 from typer.testing import CliRunner
 
+from eurofin import __version__
 from eurofin.cli import app
 
 runner = CliRunner()
@@ -13,7 +14,7 @@ runner = CliRunner()
 
 def test_version() -> None:
     result = runner.invoke(app, ["--version"])
-    assert result.exit_code == 0
+    assert f"eurofin {__version__}" in result.output
     assert "eurofin 0.1.0" in result.output
 
 

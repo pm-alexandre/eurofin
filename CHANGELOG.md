@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+French companies, listed or not, from INPI.
+
 ### Added
 - French companies, listed or not: `FrenchCompany(siren_or_name)` reads the statutory annual
   accounts keyed in by INPI (complete and simplified French GAAP accounts), with ~20 line items
@@ -15,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `check()` explains confidential accounts, accounts INPI did not key in, and fiscal years that
   are not 12 months long.
 - Name search for French companies via the public "API Recherche d'entreprises".
+- `compare()` and `eurofin compare` mix listed and French companies (shared metrics such as
+  `revenue`, `net_income`, `total_assets`).
+
+### Changed
+- `CompanyNotFound` and `AmbiguousCompany` name the identifier they list (LEI or SIREN).
 
 ## [0.1.0] - 2026-12-12
 
@@ -66,5 +75,6 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/pm-alexandre/eurofin/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/pm-alexandre/eurofin/releases/tag/v0.1.0
