@@ -42,6 +42,18 @@ income.to_json("vinci_income.json")  # also returns the JSON text
 fin.to_excel("vinci.xlsx")  # the three statements + details in one workbook
 ```
 
+## Check the published data
+
+```python
+for issue in Company("LVMH").financials(years=2).check():
+    print(issue)
+# 2023: net income = group share + non-controlling interests is off by ... ;
+# the sign of net_income_attributable_to_nci (-778,000,000) looks inverted
+```
+
+`check()` returns a list of `Issue` (fiscal year, check, message); it is empty when the data
+is consistent. Values are never corrected: see [Data rules](data.md#consistency-checks).
+
 ## Compare companies
 
 ```python
@@ -56,7 +68,8 @@ the available metrics.
 ## Filings and raw facts
 
 ```python
-filing = vinci.filings()[0]
+vinci.filings()  # every report, interim ones included (Novo Nordisk files quarterly)
+filing = vinci.annual_filings(1)[0]  # the latest annual report
 filing.fiscal_year, filing.period_end, filing.viewer_url
 
 fact = filing.fact("ifrs-full:ProfitLoss", instant=False)

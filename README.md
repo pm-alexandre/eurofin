@@ -74,6 +74,7 @@ compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # rows = companies, column
 uv run eurofin show vinci                                    # income statement, last 3 years
 uv run eurofin show vinci --statement all -o vinci.xlsx      # all statements to Excel
 uv run eurofin compare vinci bouygues eiffage --metric revenue
+uv run eurofin check lvmh                                    # check the published data
 uv run eurofin search total                                  # find a company and its LEI
 uv run eurofin items                                         # available metrics
 ```
@@ -104,6 +105,11 @@ Tools: `search_company`, `get_statement`, `compare_companies`, `list_line_items`
 - If a company does not report a concept, the value is `NaN`: never estimated or derived.
 - Expenses and cash outflows are shown negative, as in published statements; the raw
   XBRL value and the sign applied are kept in `.details`.
+- Only annual reports are used (interim reports are skipped). Years ending in January or
+  February (retail, 52/53-week years) are labelled with the previous year.
+- Published data is **checked, never corrected**: accounting identities, inverted signs and
+  missing years are reported by `financials().check()`, under each table in the CLI, and in
+  the MCP `warnings` field.
 - Downloaded reports are cached on disk (`EUROFIN_CACHE_DIR` to change the location).
 
 ## Development

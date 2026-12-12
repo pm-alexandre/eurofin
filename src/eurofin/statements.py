@@ -188,10 +188,12 @@ def build_statement(
         A :class:`Statement` whose columns are fiscal years in ascending order.
 
     Example:
-        >>> build_statement("balance", "VINCI", company.filings()[:3])  # doctest: +SKIP
+        >>> build_statement("balance", "VINCI", company.annual_filings(3))  # doctest: +SKIP
         <Statement balance — VINCI (EUR)> ...
     """
-    ordered = sorted(filings, key=lambda f: f.period_end)
+    # One filing per fiscal year (the most recent closing date wins), so columns are unique.
+    by_year = {f.fiscal_year: f for f in sorted(filings, key=lambda f: f.period_end)}
+    ordered = [by_year[y] for y in sorted(by_year)]
     years = [f.fiscal_year for f in ordered]
     items = items_for(kind)
     records = [rec for item in items for f in ordered if (rec := _lookup(item, f)) is not None]

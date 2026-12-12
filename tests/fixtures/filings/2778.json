@@ -1,0 +1,1222 @@
+{
+ "documentInfo": {
+  "documentType": "https://xbrl.org/2021/xbrl-json",
+  "features": {
+   "xbrl:canonicalValues": true
+  },
+  "namespaces": {
+   "aholddelhaize": "http://example.com/20220102",
+   "ifrs-full": "http://xbrl.ifrs.org/taxonomy/2020-03-16/ifrs-full",
+   "iso4217": "http://www.xbrl.org/2003/iso4217",
+   "scheme": "http://standards.iso.org/iso/17442",
+   "xbrl": "https://xbrl.org/2021",
+   "xbrli": "http://www.xbrl.org/2003/instance"
+  },
+  "taxonomy": [
+   "http://example.com/20220102/aholddelhaize-2022-01-02.xsd"
+  ]
+ },
+ "facts": {
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzE3LTItMS0xLTEyMzM5NQ_28ba5e8b-130c-4192-804f-976958e3690e": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossBeforeTax",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2803000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzE3LTMtMS0xLTEyMzM5NQ_54771ad5-718e-481f-bd01-b517393b9223": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossBeforeTax",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1706000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzE4LTItMS0xLTEyMzM5NQ_5a12c8d5-17f9-42c1-af45-12acf741a30e": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "591000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzE4LTMtMS0xLTEyMzM5NQ_722a0bdf-9a94-46c8-92ae-e1af3b8a7a19": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IncomeTaxExpenseContinuingOperations",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "331000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzE5LTItMS0xLTEyMzM5NQ_ff6ab962-f0cd-4d71-bc03-3b2f70f035ac": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "33000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzE5LTMtMS0xLTEyMzM5NQ_8c058c32-c448-4343-bc9e-feaf0d399b72": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "22000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzEtMi0xLTEtMTIzMzk1_8c21b1d5-f7fe-4fde-a8c5-b9fc84a13c88": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "75601000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzEtMy0xLTEtMTIzMzk1_d3ddbda4-344a-4f65-bdb2-a1847342ca24": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "74736000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzI2LTItMS0xLTEyMzM5NQ_5dac51d4-bd3d-4c1f-bd7e-e5e97f3233de": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzI2LTMtMS0xLTEyMzM5NQ_d388e708-3795-4421-9c33-5b21e4a83b11": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1397000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzI3LTItMS0xLTEyMzM5NQ_8d9e8133-b4e0-452c-a541-744e7bc1d144": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToNoncontrollingInterests",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzI3LTMtMS0xLTEyMzM5NQ_640d328e-fc97-4d41-ae63-362c290ec07d": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToNoncontrollingInterests",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzI4LTItMS0xLTEyMzM5NQ_8bd4b03f-4c05-4d07-a4f1-3bfefecb8966": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzI4LTMtMS0xLTEyMzM5NQ_98fb7a5d-aea6-40d9-823b-246e492b5843": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1397000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzItMi0xLTEtMTIzMzk1_8d0b1ef9-87c9-462d-b51f-0ac14d82bcdb": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CostOfSales",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "54916000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzItMy0xLTEtMTIzMzk1_79f7cfc2-ff1a-44dd-91c9-7c79161e233a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CostOfSales",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "54160000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzIwLTItMS0xLTEyMzM5NQ_2bec12ce-4a02-43e4-be36-d46ab36f7184": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromContinuingOperations",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzIwLTMtMS0xLTEyMzM5NQ_c83d22cc-cb71-4943-839a-dd13bab7d5a9": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromContinuingOperations",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1397000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzIzLTItMS0xLTEyMzM5NQ_8bd4b03f-4c05-4d07-a4f1-3bfefecb8966": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzIzLTMtMS0xLTEyMzM5NQ_98fb7a5d-aea6-40d9-823b-246e492b5843": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1397000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzMtMi0xLTEtMTIzMzk1_fb2d9914-6443-4da2-a60e-cd65b4488f67": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:GrossProfit",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "20685000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzMtMy0xLTEtMTIzMzk1_a4bf53c4-6b91-4dc3-ab96-7e67e8ffc995": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:GrossProfit",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "20575000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzMyLTItMS0xLTEyMzM5NQ_25719b63-b531-4829-80aa-854323bad8f9": {
+   "decimals": 2,
+   "dimensions": {
+    "concept": "ifrs-full:BasicEarningsLossPerShare",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR/xbrli:shares"
+   },
+   "value": "2.18"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzMyLTMtMS0xLTEyMzM5NQ_b64ce04d-7e32-489c-a53e-de95c6ab6264": {
+   "decimals": 2,
+   "dimensions": {
+    "concept": "ifrs-full:BasicEarningsLossPerShare",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR/xbrli:shares"
+   },
+   "value": "1.31"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzMzLTItMS0xLTEyMzM5NQ_91e8c535-9b10-42da-a96e-d611bfda7371": {
+   "decimals": 2,
+   "dimensions": {
+    "concept": "ifrs-full:DilutedEarningsLossPerShare",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR/xbrli:shares"
+   },
+   "value": "2.17"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzMzLTMtMS0xLTEyMzM5NQ_5a3bcb78-2ba6-4099-947d-69c873a50908": {
+   "decimals": 2,
+   "dimensions": {
+    "concept": "ifrs-full:DilutedEarningsLossPerShare",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR/xbrli:shares"
+   },
+   "value": "1.30"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzktMi0xLTEtMTIzMzk1_1bf16e6b-1ed6-4fe5-8644-bb6c0bdb35ce": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromOperatingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "3320000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yMzgvZnJhZzplNDUzZDRmY2YyNmU0ZDZhODM0ODQwNDgxZGE4YWI3My90YWJsZTo4ZDg1ZDAzOGU3OTg0Yzk1OGM3ZDExNWRiZmRjNGQyNS90YWJsZXJhbmdlOjhkODVkMDM4ZTc5ODRjOTU4YzdkMTE1ZGJmZGM0ZDI1XzktMy0xLTEtMTIzMzk1_4eb61ccc-fb73-4c72-9c7b-2b13519e5c51": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromOperatingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2191000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDEvZnJhZzo3MmY5NWM0YWJjMTQ0YmNiYWVkM2ZkNDM2YzMyOWVlNS90YWJsZTo0OGMxM2NhYjUxZWE0Nzk5ODRjNzUzMWFjOTg1MGI2MS90YWJsZXJhbmdlOjQ4YzEzY2FiNTFlYTQ3OTk4NGM3NTMxYWM5ODUwYjYxXzEtMi0xLTEtMTIzMzk1_8bd4b03f-4c05-4d07-a4f1-3bfefecb8966": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDEvZnJhZzo3MmY5NWM0YWJjMTQ0YmNiYWVkM2ZkNDM2YzMyOWVlNS90YWJsZTo0OGMxM2NhYjUxZWE0Nzk5ODRjNzUzMWFjOTg1MGI2MS90YWJsZXJhbmdlOjQ4YzEzY2FiNTFlYTQ3OTk4NGM3NTMxYWM5ODUwYjYxXzEtMy0xLTEtMTIzMzk1_98fb7a5d-aea6-40d9-823b-246e492b5843": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1397000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzE3LTItMS0xLTEyMzM5NQ_24b1e58b-dea8-46f6-a3da-8801f888d99a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashAndCashEquivalents",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2993000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzE3LTMtMS0xLTEyMzM5NQ_9fb5e359-dcf9-4d7b-a26e-8ebd38a6db05": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashAndCashEquivalents",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2933000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzE4LTItMS0xLTEyMzM5NQ_a84632ae-1361-4790-83da-0ec75d5ed36a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentAssets",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "9584000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzE4LTMtMS0xLTEyMzM5NQ_8e0dbb34-dd52-43ac-9fc3-037fe0d43865": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentAssets",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "8928000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzE5LTItMS0xLTEyMzM5NQ_a2fe183d-3e77-45c7-a484-6413be9792de": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:Assets",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "45712000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzE5LTMtMS0xLTEyMzM5NQ_b3f2737c-3ec6-473d-aae9-39167d002fc3": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:Assets",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "40692000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzEwLTItMS0xLTEyMzM5NQ_d911e165-9242-4c06-be46-efd1c33ff7a0": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentAssets",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "36128000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzEwLTMtMS0xLTEyMzM5NQ_8ba4651b-c7fb-44b2-a388-7e9fe6192e0b": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentAssets",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "31764000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzEyLTItMS0xLTEyMzM5NQ_703f1c7c-97ae-42f3-8df2-9da1428a57f2": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:Inventories",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "3728000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzEyLTMtMS0xLTEyMzM5NQ_acc29179-0948-4abe-8e79-ecc46f0fd16a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:Inventories",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "3245000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzEzLTItMS0xLTEyMzM5NQ_35636534-716a-4618-b093-8e806a2179d6": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TradeAndOtherCurrentReceivables",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2058000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzEzLTMtMS0xLTEyMzM5NQ_17cd6759-b040-4a78-9309-a5e5056bc21e": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TradeAndOtherCurrentReceivables",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1975000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzI1LTItMS0xLTEyMzM5NQ_f130498f-2170-4161-9ca1-154cb3330c86": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:LongtermBorrowings",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4678000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzI1LTMtMS0xLTEyMzM5NQ_649a9578-e35c-4920-a379-22c18fdbb02c": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:LongtermBorrowings",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "3863000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzItMi0xLTEtMTIzMzk1_98025008-3ff1-421a-8324-8f4afbdf80c8": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PropertyPlantAndEquipment",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "11838000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzItMy0xLTEtMTIzMzk1_a99da781-5e69-4716-8565-5bcabfe1ea53": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PropertyPlantAndEquipment",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "10696000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzIyLTItMS0xLTEyMzM5NQ_c07ca743-dab3-47f2-8ca3-33ec3567b1ed": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "13721000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzIyLTMtMS0xLTEyMzM5NQ_484bb9df-b0dc-4674-a81f-bd61b55ef2e0": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "12432000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzM0LTItMS0xLTEyMzM5NQ_17dda077-9b26-4549-9725-00a2aed4f616": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TradeAndOtherCurrentPayables",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "7563000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzM0LTMtMS0xLTEyMzM5NQ_50fb8ca9-b051-43c0-a5e4-ac5365bb34c1": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TradeAndOtherCurrentPayables",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "6795000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzMtMi0xLTEtMTIzMzk1_83722863-83e1-4b85-9cef-da741a9e930a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:RightofuseAssets",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "9010000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzMtMy0xLTEtMTIzMzk1_f4d5439f-fe50-4967-a238-0d99713c2faa": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:RightofuseAssets",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "7455000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzMyLTItMS0xLTEyMzM5NQ_fcf7ba56-7e4f-44d5-a496-92ba973f4808": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentLiabilities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "17812000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzMyLTMtMS0xLTEyMzM5NQ_e874cb60-f014-4645-8865-8011ded5fc24": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentLiabilities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "15448000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzQwLTItMS0xLTEyMzM5NQ_02863634-2bb5-4be5-8221-71dcffc347bf": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentLiabilities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14179000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzQwLTMtMS0xLTEyMzM5NQ_8c1c875e-b9cd-4d6d-92f3-3bba2d99ac61": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentLiabilities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "12812000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzQxLTItMS0xLTEyMzM5NQ_cd56d2fe-8c40-4366-aa2f-34ba7c5ef73d": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAndLiabilities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "45712000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDQvZnJhZzozY2MyZjc1Nzg3Mjc0ZWU5ODAwMzYyMGMxZTU3ZTBhOC90YWJsZTo1M2EyYzRjNzFjNGQ0ZjVlYTNlMjBiM2UwOTA4ZGJjNi90YWJsZXJhbmdlOjUzYTJjNGM3MWM0ZDRmNWVhM2UyMGIzZTA5MDhkYmM2XzQxLTMtMS0xLTEyMzM5NQ_b03a9c64-2fb1-4c80-aa49-4cbdd96234e0": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAndLiabilities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "40692000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE0LTItMS0xLTEyMzM5NQ_c12f8126-e62d-4200-b875-b194c136f281": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:IssuedCapitalMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE0LTMtMS0xLTEyMzM5NQ_2105d7ab-2bba-464e-98ac-7516c5adcd58": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:SharePremiumMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE0LTQtMS0xLTEyMzM5NQ_f19447ab-2707-4708-bc10-fb16f8e406c0": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfExchangeDifferencesOnTranslationMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE0LTUtMS0xLTEyMzM5NQ_5c4ce24b-0133-48d0-ac34-c75e86b60286": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfCashFlowHedgesMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE0LTYtMS0xLTEyMzM5NQ_6c5c3056-10e6-4cf1-aaf9-8d89583d47ed": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "aholddelhaize:OtherReservesInclRetainedEarningsMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE0LTctMS0xLTEyMzM5NQ_9cc1911d-23a6-4e93-8c4d-99af40cb186b": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:EquityAttributableToOwnersOfParentMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE3LTItMS0xLTEyMzM5NQ_52c1cc2c-faa9-47af-9b2b-964ca9dc7a6f": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:IssuedCapitalMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE3LTMtMS0xLTEyMzM5NQ_2126ed3b-a59f-4d23-ac1d-298ea4cbd78f": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:SharePremiumMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE3LTQtMS0xLTEyMzM5NQ_23707438-3c6a-46a5-b1d4-d4e889324624": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfExchangeDifferencesOnTranslationMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE3LTUtMS0xLTEyMzM5NQ_d65febd8-1c99-4dce-a868-eebac1223fd4": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfCashFlowHedgesMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE3LTYtMS0xLTEyMzM5NQ_974d1f4b-3c80-4787-b855-aca95a2b27d9": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "aholddelhaize:OtherReservesInclRetainedEarningsMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "856000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzE3LTctMS0xLTEyMzM5NQ_51ba6199-40b7-4069-b196-261df3d22a4d": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:EquityAttributableToOwnersOfParentMember",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "856000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEtMi0xLTEtMTIzMzk1_a59a60d2-e808-4daf-8986-ae01bc1bf15a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:IssuedCapitalMember",
+    "period": "2019-12-30T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "11000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEtMy0xLTEtMTIzMzk1_ce3737ec-8708-405a-926c-1108e800df26": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:SharePremiumMember",
+    "period": "2019-12-30T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "12246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEtNC0xLTEtMTIzMzk1_9b282522-565c-4001-842e-211aaac8c419": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfExchangeDifferencesOnTranslationMember",
+    "period": "2019-12-30T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "159000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEtNS0xLTEtMTIzMzk1_2b879229-92e5-4b0d-9fd8-5f6a832ab744": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfCashFlowHedgesMember",
+    "period": "2019-12-30T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-3000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEtNi0xLTEtMTIzMzk1_362c359d-7091-4b59-bdbc-bce0f7ea844d": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "aholddelhaize:OtherReservesInclRetainedEarningsMember",
+    "period": "2019-12-30T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1670000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEtNy0xLTEtMTIzMzk1_6637e359-272f-464e-a868-7e1d2aa1721a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:EquityAttributableToOwnersOfParentMember",
+    "period": "2019-12-30T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14083000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEzLTItMS0xLTEyMzM5NQ_3d970153-5a2d-46e4-8c20-cf9eb4adfa84": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:IssuedCapitalMember",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "11000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEzLTMtMS0xLTEyMzM5NQ_e31d67d3-b274-4b30-862c-99753d8513a3": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:SharePremiumMember",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "12246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEzLTQtMS0xLTEyMzM5NQ_5decb83b-1d65-4847-a9ef-5b40fb490c9a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfExchangeDifferencesOnTranslationMember",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-839000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEzLTUtMS0xLTEyMzM5NQ_2b9df204-913d-4859-ada1-d82f38b9906a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfCashFlowHedgesMember",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-3000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEzLTYtMS0xLTEyMzM5NQ_1beeaa68-2ba7-4f8f-968b-4676b2ca963f": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "aholddelhaize:OtherReservesInclRetainedEarningsMember",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1016000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzEzLTctMS0xLTEyMzM5NQ_cf219e04-6c60-4288-a246-b3253144e2f5": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:EquityAttributableToOwnersOfParentMember",
+    "period": "2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "12432000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzI1LTItMS0xLTEyMzM5NQ_9517348a-6e1b-405c-aff6-4abda6ca920c": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:IssuedCapitalMember",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "10000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzI1LTMtMS0xLTEyMzM5NQ_df015b74-e1af-4784-adf5-92339d11d286": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:SharePremiumMember",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "10988000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzI1LTQtMS0xLTEyMzM5NQ_f549d711-3c8d-4b9b-8ca4-0b50148ce533": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfExchangeDifferencesOnTranslationMember",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-75000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzI1LTUtMS0xLTEyMzM5NQ_aa45dd12-f3ae-4b87-a455-eb5ccdb2f29d": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfCashFlowHedgesMember",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-2000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzI1LTYtMS0xLTEyMzM5NQ_29f13f07-f368-4d91-b656-4bb647e97fb5": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "aholddelhaize:OtherReservesInclRetainedEarningsMember",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2799000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzI1LTctMS0xLTEyMzM5NQ_c07ca743-dab3-47f2-8ca3-33ec3567b1ed": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:EquityAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "13721000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzItMi0xLTEtMTIzMzk1_d453f9b1-2206-40a4-9316-bb49e36e95b5": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:IssuedCapitalMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzItMy0xLTEtMTIzMzk1_e12954bf-5aa4-476b-9e38-85ec1250316c": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:SharePremiumMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzItNC0xLTEtMTIzMzk1_ac5d7af4-b7de-4164-adc6-6db2da0ff6e8": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfExchangeDifferencesOnTranslationMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzItNS0xLTEtMTIzMzk1_51d836a1-261e-46a1-b100-141161cd873c": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfCashFlowHedgesMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzItNi0xLTEtMTIzMzk1_55880f3d-d1e9-4fdd-8dde-10928dd90e72": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "aholddelhaize:OtherReservesInclRetainedEarningsMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1397000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzItNy0xLTEtMTIzMzk1_4b4b54c1-328f-432b-863b-b2a409ee92a8": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:EquityAttributableToOwnersOfParentMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1397000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzUtMi0xLTEtMTIzMzk1_b7fee2f5-5f97-491f-9145-1f67331a5ee3": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:IssuedCapitalMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzUtMy0xLTEtMTIzMzk1_bb90c7b3-65ee-40a4-b2d3-12150df7dd80": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:SharePremiumMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzUtNC0xLTEtMTIzMzk1_fcedb055-e4e9-4253-907e-89a92db2b441": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfExchangeDifferencesOnTranslationMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzUtNS0xLTEtMTIzMzk1_b77a3e9d-6f3d-43cd-9d5f-2b375dcc9385": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:ReserveOfCashFlowHedgesMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "0"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzUtNi0xLTEtMTIzMzk1_659cb2f8-792f-4c81-8e0b-baee79c570c5": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "aholddelhaize:OtherReservesInclRetainedEarningsMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1026000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNDcvZnJhZzo3NzI3MThkMDcwNmY0OGU0OWUzY2ExNTVjMDAzMDk1Ny90YWJsZTo4MzBlNTEwMzQ4MTM0OTEwODY5NWI1MjRhNGNmMWQzZi90YWJsZXJhbmdlOjgzMGU1MTAzNDgxMzQ5MTA4Njk1YjUyNGE0Y2YxZDNmXzUtNy0xLTEtMTIzMzk1_30764441-ff6d-44cc-80d9-6b706da93b6d": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaid",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "ifrs-full:ComponentsOfEquityAxis": "ifrs-full:EquityAttributableToOwnersOfParentMember",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1026000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzE4LTItMS0xLTEyMzM5NQ_c98a7c4f-1877-48f6-a41e-049400d5ec25": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivitiesContinuingOperations",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "5468000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzE4LTMtMS0xLTEyMzM5NQ_8f742e5b-c7c7-462e-9580-5ff5bd8fb59f": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivitiesContinuingOperations",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "6343000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzEtMi0xLTEtMTIzMzk1_2bec12ce-4a02-43e4-be36-d46ab36f7184": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromContinuingOperations",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2246000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzEtMy0xLTEtMTIzMzk1_c83d22cc-cb71-4943-839a-dd13bab7d5a9": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromContinuingOperations",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1397000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzIwLTItMS0xLTEyMzM5NQ_ceb6a16b-dae7-4230-8d80-4a3d65c1e3d1": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "5468000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzIwLTMtMS0xLTEyMzM5NQ_1662c539-96a4-4076-b4e1-6170014b981c": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "6343000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzM3LTItMS0xLTEyMzM5NQ_11171894-b5e9-4f9f-a28b-e0f32d7401fd": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1569000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzM3LTMtMS0xLTEyMzM5NQ_2a878cb6-1db9-435e-a120-d67b505de380": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1584000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzM4LTItMS0xLTEyMzM5NQ_8fc23b85-48e6-4919-b15f-4ce09690c577": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "856000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzM4LTMtMS0xLTEyMzM5NQ_9464152a-ea1d-4f2d-9b32-a12b01654cfe": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1026000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzMyLTItMS0xLTEyMzM5NQ_c85116d9-571f-4fca-8ac4-9742fe4db4ca": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInInvestingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-2634000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzMyLTMtMS0xLTEyMzM5NQ_ecb417ab-4ac2-43c5-8827-1d18d112d43a": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInInvestingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-2475000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzQ1LTItMS0xLTEyMzM5NQ_89dc500a-b56d-41a3-b1c1-238a0853cfb2": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInFinancingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-3052000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzQ1LTMtMS0xLTEyMzM5NQ_7f862817-9621-4a73-9019-5b19b5aaf600": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInFinancingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-4251000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzQ2LTItMS0xLTEyMzM5NQ_a9b2849c-5ddd-4d54-acdd-7114d7d0ca51": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-218000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzQ2LTMtMS0xLTEyMzM5NQ_77b6a7ce-23ab-448a-b91c-dd1e43d8c0a1": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-383000000"
+  }
+ }
+}

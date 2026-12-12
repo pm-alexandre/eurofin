@@ -63,6 +63,23 @@ def test_retries_transient_errors(tmp_path: Path) -> None:
     assert client.list_filings("X") == []
 
 
+def test_rate_limit_honours_retry_after(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    waits: list[float] = []
+    monkeypatch.setattr(xbrl_filings.time, "sleep", waits.append)
+    responses = iter(
+        [httpx.Response(429, headers={"Retry-After": "7"}), httpx.Response(200, json={"data": []})]
+    )
+    client = make_client(tmp_path, httpx.MockTransport(lambda r: next(responses)))
+    assert client.list_filings("X") == []
+    assert 7.0 in waits
+
+
+def test_rate_limit_without_retry_after_backs_off_harder() -> None:
+    assert xbrl_filings._retry_delay(0, httpx.Response(429)) == 5.0
+    assert xbrl_filings._retry_delay(0, httpx.Response(503)) == 1.0
+    assert xbrl_filings._retry_delay(10, httpx.Response(429)) == xbrl_filings._MAX_WAIT
+
+
 def test_gives_up_after_max_retries(tmp_path: Path) -> None:
     client = make_client(tmp_path, httpx.MockTransport(lambda r: httpx.Response(503)))
     with pytest.raises(httpx.HTTPStatusError):
