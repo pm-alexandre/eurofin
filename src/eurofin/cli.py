@@ -18,6 +18,7 @@ from rich.logging import RichHandler
 from rich.table import Table
 
 from eurofin import __version__
+from eurofin.checks import Issue
 from eurofin.company import Company, compare
 from eurofin.concepts import LINE_ITEMS, get_item
 from eurofin.exceptions import EurofinError
@@ -165,8 +166,10 @@ def show(
             }
             chosen = list(builders.values()) if statement is StatementChoice.all else [builders[statement]]
             stmts = [build() for build in chosen]
+            issues = fin.check()
         for stmt in stmts:
             out.print(_statement_table(stmt))
+        _print_issues(issues)
         if output is not None:
             if len(stmts) > 1:
                 if output.suffix.lower() != ".xlsx":
@@ -175,6 +178,33 @@ def show(
             else:
                 _write(output, stmts[0])
             err.print(f"Saved to {output}")
+
+
+def _print_issues(issues: list[Issue]) -> None:
+    if issues:
+        err.print("[bold yellow]Data quality warnings[/] (values are shown as published):")
+        for issue in issues:
+            err.print(f"  [yellow]•[/] {issue}", highlight=False)
+
+
+@app.command()
+def check(
+    company: Annotated[str, typer.Argument(help="Company name or LEI.")],
+    years: Annotated[int, typer.Option("--years", "-y", min=1, help="Number of fiscal years.")] = 3,
+    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+) -> None:
+    """Check a company's published data: accounting identities, signs, missing years.
+
+    Exits with code 3 when a problem is found, so it can be used in scripts.
+    """
+    with _friendly_errors(), err.status(f"Checking {company}…"):
+        target = Company(company, country=country)
+        issues = target.financials(years=years).check()
+    if not issues:
+        out.print(f"[green]✓[/] {target.name}: no inconsistency found.")
+        return
+    _print_issues(issues)
+    raise typer.Exit(3)
 
 
 @app.command("compare")

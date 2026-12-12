@@ -397,6 +397,16 @@
    },
    "value": "-11000000.0"
   },
+  "f0__s2__3__29": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromContinuingOperations",
+    "entity": "scheme:969500MOCLNQFNZN0D63",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1222000000.0"
+  },
   "f0__s2__3__31": {
    "decimals": -6,
    "dimensions": {
@@ -486,6 +496,16 @@
     "unit": "iso4217:EUR"
    },
    "value": "59000000.0"
+  },
+  "f0__s2__4__29": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromContinuingOperations",
+    "entity": "scheme:969500MOCLNQFNZN0D63",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1201000000.0"
   },
   "f0__s2__4__31": {
    "decimals": -6,
@@ -1050,6 +1070,16 @@
    },
    "value": "-89000000.0"
   },
+  "f0__s5__3__5": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromContinuingOperations",
+    "entity": "scheme:969500MOCLNQFNZN0D63",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1222000000.0"
+  },
   "f0__s5__4__17": {
    "decimals": -6,
    "dimensions": {
@@ -1109,6 +1139,16 @@
     "unit": "iso4217:EUR"
    },
    "value": "-411000000.0"
+  },
+  "f0__s5__4__5": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLossFromContinuingOperations",
+    "entity": "scheme:969500MOCLNQFNZN0D63",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1201000000.0"
   }
  }
 }

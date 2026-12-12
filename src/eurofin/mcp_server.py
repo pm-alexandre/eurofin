@@ -32,7 +32,8 @@ server = MCPServer(
         "Financial statements of EU-listed companies from their official ESEF (XBRL) annual reports. "
         "Amounts are in full currency units (not millions) unless the item is per share. "
         "Expenses and cash outflows are negative. A null or missing value means the company does not report "
-        "that IFRS item for that year: never guess it. Use list_line_items to know which metrics exist."
+        "that IFRS item for that year: never guess it. Use list_line_items to know which metrics exist. "
+        "When get_statement returns warnings, mention them: the published data itself is inconsistent."
     ),
 )
 
@@ -98,6 +99,7 @@ def get_statement(
         target = Company(company)
         fin = target.financials(years=years)
         stmt: Statement = getattr(fin, _STATEMENT_METHODS[statement])()
+        issues = fin.check()
     return {
         "company": target.name,
         "lei": target.lei,
@@ -107,6 +109,8 @@ def get_statement(
         "fiscal_years": [int(c) for c in stmt.to_df().columns],
         "items": _statement_payload(stmt),
         "source": [f.viewer_url for f in fin.filings if f.viewer_url],
+        # Inconsistencies in the published data (values are returned as published, never corrected).
+        "warnings": [str(i) for i in issues],
     }
 
 

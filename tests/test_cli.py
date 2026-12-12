@@ -76,6 +76,34 @@ def test_ambiguous_company_lists_choices() -> None:
 
 
 @pytest.mark.vcr
+def test_check_consistent_company(cache_dir: Path) -> None:
+    result = runner.invoke(app, ["check", "vinci"])
+    assert result.exit_code == 0, result.output
+    assert "no inconsistency found" in result.output
+
+
+@pytest.mark.vcr
+def test_check_reports_published_inconsistency(cache_dir: Path) -> None:
+    result = runner.invoke(app, ["check", "IOG4E947OATN0KJYSD45", "--years", "2"])
+    assert result.exit_code == 3, result.output
+    assert "2023: net income = group share + non-controlling interests is off" in result.output
+
+
+@pytest.mark.vcr
+def test_show_prints_data_quality_warnings(cache_dir: Path) -> None:
+    result = runner.invoke(app, ["show", "IOG4E947OATN0KJYSD45", "--years", "2"])
+    assert result.exit_code == 0, result.output
+    assert "Data quality warnings" in result.output
+
+
+@pytest.mark.vcr
+def test_company_without_filings_explains_coverage() -> None:
+    result = runner.invoke(app, ["show", "529900D6BF99LW9R2E68"])  # SAP SE
+    assert result.exit_code == 1
+    assert "German" in result.output and "coverage" in result.output
+
+
+@pytest.mark.vcr
 def test_search() -> None:
     result = runner.invoke(app, ["search", "eiffage"])
     assert result.exit_code == 0

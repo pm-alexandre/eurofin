@@ -81,6 +81,9 @@ LINE_ITEMS: tuple[LineItem, ...] = (
     _i("income_tax", "Income tax", "IncomeTaxExpenseContinuingOperations", sign=-1),
     _i("net_income", "Net income", "ProfitLoss"),
     _i(
+        "net_income_continuing", "Net income from continuing operations", "ProfitLossFromContinuingOperations"
+    ),
+    _i(
         "net_income_attributable_to_parent",
         "Net income, group share",
         "ProfitLossAttributableToOwnersOfParent",
@@ -128,6 +131,13 @@ LINE_ITEMS: tuple[LineItem, ...] = (
     # --- Cash flow statement ----------------------------------------------------------
     _c(
         "operating_cash_flow", "Cash flow from operating activities", "CashFlowsFromUsedInOperatingActivities"
+    ),
+    # Some groups (e.g. Philips, AXA) only report the continuing-operations subtotal: a distinct
+    # line, because it excludes discontinued operations.
+    _c(
+        "operating_cash_flow_continuing",
+        "Cash flow from operating activities, continuing operations",
+        "CashFlowsFromUsedInOperatingActivitiesContinuingOperations",
     ),
     _c(
         "capex_ppe",

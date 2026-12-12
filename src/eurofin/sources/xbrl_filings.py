@@ -17,10 +17,26 @@ logger = logging.getLogger(__name__)
 BASE_URL = "https://filings.xbrl.org"
 USER_AGENT = f"eurofin/{__version__} (+https://github.com/pm-alexandre/eurofin)"
 
-_MIN_INTERVAL = 0.25  # seconds between two API calls (be polite with a free service)
+_MIN_INTERVAL = 0.5  # seconds between two API calls (be polite with a free service)
 _RETRY_STATUSES = {429, 500, 502, 503, 504}
-_MAX_RETRIES = 3
+_MAX_RETRIES = 5
+_MAX_WAIT = 120.0  # never wait longer than this between two attempts
 _REPORT_TIMEOUT = 300.0  # seconds
+
+
+def _retry_delay(attempt: int, resp: httpx.Response | None) -> float:
+    """Seconds to wait before the next attempt.
+
+    Honours ``Retry-After`` (seconds) when the server sends it; rate limiting (429) backs off
+    harder than transient errors.
+    """
+    if resp is not None:
+        retry_after = str(resp.headers.get("Retry-After", ""))
+        if retry_after.strip().isdigit():
+            return min(float(retry_after), _MAX_WAIT)
+        if resp.status_code == 429:
+            return min(5.0 * float(2**attempt), _MAX_WAIT)
+    return min(float(2**attempt), _MAX_WAIT)
 
 
 class XbrlFilingsClient:
@@ -56,6 +72,7 @@ class XbrlFilingsClient:
                 time.sleep(wait)
             self._last_call = time.monotonic()
             last = attempt == _MAX_RETRIES
+            resp: httpx.Response | None = None
             try:
                 resp = self._http.get(path, params=params, timeout=timeout or self._http.timeout)
             except httpx.TransportError as exc:
@@ -67,9 +84,10 @@ class XbrlFilingsClient:
                     resp.raise_for_status()
                     return resp
                 reason = f"HTTP {resp.status_code}"
-            backoff = 2**attempt
-            logger.warning("filings.xbrl.org: %s on %s, retrying in %ss", reason, path, backoff)
+            backoff = _retry_delay(attempt, resp)
+            logger.warning("filings.xbrl.org: %s on %s, retrying in %.0fs", reason, path, backoff)
             time.sleep(backoff)
+            self._last_call = time.monotonic()
         raise AssertionError("unreachable")  # pragma: no cover
 
     def search_entities(self, name: str, country: str | None = None) -> list[dict[str, str]]:

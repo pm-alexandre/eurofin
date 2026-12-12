@@ -6,7 +6,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- Interim (quarterly, half-year) reports were treated as annual reports: only reports covering
+  a full year are now used (`Company.annual_filings()`).
+- Fiscal years ending in January or February (52/53-week years, retail years) are labelled with
+  the previous year, so a company never gets two columns for the same year.
+- Reports that filings.xbrl.org dates on their publication day (Unilever) are matched to the
+  fiscal year they actually cover, instead of being dropped.
+- Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
+
 ### Added
+- Consistency checks (`Financials.check()`, `eurofin check`, MCP `warnings`): accounting
+  identities, inverted signs, missing years, mixed currencies. Published values are never altered.
+- Line items `net_income_continuing` and `operating_cash_flow_continuing`.
+- `scripts/validate.py`: validation report on a panel of ~35 large European companies.
+- Clearer error when filings.xbrl.org has no data for a company (e.g. German groups).
 - `eurofin` command line (Typer + Rich): `show`, `compare`, `search`, `items`, `mcp`, `--version`;
   exports to CSV, Excel and JSON; clear errors and exit codes.
 - MCP server (official MCP Python SDK 2.x, `MCPServer`) with tools `search_company`,

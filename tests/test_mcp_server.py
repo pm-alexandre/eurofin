@@ -76,6 +76,13 @@ def test_compare_only_returns_available_years(cache_dir: Path) -> None:
 
 
 @pytest.mark.vcr
+def test_get_statement_returns_data_quality_warnings(cache_dir: Path) -> None:
+    error, payload = call("get_statement", {"company": "IOG4E947OATN0KJYSD45", "years": 2})
+    assert not error, payload
+    assert len(payload["warnings"]) == 1 and payload["warnings"][0].startswith("2023: net income")
+
+
+@pytest.mark.vcr
 def test_company_not_found_message_reaches_the_assistant() -> None:
     error, message = call("get_statement", {"company": "zzzznotacompany"})
     assert error

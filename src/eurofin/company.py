@@ -5,10 +5,12 @@ from __future__ import annotations
 import logging
 import re
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
 
+from eurofin.checks import Issue, check_statements
 from eurofin.concepts import get_item
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.filing import Filing
@@ -18,6 +20,13 @@ from eurofin.statements import Statement, build_statement
 logger = logging.getLogger(__name__)
 
 _LEI_RE = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
+_CLOSING_DRIFT_DAYS = 10
+
+
+def _days_apart(a: date, b: date) -> int:
+    """Distance between two closing dates ignoring the year (31 Dec and 2 Jan are 2 days apart)."""
+    diff = abs(a.timetuple().tm_yday - b.timetuple().tm_yday)
+    return min(diff, 365 - diff)
 
 
 class Company:
@@ -92,6 +101,51 @@ class Company:
             self._filings = sorted(by_period.values(), key=lambda f: f.period_end, reverse=True)
         return list(self._filings)
 
+    def annual_filings(self, count: int) -> list[Filing]:
+        """Return the ``count`` most recent **annual** reports, one per fiscal year.
+
+        filings.xbrl.org also holds interim reports for some companies (e.g. Novo Nordisk files
+        quarterly). Each candidate is checked with :meth:`Filing.is_annual` (which downloads it);
+        once the annual closing date is known, filings closing more than 10 days away from it
+        are skipped without download (52/53-week years drift by a few days).
+
+        Example:
+            >>> [f.period_end for f in Company("Novo Nordisk A/S").annual_filings(2)]  # doctest: +SKIP
+            [datetime.date(2025, 12, 31), datetime.date(2024, 12, 31)]
+        """
+        selected: list[Filing] = []
+        anchor: Filing | None = None
+        for filing in self.filings():
+            if anchor is not None and _days_apart(filing.period_end, anchor.period_end) > _CLOSING_DRIFT_DAYS:
+                logger.debug("%s: skipping %s (not an annual closing date)", self.name, filing.period_end)
+                continue
+            closing = filing.annual_period_end()
+            if closing is None:
+                logger.info("%s: skipping interim report closing on %s", self.name, filing.period_end)
+                continue
+            anchor = anchor or filing  # API dates, so the drift check compares like with like
+            if closing != filing.period_end:
+                logger.info(
+                    "%s: filing %s is dated %s but covers the year ending %s",
+                    self.name,
+                    filing.id,
+                    filing.period_end,
+                    closing,
+                )
+                filing = filing.model_copy(update={"period_end": closing})
+            if any(f.fiscal_year == filing.fiscal_year for f in selected):
+                logger.warning(
+                    "%s: two annual reports for fiscal year %d (%s); keeping the most recent",
+                    self.name,
+                    filing.fiscal_year,
+                    filing.period_end,
+                )
+                continue
+            selected.append(filing)
+            if len(selected) == count:
+                break
+        return selected
+
     def financials(self, years: int = 3) -> Financials:
         """Return the financial statements of the last ``years`` annual filings.
 
@@ -106,10 +160,12 @@ class Company:
         """
         if years < 1:
             raise ValueError("years must be at least 1")
-        filings = self.filings()[:years]
+        filings = self.annual_filings(years)
         if not filings:
             raise NoFilingsFound(
-                f"{self.name} (LEI {self.lei}) has no annual filing with data on filings.xbrl.org."
+                f"filings.xbrl.org has no annual report with data for {self.name} (LEI {self.lei}). "
+                "Its coverage is incomplete for some countries: German companies, for example, "
+                "file with the national register, which it does not collect."
             )
         if len(filings) < years:
             logger.info("%s: only %d filing(s) available out of %d requested", self.name, len(filings), years)
@@ -142,6 +198,17 @@ class Financials:
     def cash_flow(self, *, include_empty: bool = False) -> Statement:
         """Cash flow statement. See :func:`eurofin.statements.build_statement`."""
         return build_statement("cash_flow", self.company, self.filings, include_empty=include_empty)
+
+    def check(self) -> list[Issue]:
+        """Check the statements' consistency (accounting identities, signs, missing years).
+
+        eurofin never alters reported values; this surfaces errors in the published data.
+
+        Example:
+            >>> Company("LVMH").financials().check()  # doctest: +SKIP
+            [Issue(fiscal_year=2023, check='identity', message='net income = group share + ...')]
+        """
+        return check_statements([self.income_statement(), self.balance_sheet(), self.cash_flow()])
 
     def to_excel(self, path: str | Path) -> None:
         """Write the three statements to one workbook (one sheet each, plus a ``details`` sheet).
@@ -188,7 +255,9 @@ def compare(
     rows: dict[str, pd.Series] = {}
     for entry in companies:
         company = entry if isinstance(entry, Company) else Company(entry, client=client)
-        stmt = build_statement(item.statement, company.name, company.filings()[:years], include_empty=True)
+        stmt = build_statement(
+            item.statement, company.name, company.annual_filings(years), include_empty=True
+        )
         rows[company.name] = stmt.to_df().T[item.name]  # the item's row, as a Series indexed by year
     table = pd.DataFrame(rows).T.sort_index(axis=1)
     table.index.name = "company"

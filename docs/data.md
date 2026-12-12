@@ -17,6 +17,45 @@ xBRL-JSON, which eurofin downloads (once, then from a local cache).
 - When a period was filed several times, the most recent filing is used.
 - If two consolidated facts disagree, the most precise one is kept and a warning is logged.
 
+## Annual reports only
+
+filings.xbrl.org also holds interim reports (quarterly, half-year) for some companies, such as
+Novo Nordisk. A report counts as annual only if it contains consolidated facts for a ~12-month
+period ending on its closing date; interim reports are skipped. Once the annual closing date is
+known, filings closing more than 10 days away from it are skipped without download.
+
+## Fiscal-year labels
+
+A fiscal year is labelled with the calendar year in which it ends, except years ending in
+January or February, labelled with the previous year: 52/53-week years drifting to 1 January
+(Ahold Delhaize) and retail years ending on 31 January (Inditex's 2024 year ends in January 2025).
+The exact closing date of every value is in `details`.
+
+## Consistency checks
+
+Companies sometimes publish inconsistent data. During validation on about 30 large European
+groups, LVMH (2023) and Iberdrola (2024, 2025) tagged the non-controlling interests' share of net
+income with the wrong sign. eurofin **never corrects published values**, but checks every
+statement and reports problems:
+
+- accounting identities (assets = equity + liabilities, net income = group share + NCI,
+  cash-flow subtotals = change in cash...), within the reported rounding; when an error equals
+  twice one term, the warning says which sign looks inverted;
+- outflows reported as inflows (dividends, capex, lease payments);
+- missing fiscal years and mixed currencies.
+
+```python
+Company("LVMH").financials().check()
+```
+
+The CLI prints these warnings under each statement (`eurofin check lvmh` runs the checks alone),
+and the MCP server returns them in `warnings`.
+
+## Coverage
+
+filings.xbrl.org does not cover every country equally: German companies, for example, file with
+the national register, which it does not collect, so eurofin finds no data for them.
+
 ## Mapping to line items
 
 About 50 line items (`eurofin items`) are mapped to **standard IFRS concepts only**, listed in

@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 _CORE_DIMENSIONS = frozenset({"concept", "entity", "period", "unit", "language"})
 # An annual duration fact covers roughly one year (allows 52/53-week years and short first years).
 _ANNUAL_DAYS = range(350, 380)
+_PUBLICATION_LAG_DAYS = 60
 
 
 def _parse_point(text: str, *, is_end: bool) -> date:
@@ -145,8 +146,50 @@ class Filing(BaseModel):
 
     @property
     def fiscal_year(self) -> int:
-        """Fiscal year label: the calendar year in which the period ends."""
-        return self.period_end.year
+        """Fiscal year label.
+
+        The calendar year in which the period ends, except for periods ending in January or
+        February, which belong to the previous year: 52/53-week years ending on 1 January
+        (Ahold Delhaize) and retail years ending on 31 January (Inditex's "2024" year ends
+        in January 2025). The exact closing date is always kept in :attr:`period_end`.
+
+        Example:
+            >>> Filing(id="1", lei="X", period_end=date(2025, 1, 31), json_url="/x").fiscal_year
+            2024
+        """
+        return self.period_end.year - 1 if self.period_end.month <= 2 else self.period_end.year
+
+    def annual_period_end(self) -> date | None:
+        """Closing date of the full year this report covers, or None for an interim report.
+
+        filings.xbrl.org also holds interim (quarterly, half-year) reports for some companies.
+        A report is annual when it contains consolidated facts for a ~12-month period. That
+        period normally ends on :attr:`period_end`; for a few filers (Unilever) the API gives
+        the publication date instead, so a year ending up to 60 days earlier is accepted.
+        Downloads the facts on first call.
+
+        Example:
+            >>> novo = Company("Novo Nordisk A/S")
+            >>> [f.period_end for f in novo.filings() if f.annual_period_end()]  # doctest: +SKIP
+        """
+        ends = {
+            f.period_end
+            for f in self.facts()
+            if not f.dimensions
+            and f.period_start is not None
+            and 0 <= (self.period_end - f.period_end).days <= _PUBLICATION_LAG_DAYS
+            and (f.period_end - f.period_start).days + 1 in _ANNUAL_DAYS
+        }
+        return max(ends) if ends else None
+
+    def is_annual(self) -> bool:
+        """True if the report covers a full year: see :meth:`annual_period_end`.
+
+        Example:
+            >>> Company("Vinci").filings()[0].is_annual()  # doctest: +SKIP
+            True
+        """
+        return self.annual_period_end() is not None
 
     @classmethod
     def from_api(cls, lei: str, attrs: dict[str, Any], client: XbrlFilingsClient) -> Filing:
