@@ -92,3 +92,24 @@ def test_search_by_country_recorded() -> None:
     assert XbrlFilingsClient().search_entities("eiffage", country="FR") == [
         {"lei": "969500OQXKE5WDM9M994", "name": "EIFFAGE"}
     ]
+
+
+@pytest.mark.vcr
+@pytest.mark.parametrize("query", ["L'Oréal", "L\u2019Oréal", "l'oreal"])
+def test_accents_and_apostrophes_are_ignored(query: str) -> None:
+    # filings.xbrl.org stores "L'OREAL" without accent; users type it with one.
+    assert Company(query).name == "L'OREAL"
+
+
+@pytest.mark.vcr
+def test_query_without_accent_finds_accented_name() -> None:
+    # The source stores "DISEÑO" with its tilde; a query typed without it must still match.
+    assert Company("Industria de Diseno Textil").name == "INDUSTRIA DE DISEÑO TEXTIL, S.A."
+
+
+def test_fold_name() -> None:
+    from eurofin.sources.xbrl_filings import ascii_name, fold_name
+
+    assert ascii_name("Société Générale") == "Societe Generale"
+    assert ascii_name("L\u2019Oréal") == "L'Oreal"
+    assert fold_name("HERMÈS") == fold_name("hermes")

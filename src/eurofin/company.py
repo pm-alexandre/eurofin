@@ -14,7 +14,7 @@ from eurofin.checks import Issue, check_statements
 from eurofin.concepts import get_item
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.filing import Filing
-from eurofin.sources.xbrl_filings import XbrlFilingsClient
+from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_name
 from eurofin.statements import Statement, build_statement
 
 logger = logging.getLogger(__name__)
@@ -64,7 +64,7 @@ class Company:
         matches = self._client.search_entities(query, country=country)
         if not matches:
             raise CompanyNotFound(query, self._suggest(query, country))
-        exact = [m for m in matches if m["name"].casefold() == query.casefold()]
+        exact = [m for m in matches if fold_name(m["name"]) == fold_name(query)]
         if len(exact) == 1:
             return exact[0]["lei"], exact[0]["name"]
         if len(matches) == 1:
@@ -75,7 +75,7 @@ class Company:
         words = [w for w in re.split(r"\W+", query) if len(w) >= 3]
         if not words:
             return []
-        stem = max(words, key=len)[:4]
+        stem = ascii_name(max(words, key=len))[:4]
         return [m["name"] for m in self._client.search_entities(stem, country=country)][:5]
 
     def filings(self) -> list[Filing]:

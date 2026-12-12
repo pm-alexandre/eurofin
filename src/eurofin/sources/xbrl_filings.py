@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
+import unicodedata
 from typing import Any
 
 import httpx
@@ -22,6 +24,31 @@ _RETRY_STATUSES = {429, 500, 502, 503, 504}
 _MAX_RETRIES = 5
 _MAX_WAIT = 120.0  # never wait longer than this between two attempts
 _REPORT_TIMEOUT = 300.0  # seconds
+
+
+_APOSTROPHES = str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'"})
+_ACCENTABLE = re.compile(r"[aeiouycn]", re.IGNORECASE)  # letters that often carry an accent
+
+
+def ascii_name(text: str) -> str:
+    """Remove accents and normalise apostrophes, keeping case.
+
+    Example:
+        >>> ascii_name("L\u2019Oréal")
+        "L'Oreal"
+    """
+    decomposed = unicodedata.normalize("NFKD", text.translate(_APOSTROPHES))
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+def fold_name(text: str) -> str:
+    """Key to compare company names: no accents, normalised apostrophes, case-folded.
+
+    Example:
+        >>> fold_name("INDUSTRIA DE DISEÑO TEXTIL") == fold_name("industria de diseno textil")
+        True
+    """
+    return ascii_name(text).casefold()
 
 
 def _retry_delay(attempt: int, resp: httpx.Response | None) -> float:
@@ -91,7 +118,7 @@ class XbrlFilingsClient:
         raise AssertionError("unreachable")  # pragma: no cover
 
     def search_entities(self, name: str, country: str | None = None) -> list[dict[str, str]]:
-        """Search companies whose name contains ``name`` (case-insensitive).
+        """Search companies whose name contains ``name``, ignoring case and accents.
 
         Args:
             name: Part of the company name.
@@ -104,7 +131,22 @@ class XbrlFilingsClient:
             >>> client.search_entities("eiffage", country="FR")  # doctest: +SKIP
             [{'lei': '969500OQXKE5WDM9M994', 'name': 'EIFFAGE'}]
         """
-        name_filter = {"name": "name", "op": "ilike", "val": f"%{name}%"}
+        found = self._search(name, country)
+        plain = ascii_name(name)
+        if plain != name:  # the source stores most names without accents ("L'OREAL")
+            found = {**found, **self._search(plain, country)}
+        if not found:
+            # Names stored with accents ("DISEÑO") do not match a query typed without them:
+            # widen the search with single-character wildcards, then filter on folded names.
+            wide = _ACCENTABLE.sub("_", plain)
+            if wide != plain:
+                key = fold_name(name)
+                found = {lei: n for lei, n in self._search(wide, country).items() if key in fold_name(n)}
+        return [{"lei": lei, "name": n} for lei, n in found.items()]
+
+    def _search(self, pattern: str, country: str | None) -> dict[str, str]:
+        """One ``ilike`` search on entity names; returns ``{lei: name}``."""
+        name_filter = {"name": "name", "op": "ilike", "val": f"%{pattern}%"}
         if country is None:
             resp = self._get("/api/entities", params={"filter": json.dumps([name_filter]), "page[size]": 100})
             entities = resp.json()["data"]
@@ -121,7 +163,7 @@ class XbrlFilingsClient:
         seen: dict[str, str] = {}
         for e in entities:
             seen.setdefault(e["attributes"]["identifier"], e["attributes"]["name"])
-        return [{"lei": lei, "name": n} for lei, n in seen.items()]
+        return seen
 
     def get_entity(self, lei: str) -> dict[str, str] | None:
         """Return ``{"lei", "name"}`` for a LEI, or ``None`` if unknown.

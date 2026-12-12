@@ -1,0 +1,44 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - filings.xbrl.org
+      user-agent:
+      - eurofin/0.1.0 (+https://github.com/pm-alexandre/eurofin)
+    method: GET
+    uri: https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25l%27oreal%25%22%7D%5D&page%5Bsize%5D=100
+  response:
+    body:
+      string: '{"data": [{"type": "entity", "id": "2540", "attributes": {"identifier":
+        "529900JI1GG6F7RKVI53", "name": "L''OREAL"}, "relationships": {"filings":
+        {"links": {"related": "/api/entities/529900JI1GG6F7RKVI53/filings"}}}, "links":
+        {"self": "/api/entities/529900JI1GG6F7RKVI53"}}], "links": {"self": "https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25l%27oreal%25%22%7D%5D&page%5Bsize%5D=100"},
+        "meta": {"count": 1}, "jsonapi": {"version": "1.0"}}'
+    headers:
+      connection:
+      - Keep-Alive
+      content-length:
+      - '515'
+      content-type:
+      - application/vnd.api+json
+      date:
+      - Sat, 12 Dec 2026 20:01:32 GMT
+      keep-alive:
+      - timeout=5, max=100
+      server:
+      - Apache/2.4.72 (Debian)
+      transfer-encoding:
+      - chunked
+      vary:
+      - User-Agent,Accept-Encoding
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- Company search ignores accents and typographic apostrophes: `Company("L’Oréal")` finds
+  L'OREAL, and `Company("Industria de Diseno Textil")` finds Inditex.
 - Interim (quarterly, half-year) reports were treated as annual reports: only reports covering
   a full year are now used (`Company.annual_filings()`).
 - Fiscal years ending in January or February (52/53-week years, retail years) are labelled with
