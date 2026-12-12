@@ -7,20 +7,32 @@ import re
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
+from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 import pandas as pd
 
 from eurofin.checks import Issue, check_statements
-from eurofin.concepts import get_item
+from eurofin.concepts import StatementKind, metric_info
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.filing import Filing
 from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_name
 from eurofin.statements import Statement, build_statement
 
+if TYPE_CHECKING:
+    from eurofin.french import FrenchCompany
+
 logger = logging.getLogger(__name__)
 
 _LEI_RE = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
 _CLOSING_DRIFT_DAYS = 10
+
+
+class StatementBuilder(Protocol):
+    """Builds one statement from a company's filings (ESEF reports or INPI accounts)."""
+
+    def __call__(
+        self, kind: StatementKind, company: str, filings: Sequence[Any], *, include_empty: bool = False
+    ) -> Statement: ...
 
 
 def _describe_span(years: int | None, start: int | None, end: int | None) -> str:
@@ -227,23 +239,31 @@ class Financials:
     """
 
     def __init__(
-        self, company: str, filings: list[Filing], expected_years: Sequence[int] | None = None
+        self,
+        company: str,
+        filings: Sequence[Any],
+        expected_years: Sequence[int] | None = None,
+        *,
+        builder: StatementBuilder | None = None,
+        notes: Sequence[Issue] = (),
     ) -> None:
         self.company = company
         self.filings = filings
         self.expected_years = expected_years  # the years asked for, to report those not found
+        self._build: StatementBuilder = builder or build_statement
+        self._notes = list(notes)  # source-specific remarks (confidential accounts...), shown by check()
 
     def income_statement(self, *, include_empty: bool = False) -> Statement:
-        """Income statement (duration items). See :func:`eurofin.statements.build_statement`."""
-        return build_statement("income", self.company, self.filings, include_empty=include_empty)
+        """Income statement (flows of each fiscal year)."""
+        return self._build("income", self.company, self.filings, include_empty=include_empty)
 
     def balance_sheet(self, *, include_empty: bool = False) -> Statement:
-        """Balance sheet at each closing date. See :func:`eurofin.statements.build_statement`."""
-        return build_statement("balance", self.company, self.filings, include_empty=include_empty)
+        """Balance sheet at each closing date."""
+        return self._build("balance", self.company, self.filings, include_empty=include_empty)
 
     def cash_flow(self, *, include_empty: bool = False) -> Statement:
-        """Cash flow statement. See :func:`eurofin.statements.build_statement`."""
-        return build_statement("cash_flow", self.company, self.filings, include_empty=include_empty)
+        """Cash flow statement (empty for French statutory accounts, which have none)."""
+        return self._build("cash_flow", self.company, self.filings, include_empty=include_empty)
 
     def check(self) -> list[Issue]:
         """Check the statements' consistency (accounting identities, signs, missing years).
@@ -255,7 +275,7 @@ class Financials:
             [Issue(fiscal_year=2023, check='identity', message='net income = group share + ...')]
         """
         statements = [self.income_statement(), self.balance_sheet(), self.cash_flow()]
-        return check_statements(statements, expected_years=self.expected_years)
+        return self._notes + check_statements(statements, expected_years=self.expected_years)
 
     def to_excel(self, path: str | Path, *, millions: bool = False) -> None:
         """Write the three statements to one workbook (one sheet each, plus a ``details`` sheet).
@@ -276,23 +296,25 @@ class Financials:
 
 
 def compare(
-    companies: Sequence[str | Company],
+    companies: Sequence[str | Company | FrenchCompany],
     metric: str,
     *,
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
+    source: Literal["auto", "esef", "inpi"] = "auto",
     client: XbrlFilingsClient | None = None,
 ) -> pd.DataFrame:
     """Compare one line item across companies.
 
     Args:
-        companies: Company names, LEIs or :class:`Company` objects.
+        companies: Company names, LEIs, SIRENs, :class:`Company` or ``FrenchCompany`` objects.
         metric: Line item name, e.g. ``"revenue"`` (see :data:`eurofin.concepts.LINE_ITEMS`).
         years: Number of most recent fiscal years per company (default 3 when no ``start``).
         start: First fiscal year (inclusive).
         end: Last fiscal year (inclusive).
-        client: Optional client shared by all lookups.
+        source: ``"auto"`` (SIREN: INPI, otherwise listed companies), ``"esef"`` or ``"inpi"``.
+        client: Optional client shared by listed-company lookups.
 
     Returns:
         DataFrame with one row per company and one column per fiscal year (full units, ``NaN``
@@ -300,6 +322,7 @@ def compare(
 
     Raises:
         ValueError: Unknown metric (the message suggests close names).
+        NoFilingsFound: A company has no accounts for the request.
 
     Example:
         >>> compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # doctest: +SKIP
@@ -308,18 +331,22 @@ def compare(
     """
     if years is None and start is None:
         years = 3
-    item = get_item(metric)
+    name, _, kind, _ = metric_info(metric)
     client = client or XbrlFilingsClient()
     rows: dict[str, pd.Series] = {}
     for entry in companies:
-        company = entry if isinstance(entry, Company) else Company(entry, client=client)
-        stmt = build_statement(
-            item.statement,
-            company.name,
-            company.annual_filings(years, start=start, end=end),
-            include_empty=True,
-        )
-        rows[company.name] = stmt.to_df().T[item.name]  # the item's row, as a Series indexed by year
+        if isinstance(entry, str):
+            from eurofin.french import open_company  # french.py builds on this module
+
+            company: Company | FrenchCompany = open_company(entry, source=source, esef_client=client)
+        else:
+            company = entry
+        fin = company.financials(years, start=start, end=end)
+        stmt = {"income": fin.income_statement, "balance": fin.balance_sheet, "cash_flow": fin.cash_flow}[
+            kind
+        ](include_empty=True)
+        table_t = stmt.to_df().T
+        rows[company.name] = table_t[name] if name in table_t else pd.Series(dtype=float)
     table = pd.DataFrame(rows).T
     if start is not None:  # every requested year gets a column, even if nobody reported it
         last = end if end is not None else max([*table.columns, start])

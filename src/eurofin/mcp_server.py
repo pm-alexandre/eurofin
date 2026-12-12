@@ -20,8 +20,10 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from eurofin import __version__
 from eurofin.company import Company, compare
-from eurofin.concepts import LINE_ITEMS, get_item
+from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
+from eurofin.french import open_company
+from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import Statement
 
@@ -29,7 +31,10 @@ server = MCPServer(
     name="eurofin",
     version=__version__,
     instructions=(
-        "Financial statements of EU-listed companies from their official ESEF (XBRL) annual reports. "
+        "Financial statements of EU-listed companies from their official ESEF (XBRL) annual reports "
+        "(source 'esef', consolidated IFRS), and of any French company from the annual accounts filed "
+        "with the commercial courts (source 'inpi', statutory French GAAP accounts of the legal entity, "
+        "by SIREN; consolidated group figures are not included). "
         "Amounts are in full currency units (not millions) unless the item is per share. "
         "Expenses and cash outflows are negative. A null or missing value means the company does not report "
         "that IFRS item for that year: never guess it. Use list_line_items to know which metrics exist. "
@@ -56,7 +61,10 @@ def _num(value: Any) -> float | None:
 
 
 def _statement_payload(stmt: Statement) -> list[dict[str, Any]]:
-    labels = {i.name: i.label for i in LINE_ITEMS}
+    french = stmt.details["concept"].astype(str).str.startswith("cerfa:").any()
+    primary, other = (FR_LINE_ITEMS, LINE_ITEMS) if french else (LINE_ITEMS, FR_LINE_ITEMS)
+    labels = {i.name: i.label for i in other}
+    labels.update({i.name: i.label for i in primary})
     concepts = stmt.details.groupby("item")["concept"].agg(lambda s: sorted(set(s)))
     return [
         {
@@ -70,14 +78,20 @@ def _statement_payload(stmt: Statement) -> list[dict[str, Any]]:
 
 
 @server.tool()
-def search_company(name: str, country: str | None = None) -> list[dict[str, str]]:
-    """Search EU-listed companies by (part of) their name. Returns name and LEI.
+def search_company(
+    name: str, country: str | None = None, source: Literal["esef", "inpi"] = "esef"
+) -> list[dict[str, Any]]:
+    """Search companies by (part of) their name.
 
     Args:
         name: Part of the company name, case-insensitive (e.g. "vinci").
-        country: Optional ISO 3166 alpha-2 country code to narrow results (e.g. "FR").
+        country: Optional ISO 3166 alpha-2 country code to narrow listed companies (e.g. "FR").
+        source: "esef" for EU-listed companies (returns name and LEI); "inpi" for any French
+            company, listed or not (returns name, SIREN, postcode, city, size category).
     """
     with _tool_errors():
+        if source == "inpi":
+            return FrenchCompanySearch().search(name, limit=20)
         return XbrlFilingsClient().search_entities(name, country=country)
 
 
@@ -93,30 +107,40 @@ def get_statement(
     years: int = 3,
     start_year: int | None = None,
     end_year: int | None = None,
+    source: Literal["auto", "esef", "inpi"] = "auto",
 ) -> dict[str, Any]:
     """Get a normalised financial statement of a company over several fiscal years.
 
+    Two sources: "esef" (EU-listed groups, consolidated IFRS accounts) and "inpi" (any French
+    company, statutory French GAAP accounts of the legal entity, no cash flow statement).
+
     Args:
-        company: Company name (e.g. "Vinci") or 20-character LEI.
+        company: Company name (e.g. "Vinci"), 20-character LEI or 9-digit SIREN.
         statement: "income" (income statement), "balance" (balance sheet) or "cash_flow".
         years: Number of most recent fiscal years (1 to 10); ignored when start_year is given.
         start_year: First fiscal year wanted, e.g. 2021 (reports exist from fiscal 2020 at best).
         end_year: Last fiscal year wanted; defaults to the latest available.
+        source: "auto" (a SIREN uses INPI, anything else EU-listed companies), "esef" or "inpi".
     """
     with _tool_errors():
-        target = Company(company)
+        target = open_company(company, source=source)
         fin = target.financials(_span(years, start_year, end_year), start=start_year, end=end_year)
         stmt: Statement = getattr(fin, _STATEMENT_METHODS[statement])()
         issues = fin.check()
     return {
         "company": target.name,
-        "lei": target.lei,
+        **({"lei": target.lei} if isinstance(target, Company) else {"siren": target.siren}),
+        "accounts": "consolidated IFRS" if isinstance(target, Company) else "French GAAP statutory accounts",
         "statement": statement,
         "currency": stmt.currencies,
         "units": "full currency units; *_per_share / eps items in currency per share",
         "fiscal_years": [int(c) for c in stmt.to_df().columns],
         "items": _statement_payload(stmt),
-        "source": [f.viewer_url for f in fin.filings if f.viewer_url],
+        "source": (
+            [f.viewer_url for f in fin.filings if f.viewer_url]
+            if isinstance(target, Company)
+            else [target.source_url]
+        ),
         # Inconsistencies in the published data (values are returned as published, never corrected).
         "warnings": [str(i) for i in issues],
     }
@@ -129,25 +153,26 @@ def compare_companies(
     years: int = 3,
     start_year: int | None = None,
     end_year: int | None = None,
+    source: Literal["auto", "esef", "inpi"] = "auto",
 ) -> dict[str, Any]:
     """Compare one financial metric across several companies.
 
     Args:
-        companies: Company names or LEIs (e.g. ["Vinci", "Bouygues", "Eiffage"]).
+        companies: Company names, LEIs or SIRENs (e.g. ["Vinci", "Bouygues", "Eiffage"]).
         metric: Line item name such as "revenue", "net_income", "total_assets" (see list_line_items).
         years: Number of most recent fiscal years per company (1 to 10); ignored when start_year is given.
         start_year: First fiscal year wanted, e.g. 2021.
         end_year: Last fiscal year wanted; defaults to the latest available.
+        source: "auto" (SIRENs use INPI), "esef" (listed companies) or "inpi" (French companies).
     """
     with _tool_errors():
-        item = get_item(metric)
-        table = compare(
-            companies, item.name, years=_span(years, start_year, end_year), start=start_year, end=end_year
-        )
+        name, label, _, per_share = metric_info(metric)
+        span = _span(years, start_year, end_year)
+        table = compare(companies, name, years=span, start=start_year, end=end_year, source=source)
     return {
-        "metric": item.name,
-        "label": item.label,
-        "per_share": item.per_share,
+        "metric": name,
+        "label": label,
+        "per_share": per_share,
         "values": {
             # Only years with a reported value: other years are outside the company's window or unreported.
             str(company): {str(year): _num(v) for year, v in row.dropna().items()}
@@ -157,8 +182,23 @@ def compare_companies(
 
 
 @server.tool()
-def list_line_items() -> list[dict[str, Any]]:
-    """List every available metric (line item) with its statement and the IFRS concepts it maps to."""
+def list_line_items(source: Literal["esef", "inpi"] = "esef") -> list[dict[str, Any]]:
+    """List every available metric (line item) with its statement and where it comes from.
+
+    Args:
+        source: "esef" (IFRS concepts of listed companies) or "inpi" (cerfa lines of French
+            statutory accounts, for complete "C" and simplified "S" accounts).
+    """
+    if source == "inpi":
+        return [
+            {
+                "item": i.name,
+                "label": i.label,
+                "statement": i.statement,
+                "cerfa_lines": {kind: cerfa_formula(lines, prefix="") for kind, lines in i.layouts.items()},
+            }
+            for i in FR_LINE_ITEMS
+        ]
     return [
         {"item": i.name, "label": i.label, "statement": i.statement, "ifrs_concepts": list(i.concepts)}
         for i in LINE_ITEMS

@@ -20,9 +20,11 @@ from rich.table import Table
 
 from eurofin import __version__
 from eurofin.checks import Issue
-from eurofin.company import Company, compare
-from eurofin.concepts import LINE_ITEMS, get_item
+from eurofin.company import compare
+from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
+from eurofin.french import open_company
+from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import Statement, copy_to_clipboard, scale_to_millions, table_to_csv
 
@@ -110,6 +112,22 @@ def _statement_table(stmt: Statement) -> Table:
     return _render(f"{stmt.company} — {names[stmt.kind]} ({note})", stmt.to_df(), per_share, "item")
 
 
+class SourceChoice(str, Enum):
+    auto = "auto"
+    esef = "esef"
+    inpi = "inpi"
+
+
+SourceOpt = Annotated[
+    SourceChoice,
+    typer.Option(
+        "--source",
+        help="esef: listed companies (IFRS, by name or LEI); inpi: French companies (statutory "
+        "accounts, by SIREN or name; needs INPI_USERNAME/INPI_PASSWORD); auto: inpi for a SIREN.",
+    ),
+]
+
+
 class DecimalChoice(str, Enum):
     auto = "auto"
     dot = "."
@@ -181,14 +199,27 @@ def _copy_statements(stmts: list[Statement], *, millions: bool, decimal: str) ->
 def search(
     name: Annotated[str, typer.Argument(help="Part of the company name (case-insensitive).")],
     country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code, e.g. FR.")] = None,
+    source: SourceOpt = SourceChoice.esef,
 ) -> None:
-    """Find companies and their LEI."""
+    """Find companies and their LEI (listed) or SIREN (--source inpi, French companies)."""
+    table = Table(header_style="bold")
+    if source is SourceChoice.inpi:
+        with _friendly_errors(), err.status("Searching the French company register…"):
+            french = FrenchCompanySearch().search(name, limit=20)
+        if not french:
+            err.print(f"No French company matches {name!r}.")
+            raise typer.Exit(1)
+        for column in ("Company", "SIREN", "Postcode", "City", "Size"):
+            table.add_column(column)
+        for m in french:
+            table.add_row(m["name"], m["siren"], m["postcode"], m["city"], m["category"])
+        out.print(table)
+        return
     with _friendly_errors(), err.status("Searching filings.xbrl.org…"):
         matches = XbrlFilingsClient().search_entities(name, country=country)
     if not matches:
         err.print(f"No company matches {name!r}.")
         raise typer.Exit(1)
-    table = Table(header_style="bold")
     table.add_column("Company")
     table.add_column("LEI")
     for m in sorted(matches, key=lambda m: m["name"].casefold()):
@@ -198,7 +229,7 @@ def search(
 
 @app.command()
 def show(
-    company: Annotated[str, typer.Argument(help="Company name or LEI, e.g. vinci.")],
+    company: Annotated[str, typer.Argument(help="Company name, LEI or SIREN, e.g. vinci.")],
     statement: Annotated[
         StatementChoice, typer.Option("--statement", "-s", help="Which statement to show.")
     ] = StatementChoice.income,
@@ -215,6 +246,7 @@ def show(
     copy: CopyOpt = False,
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
+    source: SourceOpt = SourceChoice.auto,
 ) -> None:
     """Show a company's financial statements.
 
@@ -223,7 +255,8 @@ def show(
     """
     with _friendly_errors():
         with err.status(f"Loading {company}…"):
-            fin = Company(company, country=country).financials(years=years, start=from_year, end=to_year)
+            target = open_company(company, source=source.value, country=country)
+            fin = target.financials(years=years, start=from_year, end=to_year)
             builders = {
                 StatementChoice.income: fin.income_statement,
                 StatementChoice.balance: fin.balance_sheet,
@@ -262,13 +295,14 @@ def check(
     from_year: FromOpt = None,
     to_year: ToOpt = None,
     country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    source: SourceOpt = SourceChoice.auto,
 ) -> None:
     """Check a company's published data: accounting identities, signs, missing years.
 
     Exits with code 3 when a problem is found, so it can be used in scripts.
     """
     with _friendly_errors(), err.status(f"Checking {company}…"):
-        target = Company(company, country=country)
+        target = open_company(company, source=source.value, country=country)
         issues = target.financials(years=years, start=from_year, end=to_year).check()
     if not issues:
         out.print(f"[green]✓[/] {target.name}: no inconsistency found.")
@@ -290,20 +324,19 @@ def compare_cmd(
     copy: CopyOpt = False,
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
+    source: SourceOpt = SourceChoice.auto,
 ) -> None:
-    """Compare one line item across companies.
+    """Compare one line item across companies (listed, French, or both).
 
     Example: `eurofin compare vinci airbus michelin -m revenue --from 2022 --copy --millions`.
     """
     with _friendly_errors():
-        item = get_item(metric)
+        name, label, _, per_share = metric_info(metric)
         with err.status("Loading companies…"):
-            table = compare(companies, item.name, years=years, start=from_year, end=to_year)
-        unit = "per share" if item.per_share else "millions"
-        out.print(
-            _render(f"{item.label} ({unit})", table, set(table.index) if item.per_share else set(), "company")
-        )
-        export = scale_to_millions(table) if millions and not item.per_share else table
+            table = compare(companies, name, years=years, start=from_year, end=to_year, source=source.value)
+        unit = "per share" if per_share else "millions"
+        out.print(_render(f"{label} ({unit})", table, set(table.index) if per_share else set(), "company"))
+        export = scale_to_millions(table) if millions and not per_share else table
         mark = _decimal_mark(decimal)
         if output is not None:
             suffix = output.suffix.lower()
@@ -324,13 +357,27 @@ def items(
     statement: Annotated[StatementChoice, typer.Option("--statement", "-s", help="Filter by statement.")] = (
         StatementChoice.all
     ),
+    source: SourceOpt = SourceChoice.esef,
 ) -> None:
-    """List the line items (metrics) and the IFRS concepts they map to."""
+    """List the line items (metrics) and the IFRS concepts or French cerfa lines behind them."""
     kind = {"income": "income", "balance": "balance", "cash-flow": "cash_flow", "all": None}[statement.value]
     table = Table(header_style="bold", show_lines=True)
     table.add_column("item", no_wrap=True)
     table.add_column("statement", no_wrap=True)
     table.add_column("label")
+    if source is SourceChoice.inpi:
+        table.add_column("complete accounts (C)", overflow="fold")
+        table.add_column("simplified accounts (S)", overflow="fold")
+        for fr in FR_LINE_ITEMS:
+            if kind is None or fr.statement == kind:
+                cells = [
+                    cerfa_formula(fr.layouts.get(t, ()), prefix="").replace("+", " + ").replace("-", " − ")
+                    or "—"
+                    for t in ("C", "S")
+                ]
+                table.add_row(fr.name, fr.statement, fr.label, *cells)
+        out.print(table)
+        return
     table.add_column("IFRS concepts (ifrs-full:)", overflow="fold")
     for item in LINE_ITEMS:
         if kind is None or item.statement == kind:
