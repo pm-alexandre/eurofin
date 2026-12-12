@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
 ### Added
+- Demo GIF in the README and docs, rendered from the real CLI output by
+  `scripts/make_demo_gif.py`.
 - Consistency checks (`Financials.check()`, `eurofin check`, MCP `warnings`): accounting
   identities, inverted signs, missing years, mixed currencies. Published values are never altered.
 - Line items `net_income_continuing` and `operating_cash_flow_continuing`.

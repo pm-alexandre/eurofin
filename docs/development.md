@@ -16,6 +16,14 @@ uv run mkdocs serve                  # this documentation, live
   regenerated with `uv run python scripts/make_fixtures.py`. Full filings are never committed.
 - Every new concept mapping needs a test against a real filing.
 
+## Demo GIF
+
+The GIF in the README is rendered from the real CLI output; regenerate it when the output changes:
+
+```powershell
+uv run python scripts/make_demo_gif.py
+```
+
 ## Conventions
 
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), one branch per feature.
