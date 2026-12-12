@@ -14,8 +14,8 @@ runner = CliRunner()
 
 def test_version() -> None:
     result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0
     assert f"eurofin {__version__}" in result.output
-    assert "eurofin 0.1.0" in result.output
 
 
 def test_items_lists_metrics_and_concepts() -> None:
