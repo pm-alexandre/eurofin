@@ -8,6 +8,8 @@
 [filings.xbrl.org](https://filings.xbrl.org) and turns them into clean pandas tables:
 income statement, balance sheet and cash flow, with the source XBRL concept kept next to every number.
 
+![eurofin in a terminal: an income statement, a comparison of three companies and a data check](docs/assets/demo.gif)
+
 ```python
 from eurofin import Company
 

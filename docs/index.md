@@ -6,6 +6,8 @@ eurofin reads the official ESEF (XBRL) annual reports that EU-listed companies m
 via the free [filings.xbrl.org](https://filings.xbrl.org) service, and turns them into clean
 pandas tables, with the source XBRL concept kept next to every number.
 
+![eurofin in a terminal: an income statement, a comparison of three companies and a data check](assets/demo.gif)
+
 ```python
 from eurofin import Company
 

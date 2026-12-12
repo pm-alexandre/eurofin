@@ -34,6 +34,7 @@ dev = [
     "mkdocs-material",
     "mypy",
     "pandas-stubs",
+    "pillow>=12.3.0",
     "pytest",
     "pytest-recording",
     "ruff",
