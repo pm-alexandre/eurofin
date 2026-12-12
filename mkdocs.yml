@@ -1,0 +1,35 @@
+site_name: eurofin
+site_description: European company financial statements from official ESEF (XBRL) annual reports.
+repo_url: https://github.com/pm-alexandre/eurofin
+repo_name: pm-alexandre/eurofin
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+
+nav:
+  - Home: index.md
+  - Python API: python-api.md
+  - Command line: cli.md
+  - MCP server: mcp.md
+  - How numbers are produced: data.md
+  - Development: development.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences

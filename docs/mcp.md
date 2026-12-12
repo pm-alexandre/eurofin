@@ -1,0 +1,39 @@
+# MCP server
+
+eurofin ships an [MCP](https://modelcontextprotocol.io) server so that AI assistants such as
+Claude Desktop can look up company financials and cite their XBRL source.
+
+## Tools
+
+| Tool | What it does |
+|------|--------------|
+| `search_company(name, country?)` | Find companies and their LEI |
+| `get_statement(company, statement, years)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line |
+| `compare_companies(companies, metric, years)` | One metric across several companies |
+| `list_line_items()` | Available metrics and their IFRS concepts |
+
+Amounts are returned in full currency units. A missing or `null` value means the company
+does not report that item: the server tells the assistant never to guess it.
+
+## Claude Desktop
+
+Add this to Claude Desktop's configuration file (`claude_desktop_config.json`), replacing the
+path with the folder where you cloned eurofin:
+
+```json
+{
+  "mcpServers": {
+    "eurofin": {
+      "command": "uv",
+      "args": ["--directory", "C:\\dev\\eurofin", "run", "eurofin", "mcp"]
+    }
+  }
+}
+```
+
+Restart Claude Desktop, then ask for example: *"Compare Vinci, Bouygues and Eiffage revenue
+over the last three years."*
+
+## Other clients
+
+The server speaks MCP over stdio: start it with `uv run eurofin mcp` from the project folder.

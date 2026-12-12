@@ -7,7 +7,7 @@ Example:
 
 __version__ = "0.1.0"
 
-from eurofin.company import Company, Financials  # noqa: E402
+from eurofin.company import Company, Financials, compare  # noqa: E402
 from eurofin.exceptions import (  # noqa: E402
     AmbiguousCompany,
     CompanyNotFound,
@@ -28,4 +28,5 @@ __all__ = [
     "NoFilingsFound",
     "Statement",
     "__version__",
+    "compare",
 ]

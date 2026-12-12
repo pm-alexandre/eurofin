@@ -11,11 +11,17 @@ authors = [
 requires-python = ">=3.10"
 dependencies = [
     "httpx>=0.29.0",
+    "mcp",
     "openpyxl",
     "pandas>=2.2",
     "platformdirs",
     "pydantic>=2",
+    "rich",
+    "typer",
 ]
+
+[project.scripts]
+eurofin = "eurofin.cli:app"
 
 [build-system]
 requires = ["uv_build>=0.12.13,<0.13.0"]
@@ -25,6 +31,7 @@ build-backend = "uv_build"
 dev = [
     "ipykernel",
     "jupyter",
+    "mkdocs-material",
     "mypy",
     "pandas-stubs",
     "pytest",
