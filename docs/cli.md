@@ -8,22 +8,47 @@ once the virtual environment is activated).
 ```bash
 eurofin show vinci                          # income statement, last 3 years
 eurofin show vinci --statement balance      # income | balance | cash-flow | all
-eurofin show eiffage --years 5
+eurofin show eiffage --years 5              # the 5 most recent fiscal years
+eurofin show vinci --from 2021 --to 2024    # a range of fiscal years
+eurofin show vinci --from 2022              # from 2022 to the latest
 eurofin show vinci -s all -o vinci.xlsx     # save the three statements to Excel
 eurofin show vinci -o vinci_income.csv      # .csv, .xlsx or .json
 ```
+
+ESEF annual reports exist from fiscal year 2020 (2021 in some countries): earlier years are not
+available. Years of a range with no report are listed in the warnings.
+
+## Into a spreadsheet
+
+```bash
+eurofin show vinci --copy                   # copy the table, then Ctrl+V in Excel or Google Sheets
+eurofin show vinci -s all --copy --millions # the three statements, amounts in millions
+eurofin show vinci -o vinci.csv             # CSV that opens cleanly in your Excel
+eurofin show vinci -o vinci.xlsx --millions
+```
+
+| Option | Effect |
+|--------|--------|
+| `--copy` | Copy to the clipboard as tab-separated values: one value per cell when pasted |
+| `--millions` | Amounts in millions instead of full units (per-share values unchanged) |
+| `--decimal auto` | Default: decimal mark of your system (`,` on a French computer, with `;` columns in CSV files) |
+| `--decimal ,` / `--decimal .` | Force the decimal mark |
+
+On Linux, `--copy` needs `xclip` or `xsel`.
 
 ## Compare companies
 
 ```bash
 eurofin compare vinci bouygues eiffage --metric revenue
 eurofin compare vinci bouygues --metric net_income_attributable_to_parent --years 5 -o cmp.xlsx
+eurofin compare vinci airbus michelin -m revenue --from 2022 --to 2025 --copy --millions
 ```
 
 ## Other commands
 
 ```bash
 eurofin check lvmh                  # check the published data (exit code 3 if inconsistent)
+eurofin check lvmh --from 2022 --to 2024
 eurofin search total                # find companies and their LEI
 eurofin search total --country FR
 eurofin items                       # list metrics and the IFRS concepts behind them

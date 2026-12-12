@@ -6,6 +6,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from eurofin import Company
 from eurofin.cache import DiskCache
 from eurofin.filing import Filing
@@ -125,3 +127,23 @@ def test_publication_date_is_replaced_by_closing_date(cache_dir: Path) -> None:
     ]
     revenue = unilever.financials(years=2).income_statement().to_df().loc["revenue"]
     assert revenue.to_dict() == {2024: 2_024_000, 2025: 2_025_000}
+
+
+def test_year_range(cache_dir: Path) -> None:
+    novo = Company(NOVO, client=OfflineClient(cache_dir, ahold=[]))
+    assert [f.fiscal_year for f in novo.annual_filings(start=2025, end=2025)] == [2025]
+    assert [f.fiscal_year for f in novo.annual_filings(start=2024)] == [2025, 2024]
+
+
+def test_years_asked_for_but_not_published_are_reported(cache_dir: Path) -> None:
+    # ESEF reports start in fiscal 2020/2021, and this fixture list stops at 2024.
+    fin = Company(NOVO, client=OfflineClient(cache_dir, ahold=[])).financials(start=2022, end=2025)
+    assert fin.income_statement().to_df().columns.tolist() == [2024, 2025]
+    issues = [str(i) for i in fin.check() if i.check == "missing years"]
+    assert issues == ["no annual report available for 2022, 2023"]
+
+
+def test_invalid_year_range(cache_dir: Path) -> None:
+    novo = Company(NOVO, client=OfflineClient(cache_dir, ahold=[]))
+    with pytest.raises(ValueError, match="after end"):
+        novo.financials(start=2025, end=2021)

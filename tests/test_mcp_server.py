@@ -87,3 +87,11 @@ def test_company_not_found_message_reaches_the_assistant() -> None:
     error, message = call("get_statement", {"company": "zzzznotacompany"})
     assert error
     assert "No company found" in message
+
+
+@pytest.mark.vcr
+def test_get_statement_year_range(cache_dir: Path) -> None:
+    args = {"company": "Vinci", "statement": "balance", "start_year": 2024, "end_year": 2025}
+    error, payload = call("get_statement", args)
+    assert not error, payload
+    assert payload["fiscal_years"] == [2024, 2025]

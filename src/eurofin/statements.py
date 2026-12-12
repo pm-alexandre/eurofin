@@ -28,6 +28,69 @@ _DETAIL_COLUMNS = [
 ]
 
 
+def scale_to_millions(table: pd.DataFrame, keep: set[str] | None = None) -> pd.DataFrame:
+    """Divide amounts by one million, except the rows in ``keep`` (per-share values).
+
+    Example:
+        >>> table = pd.DataFrame({2025: [75_372_000_000.0, 8.76]}, index=["revenue", "eps_basic"])
+        >>> scale_to_millions(table, {"eps_basic"})[2025].tolist()
+        [75372.0, 8.76]
+    """
+    scaled = table.astype(float).copy()
+    rows = [r for r in scaled.index if r not in (keep or set())]
+    scaled.loc[rows] = scaled.loc[rows] / 1e6
+    return scaled
+
+
+def table_to_csv(
+    table: pd.DataFrame,
+    path: str | Path | None,
+    *,
+    index_label: str,
+    decimal: str = ".",
+    sep: str | None = None,
+) -> str | None:
+    """Write a table as CSV for spreadsheets: no ``.0`` on whole numbers, chosen decimal mark.
+
+    The separator defaults to ``";"`` with a ``","`` decimal mark, as Excel expects in most
+    European languages. Returns the text when ``path`` is ``None``.
+
+    Example:
+        >>> table = pd.DataFrame({2025: [75372.0, 8.76]}, index=["revenue", "eps"])
+        >>> print(table_to_csv(table, None, index_label="item", decimal=","))
+        item;2025
+        revenue;75372
+        eps;8,76
+        <BLANKLINE>
+    """
+    if decimal not in {".", ","}:
+        raise ValueError(f"decimal must be '.' or ',', not {decimal!r}")
+    if sep is None:
+        sep = ";" if decimal == "," else ","
+    if sep == decimal:
+        raise ValueError("the column separator and the decimal mark must differ")
+    text: str = table.to_csv(
+        None, sep=sep, decimal=decimal, float_format="%.15g", index_label=index_label, lineterminator="\n"
+    )
+    if path is None:
+        return text
+    # utf-8-sig: Excel only detects UTF-8 (accents in company names) with a byte-order mark.
+    Path(path).write_text(text, encoding="utf-8-sig", newline="")
+    return None
+
+
+def copy_to_clipboard(text: str) -> None:
+    """Put text on the system clipboard (Windows, macOS; xclip or xsel on Linux).
+
+    Example:
+        >>> copy_to_clipboard("revenue\t75372")  # doctest: +SKIP
+    """
+    # pandas' bundled clipboard helper: no extra dependency.
+    from pandas.io.clipboard import clipboard_set  # type: ignore[attr-defined]
+
+    clipboard_set(text)
+
+
 class Statement:
     """A financial statement: rows are line items, columns are fiscal years.
 
@@ -64,32 +127,77 @@ class Statement:
         units: list[str] = [str(u) for u in self.details["unit"].dropna().unique()]
         return sorted({u.split(":", 1)[1] for u in units if u.startswith("iso4217:") and "/" not in u})
 
-    def to_df(self) -> pd.DataFrame:
-        """Return a copy of the statement table (items x fiscal years), in full currency units.
+    def to_df(self, *, millions: bool = False) -> pd.DataFrame:
+        """Return a copy of the statement table (items x fiscal years).
+
+        Args:
+            millions: Amounts in millions instead of full currency units (per-share items,
+                such as ``eps_basic``, are never scaled).
 
         Example:
             >>> stmt.to_df().columns.tolist()  # doctest: +SKIP
             [2023, 2024, 2025]
+            >>> stmt.to_df(millions=True).loc["revenue", 2025]  # doctest: +SKIP
+            75372.0
         """
-        return self._table.copy()
+        if not millions:
+            return self._table.copy()
+        return scale_to_millions(self._table, self._per_share_items())
 
-    def to_csv(self, path: str | Path) -> None:
-        """Write the statement table to a CSV file.
+    def to_csv(
+        self,
+        path: str | Path | None = None,
+        *,
+        millions: bool = False,
+        decimal: str = ".",
+        sep: str | None = None,
+    ) -> str | None:
+        """Write the statement table as CSV, or return it as text when ``path`` is ``None``.
+
+        Args:
+            path: Destination file; ``None`` returns the CSV text.
+            millions: Amounts in millions (per-share items unchanged).
+            decimal: Decimal mark. Use ``","`` for spreadsheets set to French, German, Spanish...
+            sep: Column separator; defaults to ``";"`` when ``decimal`` is ``","`` (what Excel
+                expects in those languages), ``","`` otherwise.
 
         Example:
             >>> stmt.to_csv("vinci_income.csv")  # doctest: +SKIP
+            >>> stmt.to_csv("vinci_fr.csv", decimal=",", millions=True)  # doctest: +SKIP
         """
-        self._table.to_csv(path, index_label="item")
+        return table_to_csv(self.to_df(millions=millions), path, index_label="item", decimal=decimal, sep=sep)
 
-    def to_excel(self, path: str | Path) -> None:
+    def to_clipboard(self, *, millions: bool = False, decimal: str = ".") -> None:
+        """Copy the table to the clipboard, ready to paste into Excel or Google Sheets.
+
+        Args:
+            millions: Amounts in millions (per-share items unchanged).
+            decimal: Decimal mark expected by the spreadsheet (``","`` in French, for instance).
+
+        Example:
+            >>> stmt.to_clipboard(millions=True, decimal=",")  # then Ctrl+V in Excel  # doctest: +SKIP
+        """
+        copy_to_clipboard(
+            table_to_csv(self.to_df(millions=millions), None, index_label="item", decimal=decimal, sep="\t")
+            or ""
+        )
+
+    def to_excel(self, path: str | Path, *, millions: bool = False) -> None:
         """Write the statement and its provenance details to an Excel workbook (two sheets).
+
+        Args:
+            path: Destination ``.xlsx`` file.
+            millions: Amounts in millions in the ``statement`` sheet; ``details`` stays in full units.
 
         Example:
             >>> stmt.to_excel("vinci_income.xlsx")  # doctest: +SKIP
         """
         with pd.ExcelWriter(path, engine="openpyxl") as writer:
-            self._table.to_excel(writer, sheet_name="statement", index_label="item")
+            self.to_df(millions=millions).to_excel(writer, sheet_name="statement", index_label="item")
             self.details.to_excel(writer, sheet_name="details", index=False)
+
+    def _per_share_items(self) -> set[str]:
+        return {i.name for i in items_for(self.kind) if i.per_share}
 
     def to_json(self, path: str | Path | None = None) -> str:
         """Serialise the statement and its details to JSON; also write it to ``path`` if given.
@@ -121,7 +229,7 @@ class Statement:
 
     def _display(self) -> tuple[str, pd.DataFrame]:
         """Readable view for printing: amounts in millions, per-share amounts as is."""
-        per_share = {i.name for i in items_for(self.kind) if i.per_share}
+        per_share = self._per_share_items()
         currency = "/".join(self.currencies) or "?"
         view = pd.DataFrame(index=self._table.index, columns=self._table.columns, dtype=object)
         for item, row in self._table.iterrows():

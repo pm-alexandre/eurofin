@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+- CSV exports no longer write `.0` on whole numbers, and are UTF-8 with BOM so Excel
+  shows accented company names correctly.
 - Company search ignores accents and typographic apostrophes: `Company("L’Oréal")` finds
   L'OREAL, and `Company("Industria de Diseno Textil")` finds Inditex.
 - Interim (quarterly, half-year) reports were treated as annual reports: only reports covering
@@ -18,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
 ### Added
+- Choose fiscal years: `financials(start=2021, end=2024)`, `--from`/`--to` in the CLI,
+  `start_year`/`end_year` in the MCP tools. Requested years without a report are reported.
+- Spreadsheet-friendly exports: `--copy` / `Statement.to_clipboard()` (paste into Excel or
+  Google Sheets), `--millions` / `millions=True`, and decimal marks that follow the system
+  settings (`--decimal`), so CSV files open cleanly in French, German or Spanish Excel.
 - Demo GIF in the README and docs, rendered from the real CLI output by
   `scripts/make_demo_gif.py`.
 - Consistency checks (`Financials.check()`, `eurofin check`, MCP `warnings`): accounting

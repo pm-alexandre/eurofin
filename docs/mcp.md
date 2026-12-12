@@ -8,8 +8,8 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | Tool | What it does |
 |------|--------------|
 | `search_company(name, country?)` | Find companies and their LEI |
-| `get_statement(company, statement, years)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line |
-| `compare_companies(companies, metric, years)` | One metric across several companies |
+| `get_statement(company, statement, years, start_year, end_year)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line |
+| `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
 | `list_line_items()` | Available metrics and their IFRS concepts |
 
 Amounts are returned in full currency units. A missing or `null` value means the company

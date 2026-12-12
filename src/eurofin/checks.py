@@ -88,11 +88,14 @@ def _tolerance(details: pd.DataFrame, items: Sequence[str], year: int) -> float:
     return max(unit, 1.0) * (len(items) + 1) / 2
 
 
-def check_statements(statements: Sequence[Statement]) -> list[Issue]:
+def check_statements(
+    statements: Sequence[Statement], *, expected_years: Sequence[int] | None = None
+) -> list[Issue]:
     """Run every check on the statements of one company.
 
     Args:
         statements: Statements of the same company (typically income, balance and cash flow).
+        expected_years: Years that were asked for; those without a report are reported too.
 
     Returns:
         Issues found, ordered by year; empty if everything is consistent.
@@ -109,7 +112,9 @@ def check_statements(statements: Sequence[Statement]) -> list[Issue]:
     issues: list[Issue] = []
 
     years = [int(y) for y in table.columns]
-    missing = sorted(set(range(min(years), max(years) + 1)) - set(years)) if years else []
+    wanted = set(range(min(years), max(years) + 1)) if years else set()
+    wanted |= set(expected_years or ())
+    missing = sorted(wanted - set(years))
     if missing:
         issues.append(
             Issue(None, "missing years", f"no annual report available for {', '.join(map(str, missing))}")
