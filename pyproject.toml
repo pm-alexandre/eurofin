@@ -11,7 +11,10 @@ authors = [
 requires-python = ">=3.10"
 dependencies = [
     "httpx>=0.29.0",
+    "openpyxl",
     "pandas>=2.2",
+    "platformdirs",
+    "pydantic>=2",
 ]
 
 [build-system]
@@ -23,7 +26,9 @@ dev = [
     "ipykernel",
     "jupyter",
     "mypy",
+    "pandas-stubs",
     "pytest",
+    "pytest-recording",
     "ruff",
 ]
 

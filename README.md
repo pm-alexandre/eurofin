@@ -1,29 +1,82 @@
 # eurofin
 
-Analyse des données financières des sociétés cotées européennes à partir des
-rapports ESEF/XBRL publiés sur [filings.xbrl.org](https://filings.xbrl.org).
+**European company financial statements in two lines of Python.**
+
+`eurofin` reads the official ESEF (XBRL) annual reports published on
+[filings.xbrl.org](https://filings.xbrl.org) and turns them into clean pandas tables:
+income statement, balance sheet and cash flow, with the source XBRL concept kept next to every number.
+
+```python
+from eurofin import Company
+
+Company("Vinci").financials().income_statement()
+```
+
+```
+<Statement VINCI — income (EUR millions; per-share items in EUR)>
+fiscal_year                          2023    2024    2025
+item
+revenue                            69,619  72,459  75,372
+operating_income                    8,071   8,783   9,364
+share_of_associates                   111     219     300
+income_tax                         -1,917  -2,102  -2,661
+net_income                          5,102   5,274   5,275
+net_income_attributable_to_parent   4,702   4,863   4,903
+net_income_attributable_to_nci        400     410     372
+eps_basic                            8.28    8.53    8.76
+eps_diluted                          8.18    8.43    8.65
+```
+
+Printing shows millions for readability; `.to_df()` and exports always use full units.
+
+> Status: early development (v0.1, not yet on PyPI).
 
 ## Installation
 
-Prérequis : [uv](https://docs.astral.sh/uv/) (il installe lui-même Python 3.12).
+From source, with [uv](https://docs.astral.sh/uv/) (it installs Python itself):
 
 ```powershell
+git clone https://github.com/pm-alexandre/eurofin
+cd eurofin
 uv sync
 ```
 
-## Utilisation
+## Usage
 
-```powershell
-uv run jupyter lab notebooks/01_prototype_vinci.ipynb   # prototype Vinci
-uv run pytest                                           # tests
-uv run ruff check . ; uv run ruff format .              # lint + formatage
+```python
+from eurofin import Company
+
+vinci = Company("Vinci")  # name (case-insensitive) or LEI
+fin = vinci.financials(years=3)  # last 3 annual reports
+
+fin.income_statement().to_df()  # pandas DataFrame: rows = items, columns = fiscal years
+fin.balance_sheet().to_excel("vinci.xlsx")  # sheet "statement" + sheet "details" (provenance)
+fin.cash_flow().to_csv("vinci_cash_flow.csv")
+fin.income_statement().details  # concept, raw XBRL value, unit, decimals, period, filing id
 ```
 
-## Structure
+`Company("Total")` matches several companies: the error lists them with their LEI.
+Narrow a search with `Company("Eiffage", country="FR")`.
 
-- `src/eurofin/filings.py` : appels à l'API filings.xbrl.org et lecture des faits xBRL-JSON
-- `notebooks/` : prototypes exploratoires
-- `tests/` : tests unitaires (sans réseau)
+## How numbers are produced
+
+- Only **consolidated** facts (no segment dimension) of each report's own fiscal year are used;
+  each year comes from its own annual report, as originally published.
+- ~50 line items are mapped to **standard IFRS concepts only** (`eurofin/concepts.py`).
+  Company-specific extensions are never mapped silently.
+- If a company does not report a concept, the value is `NaN`: never estimated or derived.
+- Expenses and cash outflows are shown negative, as in published statements; the raw
+  XBRL value and the sign applied are kept in `.details`.
+- Downloaded reports are cached on disk (`EUROFIN_CACHE_DIR` to change the location).
+
+## Development
+
+```powershell
+uv run pytest                       # tests (offline: trimmed real filings + recorded cassettes)
+uv run pytest --record-mode=once    # record new cassettes (network)
+uv run ruff format . ; uv run ruff check . --fix
+uv run mypy
+```
 
 ## Licence
 

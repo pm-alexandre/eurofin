@@ -1,148 +1,159 @@
-"""Client for the public filings.xbrl.org API and helpers to read xBRL-JSON reports."""
+"""Client for the public filings.xbrl.org API (JSON:API) and its xBRL-JSON reports."""
 
 from __future__ import annotations
 
+import json
+import logging
+import time
 from typing import Any
 
 import httpx
 
 from eurofin import __version__
+from eurofin.cache import DiskCache
+
+logger = logging.getLogger(__name__)
 
 BASE_URL = "https://filings.xbrl.org"
 USER_AGENT = f"eurofin/{__version__} (+https://github.com/pm-alexandre/eurofin)"
 
-# Candidate IFRS concepts, in order of preference. The concept actually used is
-# always returned alongside the value, so the choice is never silent.
-REVENUE_CONCEPTS = ("ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers")
-NET_INCOME_CONCEPTS = ("ifrs-full:ProfitLossAttributableToOwnersOfParent",)
-
-# Dimensions every fact carries; a fact with no other dimension is a consolidated total.
-_CORE_DIMENSIONS = {"concept", "entity", "period", "unit", "language"}
-
-Report = dict[str, Any]
+_MIN_INTERVAL = 0.25  # seconds between two API calls (be polite with a free service)
+_RETRY_STATUSES = {429, 500, 502, 503, 504}
+_MAX_RETRIES = 3
+_REPORT_TIMEOUT = 300.0  # seconds
 
 
-def _client() -> httpx.Client:
-    return httpx.Client(
-        base_url=BASE_URL,
-        timeout=60,
-        follow_redirects=True,
-        headers={"User-Agent": USER_AGENT},
-    )
-
-
-def find_entity(name: str) -> list[dict[str, str]]:
-    """Search companies by name on filings.xbrl.org.
+class XbrlFilingsClient:
+    """Thin client for filings.xbrl.org with polite rate limiting and an on-disk report cache.
 
     Args:
-        name: Company name, or part of it.
-
-    Returns:
-        One dict per match with keys ``id``, ``lei`` and ``name``.
+        cache: Cache used for downloaded reports. Defaults to the user cache directory.
+        http: Optional pre-configured ``httpx.Client`` (useful for tests).
 
     Example:
-        >>> find_entity("VINCI")  # doctest: +SKIP
-        [{'id': '3056', 'lei': '213800WFQ334R8UXUG83', 'name': 'VINCI'}]
+        >>> client = XbrlFilingsClient()  # doctest: +SKIP
+        >>> client.search_entities("vinci")  # doctest: +SKIP
+        [{'lei': '213800WFQ334R8UXUG83', 'name': 'VINCI'}]
     """
-    with _client() as client:
-        resp = client.get("/api/entities", params={"filter[name]": name})
-        resp.raise_for_status()
-    return [
-        {"id": e["id"], "lei": e["attributes"]["identifier"], "name": e["attributes"]["name"]}
-        for e in resp.json()["data"]
-    ]
 
-
-def list_filings(lei: str) -> list[dict[str, Any]]:
-    """List a company's ESEF filings, most recent period first.
-
-    Args:
-        lei: Legal Entity Identifier of the company.
-
-    Returns:
-        Filing attributes as returned by the API (``period_end``, ``json_url``, ``error_count``...).
-
-    Example:
-        >>> list_filings("213800WFQ334R8UXUG83")[0]["period_end"]  # doctest: +SKIP
-        '2025-12-31'
-    """
-    with _client() as client:
-        resp = client.get(
-            "/api/filings",
-            params={"filter[entity.identifier]": lei, "sort": "-period_end", "page[size]": 100},
+    def __init__(self, cache: DiskCache | None = None, http: httpx.Client | None = None) -> None:
+        self.cache = cache or DiskCache()
+        self._http = http or httpx.Client(
+            base_url=BASE_URL,
+            timeout=60,
+            follow_redirects=True,
+            headers={"User-Agent": USER_AGENT},
         )
-        resp.raise_for_status()
-    return [f["attributes"] for f in resp.json()["data"]]
+        self._last_call = 0.0
 
+    def _get(
+        self, path: str, params: dict[str, Any] | None = None, *, timeout: float | None = None
+    ) -> httpx.Response:
+        """GET with polite spacing, retrying transient network errors and 429/5xx responses."""
+        for attempt in range(_MAX_RETRIES + 1):
+            wait = _MIN_INTERVAL - (time.monotonic() - self._last_call)
+            if wait > 0:
+                time.sleep(wait)
+            self._last_call = time.monotonic()
+            last = attempt == _MAX_RETRIES
+            try:
+                resp = self._http.get(path, params=params, timeout=timeout or self._http.timeout)
+            except httpx.TransportError as exc:
+                if last:
+                    raise
+                reason = f"{type(exc).__name__}"
+            else:
+                if resp.status_code not in _RETRY_STATUSES or last:
+                    resp.raise_for_status()
+                    return resp
+                reason = f"HTTP {resp.status_code}"
+            backoff = 2**attempt
+            logger.warning("filings.xbrl.org: %s on %s, retrying in %ss", reason, path, backoff)
+            time.sleep(backoff)
+        raise AssertionError("unreachable")  # pragma: no cover
 
-def load_report(json_url: str) -> Report:
-    """Download a filing in xBRL-JSON format.
+    def search_entities(self, name: str, country: str | None = None) -> list[dict[str, str]]:
+        """Search companies whose name contains ``name`` (case-insensitive).
 
-    Args:
-        json_url: Relative path given by the ``json_url`` attribute of a filing.
+        Args:
+            name: Part of the company name.
+            country: Optional ISO 3166 alpha-2 code (``"FR"``); keeps companies that filed there.
 
-    Returns:
-        The parsed xBRL-JSON document (``documentInfo`` and ``facts``).
+        Returns:
+            ``{"lei", "name"}`` dicts, deduplicated.
 
-    Example:
-        >>> report = load_report(list_filings(lei)[0]["json_url"])  # doctest: +SKIP
-    """
-    with _client() as client:
-        resp = client.get(json_url)
-        resp.raise_for_status()
-    result: Report = resp.json()
-    return result
+        Example:
+            >>> client.search_entities("eiffage", country="FR")  # doctest: +SKIP
+            [{'lei': '969500OQXKE5WDM9M994', 'name': 'EIFFAGE'}]
+        """
+        name_filter = {"name": "name", "op": "ilike", "val": f"%{name}%"}
+        if country is None:
+            resp = self._get("/api/entities", params={"filter": json.dumps([name_filter]), "page[size]": 100})
+            entities = resp.json()["data"]
+        else:
+            filters = [
+                {"name": "country", "op": "eq", "val": country.upper()},
+                {"name": "entity", "op": "has", "val": name_filter},
+            ]
+            resp = self._get(
+                "/api/filings",
+                params={"filter": json.dumps(filters), "include": "entity", "page[size]": 200},
+            )
+            entities = resp.json().get("included", [])
+        seen: dict[str, str] = {}
+        for e in entities:
+            seen.setdefault(e["attributes"]["identifier"], e["attributes"]["name"])
+        return [{"lei": lei, "name": n} for lei, n in seen.items()]
 
+    def get_entity(self, lei: str) -> dict[str, str] | None:
+        """Return ``{"lei", "name"}`` for a LEI, or ``None`` if unknown.
 
-def _is_fiscal_year(period: str, year: int) -> bool:
-    """True if an xBRL-JSON duration period covers calendar year ``year``."""
-    return period == f"{year}-01-01T00:00:00/{year + 1}-01-01T00:00:00"
+        Example:
+            >>> client.get_entity("213800WFQ334R8UXUG83")  # doctest: +SKIP
+            {'lei': '213800WFQ334R8UXUG83', 'name': 'VINCI'}
+        """
+        resp = self._get("/api/entities", params={"filter[identifier]": lei})
+        data = resp.json()["data"]
+        if not data:
+            return None
+        return {"lei": data[0]["attributes"]["identifier"], "name": data[0]["attributes"]["name"]}
 
+    def list_filings(self, lei: str) -> list[dict[str, Any]]:
+        """List a company's filings, most recent period first.
 
-def get_fact(report: Report, concept: str, year: int) -> float | None:
-    """Return the consolidated (non-dimensional) value of a concept for a fiscal year.
+        Args:
+            lei: Legal Entity Identifier.
 
-    Args:
-        report: An xBRL-JSON report, as returned by :func:`load_report`.
-        concept: Full concept name, e.g. ``"ifrs-full:ProfitLoss"``.
-        year: Calendar fiscal year.
+        Returns:
+            Filing attributes plus their ``id`` (``period_end``, ``country``, ``json_url``...).
 
-    Returns:
-        The value, or ``None`` if the concept is not reported for that year.
+        Example:
+            >>> client.list_filings("213800WFQ334R8UXUG83")[0]["period_end"]  # doctest: +SKIP
+            '2025-12-31'
+        """
+        resp = self._get(
+            "/api/filings",
+            params={"filter[entity.identifier]": lei, "sort": "-period_end", "page[size]": 200},
+        )
+        return [{"id": f["id"], **f["attributes"]} for f in resp.json()["data"]]
 
-    Example:
-        >>> get_fact(report, "ifrs-full:ProfitLoss", 2025)  # doctest: +SKIP
-        5275000000.0
-    """
-    for fact in report["facts"].values():
-        dims = fact["dimensions"]
-        if (
-            dims.get("concept") == concept
-            and _is_fiscal_year(dims.get("period", ""), year)
-            and set(dims) <= _CORE_DIMENSIONS
-            and fact.get("value") is not None
-        ):
-            return float(fact["value"])
-    return None
+    def load_report(self, filing_id: str, json_url: str) -> dict[str, Any]:
+        """Return a filing's xBRL-JSON document, from the cache when possible.
 
+        Args:
+            filing_id: The filing id (cache key).
+            json_url: Relative path of the xBRL-JSON file, as listed by :meth:`list_filings`.
 
-def first_fact(report: Report, concepts: tuple[str, ...], year: int) -> tuple[str, float] | None:
-    """Return the first concept of ``concepts`` reported for ``year``, with its value.
-
-    Args:
-        report: An xBRL-JSON report.
-        concepts: Candidate concept names, in order of preference.
-        year: Calendar fiscal year.
-
-    Returns:
-        ``(concept, value)`` so the caller always knows which concept was used, or ``None``.
-
-    Example:
-        >>> first_fact(report, REVENUE_CONCEPTS, 2025)  # doctest: +SKIP
-        ('ifrs-full:RevenueFromContractsWithCustomers', 75372000000.0)
-    """
-    for concept in concepts:
-        value = get_fact(report, concept, year)
-        if value is not None:
-            return concept, value
-    return None
+        Example:
+            >>> report = client.load_report("4393", "/2138.../VINCI-2025-12-31-1-fr.json")  # doctest: +SKIP
+            >>> len(report["facts"]) > 0  # doctest: +SKIP
+            True
+        """
+        cached = self.cache.get(filing_id)
+        if cached is not None:
+            return cached
+        logger.info("Downloading filing %s from %s", filing_id, json_url)
+        # Reports weigh several MB and the server can be slow: allow a long read timeout.
+        report: dict[str, Any] = self._get(json_url, timeout=_REPORT_TIMEOUT).json()
+        self.cache.set(filing_id, report)
+        return report

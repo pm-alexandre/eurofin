@@ -1,0 +1,239 @@
+"""Filings and the XBRL facts they contain."""
+
+from __future__ import annotations
+
+import logging
+import math
+from dataclasses import dataclass, field
+from datetime import date, datetime, timedelta
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, PrivateAttr
+
+from eurofin.sources.xbrl_filings import XbrlFilingsClient
+
+logger = logging.getLogger(__name__)
+
+# Dimensions every fact carries; a fact with no other dimension is a consolidated total.
+_CORE_DIMENSIONS = frozenset({"concept", "entity", "period", "unit", "language"})
+# An annual duration fact covers roughly one year (allows 52/53-week years and short first years).
+_ANNUAL_DAYS = range(350, 380)
+
+
+def _parse_point(text: str, *, is_end: bool) -> date:
+    """Parse an xBRL-JSON date or datetime.
+
+    In xBRL-JSON, ``2025-01-01T00:00:00`` used as an end/instant means "end of 2024-12-31".
+    """
+    text = text.rstrip("Z")
+    if "T" not in text:
+        return date.fromisoformat(text)
+    moment = datetime.fromisoformat(text)
+    if is_end and moment.time() == datetime.min.time():
+        return moment.date() - timedelta(days=1)
+    return moment.date()
+
+
+def parse_period(text: str) -> tuple[date | None, date]:
+    """Parse an xBRL-JSON period into ``(start, end)`` inclusive dates; ``start`` is ``None`` for instants.
+
+    Example:
+        >>> parse_period("2024-01-01T00:00:00/2025-01-01T00:00:00")
+        (datetime.date(2024, 1, 1), datetime.date(2024, 12, 31))
+        >>> parse_period("2025-01-01T00:00:00")
+        (None, datetime.date(2024, 12, 31))
+    """
+    if "/" in text:
+        start, end = text.split("/", 1)
+        return _parse_point(start, is_end=False), _parse_point(end, is_end=True)
+    return None, _parse_point(text, is_end=True)
+
+
+@dataclass(frozen=True, slots=True)
+class Fact:
+    """One XBRL fact, with everything needed to audit it.
+
+    Values are stored exactly as reported: xBRL-JSON values are already in full units,
+    ``decimals`` only says how they were rounded (``-6`` = to the million).
+
+    Attributes:
+        concept: Full concept name, e.g. ``"ifrs-full:Revenue"``.
+        value: Numeric value (``float``), text, or ``None`` if nil.
+        unit: Unit such as ``"iso4217:EUR"`` or ``"iso4217:EUR/xbrli:shares"``; ``None`` for text.
+        decimals: Rounding precision as reported, or ``None``.
+        period_start: First day of a duration, ``None`` for an instant.
+        period_end: Last day of a duration, or the instant date.
+        dimensions: Extra dimensions (segments, equity components...); empty for consolidated totals.
+
+    Example:
+        >>> fact.concept, fact.value, fact.unit  # doctest: +SKIP
+        ('ifrs-full:ProfitLoss', 5274000000.0, 'iso4217:EUR')
+    """
+
+    concept: str
+    value: float | str | None
+    unit: str | None
+    decimals: int | None
+    period_start: date | None
+    period_end: date
+    dimensions: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def is_instant(self) -> bool:
+        """True for balance-sheet style facts measured at a point in time."""
+        return self.period_start is None
+
+    @property
+    def currency(self) -> str | None:
+        """ISO currency code for monetary facts (``"EUR"``), else ``None``."""
+        if self.unit and self.unit.startswith("iso4217:") and "/" not in self.unit:
+            return self.unit.split(":", 1)[1]
+        return None
+
+    @classmethod
+    def from_xbrl_json(cls, raw: dict[str, Any]) -> Fact:
+        """Build a fact from one entry of an xBRL-JSON ``facts`` object.
+
+        Example:
+            >>> Fact.from_xbrl_json({"value": "12", "decimals": -6, "dimensions": {
+            ...     "concept": "ifrs-full:Revenue", "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+            ...     "unit": "iso4217:EUR"}}).value
+            12.0
+        """
+        dims = raw["dimensions"]
+        start, end = parse_period(dims["period"])
+        unit = dims.get("unit")
+        value: float | str | None = raw.get("value")
+        if value is not None and unit is not None:
+            value = float(value)
+        decimals = raw.get("decimals")
+        return cls(
+            concept=dims["concept"],
+            value=value,
+            unit=unit,
+            decimals=int(decimals) if isinstance(decimals, (int, str)) and decimals != "INF" else None,
+            period_start=start,
+            period_end=end,
+            dimensions={k: v for k, v in dims.items() if k not in _CORE_DIMENSIONS},
+        )
+
+
+class Filing(BaseModel):
+    """An annual financial report (ESEF) published on filings.xbrl.org.
+
+    Facts are downloaded lazily (and cached on disk) the first time they are needed.
+
+    Example:
+        >>> filing = Company("Vinci").filings()[0]  # doctest: +SKIP
+        >>> filing.period_end, filing.fiscal_year  # doctest: +SKIP
+        (datetime.date(2025, 12, 31), 2025)
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    lei: str
+    period_end: date
+    country: str | None = None
+    date_added: str | None = None
+    json_url: str
+    viewer_url: str | None = None
+    error_count: int | None = None
+
+    _client: XbrlFilingsClient | None = PrivateAttr(default=None)
+    _facts: list[Fact] | None = PrivateAttr(default=None)
+
+    @property
+    def fiscal_year(self) -> int:
+        """Fiscal year label: the calendar year in which the period ends."""
+        return self.period_end.year
+
+    @classmethod
+    def from_api(cls, lei: str, attrs: dict[str, Any], client: XbrlFilingsClient) -> Filing:
+        """Build a filing from the attributes returned by :meth:`XbrlFilingsClient.list_filings`."""
+        filing = cls(
+            id=str(attrs["id"]),
+            lei=lei,
+            period_end=date.fromisoformat(attrs["period_end"]),
+            country=attrs.get("country"),
+            date_added=attrs.get("date_added"),
+            json_url=attrs["json_url"],
+            viewer_url=attrs.get("viewer_url"),
+            error_count=attrs.get("error_count"),
+        )
+        filing._client = client
+        return filing
+
+    def facts(self) -> list[Fact]:
+        """Return every dated fact of the report (downloaded on first call).
+
+        Facts without a period ("forever" facts, mostly text) cannot belong to a statement
+        and are skipped.
+
+        Example:
+            >>> len(filing.facts())  # doctest: +SKIP
+            6153
+        """
+        if self._facts is None:
+            client = self._client or XbrlFilingsClient()
+            report = client.load_report(self.id, self.json_url)
+            raw_facts = report["facts"].values()
+            self._facts = [
+                Fact.from_xbrl_json(raw)
+                for raw in raw_facts
+                if "period" in raw["dimensions"] and "concept" in raw["dimensions"]
+            ]
+            skipped = len(raw_facts) - len(self._facts)
+            if skipped:
+                logger.debug("Filing %s: skipped %d facts without period", self.id, skipped)
+        return self._facts
+
+    def fact(self, concept: str, *, instant: bool) -> Fact | None:
+        """Return the consolidated fact of ``concept`` for this filing's own fiscal year.
+
+        Only non-dimensional facts whose period matches the filing's closing date are considered:
+        an instant at ``period_end`` (balance sheet), or a ~12-month duration ending on it.
+
+        Args:
+            concept: Full concept name, e.g. ``"ifrs-full:Assets"``.
+            instant: ``True`` for balance-sheet concepts, ``False`` for income/cash-flow ones.
+
+        Returns:
+            The fact, or ``None`` if the concept is not reported for that period.
+
+        Example:
+            >>> filing.fact("ifrs-full:ProfitLoss", instant=False).value  # doctest: +SKIP
+            5275000000.0
+        """
+        matches = [
+            f
+            for f in self.facts()
+            if f.concept == concept
+            and not f.dimensions
+            and f.value is not None
+            and f.period_end == self.period_end
+            and f.is_instant == instant
+            and (instant or (f.period_end - f.period_start).days + 1 in _ANNUAL_DAYS)  # type: ignore[operator]
+        ]
+        if not matches:
+            return None
+        best = max(matches, key=lambda f: f.decimals if f.decimals is not None else -99)
+        for other in matches:
+            if not _consistent(best, other):
+                logger.warning(
+                    "Filing %s reports conflicting values for %s: %s vs %s; keeping the most precise",
+                    self.id,
+                    concept,
+                    best.value,
+                    other.value,
+                )
+        return best
+
+
+def _consistent(a: Fact, b: Fact) -> bool:
+    """True if two numeric facts agree within the coarser rounding of the two."""
+    if not isinstance(a.value, float) or not isinstance(b.value, float):
+        return a.value == b.value
+    decimals = min(d for d in (a.decimals, b.decimals, 99) if d is not None)
+    tolerance = 0.5 * 10 ** (-decimals) if decimals < 99 else 0.0
+    return math.isclose(a.value, b.value, abs_tol=tolerance + 1e-9)

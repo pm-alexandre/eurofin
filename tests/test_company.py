@@ -1,0 +1,94 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from eurofin import AmbiguousCompany, Company, CompanyNotFound, NoFilingsFound
+
+
+class FakeClient:
+    """In-memory stand-in for XbrlFilingsClient (company resolution logic only)."""
+
+    def __init__(self, entities: list[dict[str, str]], filings: list[dict[str, Any]] | None = None) -> None:
+        self.entities = entities
+        self.filings = filings or []
+
+    def search_entities(self, name: str, country: str | None = None) -> list[dict[str, str]]:
+        return [e for e in self.entities if name.casefold() in e["name"].casefold()]
+
+    def get_entity(self, lei: str) -> dict[str, str] | None:
+        return next((e for e in self.entities if e["lei"] == lei), None)
+
+    def list_filings(self, lei: str) -> list[dict[str, Any]]:
+        return self.filings
+
+
+ENTITIES = [
+    {"lei": "529900S21EQ1BO4ESM68", "name": "TotalEnergies SE"},
+    {"lei": "969500TOTALXXXXXXX12", "name": "TOTAL GABON"},
+    {"lei": "213800WFQ334R8UXUG83", "name": "VINCI"},
+]
+
+
+def company(query: str, **kw: Any) -> Company:
+    return Company(query, client=FakeClient(ENTITIES, **kw))  # type: ignore[arg-type]
+
+
+def test_name_is_case_insensitive() -> None:
+    assert company("vinci").lei == "213800WFQ334R8UXUG83"
+
+
+def test_lookup_by_lei() -> None:
+    assert company("213800wfq334r8uxug83").name == "VINCI"
+
+
+def test_exact_name_wins_over_partial_matches() -> None:
+    assert company("totalenergies se").name == "TotalEnergies SE"
+
+
+def test_ambiguous_name_lists_candidates() -> None:
+    with pytest.raises(AmbiguousCompany) as exc:
+        company("total")
+    assert "TOTAL GABON" in str(exc.value) and "529900S21EQ1BO4ESM68" in str(exc.value)
+
+
+def test_not_found_suggests_close_names() -> None:
+    with pytest.raises(CompanyNotFound) as exc:
+        company("Totalenergy")
+    assert exc.value.suggestions == ["TotalEnergies SE", "TOTAL GABON"]
+
+
+def test_filings_keep_latest_version_per_period() -> None:
+    filings = [
+        {"id": "1", "period_end": "2024-12-31", "date_added": "2025-03-01", "json_url": "/a.json"},
+        {"id": "2", "period_end": "2024-12-31", "date_added": "2025-04-01", "json_url": "/b.json"},
+        {"id": "3", "period_end": "2023-12-31", "date_added": "2024-03-01", "json_url": "/c.json"},
+        {"id": "4", "period_end": "2022-12-31", "date_added": "2023-03-01", "json_url": None},
+    ]
+    assert [f.id for f in company("vinci", filings=filings).filings()] == ["2", "3"]
+
+
+def test_no_filings_raises_helpful_error() -> None:
+    with pytest.raises(NoFilingsFound, match="VINCI"):
+        company("vinci").financials()
+
+
+@pytest.mark.vcr
+def test_end_to_end_vinci(cache_dir: Path) -> None:
+    """Real API calls (recorded cassette) + reports from the trimmed fixtures cache."""
+    vinci = Company("Vinci")
+    assert vinci.lei == "213800WFQ334R8UXUG83"
+    income = vinci.financials(years=3).income_statement().to_df()
+    assert income.columns.tolist() == [2023, 2024, 2025]
+    assert income.loc["revenue", 2025] == pytest.approx(75_372_000_000)
+
+
+@pytest.mark.vcr
+def test_search_by_country_recorded() -> None:
+    from eurofin.sources.xbrl_filings import XbrlFilingsClient
+
+    assert XbrlFilingsClient().search_entities("eiffage", country="FR") == [
+        {"lei": "969500OQXKE5WDM9M994", "name": "EIFFAGE"}
+    ]
