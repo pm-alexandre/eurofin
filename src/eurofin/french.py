@@ -165,7 +165,7 @@ class FrenchCompany:
         if not accounts:
             raise NoFilingsFound(
                 f"INPI has no complete or simplified annual accounts for {self.name} (SIREN {self.siren})"
-                f"{_describe_span(years, start, end)}. Accounts are available from fiscal year 2016; "
+                f"{_describe_span(years, start, end)}. INPI has accounts filed since 1 January 2017; "
                 "some companies file late or only consolidated accounts."
             )
         expected = None

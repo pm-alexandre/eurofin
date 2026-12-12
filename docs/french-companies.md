@@ -83,7 +83,7 @@ included in 210, 214 and 218. `details` keeps the cerfa lines behind every value
   confidential: the values are `NaN` and `check()` says so.
 - **Accounts not keyed in.** INPI does not key in illegible, incomplete or summary-only
   documents: `check()` gives the reason.
-- **Before 2016**, consolidated, bank and insurance accounts, and **cash flow** (French
+- **Accounts filed before 2017**, consolidated, bank and insurance accounts, and **cash flow** (French
   statutory accounts have no cash flow statement).
 
 INPI's licence asks re-users not to download data in bulk and to respect personal data: eurofin
