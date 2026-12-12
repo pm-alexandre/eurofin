@@ -1,5 +1,7 @@
 # eurofin
 
+[![CI](https://github.com/pm-alexandre/eurofin/actions/workflows/ci.yml/badge.svg)](https://github.com/pm-alexandre/eurofin/actions/workflows/ci.yml)
+
 **European company financial statements in two lines of Python.**
 
 `eurofin` reads the official ESEF (XBRL) annual reports published on

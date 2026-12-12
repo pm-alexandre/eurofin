@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- GitHub Actions CI: ruff, mypy and offline tests on Python 3.10–3.13 (Linux) and 3.12 (Windows).
 - Public API: `Company`, `Financials`, `Filing`, `Fact`, `Statement`.
 - `Company(name_or_lei, country=None)`: case-insensitive name search, LEI lookup,
   helpful `CompanyNotFound` / `AmbiguousCompany` errors.
