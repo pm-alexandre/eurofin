@@ -10,7 +10,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 
-from eurofin.sources.xbrl_filings import XbrlFilingsClient
+from eurofin.sources.xbrl_filings import BASE_URL, XbrlFilingsClient
 
 logger = logging.getLogger(__name__)
 
@@ -158,7 +158,7 @@ class Filing(BaseModel):
             country=attrs.get("country"),
             date_added=attrs.get("date_added"),
             json_url=attrs["json_url"],
-            viewer_url=attrs.get("viewer_url"),
+            viewer_url=_absolute(attrs.get("viewer_url")),
             error_count=attrs.get("error_count"),
         )
         filing._client = client
@@ -228,6 +228,13 @@ class Filing(BaseModel):
                     other.value,
                 )
         return best
+
+
+def _absolute(url: str | None) -> str | None:
+    """Make a filings.xbrl.org relative link absolute, so it can be opened or cited."""
+    if url and url.startswith("/"):
+        return BASE_URL + url
+    return url
 
 
 def _consistent(a: Fact, b: Fact) -> bool:

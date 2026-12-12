@@ -1,0 +1,44 @@
+# eurofin
+
+**European company financial statements in two lines of Python.**
+
+eurofin reads the official ESEF (XBRL) annual reports that EU-listed companies must publish,
+via the free [filings.xbrl.org](https://filings.xbrl.org) service, and turns them into clean
+pandas tables, with the source XBRL concept kept next to every number.
+
+```python
+from eurofin import Company
+
+Company("Vinci").financials().income_statement()
+```
+
+```text
+<Statement VINCI — income (EUR millions; per-share items in EUR)>
+fiscal_year                          2023    2024    2025
+item
+revenue                            69,619  72,459  75,372
+operating_income                    8,071   8,783   9,364
+net_income_attributable_to_parent   4,702   4,863   4,903
+eps_basic                            8.28    8.53    8.76
+...
+```
+
+Three ways to use it:
+
+- **[Python API](python-api.md)**: DataFrames, exports to CSV, Excel and JSON.
+- **[Command line](cli.md)**: `eurofin show vinci`, `eurofin compare vinci bouygues eiffage --metric revenue`.
+- **[MCP server](mcp.md)**: give Claude Desktop (or any MCP client) access to company financials.
+
+!!! info "Status"
+    Early development (v0.1). Not yet on PyPI: install from source.
+
+## Installation
+
+With [uv](https://docs.astral.sh/uv/), which installs Python itself:
+
+```bash
+git clone https://github.com/pm-alexandre/eurofin
+cd eurofin
+uv sync
+uv run eurofin show vinci
+```

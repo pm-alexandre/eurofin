@@ -60,6 +60,41 @@ fin.income_statement().details  # concept, raw XBRL value, unit, decimals, perio
 `Company("Total")` matches several companies: the error lists them with their LEI.
 Narrow a search with `Company("Eiffage", country="FR")`.
 
+Compare companies:
+
+```python
+from eurofin import compare
+
+compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # rows = companies, columns = fiscal years
+```
+
+## Command line
+
+```powershell
+uv run eurofin show vinci                                    # income statement, last 3 years
+uv run eurofin show vinci --statement all -o vinci.xlsx      # all statements to Excel
+uv run eurofin compare vinci bouygues eiffage --metric revenue
+uv run eurofin search total                                  # find a company and its LEI
+uv run eurofin items                                         # available metrics
+```
+
+## MCP server (Claude Desktop)
+
+Add to `claude_desktop_config.json` (use the folder where you cloned eurofin), then restart Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "eurofin": {
+      "command": "uv",
+      "args": ["--directory", "C:\\dev\\eurofin", "run", "eurofin", "mcp"]
+    }
+  }
+}
+```
+
+Tools: `search_company`, `get_statement`, `compare_companies`, `list_line_items`.
+
 ## How numbers are produced
 
 - Only **consolidated** facts (no segment dimension) of each report's own fiscal year are used;
@@ -78,7 +113,10 @@ uv run pytest                       # tests (offline: trimmed real filings + rec
 uv run pytest --record-mode=once    # record new cassettes (network)
 uv run ruff format . ; uv run ruff check . --fix
 uv run mypy
+uv run mkdocs serve                 # documentation (docs/)
 ```
+
+Full documentation: see [`docs/`](docs/index.md).
 
 ## Licence
 

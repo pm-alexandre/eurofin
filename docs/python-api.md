@@ -1,0 +1,66 @@
+# Python API
+
+## Find a company
+
+```python
+from eurofin import Company
+
+vinci = Company("Vinci")  # part of the name, case-insensitive
+vinci = Company("213800WFQ334R8UXUG83")  # or its LEI
+eiffage = Company("Eiffage", country="FR")  # narrow by filing country
+```
+
+If several companies match, `AmbiguousCompany` lists them with their LEI.
+If none matches, `CompanyNotFound` suggests close names.
+
+## Statements
+
+```python
+fin = vinci.financials(years=3)  # the last 3 annual reports
+
+income = fin.income_statement()
+balance = fin.balance_sheet()
+cash = fin.cash_flow()
+
+income.to_df()  # DataFrame: rows = line items, columns = fiscal years, full currency units
+income.currencies  # ['EUR']
+income.details  # one row per value: concept, raw XBRL value, sign, unit, decimals, period, filing id
+```
+
+Printing a statement shows amounts in millions for readability; `to_df()` and every export
+use full units.
+
+Line items without a reported value are dropped from the table; pass `include_empty=True`
+to keep them as `NaN`.
+
+## Exports
+
+```python
+income.to_csv("vinci_income.csv")
+income.to_excel("vinci_income.xlsx")  # sheets "statement" and "details"
+income.to_json("vinci_income.json")  # also returns the JSON text
+fin.to_excel("vinci.xlsx")  # the three statements + details in one workbook
+```
+
+## Compare companies
+
+```python
+from eurofin import compare
+
+compare(["Vinci", "Bouygues", "Eiffage"], "revenue", years=3)
+```
+
+Returns one row per company and one column per fiscal year. Run `eurofin items` to list
+the available metrics.
+
+## Filings and raw facts
+
+```python
+filing = vinci.filings()[0]
+filing.fiscal_year, filing.period_end, filing.viewer_url
+
+fact = filing.fact("ifrs-full:ProfitLoss", instant=False)
+fact.value, fact.unit, fact.decimals
+
+filing.facts()  # every fact of the report, including company-specific extensions
+```

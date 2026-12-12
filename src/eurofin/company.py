@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Sequence
+from pathlib import Path
 
+import pandas as pd
+
+from eurofin.concepts import get_item
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.filing import Filing
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
@@ -137,3 +142,55 @@ class Financials:
     def cash_flow(self, *, include_empty: bool = False) -> Statement:
         """Cash flow statement. See :func:`eurofin.statements.build_statement`."""
         return build_statement("cash_flow", self.company, self.filings, include_empty=include_empty)
+
+    def to_excel(self, path: str | Path) -> None:
+        """Write the three statements to one workbook (one sheet each, plus a ``details`` sheet).
+
+        Example:
+            >>> Company("Vinci").financials().to_excel("vinci.xlsx")  # doctest: +SKIP
+        """
+        statements = [self.income_statement(), self.balance_sheet(), self.cash_flow()]
+        with pd.ExcelWriter(path, engine="openpyxl") as writer:
+            for stmt in statements:
+                stmt.to_df().to_excel(writer, sheet_name=stmt.kind, index_label="item")
+            details = pd.concat([s.details.assign(statement=s.kind) for s in statements], ignore_index=True)
+            details.to_excel(writer, sheet_name="details", index=False)
+
+
+def compare(
+    companies: Sequence[str | Company],
+    metric: str,
+    *,
+    years: int = 3,
+    client: XbrlFilingsClient | None = None,
+) -> pd.DataFrame:
+    """Compare one line item across companies.
+
+    Args:
+        companies: Company names, LEIs or :class:`Company` objects.
+        metric: Line item name, e.g. ``"revenue"`` (see :data:`eurofin.concepts.LINE_ITEMS`).
+        years: Number of most recent fiscal years per company.
+        client: Optional client shared by all lookups.
+
+    Returns:
+        DataFrame with one row per company and one column per fiscal year (full units, ``NaN``
+        where a company does not report the item).
+
+    Raises:
+        ValueError: Unknown metric (the message suggests close names).
+
+    Example:
+        >>> compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # doctest: +SKIP
+        fiscal_year          2021          2022          2023  ...
+    """
+    item = get_item(metric)
+    client = client or XbrlFilingsClient()
+    rows: dict[str, pd.Series] = {}
+    for entry in companies:
+        company = entry if isinstance(entry, Company) else Company(entry, client=client)
+        stmt = build_statement(item.statement, company.name, company.filings()[:years], include_empty=True)
+        rows[company.name] = stmt.to_df().T[item.name]  # the item's row, as a Series indexed by year
+    table = pd.DataFrame(rows).T.sort_index(axis=1)
+    table.index.name = "company"
+    table.columns.name = "fiscal_year"
+    return table

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `eurofin` command line (Typer + Rich): `show`, `compare`, `search`, `items`, `mcp`, `--version`;
+  exports to CSV, Excel and JSON; clear errors and exit codes.
+- MCP server (official MCP Python SDK 2.x, `MCPServer`) with tools `search_company`,
+  `get_statement`, `compare_companies`, `list_line_items`.
+- `eurofin.compare()` and `Financials.to_excel()` (three statements in one workbook).
+- Documentation site (MkDocs Material) in `docs/`.
 - GitHub Actions CI: ruff, mypy and offline tests on Python 3.10–3.13 (Linux) and 3.12 (Windows).
 - Public API: `Company`, `Financials`, `Filing`, `Fact`, `Statement`.
 - `Company(name_or_lei, country=None)`: case-insensitive name search, LEI lookup,

@@ -15,6 +15,7 @@ Rules (see CLAUDE.md, "Financial data rules"):
 
 from __future__ import annotations
 
+import difflib
 from dataclasses import dataclass
 from typing import Literal
 
@@ -176,3 +177,26 @@ def items_for(statement: StatementKind) -> tuple[LineItem, ...]:
         ['revenue', 'cost_of_sales']
     """
     return tuple(item for item in LINE_ITEMS if item.statement == statement)
+
+
+def get_item(name: str) -> LineItem:
+    """Return a line item by its snake_case name.
+
+    Raises:
+        ValueError: Unknown name; the message suggests close names.
+
+    Example:
+        >>> get_item("revenue").concepts[0]
+        'ifrs-full:Revenue'
+        >>> get_item("revenu")
+        Traceback (most recent call last):
+        ...
+        ValueError: Unknown line item 'revenu'. Did you mean: revenue? Run `eurofin items` to list them.
+    """
+    key = name.strip().lower().replace("-", "_")
+    for item in LINE_ITEMS:
+        if item.name == key:
+            return item
+    close = difflib.get_close_matches(key, [i.name for i in LINE_ITEMS], n=3)
+    hint = f" Did you mean: {', '.join(close)}?" if close else ""
+    raise ValueError(f"Unknown line item {name!r}.{hint} Run `eurofin items` to list them.")

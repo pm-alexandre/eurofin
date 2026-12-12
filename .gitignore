@@ -27,3 +27,9 @@ data/raw/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Documentation build
+site/
+
+# Local instructions for Claude Code (kept on disk, not published)
+CLAUDE.md
