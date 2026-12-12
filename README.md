@@ -48,7 +48,7 @@ uv sync
 ```python
 from eurofin import Company
 
-vinci = Company("Vinci")  # name (case-insensitive) or LEI
+vinci = Company("Vinci")  # name (case and accents ignored) or LEI
 fin = vinci.financials(years=3)  # last 3 annual reports
 
 fin.income_statement().to_df()  # pandas DataFrame: rows = items, columns = fiscal years

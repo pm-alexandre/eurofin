@@ -5,7 +5,8 @@
 ```python
 from eurofin import Company
 
-vinci = Company("Vinci")  # part of the name, case-insensitive
+vinci = Company("Vinci")  # part of the name; case and accents are ignored
+loreal = Company("L'Oréal")  # finds "L'OREAL"
 vinci = Company("213800WFQ334R8UXUG83")  # or its LEI
 eiffage = Company("Eiffage", country="FR")  # narrow by filing country
 ```
