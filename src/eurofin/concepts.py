@@ -16,8 +16,9 @@ Rules (see CLAUDE.md, "Financial data rules"):
 from __future__ import annotations
 
 import difflib
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 
 StatementKind = Literal["income", "balance", "cash_flow"]
 
@@ -230,16 +231,34 @@ class CerfaLine:
         page: INPI page number (e.g. 1 = assets, 3 = income statement for complete accounts).
         code: Cerfa line code (e.g. ``"FJ"``: net revenue of complete accounts).
         column: ``"m1"`` to ``"m4"``; the current-year column for that page and layout.
+        factor: ``1`` to add the line, ``-1`` to subtract it (e.g. exceptional charges).
     """
 
     page: int
     code: str
     column: str
+    factor: Literal[1, -1] = 1
 
     @property
     def ref(self) -> str:
         """Provenance label kept in ``details["concept"]``, e.g. ``"cerfa:FJ"``."""
         return f"cerfa:{self.code}"
+
+
+def cerfa_formula(lines: Sequence[CerfaLine], *, prefix: str = "cerfa:") -> str:
+    """Readable formula of a sum of cerfa lines.
+
+    Example:
+        >>> cerfa_formula([CerfaLine(2, "290", "m1"), CerfaLine(2, "300", "m1", -1)])
+        'cerfa:290-cerfa:300'
+        >>> cerfa_formula([CerfaLine(3, "FY", "m3"), CerfaLine(3, "FZ", "m3")], prefix="")
+        'FY+FZ'
+    """
+    text = ""
+    for i, line in enumerate(lines):
+        op = "-" if line.factor < 0 else ("+" if i else "")
+        text += f"{op}{prefix}{line.code}"
+    return text
 
 
 @dataclass(frozen=True, slots=True)
@@ -252,7 +271,7 @@ class FrenchLineItem:
         statement: Which statement the line belongs to.
         instant: ``True`` for balance-sheet items.
         layouts: Cerfa lines per accounts type (``"C"`` complete, ``"S"`` simplified). The value
-            is the sum of the lines, all of which must be reported; otherwise it is ``NaN``.
+            is the sum of the lines filled in (a blank box is nil); ``NaN`` if none is.
         sign: Multiplier to the published sign: expenses are keyed in positive and shown negative.
     """
 
@@ -267,8 +286,8 @@ class FrenchLineItem:
 def _fi(
     name: str,
     label: str,
-    c: list[tuple[int, str, str]],
-    s: list[tuple[int, str, str]],
+    c: list[tuple[Any, ...]],
+    s: list[tuple[Any, ...]],
     sign: Literal[1, -1] = 1,
 ) -> FrenchLineItem:
     return FrenchLineItem(name, label, "income", False, _layouts(c, s), sign)
@@ -318,7 +337,12 @@ FR_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
     _fi("finance_income", "Financial income", [(3, "GP", "m3")], [(2, "280", "m1")]),
     _fi("finance_costs", "Financial expenses", [(3, "GU", "m3")], [(2, "294", "m1")], sign=-1),
     _fi("financial_result", "Financial result (résultat financier)", [(3, "GV", "m3")], []),
-    _fi("exceptional_result", "Exceptional result (résultat exceptionnel)", [(4, "HI", "m1")], []),
+    _fi(
+        "exceptional_result",
+        "Exceptional result (résultat exceptionnel)",
+        [(4, "HI", "m1")],
+        [(2, "290", "m1"), (2, "300", "m1", -1)],  # no subtotal on simplified forms
+    ),
     _fi("employee_profit_sharing", "Employee profit-sharing", [(4, "HJ", "m1")], [], sign=-1),
     _fi("income_tax", "Income tax", [(4, "HK", "m1")], [(2, "306", "m1")], sign=-1),
     _fi("net_income", "Net income (bénéfice ou perte)", [(4, "HN", "m1")], [(2, "310", "m1")]),

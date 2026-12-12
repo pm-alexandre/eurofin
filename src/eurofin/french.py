@@ -17,7 +17,7 @@ import pandas as pd
 
 from eurofin.checks import Issue
 from eurofin.company import Company, Financials, _describe_span
-from eurofin.concepts import FrenchLineItem, StatementKind, french_items_for
+from eurofin.concepts import FrenchLineItem, StatementKind, cerfa_formula, french_items_for
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.sources.inpi import (
     CONFIDENTIALITY,
@@ -207,7 +207,9 @@ def accounts_notes(accounts: Sequence[InpiAccounts]) -> list[Issue]:
             notes.append(Issue(year, "confidential", "income statement not published (confidential)"))
         if acc.keyed_in and acc.entry_code in {"1", "1A"}:
             what = "inconsistencies" if acc.entry_code == "1" else "missing data"
-            notes.append(Issue(year, "source", f"INPI flagged {what} in the filed document"))
+            notes.append(
+                Issue(year, "source", f"INPI noted {what} in the filed document (figures keyed in as filed)")
+            )
         if acc.months is not None and acc.months != 12:
             notes.append(Issue(year, "duration", f"the fiscal year lasts {acc.months} months, not 12"))
     return notes
@@ -231,15 +233,19 @@ def _value(item: FrenchLineItem, acc: InpiAccounts, kind: StatementKind) -> dict
         return None
     if kind == "income" and acc.confidentiality in _CONFIDENTIAL_INCOME:
         return None
-    amounts = [acc.amount(line.page, line.code, line.column) for line in lines]
-    if any(a is None for a in amounts):
-        return None  # a missing component: never a partial sum
-    raw = math.fsum(a for a in amounts if a is not None)
+    # A blank box on a cerfa form means nil: sum the lines filled in (e.g. a company reporting
+    # wages and social charges on one line), and give NaN only when none of them is.
+    reported = [
+        (line, a) for line in lines if (a := acc.amount(line.page, line.code, line.column)) is not None
+    ]
+    if not reported:
+        return None
+    raw = math.fsum(a * line.factor for line, a in reported)
     return {
         "item": item.name,
         "fiscal_year": acc.fiscal_year,
-        "value": raw * item.sign,
-        "concept": "+".join(line.ref for line in lines),
+        "value": raw * item.sign + 0.0,  # + 0.0: no "-0" for a nil expense
+        "concept": cerfa_formula([line for line, _ in reported]),
         "xbrl_value": raw,
         "sign": item.sign,
         "unit": f"iso4217:{acc.currency}",

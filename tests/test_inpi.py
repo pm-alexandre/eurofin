@@ -153,6 +153,13 @@ def test_login_and_listing(tmp_path: Path) -> None:
     assert DiskCache(tmp_path).get("inpi-a") is not None
 
 
+def test_siren_unknown_to_the_register(tmp_path: Path) -> None:
+    from eurofin import CompanyNotFound
+
+    with pytest.raises(CompanyNotFound, match="999999999"):
+        make_client(tmp_path, FakeInpi([])).list_accounts("999999999")
+
+
 def test_expired_token_triggers_one_new_login(tmp_path: Path) -> None:
     fake = FakeInpi([entry("a", "2023-12-31", "C", COMPLETE_2023)], expire_first_token=True)
     assert len(make_client(tmp_path, fake).list_accounts(SIREN)) == 1
@@ -206,11 +213,13 @@ def test_simplified_accounts_do_not_count_export_twice(tmp_path: Path) -> None:
     assert fin.balance_sheet().to_df()[2022]["total_equity_and_liabilities"] == 800
 
 
-def test_missing_component_gives_nan_not_a_partial_sum(tmp_path: Path) -> None:
-    pages = {3: {"FY": {"m3": 400}}, 4: {"HN": {"m1": 10}}}
+def test_blank_boxes_count_as_nil_but_no_box_gives_nan(tmp_path: Path) -> None:
+    # Like Michelin 2024: wages and social charges reported together on line FY, FZ left blank.
+    pages = {3: {"FY": {"m3": 2712}}, 4: {"HN": {"m1": 10}}}
     income = french_company(tmp_path, [entry("a", "2023-12-31", "C", pages)]).financials().income_statement()
-    assert "employee_expenses" not in income.to_df().index  # FZ missing: NaN, row dropped
-    assert income.to_df().loc["net_income", 2023] == 10
+    assert income.to_df().loc["employee_expenses", 2023] == -2712
+    assert income.details.set_index("item").loc["employee_expenses", "concept"] == "cerfa:FY"
+    assert "revenue" not in income.to_df().index  # FJ not reported at all: NaN, row dropped
 
 
 def test_confidential_and_not_keyed_accounts_are_explained(tmp_path: Path) -> None:

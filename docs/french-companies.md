@@ -59,7 +59,7 @@ eurofin items --source inpi                         # metrics and their cerfa li
 | `operating_income` | GG | 270 |
 | `finance_income` / `finance_costs` | GP / GU | 280 / 294 |
 | `financial_result` | GV | — |
-| `exceptional_result` | HI | — |
+| `exceptional_result` | HI | 290 − 300 |
 | `employee_profit_sharing` | HJ | — |
 | `income_tax` | HK | 306 |
 | `net_income` | HN | 310 |
@@ -73,8 +73,9 @@ eurofin items --source inpi                         # metrics and their cerfa li
 | `total_debts` | EC | 176 |
 | `total_equity_and_liabilities` | EE | 180 |
 
-Expenses are shown negative. A sum is computed only when every line is reported, otherwise the
-value is `NaN`. On simplified forms, lines 209, 215 and 217 ("of which export") are already
+Expenses are shown negative. As on the paper form, a blank box counts as nil in a sum (many
+companies report wages and social charges on one line); a value is `NaN` only when none of its
+lines is filled in. On simplified forms, lines 209, 215 and 217 ("of which export") are already
 included in 210, 214 and 218. `details` keeps the cerfa lines behind every value.
 
 ## What you will not get, and why

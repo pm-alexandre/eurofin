@@ -22,7 +22,7 @@ import httpx
 
 from eurofin import __version__
 from eurofin.cache import DiskCache
-from eurofin.exceptions import EurofinError
+from eurofin.exceptions import CompanyNotFound, EurofinError
 from eurofin.sources.xbrl_filings import _retry_delay
 
 logger = logging.getLogger(__name__)
@@ -36,7 +36,7 @@ _MAX_RETRIES = 4
 _RETRY_STATUSES = {429, 500, 502, 503, 504}
 
 # "codeSaisie": accounts keyed in (possibly with remarks) or not keyed in, and why.
-KEYED_CODES = {"0", "00", "1", "1A", "6"}
+KEYED_CODES = {"0", "1", "1A", "6"}  # after _entry_code normalisation
 NOT_KEYED_REASONS = {
     "2": "an asset, liability or income statement page is empty",
     "3": "incomplete (pages missing, IFRS accounts included)",
@@ -158,7 +158,7 @@ class InpiAccounts:
             kind=str(ident.get("codeTypeBilan") or entry.get("typeBilan") or "").strip(),
             currency=str(ident.get("codeDevise") or "EUR").strip() or "EUR",
             filed_on=date.fromisoformat(filed) if filed else None,
-            entry_code=str(ident.get("codeSaisie", "")).strip(),
+            entry_code=_entry_code(ident.get("codeSaisie", "")),
             processing_info=str(ident.get("infoTraitement") or "").strip(),
             confidentiality=str(ident.get("codeConfidentialite", "0")).strip() or "0",
             values=values,
@@ -275,7 +275,14 @@ class InpiClient:
             >>> [a.period_end for a in InpiClient().list_accounts("552081317")]  # doctest: +SKIP
         """
         siren = normalise_siren(siren)
-        resp = self._get(f"/api/companies/{siren}/attachments")
+        try:
+            resp = self._get(f"/api/companies/{siren}/attachments")
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 404:  # public bodies, associations... are not in the RNE
+                raise CompanyNotFound(
+                    siren, source="the French company register (RNE)", identifier="SIREN"
+                ) from exc
+            raise
         entries = resp.json().get("bilansSaisis") or []
         accounts = []
         for entry in entries:
@@ -314,3 +321,15 @@ def is_siren(value: str) -> bool:
     except ValueError:
         return False
     return True
+
+
+def _entry_code(raw: object) -> str:
+    """Normalise INPI's "codeSaisie": the API sends "01" or "1", "00" or "0", "1A"...
+
+    Example:
+        >>> [_entry_code(c) for c in ("01", "00", "1A", " 06 ", "12")]
+        ['1', '0', '1A', '6', '12']
+    """
+    code = str(raw or "").strip().upper()
+    head = code.rstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    return (head.lstrip("0") or "0") + code[len(head) :] if head.isdigit() else code

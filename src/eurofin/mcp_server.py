@@ -20,7 +20,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from eurofin import __version__
 from eurofin.company import Company, compare
-from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, metric_info
+from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
 from eurofin.french import open_company
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
@@ -195,7 +195,7 @@ def list_line_items(source: Literal["esef", "inpi"] = "esef") -> list[dict[str, 
                 "item": i.name,
                 "label": i.label,
                 "statement": i.statement,
-                "cerfa_lines": {kind: [line.code for line in lines] for kind, lines in i.layouts.items()},
+                "cerfa_lines": {kind: cerfa_formula(lines, prefix="") for kind, lines in i.layouts.items()},
             }
             for i in FR_LINE_ITEMS
         ]

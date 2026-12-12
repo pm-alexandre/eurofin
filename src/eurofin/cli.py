@@ -21,7 +21,7 @@ from rich.table import Table
 from eurofin import __version__
 from eurofin.checks import Issue
 from eurofin.company import compare
-from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, metric_info
+from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
 from eurofin.french import open_company
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
@@ -370,7 +370,11 @@ def items(
         table.add_column("simplified accounts (S)", overflow="fold")
         for fr in FR_LINE_ITEMS:
             if kind is None or fr.statement == kind:
-                cells = [" + ".join(line.code for line in fr.layouts.get(t, ())) or "—" for t in ("C", "S")]
+                cells = [
+                    cerfa_formula(fr.layouts.get(t, ()), prefix="").replace("+", " + ").replace("-", " − ")
+                    or "—"
+                    for t in ("C", "S")
+                ]
                 table.add_row(fr.name, fr.statement, fr.label, *cells)
         out.print(table)
         return
