@@ -82,6 +82,21 @@ from eurofin import compare
 compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # rows = companies, columns = fiscal years
 ```
 
+## French companies, listed or not
+
+With a free INPI account, eurofin also reads the statutory accounts of any French company,
+by SIREN or name ([setup](docs/french-companies.md)):
+
+```python
+from eurofin import FrenchCompany
+
+FrenchCompany("552081317").financials(start=2021).income_statement()
+```
+
+```powershell
+eurofin show 552081317 --copy
+```
+
 ## Into a spreadsheet
 
 - `--copy` puts the table on the clipboard: paste it into Excel, LibreOffice or Google Sheets

@@ -16,6 +16,7 @@ from eurofin.exceptions import (  # noqa: E402
     NoFilingsFound,
 )
 from eurofin.filing import Fact, Filing  # noqa: E402
+from eurofin.french import FrenchCompany  # noqa: E402
 from eurofin.statements import Statement  # noqa: E402
 
 __all__ = [
@@ -26,6 +27,7 @@ __all__ = [
     "Fact",
     "Filing",
     "Financials",
+    "FrenchCompany",
     "Issue",
     "NoFilingsFound",
     "Statement",

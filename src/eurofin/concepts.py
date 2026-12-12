@@ -210,3 +210,158 @@ def get_item(name: str) -> LineItem:
     close = difflib.get_close_matches(key, [i.name for i in LINE_ITEMS], n=3)
     hint = f" Did you mean: {', '.join(close)}?" if close else ""
     raise ValueError(f"Unknown line item {name!r}.{hint} Run `eurofin items` to list them.")
+
+
+# ---------------------------------------------------------------------------------------------
+# French statutory accounts (INPI "bilans saisis", French GAAP / plan comptable général).
+#
+# Amounts are read from the cerfa tax-return lines keyed in by INPI. Line codes and columns come
+# from INPI's technical documentation (v5, June 2025, section E). Only the current-year column
+# of each filing is used, as for ESEF reports. Items that have an IFRS twin with the same
+# meaning reuse its name; French-only subtotals get their own names.
+# ---------------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class CerfaLine:
+    """One amount of a cerfa form as keyed in by INPI.
+
+    Attributes:
+        page: INPI page number (e.g. 1 = assets, 3 = income statement for complete accounts).
+        code: Cerfa line code (e.g. ``"FJ"``: net revenue of complete accounts).
+        column: ``"m1"`` to ``"m4"``; the current-year column for that page and layout.
+    """
+
+    page: int
+    code: str
+    column: str
+
+    @property
+    def ref(self) -> str:
+        """Provenance label kept in ``details["concept"]``, e.g. ``"cerfa:FJ"``."""
+        return f"cerfa:{self.code}"
+
+
+@dataclass(frozen=True, slots=True)
+class FrenchLineItem:
+    """A normalised line read from French statutory accounts.
+
+    Attributes:
+        name: snake_case row label (``"revenue"``).
+        label: Human-readable English label.
+        statement: Which statement the line belongs to.
+        instant: ``True`` for balance-sheet items.
+        layouts: Cerfa lines per accounts type (``"C"`` complete, ``"S"`` simplified). The value
+            is the sum of the lines, all of which must be reported; otherwise it is ``NaN``.
+        sign: Multiplier to the published sign: expenses are keyed in positive and shown negative.
+    """
+
+    name: str
+    label: str
+    statement: StatementKind
+    instant: bool
+    layouts: dict[str, tuple[CerfaLine, ...]]
+    sign: Literal[1, -1] = 1
+
+
+def _fi(
+    name: str,
+    label: str,
+    c: list[tuple[int, str, str]],
+    s: list[tuple[int, str, str]],
+    sign: Literal[1, -1] = 1,
+) -> FrenchLineItem:
+    return FrenchLineItem(name, label, "income", False, _layouts(c, s), sign)
+
+
+def _fb(
+    name: str, label: str, c: list[tuple[int, str, str]], s: list[tuple[int, str, str]]
+) -> FrenchLineItem:
+    return FrenchLineItem(name, label, "balance", True, _layouts(c, s))
+
+
+def _layouts(
+    c: list[tuple[int, str, str]], s: list[tuple[int, str, str]]
+) -> dict[str, tuple[CerfaLine, ...]]:
+    layouts = {"C": tuple(CerfaLine(*x) for x in c), "S": tuple(CerfaLine(*x) for x in s)}
+    return {k: v for k, v in layouts.items() if v}
+
+
+# Complete accounts (cerfa 2050-2053): page 1 assets (m3 = net N), page 2 liabilities (m1 = N),
+# page 3 income statement (m3 = total N), page 4 income statement continued (m1 = N).
+# Simplified accounts (cerfa 2033): page 1 balance sheet (m3 = net N for assets and N for
+# liabilities), page 2 income statement (m1 = N).
+FR_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
+    # Income statement
+    # Simplified accounts: 209, 215 and 217 are the "of which export" boxes, already included
+    # in 210, 214 and 218, so they are not added.
+    _fi(
+        "revenue",
+        "Revenue (chiffre d'affaires net)",
+        [(3, "FJ", "m3")],
+        [(2, "210", "m1"), (2, "214", "m1"), (2, "218", "m1")],
+    ),
+    _fi("operating_revenue", "Total operating revenue", [(3, "FR", "m3")], [(2, "232", "m1")]),
+    _fi(
+        "employee_expenses",
+        "Wages and social charges",
+        [(3, "FY", "m3"), (3, "FZ", "m3")],
+        [(2, "250", "m1"), (2, "252", "m1")],
+        sign=-1,
+    ),
+    _fi(
+        "operating_income",
+        "Operating income (résultat d'exploitation)",
+        [(3, "GG", "m3")],
+        [(2, "270", "m1")],
+    ),
+    _fi("finance_income", "Financial income", [(3, "GP", "m3")], [(2, "280", "m1")]),
+    _fi("finance_costs", "Financial expenses", [(3, "GU", "m3")], [(2, "294", "m1")], sign=-1),
+    _fi("financial_result", "Financial result (résultat financier)", [(3, "GV", "m3")], []),
+    _fi("exceptional_result", "Exceptional result (résultat exceptionnel)", [(4, "HI", "m1")], []),
+    _fi("employee_profit_sharing", "Employee profit-sharing", [(4, "HJ", "m1")], [], sign=-1),
+    _fi("income_tax", "Income tax", [(4, "HK", "m1")], [(2, "306", "m1")], sign=-1),
+    _fi("net_income", "Net income (bénéfice ou perte)", [(4, "HN", "m1")], [(2, "310", "m1")]),
+    # Balance sheet
+    _fb("non_current_assets", "Fixed assets, net (actif immobilisé)", [(1, "BJ", "m3")], [(1, "044", "m3")]),
+    _fb("current_assets", "Current assets incl. prepaid expenses", [(1, "CJ", "m3")], [(1, "096", "m3")]),
+    _fb("cash", "Cash at bank and in hand (disponibilités)", [(1, "CF", "m3")], [(1, "084", "m3")]),
+    _fb("total_assets", "Total assets", [(1, "CO", "m3")], [(1, "110", "m3")]),
+    _fb("share_capital", "Share capital", [(2, "DA", "m1")], [(1, "120", "m3")]),
+    _fb("total_equity", "Equity (capitaux propres)", [(2, "DL", "m1")], [(1, "142", "m3")]),
+    _fb("provisions", "Provisions for risks and charges", [(2, "DR", "m1")], [(1, "154", "m3")]),
+    _fb("total_debts", "Total debts (dettes)", [(2, "EC", "m1")], [(1, "176", "m3")]),
+    _fb(
+        "total_equity_and_liabilities", "Total equity and liabilities", [(2, "EE", "m1")], [(1, "180", "m3")]
+    ),
+)
+
+
+def french_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
+    """Return the French statutory-accounts line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in french_items_for("income")][:2]
+        ['revenue', 'operating_revenue']
+    """
+    return tuple(item for item in FR_LINE_ITEMS if item.statement == statement)
+
+
+def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
+    """Return ``(name, label, statement, per_share)`` of a metric, IFRS or French GAAP.
+
+    Raises:
+        ValueError: Unknown metric, with close names suggested.
+
+    Example:
+        >>> metric_info("cash")
+        ('cash', 'Cash at bank and in hand (disponibilités)', 'balance', False)
+    """
+    for item in LINE_ITEMS:
+        if item.name == name:
+            return item.name, item.label, item.statement, item.per_share
+    for fr in FR_LINE_ITEMS:
+        if fr.name == name:
+            return fr.name, fr.label, fr.statement, False
+    get_item(name)  # raises with suggestions
+    raise AssertionError("unreachable")  # pragma: no cover

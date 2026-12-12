@@ -15,14 +15,21 @@ class CompanyNotFound(EurofinError):
         suggestions: Names of close matches, possibly empty.
     """
 
-    def __init__(self, query: str, suggestions: list[str] | None = None) -> None:
+    def __init__(
+        self,
+        query: str,
+        suggestions: list[str] | None = None,
+        *,
+        source: str = "filings.xbrl.org",
+        identifier: str = "LEI",
+    ) -> None:
         self.query = query
         self.suggestions = suggestions or []
-        msg = f"No company found for {query!r} on filings.xbrl.org."
+        msg = f"No company found for {query!r} on {source}."
         if self.suggestions:
             msg += " Did you mean: " + ", ".join(self.suggestions) + "?"
         else:
-            msg += " Try a shorter part of the name, or the company's LEI."
+            msg += f" Try a shorter part of the name, or the company's {identifier}."
         super().__init__(msg)
 
 
@@ -31,15 +38,17 @@ class AmbiguousCompany(EurofinError):
 
     Attributes:
         query: What the user searched for.
-        matches: ``(lei, name)`` pairs of the matching companies.
+        matches: ``(identifier, name)`` pairs of the matching companies (LEI, or SIREN for
+            French companies).
     """
 
-    def __init__(self, query: str, matches: list[tuple[str, str]]) -> None:
+    def __init__(self, query: str, matches: list[tuple[str, str]], *, identifier: str = "LEI") -> None:
         self.query = query
         self.matches = matches
-        listing = "\n".join(f"  - {name} (LEI {lei})" for lei, name in matches)
+        listing = "\n".join(f"  - {name} ({identifier} {key})" for key, name in matches)
         super().__init__(
-            f"{len(matches)} companies match {query!r}. Use a more precise name or pass the LEI:\n{listing}"
+            f"{len(matches)} companies match {query!r}. "
+            f"Use a more precise name or pass the {identifier}:\n{listing}"
         )
 
 

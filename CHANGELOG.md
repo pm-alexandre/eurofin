@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- French companies, listed or not: `FrenchCompany(siren_or_name)` reads the statutory annual
+  accounts keyed in by INPI (complete and simplified French GAAP accounts), with ~20 line items
+  mapped to their cerfa lines. Credentials come from `INPI_USERNAME` / `INPI_PASSWORD`.
+- `--source esef|inpi|auto` in `show`, `check`, `compare`, `search` and `items`; a SIREN uses
+  INPI automatically. MCP tools accept SIRENs and a `source` argument.
+- `check()` explains confidential accounts, accounts INPI did not key in, and fiscal years that
+  are not 12 months long.
+- Name search for French companies via the public "API Recherche d'entreprises".
+
 ## [0.1.0] - 2026-12-12
 
 First public release.

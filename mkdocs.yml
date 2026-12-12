@@ -24,6 +24,7 @@ nav:
   - Home: index.md
   - Python API: python-api.md
   - Command line: cli.md
+  - French companies (INPI): french-companies.md
   - MCP server: mcp.md
   - How numbers are produced: data.md
   - Development: development.md
