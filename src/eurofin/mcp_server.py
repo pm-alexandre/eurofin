@@ -81,23 +81,31 @@ def search_company(name: str, country: str | None = None) -> list[dict[str, str]
         return XbrlFilingsClient().search_entities(name, country=country)
 
 
+def _span(years: int, start_year: int | None, end_year: int | None) -> int | None:
+    """Number of years to ask for: all of the range when start_year is given, else 1 to 10."""
+    return None if start_year is not None else max(1, min(years, 10))
+
+
 @server.tool()
 def get_statement(
     company: str,
     statement: Literal["income", "balance", "cash_flow"] = "income",
     years: int = 3,
+    start_year: int | None = None,
+    end_year: int | None = None,
 ) -> dict[str, Any]:
-    """Get a normalised financial statement of a company over its last fiscal years.
+    """Get a normalised financial statement of a company over several fiscal years.
 
     Args:
         company: Company name (e.g. "Vinci") or 20-character LEI.
         statement: "income" (income statement), "balance" (balance sheet) or "cash_flow".
-        years: Number of most recent fiscal years (1 to 10).
+        years: Number of most recent fiscal years (1 to 10); ignored when start_year is given.
+        start_year: First fiscal year wanted, e.g. 2021 (reports exist from fiscal 2020 at best).
+        end_year: Last fiscal year wanted; defaults to the latest available.
     """
-    years = max(1, min(years, 10))
     with _tool_errors():
         target = Company(company)
-        fin = target.financials(years=years)
+        fin = target.financials(_span(years, start_year, end_year), start=start_year, end=end_year)
         stmt: Statement = getattr(fin, _STATEMENT_METHODS[statement])()
         issues = fin.check()
     return {
@@ -115,17 +123,27 @@ def get_statement(
 
 
 @server.tool()
-def compare_companies(companies: list[str], metric: str = "revenue", years: int = 3) -> dict[str, Any]:
+def compare_companies(
+    companies: list[str],
+    metric: str = "revenue",
+    years: int = 3,
+    start_year: int | None = None,
+    end_year: int | None = None,
+) -> dict[str, Any]:
     """Compare one financial metric across several companies.
 
     Args:
         companies: Company names or LEIs (e.g. ["Vinci", "Bouygues", "Eiffage"]).
         metric: Line item name such as "revenue", "net_income", "total_assets" (see list_line_items).
-        years: Number of most recent fiscal years per company (1 to 10).
+        years: Number of most recent fiscal years per company (1 to 10); ignored when start_year is given.
+        start_year: First fiscal year wanted, e.g. 2021.
+        end_year: Last fiscal year wanted; defaults to the latest available.
     """
     with _tool_errors():
         item = get_item(metric)
-        table = compare(companies, item.name, years=max(1, min(years, 10)))
+        table = compare(
+            companies, item.name, years=_span(years, start_year, end_year), start=start_year, end=end_year
+        )
     return {
         "metric": item.name,
         "label": item.label,

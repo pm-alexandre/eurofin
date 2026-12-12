@@ -52,10 +52,12 @@ from eurofin import Company
 
 vinci = Company("Vinci")  # name (case and accents ignored) or LEI
 fin = vinci.financials(years=3)  # last 3 annual reports
+fin = vinci.financials(start=2021, end=2024)  # or a range of fiscal years
 
 fin.income_statement().to_df()  # pandas DataFrame: rows = items, columns = fiscal years
 fin.balance_sheet().to_excel("vinci.xlsx")  # sheet "statement" + sheet "details" (provenance)
 fin.cash_flow().to_csv("vinci_cash_flow.csv")
+fin.income_statement().to_clipboard(millions=True, decimal=",")  # then Ctrl+V in Excel
 fin.income_statement().details  # concept, raw XBRL value, unit, decimals, period, filing id
 ```
 
@@ -70,11 +72,21 @@ from eurofin import compare
 compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # rows = companies, columns = fiscal years
 ```
 
+## Into a spreadsheet
+
+- `--copy` puts the table on the clipboard: paste it into Excel, LibreOffice or Google Sheets
+  with Ctrl+V, one value per cell.
+- `-o file.xlsx` writes an Excel workbook; `-o file.csv` a CSV file.
+- `--millions` gives amounts in millions instead of full units (per-share values unchanged).
+- Decimal marks follow your system settings: `8,76` with `;` columns on a French, German or
+  Spanish computer, `8.76` with `,` elsewhere. Force one with `--decimal ,` or `--decimal .`.
+
 ## Command line
 
 ```powershell
 uv run eurofin show vinci                                    # income statement, last 3 years
 uv run eurofin show vinci --statement all -o vinci.xlsx      # all statements to Excel
+uv run eurofin show vinci --from 2021 --to 2024 --copy       # copy, then Ctrl+V in a spreadsheet
 uv run eurofin compare vinci bouygues eiffage --metric revenue
 uv run eurofin check lvmh                                    # check the published data
 uv run eurofin search total                                  # find a company and its LEI

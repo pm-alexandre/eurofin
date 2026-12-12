@@ -23,6 +23,16 @@ _LEI_RE = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
 _CLOSING_DRIFT_DAYS = 10
 
 
+def _describe_span(years: int | None, start: int | None, end: int | None) -> str:
+    if start is not None and end is not None:
+        return f" for {start}-{end}"
+    if start is not None:
+        return f" from {start}"
+    if end is not None:
+        return f" up to {end}"
+    return ""
+
+
 def _days_apart(a: date, b: date) -> int:
     """Distance between two closing dates ignoring the year (31 Dec and 2 Jan are 2 days apart)."""
     diff = abs(a.timetuple().tm_yday - b.timetuple().tm_yday)
@@ -101,8 +111,15 @@ class Company:
             self._filings = sorted(by_period.values(), key=lambda f: f.period_end, reverse=True)
         return list(self._filings)
 
-    def annual_filings(self, count: int) -> list[Filing]:
-        """Return the ``count`` most recent **annual** reports, one per fiscal year.
+    def annual_filings(
+        self, count: int | None = None, *, start: int | None = None, end: int | None = None
+    ) -> list[Filing]:
+        """Return annual reports, most recent first, one per fiscal year.
+
+        Args:
+            count: Maximum number of reports (the most recent ones in the range).
+            start: First fiscal year wanted (inclusive).
+            end: Last fiscal year wanted (inclusive).
 
         filings.xbrl.org also holds interim reports for some companies (e.g. Novo Nordisk files
         quarterly). Each candidate is checked with :meth:`Filing.is_annual` (which downloads it);
@@ -112,10 +129,15 @@ class Company:
         Example:
             >>> [f.period_end for f in Company("Novo Nordisk A/S").annual_filings(2)]  # doctest: +SKIP
             [datetime.date(2025, 12, 31), datetime.date(2024, 12, 31)]
+            >>> vinci = Company("Vinci")
+            >>> [f.fiscal_year for f in vinci.annual_filings(start=2022, end=2023)]  # doctest: +SKIP
+            [2023, 2022]
         """
         selected: list[Filing] = []
         anchor: Filing | None = None
         for filing in self.filings():
+            if end is not None and filing.fiscal_year > end + 1:
+                continue  # clearly after the range: not even downloaded
             if anchor is not None and _days_apart(filing.period_end, anchor.period_end) > _CLOSING_DRIFT_DAYS:
                 logger.debug("%s: skipping %s (not an annual closing date)", self.name, filing.period_end)
                 continue
@@ -133,6 +155,10 @@ class Company:
                     closing,
                 )
                 filing = filing.model_copy(update={"period_end": closing})
+            if end is not None and filing.fiscal_year > end:
+                continue
+            if start is not None and filing.fiscal_year < start:
+                break  # filings come newest first: the rest is older still
             if any(f.fiscal_year == filing.fiscal_year for f in selected):
                 logger.warning(
                     "%s: two annual reports for fiscal year %d (%s); keeping the most recent",
@@ -146,30 +172,47 @@ class Company:
                 break
         return selected
 
-    def financials(self, years: int = 3) -> Financials:
-        """Return the financial statements of the last ``years`` annual filings.
+    def financials(
+        self, years: int | None = None, *, start: int | None = None, end: int | None = None
+    ) -> Financials:
+        """Return the financial statements of several fiscal years.
 
         Args:
-            years: Number of fiscal years (most recent first).
+            years: Number of fiscal years, most recent first. Defaults to 3 when no ``start``
+                is given; with ``start``, every year of the range is returned.
+            start: First fiscal year (inclusive), e.g. ``2021``.
+            end: Last fiscal year (inclusive). Defaults to the latest available.
 
         Raises:
-            NoFilingsFound: The company has no filing with an xBRL-JSON report.
+            NoFilingsFound: No annual report with data in the requested years.
+            ValueError: Invalid ``years`` or ``start`` after ``end``.
 
         Example:
             >>> Company("Vinci").financials(years=2).income_statement()  # doctest: +SKIP
+            >>> Company("Vinci").financials(start=2021, end=2023).balance_sheet()  # doctest: +SKIP
         """
-        if years < 1:
+        if years is not None and years < 1:
             raise ValueError("years must be at least 1")
-        filings = self.annual_filings(years)
+        if start is not None and end is not None and start > end:
+            raise ValueError(f"start ({start}) is after end ({end})")
+        if years is None and start is None:
+            years = 3
+        filings = self.annual_filings(years, start=start, end=end)
+        span = _describe_span(years, start, end)
         if not filings:
             raise NoFilingsFound(
-                f"filings.xbrl.org has no annual report with data for {self.name} (LEI {self.lei}). "
-                "Its coverage is incomplete for some countries: German companies, for example, "
-                "file with the national register, which it does not collect."
+                f"filings.xbrl.org has no annual report with data for {self.name} (LEI {self.lei}){span}. "
+                "ESEF reports exist from fiscal year 2020 (2021 in some countries), and coverage is "
+                "incomplete for some countries: German companies, for example, file with the national "
+                "register, which it does not collect."
             )
-        if len(filings) < years:
+        expected = None
+        if start is not None:
+            last = end if end is not None else max(f.fiscal_year for f in filings)
+            expected = range(start, last + 1)
+        elif years is not None and len(filings) < years:
             logger.info("%s: only %d filing(s) available out of %d requested", self.name, len(filings), years)
-        return Financials(self.name, filings)
+        return Financials(self.name, filings, expected_years=expected)
 
     def __repr__(self) -> str:
         return f"Company(name={self.name!r}, lei={self.lei!r})"
@@ -183,9 +226,12 @@ class Financials:
         >>> fin.balance_sheet().to_excel("vinci.xlsx")  # doctest: +SKIP
     """
 
-    def __init__(self, company: str, filings: list[Filing]) -> None:
+    def __init__(
+        self, company: str, filings: list[Filing], expected_years: Sequence[int] | None = None
+    ) -> None:
         self.company = company
         self.filings = filings
+        self.expected_years = expected_years  # the years asked for, to report those not found
 
     def income_statement(self, *, include_empty: bool = False) -> Statement:
         """Income statement (duration items). See :func:`eurofin.statements.build_statement`."""
@@ -208,18 +254,23 @@ class Financials:
             >>> Company("LVMH").financials().check()  # doctest: +SKIP
             [Issue(fiscal_year=2023, check='identity', message='net income = group share + ...')]
         """
-        return check_statements([self.income_statement(), self.balance_sheet(), self.cash_flow()])
+        statements = [self.income_statement(), self.balance_sheet(), self.cash_flow()]
+        return check_statements(statements, expected_years=self.expected_years)
 
-    def to_excel(self, path: str | Path) -> None:
+    def to_excel(self, path: str | Path, *, millions: bool = False) -> None:
         """Write the three statements to one workbook (one sheet each, plus a ``details`` sheet).
 
+        Args:
+            path: Destination ``.xlsx`` file.
+            millions: Amounts in millions (per-share items unchanged); ``details`` stays in full units.
+
         Example:
-            >>> Company("Vinci").financials().to_excel("vinci.xlsx")  # doctest: +SKIP
+            >>> Company("Vinci").financials().to_excel("vinci.xlsx", millions=True)  # doctest: +SKIP
         """
         statements = [self.income_statement(), self.balance_sheet(), self.cash_flow()]
         with pd.ExcelWriter(path, engine="openpyxl") as writer:
             for stmt in statements:
-                stmt.to_df().to_excel(writer, sheet_name=stmt.kind, index_label="item")
+                stmt.to_df(millions=millions).to_excel(writer, sheet_name=stmt.kind, index_label="item")
             details = pd.concat([s.details.assign(statement=s.kind) for s in statements], ignore_index=True)
             details.to_excel(writer, sheet_name="details", index=False)
 
@@ -228,7 +279,9 @@ def compare(
     companies: Sequence[str | Company],
     metric: str,
     *,
-    years: int = 3,
+    years: int | None = None,
+    start: int | None = None,
+    end: int | None = None,
     client: XbrlFilingsClient | None = None,
 ) -> pd.DataFrame:
     """Compare one line item across companies.
@@ -236,7 +289,9 @@ def compare(
     Args:
         companies: Company names, LEIs or :class:`Company` objects.
         metric: Line item name, e.g. ``"revenue"`` (see :data:`eurofin.concepts.LINE_ITEMS`).
-        years: Number of most recent fiscal years per company.
+        years: Number of most recent fiscal years per company (default 3 when no ``start``).
+        start: First fiscal year (inclusive).
+        end: Last fiscal year (inclusive).
         client: Optional client shared by all lookups.
 
     Returns:
@@ -249,17 +304,27 @@ def compare(
     Example:
         >>> compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # doctest: +SKIP
         fiscal_year          2021          2022          2023  ...
+        >>> compare(["Vinci", "Airbus"], "net_income", start=2022, end=2024)  # doctest: +SKIP
     """
+    if years is None and start is None:
+        years = 3
     item = get_item(metric)
     client = client or XbrlFilingsClient()
     rows: dict[str, pd.Series] = {}
     for entry in companies:
         company = entry if isinstance(entry, Company) else Company(entry, client=client)
         stmt = build_statement(
-            item.statement, company.name, company.annual_filings(years), include_empty=True
+            item.statement,
+            company.name,
+            company.annual_filings(years, start=start, end=end),
+            include_empty=True,
         )
         rows[company.name] = stmt.to_df().T[item.name]  # the item's row, as a Series indexed by year
-    table = pd.DataFrame(rows).T.sort_index(axis=1)
+    table = pd.DataFrame(rows).T
+    if start is not None:  # every requested year gets a column, even if nobody reported it
+        last = end if end is not None else max([*table.columns, start])
+        table = table.reindex(columns=sorted({*table.columns, *range(start, last + 1)}))
+    table = table.sort_index(axis=1)
     table.index.name = "company"
     table.columns.name = "fiscal_year"
     return table

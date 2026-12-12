@@ -18,6 +18,8 @@ If none matches, `CompanyNotFound` suggests close names.
 
 ```python
 fin = vinci.financials(years=3)  # the last 3 annual reports
+fin = vinci.financials(start=2021, end=2024)  # fiscal years 2021 to 2024
+fin = vinci.financials(start=2022)  # from 2022 to the latest
 
 income = fin.income_statement()
 balance = fin.balance_sheet()
@@ -38,9 +40,13 @@ to keep them as `NaN`.
 
 ```python
 income.to_csv("vinci_income.csv")
+income.to_csv("vinci_fr.csv", decimal=",", millions=True)  # ";" columns, "8,76": French Excel
+income.to_clipboard(millions=True, decimal=",")  # then Ctrl+V in a spreadsheet
+income.to_df(millions=True)  # amounts in millions, per-share values unchanged
 income.to_excel("vinci_income.xlsx")  # sheets "statement" and "details"
 income.to_json("vinci_income.json")  # also returns the JSON text
 fin.to_excel("vinci.xlsx")  # the three statements + details in one workbook
+fin.to_excel("vinci_m.xlsx", millions=True)
 ```
 
 ## Check the published data
@@ -61,6 +67,7 @@ is consistent. Values are never corrected: see [Data rules](data.md#consistency-
 from eurofin import compare
 
 compare(["Vinci", "Bouygues", "Eiffage"], "revenue", years=3)
+compare(["Vinci", "Airbus"], "net_income", start=2022, end=2024)
 ```
 
 Returns one row per company and one column per fiscal year. Run `eurofin items` to list

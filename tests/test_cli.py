@@ -59,7 +59,20 @@ def test_show_all_rejects_csv(cache_dir: Path, tmp_path: Path) -> None:
 @pytest.mark.vcr
 def test_compare_three_companies(cache_dir: Path, tmp_path: Path) -> None:
     out = tmp_path / "cmp.csv"
-    args = ["compare", "vinci", "bouygues", "eiffage", "--metric", "revenue", "--years", "1", "-o", str(out)]
+    args = [
+        "compare",
+        "vinci",
+        "bouygues",
+        "eiffage",
+        "-m",
+        "revenue",
+        "--years",
+        "1",
+        "-o",
+        str(out),
+        "--decimal",
+        ".",
+    ]
     result = runner.invoke(app, args)
     assert result.exit_code == 0, result.output
     table = pd.read_csv(out, index_col="company")
@@ -108,3 +121,60 @@ def test_search() -> None:
     result = runner.invoke(app, ["search", "eiffage"])
     assert result.exit_code == 0
     assert "969500OQXKE5WDM9M994" in result.output
+
+
+@pytest.fixture
+def clipboard(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    copied: list[str] = []
+    monkeypatch.setattr("eurofin.cli.copy_to_clipboard", copied.append)
+    return copied
+
+
+@pytest.mark.vcr
+def test_show_year_range(cache_dir: Path) -> None:
+    result = runner.invoke(app, ["show", "vinci", "--from", "2024", "--to", "2025"])
+    assert result.exit_code == 0, result.output
+    assert "2024" in result.output and "2025" in result.output
+    assert "2023" not in result.output
+
+
+@pytest.mark.vcr
+def test_show_copy_for_a_french_spreadsheet(cache_dir: Path, clipboard: list[str]) -> None:
+    args = ["show", "vinci", "--from", "2024", "--copy", "--millions", "--decimal", ","]
+    result = runner.invoke(app, args)
+    assert result.exit_code == 0, result.output
+    assert "Copied to the clipboard" in result.output
+    lines = clipboard[0].splitlines()
+    assert lines[0] == "item\t2024\t2025"
+    assert "revenue\t72459\t75372" in lines
+    assert "eps_basic\t8,53\t8,76" in lines  # per-share values are never scaled
+
+
+@pytest.mark.vcr
+def test_show_csv_for_a_french_spreadsheet(cache_dir: Path, tmp_path: Path) -> None:
+    out = tmp_path / "vinci.csv"
+    result = runner.invoke(
+        app, ["show", "vinci", "--from", "2024", "-o", str(out), "--millions", "--decimal", ","]
+    )
+    assert result.exit_code == 0, result.output
+    text = out.read_text(encoding="utf-8-sig")
+    assert text.startswith("item;2024;2025\n")
+    assert "revenue;72459;75372\n" in text
+    assert "eps_basic;8,53;8,76\n" in text
+
+
+@pytest.mark.vcr
+def test_compare_copy_with_year_range(cache_dir: Path, clipboard: list[str]) -> None:
+    args = ["compare", "vinci", "-m", "revenue", "--from", "2024", "--copy", "--millions", "--decimal", "."]
+    result = runner.invoke(app, args)
+    assert result.exit_code == 0, result.output
+    assert clipboard == ["company\t2024\t2025\nVINCI\t72459\t75372\n"]
+
+
+def test_decimal_auto_follows_the_system(monkeypatch: pytest.MonkeyPatch) -> None:
+    from eurofin import cli
+
+    monkeypatch.setattr(cli.locale, "localeconv", lambda: {"decimal_point": ","})
+    monkeypatch.setattr(cli.locale, "setlocale", lambda *a: "French_France.1252")
+    assert cli._decimal_mark(cli.DecimalChoice.auto) == ","
+    assert cli._decimal_mark(cli.DecimalChoice.dot) == "."

@@ -153,3 +153,25 @@ def test_exports(vinci_filings: list[Filing], tmp_path: Path) -> None:
     assert payload["items"]["revenue"]["2024"] == 72_459 * M
     assert payload["currencies"] == ["EUR"]
     assert (tmp_path / "s.json").exists()
+
+
+def test_exports_in_millions_keep_per_share_values(vinci_filings: list[Filing]) -> None:
+    income = build_statement("income", "VINCI", vinci_filings)
+    table = income.to_df(millions=True)
+    assert table.loc["revenue", 2025] == 75_372
+    assert table.loc["eps_basic", 2025] == pytest.approx(8.76)
+    assert income.to_df().loc["revenue", 2025] == 75_372_000_000  # default stays in full units
+
+
+def test_csv_for_comma_decimal_spreadsheets(vinci_filings: list[Filing]) -> None:
+    text = build_statement("income", "VINCI", vinci_filings).to_csv(decimal=",")
+    assert text is not None
+    assert text.splitlines()[0] == "item;2023;2024;2025"
+    assert "revenue;69619000000;72459000000;75372000000" in text  # no ".0" on whole numbers
+    assert "eps_basic;8,28;8,53;8,76" in text
+
+
+def test_csv_rejects_ambiguous_separators(vinci_filings: list[Filing]) -> None:
+    income = build_statement("income", "VINCI", vinci_filings)
+    with pytest.raises(ValueError, match="must differ"):
+        income.to_csv(decimal=",", sep=",")

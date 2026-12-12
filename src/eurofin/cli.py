@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import locale
 import logging
 import math
 from collections.abc import Iterator
@@ -23,7 +24,7 @@ from eurofin.company import Company, compare
 from eurofin.concepts import LINE_ITEMS, get_item
 from eurofin.exceptions import EurofinError
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
-from eurofin.statements import Statement
+from eurofin.statements import Statement, copy_to_clipboard, scale_to_millions, table_to_csv
 
 app = typer.Typer(
     name="eurofin",
@@ -109,16 +110,71 @@ def _statement_table(stmt: Statement) -> Table:
     return _render(f"{stmt.company} — {names[stmt.kind]} ({note})", stmt.to_df(), per_share, "item")
 
 
-def _write(path: Path, stmt: Statement) -> None:
+class DecimalChoice(str, Enum):
+    auto = "auto"
+    dot = "."
+    comma = ","
+
+
+# Options shared by several commands.
+YearsOpt = Annotated[
+    int | None, typer.Option("--years", "-y", min=1, help="Number of most recent fiscal years [default: 3].")
+]
+FromOpt = Annotated[int | None, typer.Option("--from", help="First fiscal year, e.g. 2021.")]
+ToOpt = Annotated[int | None, typer.Option("--to", help="Last fiscal year, e.g. 2024.")]
+CopyOpt = Annotated[
+    bool, typer.Option("--copy", help="Copy the table to the clipboard, ready to paste into a spreadsheet.")
+]
+MillionsOpt = Annotated[
+    bool, typer.Option("--millions", help="Export and copy amounts in millions (per-share items unchanged).")
+]
+DecimalOpt = Annotated[
+    DecimalChoice,
+    typer.Option(
+        "--decimal",
+        help="Decimal mark for --copy and .csv files; 'auto' follows your system settings "
+        "(',' with ';' columns for French, German... spreadsheets).",
+    ),
+]
+
+
+def _decimal_mark(choice: DecimalChoice) -> str:
+    """The decimal mark the user's spreadsheet expects."""
+    if choice is not DecimalChoice.auto:
+        return str(choice.value)
+    try:
+        saved = locale.setlocale(locale.LC_NUMERIC)
+        locale.setlocale(locale.LC_NUMERIC, "")
+        mark = str(locale.localeconv()["decimal_point"])
+        locale.setlocale(locale.LC_NUMERIC, saved)
+    except locale.Error:
+        return "."
+    return "," if mark == "," else "."
+
+
+def _write(path: Path, stmt: Statement, *, millions: bool, decimal: str) -> None:
     suffix = path.suffix.lower()
     if suffix == ".csv":
-        stmt.to_csv(path)
+        stmt.to_csv(path, millions=millions, decimal=decimal)
     elif suffix == ".xlsx":
-        stmt.to_excel(path)
+        stmt.to_excel(path, millions=millions)
     elif suffix == ".json":
-        stmt.to_json(path)
+        stmt.to_json(path)  # always full units: JSON is for programs
     else:
         raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
+
+
+def _copy_statements(stmts: list[Statement], *, millions: bool, decimal: str) -> None:
+    blocks = []
+    for stmt in stmts:
+        unit = "/".join(stmt.currencies) or "?"
+        title = f"{stmt.company} — {stmt.kind} ({unit}{' millions' if millions else ''})"
+        text = table_to_csv(
+            stmt.to_df(millions=millions), None, index_label="item", decimal=decimal, sep="\t"
+        )
+        blocks.append(f"{title}\n{text}" if len(stmts) > 1 else text or "")
+    copy_to_clipboard("\n".join(b or "" for b in blocks))
+    err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
 
 
 @app.command()
@@ -146,7 +202,9 @@ def show(
     statement: Annotated[
         StatementChoice, typer.Option("--statement", "-s", help="Which statement to show.")
     ] = StatementChoice.income,
-    years: Annotated[int, typer.Option("--years", "-y", min=1, help="Number of fiscal years.")] = 3,
+    years: YearsOpt = None,
+    from_year: FromOpt = None,
+    to_year: ToOpt = None,
     country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
     output: Annotated[
         Path | None,
@@ -154,11 +212,18 @@ def show(
             "--output", "-o", help="Also save to .csv, .xlsx or .json (--statement all: .xlsx only)."
         ),
     ] = None,
+    copy: CopyOpt = False,
+    millions: MillionsOpt = False,
+    decimal: DecimalOpt = DecimalChoice.auto,
 ) -> None:
-    """Show a company's financial statements."""
+    """Show a company's financial statements.
+
+    Examples: `eurofin show vinci --from 2021 --to 2024 --copy`,
+    `eurofin show vinci -s all -o vinci.xlsx --millions`.
+    """
     with _friendly_errors():
         with err.status(f"Loading {company}…"):
-            fin = Company(company, country=country).financials(years=years)
+            fin = Company(company, country=country).financials(years=years, start=from_year, end=to_year)
             builders = {
                 StatementChoice.income: fin.income_statement,
                 StatementChoice.balance: fin.balance_sheet,
@@ -170,14 +235,17 @@ def show(
         for stmt in stmts:
             out.print(_statement_table(stmt))
         _print_issues(issues)
+        mark = _decimal_mark(decimal)
         if output is not None:
             if len(stmts) > 1:
                 if output.suffix.lower() != ".xlsx":
                     raise ValueError("--statement all can only be saved to an .xlsx file.")
-                fin.to_excel(output)
+                fin.to_excel(output, millions=millions)
             else:
-                _write(output, stmts[0])
+                _write(output, stmts[0], millions=millions, decimal=mark)
             err.print(f"Saved to {output}")
+        if copy:
+            _copy_statements(stmts, millions=millions, decimal=mark)
 
 
 def _print_issues(issues: list[Issue]) -> None:
@@ -190,7 +258,9 @@ def _print_issues(issues: list[Issue]) -> None:
 @app.command()
 def check(
     company: Annotated[str, typer.Argument(help="Company name or LEI.")],
-    years: Annotated[int, typer.Option("--years", "-y", min=1, help="Number of fiscal years.")] = 3,
+    years: YearsOpt = None,
+    from_year: FromOpt = None,
+    to_year: ToOpt = None,
     country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
 ) -> None:
     """Check a company's published data: accounting identities, signs, missing years.
@@ -199,7 +269,7 @@ def check(
     """
     with _friendly_errors(), err.status(f"Checking {company}…"):
         target = Company(company, country=country)
-        issues = target.financials(years=years).check()
+        issues = target.financials(years=years, start=from_year, end=to_year).check()
     if not issues:
         out.print(f"[green]✓[/] {target.name}: no inconsistency found.")
         return
@@ -213,27 +283,40 @@ def compare_cmd(
     metric: Annotated[
         str, typer.Option("--metric", "-m", help="Line item, e.g. revenue (see `eurofin items`).")
     ],
-    years: Annotated[int, typer.Option("--years", "-y", min=1, help="Fiscal years per company.")] = 3,
+    years: YearsOpt = None,
+    from_year: FromOpt = None,
+    to_year: ToOpt = None,
     output: Annotated[Path | None, typer.Option("--output", "-o", help="Also save to .csv or .xlsx.")] = None,
+    copy: CopyOpt = False,
+    millions: MillionsOpt = False,
+    decimal: DecimalOpt = DecimalChoice.auto,
 ) -> None:
-    """Compare one line item across companies."""
+    """Compare one line item across companies.
+
+    Example: `eurofin compare vinci airbus michelin -m revenue --from 2022 --copy --millions`.
+    """
     with _friendly_errors():
         item = get_item(metric)
         with err.status("Loading companies…"):
-            table = compare(companies, item.name, years=years)
+            table = compare(companies, item.name, years=years, start=from_year, end=to_year)
         unit = "per share" if item.per_share else "millions"
         out.print(
             _render(f"{item.label} ({unit})", table, set(table.index) if item.per_share else set(), "company")
         )
+        export = scale_to_millions(table) if millions and not item.per_share else table
+        mark = _decimal_mark(decimal)
         if output is not None:
             suffix = output.suffix.lower()
             if suffix == ".csv":
-                table.to_csv(output)
+                table_to_csv(export, output, index_label="company", decimal=mark)
             elif suffix == ".xlsx":
-                table.to_excel(output)
+                export.to_excel(output)
             else:
                 raise ValueError(f"Unsupported output format {suffix!r}: use .csv or .xlsx.")
             err.print(f"Saved to {output}")
+        if copy:
+            copy_to_clipboard(table_to_csv(export, None, index_label="company", decimal=mark, sep="\t") or "")
+            err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
 
 
 @app.command()
