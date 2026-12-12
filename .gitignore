@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environnement virtuel (uv)
+.venv/
+
+# Outils
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Données téléchargées / cache local
+data/raw/
+*.zip
+
+# Secrets et éditeurs
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
