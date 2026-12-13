@@ -379,7 +379,7 @@ def show(
                 why = (
                     "French statutory accounts have no cash flow statement"
                     if isinstance(target, FrenchCompany)
-                    else "Danish GAAP cash flow items are not mapped yet"
+                    else "no cash flow statement tagged (small and medium-sized Danish companies may omit it)"
                     if isinstance(target, DanishCompany)
                     else "no cash flow item reported for these years"
                 )
@@ -621,7 +621,9 @@ def items(
         table.add_column("Danish GAAP concept (fsa:)", overflow="fold")
         for dk in DK_LINE_ITEMS:
             if kind is None or dk.statement == kind:
-                table.add_row(dk.name, dk.statement, dk.label, dk.concepts[0].removeprefix("fsa:"))
+                table.add_row(
+                    dk.name, dk.statement, dk.label, "\n".join(c.removeprefix("fsa:") for c in dk.concepts)
+                )
         out.print(table)
         return
     if source is SourceChoice.inpi:

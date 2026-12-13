@@ -61,7 +61,8 @@ ESEF instances since 2022 (LEGO: 2022 onwards).
 - `gross_result` is the Danish *bruttofortjeneste*: revenue minus cost of sales **and other
   external expenses**, plus other operating income. It is not IFRS gross profit, so Danish GAAP
   accounts have no gross margin ratio. Small companies may publish it without revenue.
-- Danish GAAP cash flow statements are not mapped yet (IFRS ones are).
+- Cash flow statements: small and medium-sized companies may leave them out (the table is then
+  empty); outflows are reported positive in Danish GAAP reports and shown negative.
 - Reports before about 2013 are scanned images: no figures.
 
 The figures were checked by hand against the published reports of LEGO (2024, IFRS), Iver C.

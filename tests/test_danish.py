@@ -220,6 +220,16 @@ def test_danish_gaap_group_figures(fake: FakeVirk) -> None:
     # 2024/25 was filed before the company had a group: no figures, and a note says why.
     assert 2025 not in income.columns or income[2025].isna().all()
     assert any("2025: the report tags no consolidated" in str(i) for i in fin.check())
+    # Cash flow statement, as published ("Pengestrømsopgørelse", DKK): payments reported
+    # positive in the XBRL are shown negative.
+    cash = fin.cash_flow().to_df()
+    assert cash.loc["operating_cash_flow", 2026] == 5_520_448
+    assert cash.loc["capex_ppe", 2026] == -1_161_207
+    assert cash.loc["investing_cash_flow", 2026] == 2_700_202
+    assert cash.loc["dividends_paid", 2026] == -500_000
+    assert cash.loc["financing_cash_flow", 2026] == -496_475
+    assert cash.loc["net_change_in_cash_before_fx", 2026] == 7_724_175
+    assert not [i for i in fin.check() if i.check == "sign"]
     # The parent company alone, on request.
     solo = weilbach.financials(years=2, accounts="statutory").income_statement().to_df()
     assert solo.loc["gross_result", 2026] == -107_803
@@ -250,7 +260,7 @@ def test_cli_show_and_items(fake: FakeVirk) -> None:
     assert result.exit_code == 0, result.output
     assert "Konica Minolta" in result.output and "339" in result.output and "DKK" in result.output
     result = runner.invoke(app, ["show", CVR, "--country", "DK", "--statement", "cash-flow"])
-    assert "not mapped yet" in result.output
+    assert "may omit it" in result.output
     result = runner.invoke(app, ["items", "--source", "dk"], env={"COLUMNS": "160"})
     assert result.exit_code == 0 and "GrossProfitLoss" in result.output
     result = runner.invoke(app, ["search", "konica", "--source", "dk"])
@@ -282,4 +292,4 @@ def test_cli_and_mcp_say_which_accounts(fake: FakeVirk) -> None:
     assert not error, payload
     assert payload["accounts"] == "consolidated IFRS accounts (ESEF report)" and "note" not in payload
     error, payload = call("get_statement", {"company": f"DK:{CVR}", "statement": "cash_flow", "years": 2})
-    assert not error and "not mapped yet" in payload["note"]
+    assert not error and "may omit it" in payload["note"]

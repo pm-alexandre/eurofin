@@ -372,9 +372,14 @@ def french_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
 
 
 def _dk(
-    name: str, label: str, statement: StatementKind, concept: str, *, instant: bool, sign: Literal[1, -1] = 1
+    name: str,
+    label: str,
+    statement: StatementKind,
+    *concepts: str,
+    instant: bool,
+    sign: Literal[1, -1] = 1,
 ) -> LineItem:
-    return LineItem(name, label, statement, (f"fsa:{concept}",), instant, sign)
+    return LineItem(name, label, statement, tuple(f"fsa:{c}" for c in concepts), instant, sign)
 
 
 # Danish statutory accounts (Danish Financial Statements Act, "fsa" taxonomy of the Danish
@@ -453,6 +458,62 @@ DK_LINE_ITEMS: tuple[LineItem, ...] = (
         "balance",
         "LiabilitiesAndEquity",
         instant=True,
+    ),
+    # Cash flow statement (class C and D reports). Totals are signed; payments are reported
+    # positive (checked against the totals of several reports), hence ``sign=-1``.
+    _dk(
+        "operating_cash_flow",
+        "Cash flow from operating activities",
+        "cash_flow",
+        "CashFlowsFromUsedInOperatingActivities",
+        instant=False,
+    ),
+    _dk(
+        "capex_ppe",
+        "Purchase of property, plant and equipment",
+        "cash_flow",
+        "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+        instant=False,
+        sign=-1,
+    ),
+    _dk(
+        "capex_intangibles",
+        "Purchase of intangible assets",
+        "cash_flow",
+        "PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+        instant=False,
+        sign=-1,
+    ),
+    _dk(
+        "investing_cash_flow",
+        "Cash flow from investing activities",
+        "cash_flow",
+        "CashFlowsFromUsedInInvestingActivities",
+        instant=False,
+    ),
+    _dk(
+        "dividends_paid",
+        "Dividends paid",
+        "cash_flow",
+        "DividendPaidCashFlow",
+        "DividendsPaidClassifiedAsFinancingActivities",
+        instant=False,
+        sign=-1,
+    ),
+    _dk(
+        "financing_cash_flow",
+        "Cash flow from financing activities",
+        "cash_flow",
+        "CashFlowsFromUsedInFinancingActivities",
+        instant=False,
+    ),
+    # Operating + investing + financing: exchange-rate adjustments of cash are a separate line.
+    _dk(
+        "net_change_in_cash_before_fx",
+        "Net change in cash before exchange-rate effects",
+        "cash_flow",
+        "NetIncreaseDecreaseInCashAndCashEquivalents",
+        instant=False,
     ),
 )
 

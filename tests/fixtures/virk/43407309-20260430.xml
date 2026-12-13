@@ -197,10 +197,16 @@
  <e:ProfitLoss contextRef="c127" decimals="0" unitRef="u1">726420</e:ProfitLoss>
  <e:CashFlowsFromUsedInOperatingActivities contextRef="c0" decimals="0" unitRef="u1">5520448</e:CashFlowsFromUsedInOperatingActivities>
  <e:CashFlowsFromUsedInOperatingActivities contextRef="c127" decimals="0" unitRef="u1">1001717</e:CashFlowsFromUsedInOperatingActivities>
+ <e:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities contextRef="c0" decimals="0" unitRef="u1">1161207</e:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities>
+ <e:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities contextRef="c127" decimals="0" unitRef="u1">736839</e:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities>
  <e:CashFlowsFromUsedInInvestingActivities contextRef="c0" decimals="0" unitRef="u1">2700202</e:CashFlowsFromUsedInInvestingActivities>
  <e:CashFlowsFromUsedInInvestingActivities contextRef="c127" decimals="0" unitRef="u1">-9717997</e:CashFlowsFromUsedInInvestingActivities>
+ <e:DividendPaidCashFlow contextRef="c0" decimals="0" unitRef="u1">500000</e:DividendPaidCashFlow>
+ <e:DividendPaidCashFlow contextRef="c127" decimals="0" unitRef="u1">400000</e:DividendPaidCashFlow>
  <e:CashFlowsFromUsedInFinancingActivities contextRef="c0" decimals="0" unitRef="u1">-496475</e:CashFlowsFromUsedInFinancingActivities>
  <e:CashFlowsFromUsedInFinancingActivities contextRef="c127" decimals="0" unitRef="u1">-708572</e:CashFlowsFromUsedInFinancingActivities>
+ <e:NetIncreaseDecreaseInCashAndCashEquivalents contextRef="c0" decimals="0" unitRef="u1">7724175</e:NetIncreaseDecreaseInCashAndCashEquivalents>
+ <e:NetIncreaseDecreaseInCashAndCashEquivalents contextRef="c127" decimals="0" unitRef="u1">-9424852</e:NetIncreaseDecreaseInCashAndCashEquivalents>
  <e:CashAndCashEquivalents contextRef="c444" decimals="0" unitRef="u1">30060065</e:CashAndCashEquivalents>
  <e:CashAndCashEquivalents contextRef="c445" decimals="0" unitRef="u1">22335890</e:CashAndCashEquivalents>
  <e:EmployeeBenefitsExpense contextRef="c0" decimals="0" unitRef="u1">46206867</e:EmployeeBenefitsExpense>

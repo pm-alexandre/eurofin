@@ -157,7 +157,7 @@ def build_danish_statement(
 ) -> Statement:
     """Build a statement from Danish GAAP reports (group or company figures, per filing basis).
 
-    Cash flow statements are not mapped yet: ``"cash_flow"`` is empty.
+    Small and medium-sized companies may omit the cash flow statement: ``"cash_flow"`` is then empty.
 
     Example:
         >>> reports = DanishCompany("38635212").annual_accounts(3)  # doctest: +SKIP

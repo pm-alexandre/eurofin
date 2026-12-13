@@ -144,7 +144,7 @@ def _identity(target: Company | FrenchCompany | DanishCompany, fin: Financials) 
 
 
 def _is_dk_cash(target: object, statement: str, stmt: Statement) -> bool:
-    """Danish GAAP accounts: cash flow items are not mapped yet (IFRS ones are)."""
+    """Danish accounts without a cash flow statement (small and medium-sized companies may omit it)."""
     return isinstance(target, DanishCompany) and statement == "cash_flow" and stmt.to_df().empty
 
 
@@ -205,7 +205,7 @@ def get_statement(
             else [target.source_url]
         ),
         **(
-            {"note": "cash flow items of Danish GAAP accounts are not mapped yet"}
+            {"note": "no cash flow statement tagged: small and medium-sized Danish companies may omit it"}
             if _is_dk_cash(target, statement, stmt)
             else {}
         ),

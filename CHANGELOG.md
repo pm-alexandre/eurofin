@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `--country DK`), from the reports filed with the Danish Business Authority, no account
   needed: consolidated IFRS accounts of groups filing an ESEF instance (unlisted ones such as
   LEGO included), consolidated Danish GAAP accounts, or the company's own accounts, picked
-  from the latest report or with `financials(accounts=...)`; `Financials.basis` says which. A national number needs its country (`DK:` prefix or
+  from the latest report or with `financials(accounts=...)`; `Financials.basis` says which.
+  Danish GAAP cash flow statements too (operating, investing, financing, capex, dividends). A national number needs its country (`DK:` prefix or
   `country="DK"`); a bare 9/14-digit number stays a SIREN/SIRET. `eurofin items --source dk`,
   MCP `get_statement` with `"DK:<CVR>"` and `list_line_items(source="dk")`.
 

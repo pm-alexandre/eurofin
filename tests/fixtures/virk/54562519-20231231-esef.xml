@@ -110,6 +110,8 @@
  <ifrs-full:CashFlowsFromUsedInOperatingActivities contextRef="ctx-6" decimals="-6" unitRef="dkk">15304000000</ifrs-full:CashFlowsFromUsedInOperatingActivities>
  <ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities contextRef="ctx-5" decimals="-6" unitRef="dkk">193000000</ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities>
  <ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities contextRef="ctx-6" decimals="-6" unitRef="dkk">90000000</ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities>
+ <ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities contextRef="ctx-5" decimals="-6" unitRef="dkk">8273000000</ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities>
+ <ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities contextRef="ctx-6" decimals="-6" unitRef="dkk">5886000000</ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities>
  <ifrs-full:CashFlowsFromUsedInInvestingActivities contextRef="ctx-5" decimals="-6" unitRef="dkk">-8463000000</ifrs-full:CashFlowsFromUsedInInvestingActivities>
  <ifrs-full:CashFlowsFromUsedInInvestingActivities contextRef="ctx-6" decimals="-6" unitRef="dkk">-5972000000</ifrs-full:CashFlowsFromUsedInInvestingActivities>
  <ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities contextRef="ctx-5" decimals="-6" unitRef="dkk">1356000000</ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities>
