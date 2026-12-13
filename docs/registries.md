@@ -41,7 +41,7 @@ What this means in practice:
 | Denmark | Erhvervsstyrelsen (CVR / offentliggørelser) | Yes: `distribution.virk.dk/offentliggoerelser` (Elasticsearch) | XBRL XML and iXBRL (`application/xml`, `application/xhtml+xml`) for recent years, ESEF for listed companies, TIFF/PDF for old filings | **Verified: no account, no key** for filed reports; the CVR company register (names) needs a free registration (**verified**: HTTP 401 without credentials); public data free to re-use | CVR: 8 digits, modulus-11 check |
 | Norway | Brønnøysundregistrene (Regnskapsregisteret) | Yes: `data.brreg.no/regnskapsregisteret` (JSON) | JSON key figures (income statement and balance sheet) | No account; NLOD licence; "preview" service without guarantees, **latest fiscal year only**; returned HTTP 503 on 13 Dec 2026. Enhetsregisteret (names) is open (**verified**) | Organisasjonsnummer: **9 digits**, modulus-11 check (clashes with SIREN) |
 | Sweden | Bolagsverket | Yes: "Värdefulla datamängder" API (HVD) | iXBRL for digitally filed annual reports (since ~2020); paper filings as images | Free, but needs an OAuth2 client registered on Bolagsverket's API portal; per-document fees still apply on other channels | Organisationsnummer: 10 digits (`556012-5790`) |
-| Finland | PRH (Patent and Registration Office) | Yes: `avoindata.prh.fi` open data, including an XBRL financials API | JSON built from iXBRL statements; only digitally filed statements (PDF filings are not covered) | **Verified: no account**; CC BY 4.0; updated daily | Business ID (Y-tunnus): 7 digits + hyphen + check digit (`0112038-9`) |
+| Finland | PRH (Patent and Registration Office) | Yes: `avoindata.prh.fi` open data, including an XBRL financials API | XBRL instances built from the filed iXBRL statements (one accounting code per line), listed in JSON; only digitally filed statements (PDF filings are not covered) | **Verified: no account**; CC BY 4.0; updated daily | Business ID (Y-tunnus): 7 digits + hyphen + check digit (`0112038-9`) |
 | Poland | KRS (Ministry of Justice) + RDF | Partly: `api-krs.ms.gov.pl` (register extract, **verified** open) | Financial statements in the Ministry of Finance XML schema (ESEF iXBRL for IFRS filers), downloadable from the RDF portal | KRS extract API open, no key; no documented public API for financial statements (RDF portal only) | KRS: 10 digits (`0000019193`); NIP 10 digits; REGON 9 or 14 digits (clashes with SIREN / SIRET) |
 
 ## Recommended order of implementation
@@ -56,8 +56,10 @@ Ranked by value for eurofin users divided by effort and legal friction:
 2. **United Kingdom**: by far the largest population of accounts (millions of companies,
    iXBRL). Needs a free API key (the user must create a Companies House account) and an iXBRL
    parser for UK GAAP (FRS 102) taxonomies. Highest adoption potential.
-3. **Finland**: open, no account, JSON, CC BY 4.0; smaller market and partial coverage
-   (digitally filed statements only).
+3. **Finland** (implemented, see [Finnish companies](finnish-companies.md)): open, no
+   account, CC BY 4.0; smaller market and partial coverage (digitally filed statements only,
+   mostly small and medium-sized companies, from 2021). The data is XBRL with one accounting
+   code per line; two sign conventions coexist, read from each statement's subtotals.
 4. **Netherlands**: free CC BY open dataset of financial statements, no subscription; scope
    and rate limit to be checked (HTTP 429 on first try).
 5. **Sweden**: free HVD API with iXBRL annual reports, but needs an OAuth client

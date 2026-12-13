@@ -7,14 +7,15 @@ Claude Desktop can look up company financials and cite their XBRL source.
 
 | Tool | What it does |
 |------|--------------|
-| `search_company(name, country?, source)` | Find companies: LEI (`esef`), SIREN (`inpi`) or Danish CVR (`dk`, needs CVR register credentials) |
+| `search_company(name, country?, source)` | Find companies: LEI (`esef`), SIREN (`inpi`), Danish CVR (`dk`, needs CVR register credentials) or Finnish Business ID (`fi`) |
 | `get_statement(company, statement, years, start_year, end_year, full)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line; `full=true` returns every line as published (label, depth, headings) |
 | `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
 | `get_ratios(company, years, start_year, end_year)` | Margins, returns, financial structure and cash flow ratios, each with its formula |
 | `get_history(company, metric, start_year, end_year)` | One line item over every annual report available, with the filing, concept and period of each value |
-| `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`) or Danish GAAP concepts (`dk`) |
+| `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) or Finnish accounting codes (`fi`) |
 
-A company is a name, ticker, LEI, French SIREN or Danish CVR number written `"DK:38635212"`.
+A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"` or
+Finnish Business ID written `"FI:0681365-1"`.
 Amounts are returned in full currency units. A missing or `null` value means the company
 does not report that item: the server tells the assistant never to guess it.
 

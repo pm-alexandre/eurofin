@@ -518,6 +518,92 @@ DK_LINE_ITEMS: tuple[LineItem, ...] = (
 )
 
 
+def _fin(name: str, label: str, statement: StatementKind, code: str, *, instant: bool) -> LineItem:
+    return LineItem(name, label, statement, (f"fi_MC:{code}",), instant)
+
+
+# Finnish statutory accounts (Accounting Act, SBR taxonomy of the Finnish Trade Register).
+# Each line is an accounting code of the "fi_MC" code list; the codes and their English and
+# Finnish labels come from the official SBR-DPM database (avoindata.suomi.fi). Signs below are
+# for statements that report expenses negative (their effect on profit); statements that
+# report them as positive costs get the lines of FI_COST_CODES flipped (sign=-1), statement by
+# statement: see eurofin.sources.prh.cost_convention. Checked on Suomen ympäristöopisto SYKLI
+# Oy (0681365-1, both conventions) against independently published figures, and against the
+# subtotals of 297 statements for 2024 and 117 for 2025.
+FI_LINE_ITEMS: tuple[LineItem, ...] = (
+    _fin("revenue", "Revenue (liikevaihto)", "income", "x673", instant=False),
+    _fin("other_operating_income", "Other operating income", "income", "x49", instant=False),
+    _fin("materials_and_services", "Materials and services", "income", "x758", instant=False),
+    _fin("employee_expenses", "Personnel expenses", "income", "x5", instant=False),
+    _fin(
+        "depreciation_amortisation",
+        "Depreciation, amortisation and impairment",
+        "income",
+        "x448",
+        instant=False,
+    ),
+    _fin("other_operating_expenses", "Other operating expenses", "income", "x1869", instant=False),
+    _fin("operating_income", "Operating profit (liikevoitto)", "income", "x689", instant=False),
+    _fin("net_finance_items", "Financial income and expenses", "income", "x12", instant=False),
+    # Not IFRS profit before tax: Finnish appropriations (change in depreciation difference,
+    # group contributions) come after this line.
+    _fin(
+        "profit_before_appropriations_and_tax",
+        "Profit before appropriations and taxes",
+        "income",
+        "x738",
+        instant=False,
+    ),
+    _fin("income_tax", "Income taxes", "income", "x541", instant=False),
+    _fin("net_income", "Profit for the financial year (tilikauden voitto)", "income", "x740", instant=False),
+    _fin("intangible_assets", "Intangible assets", "balance", "x551", instant=True),
+    _fin("property_plant_equipment", "Tangible assets", "balance", "x816", instant=True),
+    _fin("financial_investments", "Investments (non-current)", "balance", "x583", instant=True),
+    _fin("non_current_assets", "Non-current assets (pysyvät vastaavat)", "balance", "x513", instant=True),
+    _fin("inventories", "Inventories (vaihto-omaisuus)", "balance", "x807", instant=True),
+    _fin("trade_receivables", "Trade receivables (short-term)", "balance", "x1769", instant=True),
+    _fin("cash_and_equivalents", "Cash in hand and at banks", "balance", "x399", instant=True),
+    _fin("current_assets", "Current assets (vaihtuvat vastaavat)", "balance", "x435", instant=True),
+    _fin("total_assets", "Total assets (vastaavaa)", "balance", "x360", instant=True),
+    _fin("share_capital", "Share capital", "balance", "x4116", instant=True),
+    _fin("total_equity", "Equity (oma pääoma)", "balance", "x376", instant=True),
+    _fin("accumulated_appropriations", "Accumulated appropriations", "balance", "x432", instant=True),
+    _fin("provisions", "Provisions (pakolliset varaukset)", "balance", "x746", instant=True),
+    _fin("non_current_liabilities", "Non-current liabilities", "balance", "x1830", instant=True),
+    _fin("current_liabilities", "Current liabilities", "balance", "x1811", instant=True),
+    _fin("trade_payables", "Trade payables (short-term)", "balance", "x1819", instant=True),
+    _fin(
+        "total_liabilities",
+        "Liabilities (vieras pääoma, without provisions)",
+        "balance",
+        "x424",
+        instant=True,
+    ),
+    _fin(
+        "total_equity_and_liabilities",
+        "Total equity and liabilities (vastattavaa)",
+        "balance",
+        "x481",
+        instant=True,
+    ),
+)
+
+
+# Lines whose sign depends on the statement's convention: operating expenses, net financial
+# items (reported as a net cost under the "positive" convention) and income taxes.
+FI_COST_CODES = frozenset(f"fi_MC:{c}" for c in ("x758", "x5", "x448", "x1869", "x12", "x541"))
+
+
+def finnish_items_for(statement: StatementKind) -> tuple[LineItem, ...]:
+    """Return the Finnish statutory-accounts line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in finnish_items_for("income")][:2]
+        ['revenue', 'other_operating_income']
+    """
+    return tuple(item for item in FI_LINE_ITEMS if item.statement == statement)
+
+
 def danish_items_for(statement: StatementKind) -> tuple[LineItem, ...]:
     """Return the Danish statutory-accounts line items of one statement, in display order.
 
@@ -547,5 +633,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for dk in DK_LINE_ITEMS:
         if dk.name == name:
             return dk.name, dk.label, dk.statement, False
+    for fi in FI_LINE_ITEMS:
+        if fi.name == name:
+            return fi.name, fi.label, fi.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover

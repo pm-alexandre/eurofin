@@ -1,0 +1,143 @@
+{
+ "totalResults": 1,
+ "companies": [
+  {
+   "businessId": {
+    "value": "0681365-1",
+    "registrationDate": "1988-01-07",
+    "source": "3"
+   },
+   "names": [
+    {
+     "name": "Suomen ympäristöopisto SYKLI Oy",
+     "type": "1",
+     "registrationDate": "2010-09-30",
+     "version": 1,
+     "source": "1"
+    },
+    {
+     "name": "TOP Instituutti Oy",
+     "type": "1",
+     "registrationDate": "1987-11-18",
+     "endDate": "2010-09-29",
+     "version": 2,
+     "source": "1"
+    },
+    {
+     "name": "Oppimesta",
+     "type": "3",
+     "registrationDate": "2001-05-23",
+     "version": 1,
+     "source": "1"
+    },
+    {
+     "name": "Hyvinkään-Riihimäen aikuisopisto",
+     "type": "3",
+     "registrationDate": "2003-01-30",
+     "version": 1,
+     "source": "1"
+    },
+    {
+     "name": "TOP Instituutti",
+     "type": "3",
+     "registrationDate": "2010-09-30",
+     "version": 1,
+     "source": "1"
+    }
+   ],
+   "mainBusinessLine": {
+    "type": "85320",
+    "descriptions": [
+     {
+      "languageCode": "1",
+      "description": "Toisen asteen ammatillinen koulutus"
+     },
+     {
+      "languageCode": "3",
+      "description": "Vocational secondary education"
+     },
+     {
+      "languageCode": "2",
+      "description": "Yrkesförberedande gymnasial utbildning"
+     }
+    ],
+    "typeCodeSet": "TOIMI4",
+    "registrationDate": "2026-01-01",
+    "source": "2"
+   },
+   "companyForms": [
+    {
+     "type": "16",
+     "descriptions": [
+      {
+       "languageCode": "2",
+       "description": "Aktiebolag"
+      },
+      {
+       "languageCode": "3",
+       "description": "Limited company"
+      },
+      {
+       "languageCode": "1",
+       "description": "Osakeyhtiö"
+      }
+     ],
+     "registrationDate": "1987-11-18",
+     "version": 1,
+     "source": "1"
+    }
+   ],
+   "addresses": [
+    {
+     "type": 1,
+     "street": "Kaartokatu",
+     "postCode": "11100",
+     "postOffices": [
+      {
+       "city": "RIIHIMÄKI",
+       "languageCode": "1",
+       "municipalityCode": "694"
+      },
+      {
+       "city": "RIIHIMÄKI",
+       "languageCode": "2",
+       "municipalityCode": "694"
+      }
+     ],
+     "buildingNumber": "2",
+     "entrance": "",
+     "apartmentNumber": "",
+     "apartmentIdSuffix": "",
+     "co": "",
+     "registrationDate": "2013-11-08",
+     "source": "0"
+    },
+    {
+     "type": 2,
+     "street": "",
+     "postCode": "11101",
+     "postOffices": [
+      {
+       "city": "RIIHIMÄKI",
+       "languageCode": "1",
+       "municipalityCode": "694"
+      },
+      {
+       "city": "RIIHIMÄKI",
+       "languageCode": "2",
+       "municipalityCode": "694"
+      }
+     ],
+     "postOfficeBox": "72",
+     "buildingNumber": "",
+     "entrance": "",
+     "apartmentNumber": "",
+     "apartmentIdSuffix": "",
+     "co": "",
+     "registrationDate": "2006-03-29",
+     "source": "0"
+    }
+   ]
+  }
+ ]
+}

@@ -17,6 +17,7 @@ eurofin show vinci --full                   # every line as published, with head
 eurofin show vinci --full -s all -o vinci.xlsx
 eurofin show 552081317                      # a French company by SIREN (INPI account needed)
 eurofin show DK:54562519                    # a Danish company by CVR number (or --country DK)
+eurofin show FI:0681365-1                   # a Finnish company by Business ID (or --country FI)
 ```
 
 `--full` shows the statement the way the company published it (its lines, order and signs)
