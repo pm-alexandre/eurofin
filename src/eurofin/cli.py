@@ -23,7 +23,7 @@ from eurofin.checks import Issue
 from eurofin.company import compare
 from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
-from eurofin.french import open_company
+from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
@@ -86,20 +86,40 @@ def _friendly_errors() -> Iterator[None]:
         raise typer.Exit(2) from exc
 
 
-def _fmt(value: float, per_share: bool) -> str:
+def _fmt(value: float, per_share: bool, divisor: float = 1e6) -> str:
     if math.isnan(value):
         return "—"
-    return f"{value:,.2f}" if per_share else f"{value / 1e6:,.0f}"
+    text = f"{value:,.2f}" if per_share else f"{value / divisor:,.0f}"
+    return "0" if text.lstrip("-").strip("0.,") == "" else text  # no "-0" for tiny amounts
 
 
-def _render(title: str, frame: pd.DataFrame, per_share_rows: set[str], first_column: str) -> Table:
+_SCALES = ((1e8, 1e6, "millions"), (1e5, 1e3, "thousands"), (0.0, 1.0, ""))
+
+
+def _scale(frame: pd.DataFrame, per_share_rows: set[str]) -> tuple[float, str]:
+    """Pick millions, thousands or units so that small companies do not show rows of 0 and 1.
+
+    Example:
+        >>> _scale(pd.DataFrame({2024: [994_267.0]}, index=["revenue"]), set())
+        (1000.0, 'thousands')
+    """
+    amounts = frame.drop(index=[r for r in frame.index if str(r) in per_share_rows])
+    largest = float(amounts.abs().max().max()) if amounts.size else 0.0
+    if math.isnan(largest):
+        largest = 0.0
+    return next((divisor, name) for floor, divisor, name in _SCALES if largest >= floor)
+
+
+def _render(
+    title: str, frame: pd.DataFrame, per_share_rows: set[str], first_column: str, divisor: float = 1e6
+) -> Table:
     table = Table(title=title, title_justify="left", header_style="bold")
     table.add_column(first_column)
     for col in frame.columns:
         table.add_column(str(col), justify="right")
     for label, row in frame.iterrows():
         per_share = str(label) in per_share_rows
-        table.add_row(str(label), *(_fmt(float(v), per_share) for v in row))
+        table.add_row(str(label), *(_fmt(float(v), per_share, divisor) for v in row))
     return table
 
 
@@ -107,10 +127,11 @@ def _statement_table(stmt: Statement) -> Table:
     per_share = {i.name for i in LINE_ITEMS if i.per_share}
     currency = "/".join(stmt.currencies) or "?"
     names = {"income": "Income statement", "balance": "Balance sheet", "cash_flow": "Cash flow"}
-    note = f"{currency} millions" + (
+    divisor, unit = _scale(stmt.to_df(), per_share)
+    note = f"{currency} {unit}".strip() + (
         f", per share in {currency}" if per_share & set(stmt.to_df().index) else ""
     )
-    return _render(f"{stmt.company} — {names[stmt.kind]} ({note})", stmt.to_df(), per_share, "item")
+    return _render(f"{stmt.company} — {names[stmt.kind]} ({note})", stmt.to_df(), per_share, "item", divisor)
 
 
 class SourceChoice(str, Enum):
@@ -285,6 +306,14 @@ def show(
             stmts = [build() for build in chosen]
             issues = fin.check()
         for stmt in stmts:
+            if stmt.kind == "cash_flow" and stmt.to_df().empty:
+                why = (
+                    "French statutory accounts have no cash flow statement"
+                    if isinstance(target, FrenchCompany)
+                    else "no cash flow item reported for these years"
+                )
+                out.print(f"[italic]{stmt.company} — Cash flow: {why}.[/italic]")
+                continue
             out.print(_statement_table(stmt))
         _print_issues(issues)
         mark = _decimal_mark(decimal)
@@ -353,8 +382,11 @@ def compare_cmd(
         name, label, _, per_share = metric_info(metric)
         with err.status("Loading companies…"):
             table = compare(companies, name, years=years, start=from_year, end=to_year, source=source.value)
-        unit = "per share" if per_share else "millions"
-        out.print(_render(f"{label} ({unit})", table, set(table.index) if per_share else set(), "company"))
+        rows = set(table.index) if per_share else set()
+        divisor, unit = (1.0, "per share") if per_share else _scale(table, set())
+        out.print(_render(f"{label} ({unit or 'units'})", table, rows, "company", divisor))
+        if warning := mixed_accounts_warning(table.attrs.get("accounts", {})):
+            err.print(f"[yellow]⚠ {warning}[/yellow]")
         export = scale_to_millions(table) if millions and not per_share else table
         mark = _decimal_mark(decimal)
         if output is not None:

@@ -318,3 +318,20 @@ def open_company(
     if source == "inpi" or (source == "auto" and is_siren(query)):
         return FrenchCompany(query)
     return Company(query, country=country, client=esef_client)
+
+
+def mixed_accounts_warning(kinds: dict[str, str]) -> str | None:
+    """Warn when a comparison mixes group (consolidated) and single-entity (statutory) accounts.
+
+    Example:
+        >>> mixed_accounts_warning({"VINCI": "consolidated", "ACME": "statutory"})[:40]
+        'Not like for like: ACME are statutory ac'
+    """
+    statutory = sorted(n for n, k in kinds.items() if k == "statutory")
+    if not statutory or len(statutory) == len(kinds):
+        return None
+    return (
+        f"Not like for like: {', '.join(statutory)} are statutory accounts of a single French entity "
+        "(INPI, French GAAP), the others consolidated group accounts (IFRS). A listed group's parent "
+        "company can show figures far from the group's: look the group up by name or ticker instead."
+    )

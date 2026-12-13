@@ -30,7 +30,7 @@ eurofin show vinci -o vinci.xlsx --millions
 | Option | Effect |
 |--------|--------|
 | `--copy` | Copy to the clipboard as tab-separated values: one value per cell when pasted |
-| `--millions` | Amounts in millions instead of full units (per-share values unchanged) |
+| `--millions` | Export and copy amounts in millions instead of full units (per-share values unchanged). On screen, amounts are always shown in millions, thousands or units depending on the company's size |
 | `--decimal auto` | Default: decimal mark of your system (`,` on a French computer, with `;` columns in CSV files) |
 | `--decimal ,` / `--decimal .` | Force the decimal mark |
 

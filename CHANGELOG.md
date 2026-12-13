@@ -6,6 +6,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-13
+
+### Fixed
+- `compare()` dropped a row when a listed group and its parent company (by SIREN) share
+  the same name; both rows are kept, labelled consolidated / statutory.
+- Small companies were shown in millions (rows of 0 and 1): the CLI now picks millions,
+  thousands or units from the company's size, and never prints "-0".
+- `--statement all` on French accounts printed an empty cash flow table and a pandas
+  `FutureWarning`; it now says that French statutory accounts have no cash flow statement.
+
+### Added
+- `compare()` records whether each row is consolidated (listed group) or statutory (French
+  entity) in `table.attrs["accounts"]`; `eurofin compare` and the MCP tool warn when a
+  comparison mixes both.
+- README: when to use a name/ticker (group accounts) or a SIREN (one French entity).
+
 ## [0.3.0] - 2026-12-13
 
 Search by ticker; better French name search.
@@ -92,7 +108,8 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/pm-alexandre/eurofin/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/pm-alexandre/eurofin/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/pm-alexandre/eurofin/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/pm-alexandre/eurofin/releases/tag/v0.1.0

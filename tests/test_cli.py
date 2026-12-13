@@ -189,3 +189,13 @@ def test_search_by_ticker_and_us_hint() -> None:
     result = runner.invoke(app, ["search", "NVDA"])
     assert result.exit_code == 1
     assert "EdgarTools" in result.output
+
+
+def test_amounts_scale_with_company_size() -> None:
+    from eurofin.cli import _fmt, _scale
+
+    assert _scale(pd.DataFrame({2024: [75_372e6]}, index=["revenue"]), set()) == (1e6, "millions")
+    assert _scale(pd.DataFrame({2024: [994_267.0]}, index=["revenue"]), set()) == (1e3, "thousands")
+    assert _scale(pd.DataFrame({2024: [83_215.0]}, index=["revenue"]), set()) == (1.0, "")
+    assert _fmt(-400.0, False, 1e6) == "0"  # never "-0"
+    assert _fmt(-1_500_000.0, False, 1e6) == "-2"
