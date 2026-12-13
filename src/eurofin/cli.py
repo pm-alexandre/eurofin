@@ -17,6 +17,7 @@ import typer
 from rich.console import Console
 from rich.logging import RichHandler
 from rich.table import Table
+from rich.text import Text
 
 from eurofin import __version__
 from eurofin.checks import Issue
@@ -89,7 +90,10 @@ def _friendly_errors() -> Iterator[None]:
 def _fmt(value: float, per_share: bool, divisor: float = 1e6) -> str:
     if math.isnan(value):
         return "—"
-    text = f"{value:,.2f}" if per_share else f"{value / divisor:,.0f}"
+    if per_share:  # per share amounts; share counts (same rows in full statements) need no decimals
+        text = f"{value:,.2f}" if abs(value) < 1e4 else f"{value:,.0f}"
+    else:
+        text = f"{value / divisor:,.0f}"
     return "0" if text.lstrip("-").strip("0.,") == "" else text  # no "-0" for tiny amounts
 
 
@@ -111,27 +115,40 @@ def _scale(frame: pd.DataFrame, per_share_rows: set[str]) -> tuple[float, str]:
 
 
 def _render(
-    title: str, frame: pd.DataFrame, per_share_rows: set[str], first_column: str, divisor: float = 1e6
+    title: str,
+    frame: pd.DataFrame,
+    per_share_rows: set[str],
+    first_column: str,
+    divisor: float = 1e6,
+    outline: pd.DataFrame | None = None,
 ) -> Table:
     table = Table(title=title, title_justify="left", header_style="bold")
     table.add_column(first_column)
     for col in frame.columns:
         table.add_column(str(col), justify="right")
+    depth = dict(zip(outline["item"], outline["depth"], strict=True)) if outline is not None else {}
+    headings = set(outline.loc[outline["abstract"], "item"]) if outline is not None else set()
     for label, row in frame.iterrows():
-        per_share = str(label) in per_share_rows
-        table.add_row(str(label), *(_fmt(float(v), per_share, divisor) for v in row))
+        name = str(label)
+        values = [_fmt(float(v), name in per_share_rows, divisor) for v in row]
+        shown = "  " * int(depth.get(name, 0)) + name
+        if name in headings:  # a heading of a full statement: no values
+            table.add_row(Text(shown, style="bold"))
+        else:
+            table.add_row(shown, *values)
     return table
 
 
 def _statement_table(stmt: Statement) -> Table:
-    per_share = {i.name for i in LINE_ITEMS if i.per_share}
+    per_share = stmt.per_share_items()
     currency = "/".join(stmt.currencies) or "?"
     names = {"income": "Income statement", "balance": "Balance sheet", "cash_flow": "Cash flow"}
     divisor, unit = _scale(stmt.to_df(), per_share)
     note = f"{currency} {unit}".strip() + (
         f", per share in {currency}" if per_share & set(stmt.to_df().index) else ""
     )
-    return _render(f"{stmt.company} — {names[stmt.kind]} ({note})", stmt.to_df(), per_share, "item", divisor)
+    title = f"{stmt.company} — {names[stmt.kind]}{' (full)' if stmt.outline is not None else ''} ({note})"
+    return _render(title, stmt.to_df(), per_share, "item", divisor, stmt.outline)
 
 
 class SourceChoice(str, Enum):
@@ -287,11 +304,18 @@ def show(
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
     source: SourceOpt = SourceChoice.auto,
+    full: Annotated[
+        bool,
+        typer.Option(
+            "--full",
+            help="Every line as the company presents it, instead of the standard items (listed companies).",
+        ),
+    ] = False,
 ) -> None:
     """Show a company's financial statements.
 
     Examples: `eurofin show vinci --from 2021 --to 2024 --copy`,
-    `eurofin show vinci -s all -o vinci.xlsx --millions`.
+    `eurofin show vinci -s all -o vinci.xlsx --millions`, `eurofin show vinci --full`.
     """
     with _friendly_errors():
         with err.status(f"Loading {company}…"):
@@ -303,7 +327,7 @@ def show(
                 StatementChoice.cash_flow: fin.cash_flow,
             }
             chosen = list(builders.values()) if statement is StatementChoice.all else [builders[statement]]
-            stmts = [build() for build in chosen]
+            stmts = [build(full=full) for build in chosen]
             issues = fin.check()
         for stmt in stmts:
             if stmt.kind == "cash_flow" and stmt.to_df().empty:
@@ -321,7 +345,7 @@ def show(
             if len(stmts) > 1:
                 if output.suffix.lower() != ".xlsx":
                     raise ValueError("--statement all can only be saved to an .xlsx file.")
-                fin.to_excel(output, millions=millions)
+                fin.to_excel(output, millions=millions, full=full)
             else:
                 _write(output, stmts[0], millions=millions, decimal=mark)
             err.print(f"Saved to {output}")

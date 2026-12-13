@@ -199,3 +199,18 @@ def test_amounts_scale_with_company_size() -> None:
     assert _scale(pd.DataFrame({2024: [83_215.0]}, index=["revenue"]), set()) == (1.0, "")
     assert _fmt(-400.0, False, 1e6) == "0"  # never "-0"
     assert _fmt(-1_500_000.0, False, 1e6) == "-2"
+
+
+@pytest.mark.vcr
+def test_show_full_income_statement(cache_dir: Path, tmp_path: Path) -> None:
+    out = tmp_path / "vinci-full.xlsx"
+    result = runner.invoke(
+        app, ["show", "vinci", "--full", "-s", "all", "-o", str(out)], env={"COLUMNS": "160"}
+    )
+    assert result.exit_code == 0, result.output
+    assert "Income statement (full)" in result.output
+    assert "Profit or loss:" in result.output  # headings
+    assert "-63,770" in result.output  # operating expense 2024, shown as a deduction like the report
+    assert "8.53" in result.output
+    sheets = pd.read_excel(out, sheet_name=None, index_col=0)
+    assert sheets["balance"].loc["Total assets", 2024] == 129_491_000_000

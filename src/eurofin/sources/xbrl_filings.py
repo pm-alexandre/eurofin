@@ -13,6 +13,7 @@ import httpx
 
 from eurofin import __version__
 from eurofin.cache import DiskCache
+from eurofin.exceptions import EurofinError
 
 logger = logging.getLogger(__name__)
 
@@ -90,7 +91,12 @@ class XbrlFilingsClient:
         self._last_call = 0.0
 
     def _get(
-        self, path: str, params: dict[str, Any] | None = None, *, timeout: float | None = None
+        self,
+        path: str,
+        params: dict[str, Any] | None = None,
+        *,
+        timeout: float | None = None,
+        headers: dict[str, str] | None = None,
     ) -> httpx.Response:
         """GET with polite spacing, retrying transient network errors and 429/5xx responses."""
         for attempt in range(_MAX_RETRIES + 1):
@@ -101,7 +107,9 @@ class XbrlFilingsClient:
             last = attempt == _MAX_RETRIES
             resp: httpx.Response | None = None
             try:
-                resp = self._http.get(path, params=params, timeout=timeout or self._http.timeout)
+                resp = self._http.get(
+                    path, params=params, headers=headers, timeout=timeout or self._http.timeout
+                )
             except httpx.TransportError as exc:
                 if last:
                     raise
@@ -196,6 +204,23 @@ class XbrlFilingsClient:
             params={"filter[entity.identifier]": lei, "sort": "-period_end", "page[size]": 200},
         )
         return [{"id": f["id"], **f["attributes"]} for f in resp.json()["data"]]
+
+    def read_range(self, path: str, start: int, end: int) -> tuple[bytes, int]:
+        """Read bytes ``start`` to ``end`` (inclusive) of a file; also return the file's size.
+
+        Used to pick a few small files out of a filing package (a zip of tens of MB) without
+        downloading all of it.
+
+        Example:
+            >>> data, size = client.read_range("/.../report.zip", 0, 3)  # doctest: +SKIP
+            >>> data
+            b'PK\\x03\\x04'
+        """
+        resp = self._get(path, headers={"Range": f"bytes={start}-{end}"}, timeout=_REPORT_TIMEOUT)
+        if resp.status_code != 206:
+            raise EurofinError(f"filings.xbrl.org did not serve a partial download of {path}")
+        total = resp.headers.get("Content-Range", "").rpartition("/")[2]
+        return resp.content, int(total) if total.isdigit() else -1
 
     def load_report(self, filing_id: str, json_url: str) -> dict[str, Any]:
         """Return a filing's xBRL-JSON document, from the cache when possible.

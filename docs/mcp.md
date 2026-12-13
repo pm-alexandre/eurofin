@@ -8,7 +8,7 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | Tool | What it does |
 |------|--------------|
 | `search_company(name, country?)` | Find companies and their LEI |
-| `get_statement(company, statement, years, start_year, end_year)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line |
+| `get_statement(company, statement, years, start_year, end_year, full)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line; `full=true` returns every line as published (label, depth, headings) |
 | `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
 | `list_line_items()` | Available metrics and their IFRS concepts |
 

@@ -69,7 +69,13 @@ fin.balance_sheet().to_excel("vinci.xlsx")  # sheet "statement" + sheet "details
 fin.cash_flow().to_csv("vinci_cash_flow.csv")
 fin.income_statement().to_clipboard(millions=True, decimal=",")  # then Ctrl+V in Excel
 fin.income_statement().details  # concept, raw XBRL value, unit, decimals, period, filing id
+fin.income_statement(full=True).to_df()  # every line, as the company presents it
 ```
+
+The standard statements give the same ~30 items for every company, ready to compare.
+`full=True` gives every line of the published statement instead: the company's own lines,
+order, subtotals and signs (expenses shown negative when the report puts them in brackets),
+with each line's XBRL concept in `.outline` and `.details`.
 
 Find a company by name, stock ticker or LEI: `Company("Vinci")`, `Company("DG.PA")`,
 `Company("MC")`. `Company("Total")` matches several companies: the error lists them with
@@ -122,6 +128,7 @@ eurofin search "boulangerie de la fontaine" --source inpi   # find a SIREN, larg
 uv run eurofin show vinci                                    # income statement, last 3 years
 uv run eurofin show vinci --statement all -o vinci.xlsx      # all statements to Excel
 uv run eurofin show vinci --from 2021 --to 2024 --copy       # copy, then Ctrl+V in a spreadsheet
+uv run eurofin show vinci --full                             # every line, as published
 uv run eurofin compare vinci bouygues eiffage --metric revenue
 uv run eurofin check lvmh                                    # check the published data
 uv run eurofin search total                                  # find a company and its LEI

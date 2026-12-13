@@ -13,7 +13,12 @@ eurofin show vinci --from 2021 --to 2024    # a range of fiscal years
 eurofin show vinci --from 2022              # from 2022 to the latest
 eurofin show vinci -s all -o vinci.xlsx     # save the three statements to Excel
 eurofin show vinci -o vinci_income.csv      # .csv, .xlsx or .json
+eurofin show vinci --full                   # every line as published, with headings and subtotals
+eurofin show vinci --full -s all -o vinci.xlsx
 ```
+
+`--full` shows the statement the way the company published it (its lines, order and signs)
+instead of the standard items; see [Full statements](python-api.md#full-statements).
 
 ESEF annual reports exist from fiscal year 2020 (2021 in some countries): earlier years are not
 available. Years of a range with no report are listed in the warnings.

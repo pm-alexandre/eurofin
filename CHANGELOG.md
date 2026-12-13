@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Full statements: `income_statement(full=True)`, `balance_sheet(full=True)`,
+  `cash_flow(full=True)` return every line of the published statement (company lines, order,
+  headings, subtotals and presentation signs), with an `outline` (concept, depth, heading) and
+  the raw XBRL value and sign of every value in `details`. Also `Financials.to_excel(full=True)`,
+  `eurofin show --full` and `get_statement(full=true)` in the MCP server. Listed companies only.
+- Only the presentation and label files of a report package are downloaded (HTTP range
+  requests), not the whole package; IFRS taxonomy labels are cached per version.
+
+### Changed
+- Lines not in a currency (per share amounts, share counts) are never scaled to millions,
+  whatever their name.
+
 ## [0.3.1] - 2026-12-13
 
 ### Fixed

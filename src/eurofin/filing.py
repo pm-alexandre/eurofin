@@ -139,6 +139,7 @@ class Filing(BaseModel):
     date_added: str | None = None
     json_url: str
     viewer_url: str | None = None
+    package_url: str | None = None
     error_count: int | None = None
 
     _client: XbrlFilingsClient | None = PrivateAttr(default=None)
@@ -202,6 +203,7 @@ class Filing(BaseModel):
             date_added=attrs.get("date_added"),
             json_url=attrs["json_url"],
             viewer_url=_absolute(attrs.get("viewer_url")),
+            package_url=attrs.get("package_url"),
             error_count=attrs.get("error_count"),
         )
         filing._client = client
@@ -230,6 +232,15 @@ class Filing(BaseModel):
             if skipped:
                 logger.debug("Filing %s: skipped %d facts without period", self.id, skipped)
         return self._facts
+
+    def report(self) -> dict[str, Any]:
+        """The raw xBRL-JSON document (cached), e.g. for its ``documentInfo``."""
+        return (self._client or XbrlFilingsClient()).load_report(self.id, self.json_url)
+
+    @property
+    def client(self) -> XbrlFilingsClient:
+        """The client this filing was listed with."""
+        return self._client or XbrlFilingsClient()
 
     def fact(self, concept: str, *, instant: bool) -> Fact | None:
         """Return the consolidated fact of ``concept`` for this filing's own fiscal year.
