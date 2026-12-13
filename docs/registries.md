@@ -36,7 +36,7 @@ What this means in practice:
 | Germany | Unternehmensregister / Handelsregister | No | Accounts published as HTML/PDF on unternehmensregister.de; no open structured feed | Free to view since 2022, no API; handelsregister.de terms limit use to 60 queries/hour; automated bulk access not allowed | No national number: court + register + number (`HRB 12345, Amtsgericht München`) |
 | Italy | Registro Imprese (InfoCamere) | No (paid channels) | XBRL is mandatory for filed accounts | Accounts sold per document (registroimprese.it) or via paid InfoCamere services | Codice fiscale / partita IVA: 11 digits; REA: province + number (`MI-1234567`) |
 | Spain | Registro Mercantil (Colegio de Registradores) | No (paid) | Filed in the official digital format (XBRL-based PGC models) | Paid per document; no open accounts data found | NIF: letter + 8 characters (`A28015865`) |
-| Netherlands | KVK | Yes: "Open Dataset Jaarrekeningen" (HVD) | Structured figures from SBR (XBRL) filings; bulk XML | Free, no subscription, CC BY 4.0 (official FAQ); the probe returned HTTP 429, so limits must be checked; other KVK APIs are paid (€6.40/month + €0.02/call) | KVK number: 8 digits |
+| Netherlands | KVK | Yes: "Open Dataset Jaarrekeningen" (HVD) | Structured figures from SBR (XBRL) filings; bulk XML | Free, CC BY 4.0, no key; API limited to 1 request/minute per IP **and 150 per 5 minutes for all users together**: every probe (December 2026, over several minutes) got HTTP 429. Bulk files (~1.5 GB) are **anonymised** (no KVK number, no name), and values carry no currency or precision; other KVK APIs are paid (€6.40/month + €0.02/call) | KVK number: 8 digits |
 | Belgium | NBB Central Balance Sheet Office | Yes, "CBSO Web Services – Authentic Data" | XBRL for ~99% of standard filings, PDF, CSV | Free consultation on the website; API needs a developer-portal account and approval by the NBB; pricing not confirmed | Enterprise number: 10 digits (`0403.170.701`) |
 | Denmark | Erhvervsstyrelsen (CVR / offentliggørelser) | Yes: `distribution.virk.dk/offentliggoerelser` (Elasticsearch) | XBRL XML and iXBRL (`application/xml`, `application/xhtml+xml`) for recent years, ESEF for listed companies, TIFF/PDF for old filings | **Verified: no account, no key** for filed reports; the CVR company register (names) needs a free registration (**verified**: HTTP 401 without credentials); public data free to re-use | CVR: 8 digits, modulus-11 check |
 | Norway | Brønnøysundregistrene (Regnskapsregisteret) | Yes: `data.brreg.no/regnskapsregisteret` (JSON) | JSON key figures (income statement and balance sheet) | No account; NLOD licence; "preview" service without guarantees, **latest fiscal year only**; returned HTTP 503 on 13 Dec 2026. Enhetsregisteret (names) is open (**verified**) | Organisasjonsnummer: **9 digits**, modulus-11 check (clashes with SIREN) |
@@ -60,8 +60,10 @@ Ranked by value for eurofin users divided by effort and legal friction:
    account, CC BY 4.0; smaller market and partial coverage (digitally filed statements only,
    mostly small and medium-sized companies, from 2021). The data is XBRL with one accounting
    code per line; two sign conventions coexist, read from each statement's subtotals.
-4. **Netherlands**: free CC BY open dataset of financial statements, no subscription; scope
-   and rate limit to be checked (HTTP 429 on first try).
+4. **Netherlands** (tried, not feasible today): the bulk open dataset is anonymised, so a
+   company cannot be found by its KVK number; the per-company API is saturated by its shared
+   limit of 150 requests per 5 minutes (HTTP 429 on every try); amounts come without currency
+   or precision. Revisit if KVK lifts the limit or publishes identified data.
 5. **Sweden**: free HVD API with iXBRL annual reports, but needs an OAuth client
    registration.
 6. **Norway**: open and simple, but only the latest year's key figures: not enough for
