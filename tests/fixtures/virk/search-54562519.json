@@ -1,0 +1,79 @@
+{
+ "hits": {
+  "total": 2,
+  "hits": [
+   {
+    "_source": {
+     "cvrNummer": 54562519,
+     "omgoerelse": false,
+     "offentliggoerelsestype": "regnskab",
+     "regnskab": {
+      "regnskabsperiode": {
+       "startDato": "2023-01-01",
+       "slutDato": "2023-12-31"
+      }
+     },
+     "offentliggoerelsesTidspunkt": "2024-05-15T18:40:51.734Z",
+     "dokumenter": [
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/91526545/amNsb3VkczovLzAzL2MzL2RmL2E2LzRlL2Y1OTYtNGE0YS1hNTRmLWU1MjQ2NmYzYmM0Zg.xml",
+       "dokumentMimeType": "application/xml",
+       "dokumentType": "AARSRAPPORT"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/91526545/amNsb3VkczovLzAzL2M4LzViL2ZmLzM5L2VlY2MtNDIyMC05MDRlLTJhYTFlZTIzNjJmMA.xhtml",
+       "dokumentMimeType": "application/xhtml+xml",
+       "dokumentType": "AARSRAPPORT"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/91526545/amNsb3VkczovLzAzL2NmL2ZlLzg4L2M0LzFlM2MtNGZiZS04YjkwLWU4Y2M0M2ZmZjVlZA.xml",
+       "dokumentMimeType": "application/xml",
+       "dokumentType": "AARSRAPPORT_ESEF"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/91526545/amNsb3VkczovLzAzL2I4L2EyL2Y5LzZmL2E4ZWQtNDlhZi04YWFmLTg4ZDMzOTYzYTRmNw.zip",
+       "dokumentMimeType": "application/zip",
+       "dokumentType": "ESEF_EXTENSION"
+      }
+     ]
+    }
+   },
+   {
+    "_source": {
+     "cvrNummer": 54562519,
+     "omgoerelse": false,
+     "offentliggoerelsestype": "regnskab",
+     "regnskab": {
+      "regnskabsperiode": {
+       "startDato": "2024-01-01",
+       "slutDato": "2024-12-31"
+      }
+     },
+     "offentliggoerelsesTidspunkt": "2025-05-20T16:44:10.455Z",
+     "dokumenter": [
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/91526545/amNsb3VkczovLzAzLzk0LzlmL2I0LzEyL2EzNDAtNDA3Ni05OTYwLTk5Njg4NDI3Nzg1OQ.xml",
+       "dokumentMimeType": "application/xml",
+       "dokumentType": "AARSRAPPORT"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/91526545/amNsb3VkczovLzAzLzFlLzNhLzJiL2FhL2UzYzEtNGMxOS1hMzc2LTAyNzJjNzk5ZTcwMQ.xhtml",
+       "dokumentMimeType": "application/xhtml+xml",
+       "dokumentType": "AARSRAPPORT"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/91526545/amNsb3VkczovLzAzLzllLzVkLzBiLzE0LzIzN2YtNDJkOC04MTkwLWVhZWQ0NWM2Y2ZiYg.xml",
+       "dokumentMimeType": "application/xml",
+       "dokumentType": "AARSRAPPORT_ESEF"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/91526545/amNsb3VkczovLzAzL2UyL2I4LzRhL2NkL2RiYmMtNGUyNy05YjVmLTdlZmJkMjQ4OTc3OA.zip",
+       "dokumentMimeType": "application/zip",
+       "dokumentType": "ESEF_EXTENSION"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -371,6 +371,163 @@ def french_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     return tuple(item for item in FR_LINE_ITEMS if item.statement == statement)
 
 
+def _dk(
+    name: str,
+    label: str,
+    statement: StatementKind,
+    *concepts: str,
+    instant: bool,
+    sign: Literal[1, -1] = 1,
+) -> LineItem:
+    return LineItem(name, label, statement, tuple(f"fsa:{c}" for c in concepts), instant, sign)
+
+
+# Danish statutory accounts (Danish Financial Statements Act, "fsa" taxonomy of the Danish
+# Business Authority). Expenses are reported positive there, hence ``sign=-1``. Signs and
+# values checked by hand against Konica Minolta Business Solutions Denmark's 2022/23 report.
+DK_LINE_ITEMS: tuple[LineItem, ...] = (
+    _dk("revenue", "Revenue (nettoomsætning)", "income", "Revenue", instant=False),
+    # Not IFRS gross profit: Danish "bruttofortjeneste" is revenue minus cost of sales AND
+    # other external expenses, plus other operating income. Small companies may start here.
+    _dk("gross_result", "Gross result (bruttofortjeneste)", "income", "GrossProfitLoss", instant=False),
+    _dk("employee_expenses", "Staff costs", "income", "EmployeeBenefitsExpense", instant=False, sign=-1),
+    _dk(
+        "depreciation_amortisation",
+        "Depreciation, amortisation and impairment",
+        "income",
+        "DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssets"
+        "RecognisedInProfitOrLoss",
+        instant=False,
+        sign=-1,
+    ),
+    _dk(
+        "operating_income",
+        "Operating income (resultat før finansielle poster)",
+        "income",
+        "ProfitLossFromOrdinaryOperatingActivities",
+        instant=False,
+    ),
+    _dk("finance_income", "Other financial income", "income", "OtherFinanceIncome", instant=False),
+    _dk(
+        "finance_costs", "Other financial expenses", "income", "OtherFinanceExpenses", instant=False, sign=-1
+    ),
+    _dk(
+        "profit_before_tax",
+        "Profit before tax",
+        "income",
+        "ProfitLossFromOrdinaryActivitiesBeforeTax",
+        instant=False,
+    ),
+    _dk("income_tax", "Tax on profit for the year", "income", "TaxExpense", instant=False, sign=-1),
+    _dk("net_income", "Net income (årets resultat)", "income", "ProfitLoss", instant=False),
+    _dk("intangible_assets", "Intangible assets", "balance", "IntangibleAssets", instant=True),
+    _dk(
+        "property_plant_equipment",
+        "Property, plant and equipment",
+        "balance",
+        "PropertyPlantAndEquipment",
+        instant=True,
+    ),
+    _dk("non_current_assets", "Fixed assets (anlægsaktiver)", "balance", "NoncurrentAssets", instant=True),
+    _dk("inventories", "Inventories", "balance", "Inventories", instant=True),
+    _dk("trade_receivables", "Trade receivables", "balance", "ShorttermTradeReceivables", instant=True),
+    _dk("cash_and_equivalents", "Cash", "balance", "CashAndCashEquivalents", instant=True),
+    _dk("current_assets", "Current assets", "balance", "CurrentAssets", instant=True),
+    _dk("total_assets", "Total assets", "balance", "Assets", instant=True),
+    _dk("share_capital", "Share capital (selskabskapital)", "balance", "ContributedCapital", instant=True),
+    _dk("total_equity", "Equity", "balance", "Equity", instant=True),
+    _dk("provisions", "Provisions", "balance", "Provisions", instant=True),
+    _dk(
+        "non_current_liabilities",
+        "Long-term liabilities (langfristede gældsforpligtelser, excl. provisions)",
+        "balance",
+        "LongtermLiabilitiesOtherThanProvisions",
+        instant=True,
+    ),
+    _dk(
+        "current_liabilities",
+        "Short-term liabilities (kortfristede gældsforpligtelser, excl. provisions)",
+        "balance",
+        "ShorttermLiabilitiesOtherThanProvisions",
+        instant=True,
+    ),
+    _dk("trade_payables", "Trade payables", "balance", "ShorttermTradePayables", instant=True),
+    _dk(
+        "total_equity_and_liabilities",
+        "Total equity and liabilities",
+        "balance",
+        "LiabilitiesAndEquity",
+        instant=True,
+    ),
+    # Cash flow statement (class C and D reports). Totals are signed; payments are reported
+    # positive (checked against the totals of several reports), hence ``sign=-1``.
+    _dk(
+        "operating_cash_flow",
+        "Cash flow from operating activities",
+        "cash_flow",
+        "CashFlowsFromUsedInOperatingActivities",
+        instant=False,
+    ),
+    _dk(
+        "capex_ppe",
+        "Purchase of property, plant and equipment",
+        "cash_flow",
+        "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+        instant=False,
+        sign=-1,
+    ),
+    _dk(
+        "capex_intangibles",
+        "Purchase of intangible assets",
+        "cash_flow",
+        "PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+        instant=False,
+        sign=-1,
+    ),
+    _dk(
+        "investing_cash_flow",
+        "Cash flow from investing activities",
+        "cash_flow",
+        "CashFlowsFromUsedInInvestingActivities",
+        instant=False,
+    ),
+    _dk(
+        "dividends_paid",
+        "Dividends paid",
+        "cash_flow",
+        "DividendPaidCashFlow",
+        "DividendsPaidClassifiedAsFinancingActivities",
+        instant=False,
+        sign=-1,
+    ),
+    _dk(
+        "financing_cash_flow",
+        "Cash flow from financing activities",
+        "cash_flow",
+        "CashFlowsFromUsedInFinancingActivities",
+        instant=False,
+    ),
+    # Operating + investing + financing: exchange-rate adjustments of cash are a separate line.
+    _dk(
+        "net_change_in_cash_before_fx",
+        "Net change in cash before exchange-rate effects",
+        "cash_flow",
+        "NetIncreaseDecreaseInCashAndCashEquivalents",
+        instant=False,
+    ),
+)
+
+
+def danish_items_for(statement: StatementKind) -> tuple[LineItem, ...]:
+    """Return the Danish statutory-accounts line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in danish_items_for("income")][:2]
+        ['revenue', 'gross_result']
+    """
+    return tuple(item for item in DK_LINE_ITEMS if item.statement == statement)
+
+
 def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     """Return ``(name, label, statement, per_share)`` of a metric, IFRS or French GAAP.
 
@@ -387,5 +544,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for fr in FR_LINE_ITEMS:
         if fr.name == name:
             return fr.name, fr.label, fr.statement, False
+    for dk in DK_LINE_ITEMS:
+        if dk.name == name:
+            return dk.name, dk.label, dk.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover

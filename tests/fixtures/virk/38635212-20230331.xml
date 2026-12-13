@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xbrli:xbrl xmlns:d="http://xbrl.dcca.dk/sob" xmlns:b="http://xbrl.dcca.dk/entryBalanceSheetAccountFormIncomeStatementByNature" xmlns:h="http://xbrl.dcca.dk/mrv" xmlns:g="http://xbrl.dcca.dk/cmn" xmlns:f="http://xbrl.dcca.dk/arr" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:c="http://xbrl.dcca.dk/fsa" xmlns:e="http://xbrl.dcca.dk/gsd" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xbrl.dcca.dk/entryBalanceSheetAccountFormIncomeStatementByNature entryDanishGAAPBalanceSheetAccountFormIncomeStatementByNatureIncludingManagementsReviewStatisticsAndTax20201001.xsd">
+ <link:schemaRef xlink:type="simple" xlink:href="http://archprod.service.eogs.dk/taxonomy/20201001/entryDanishGAAPBalanceSheetAccountFormIncomeStatementByNatureIncludingManagementsReviewStatisticsAndTax20201001.xsd" />
+ <e:NameOfReportingEntity contextRef="c405">Konica Minolta Business Solutions Denmark a/s</e:NameOfReportingEntity>
+ <c:Revenue contextRef="c405" unitRef="u20" decimals="-3">339288000</c:Revenue>
+ <c:ProfitLossFromOrdinaryOperatingActivities contextRef="c405" unitRef="u20" decimals="-3">-4609000</c:ProfitLossFromOrdinaryOperatingActivities>
+ <c:ProfitLoss contextRef="c405" unitRef="u20" decimals="-3">-4704000</c:ProfitLoss>
+ <c:Assets contextRef="c515" unitRef="u20" decimals="-3">221452000</c:Assets>
+ <c:Equity contextRef="c515" unitRef="u20" decimals="-3">23168000</c:Equity>
+ <c:Revenue contextRef="c405" unitRef="u14" decimals="-3">339288000</c:Revenue>
+ <c:Revenue contextRef="c409" unitRef="u14" decimals="-3">262728000</c:Revenue>
+ <c:CostOfSales contextRef="c405" unitRef="u14" decimals="-3">171766000</c:CostOfSales>
+ <c:CostOfSales contextRef="c409" unitRef="u14" decimals="-3">111516000</c:CostOfSales>
+ <c:GrossProfitLoss contextRef="c405" unitRef="u14" decimals="-3">115016000</c:GrossProfitLoss>
+ <c:GrossProfitLoss contextRef="c409" unitRef="u14" decimals="-3">116874000</c:GrossProfitLoss>
+ <c:EmployeeBenefitsExpense contextRef="c405" unitRef="u14" decimals="-3">110238000</c:EmployeeBenefitsExpense>
+ <c:EmployeeBenefitsExpense contextRef="c409" unitRef="u14" decimals="-3">101624000</c:EmployeeBenefitsExpense>
+ <c:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss contextRef="c405" unitRef="u14" decimals="-3">9387000</c:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss>
+ <c:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss contextRef="c409" unitRef="u14" decimals="-3">9240000</c:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss>
+ <c:ProfitLossFromOrdinaryOperatingActivities contextRef="c405" unitRef="u14" decimals="-3">-4609000</c:ProfitLossFromOrdinaryOperatingActivities>
+ <c:ProfitLossFromOrdinaryOperatingActivities contextRef="c409" unitRef="u14" decimals="-3">4565000</c:ProfitLossFromOrdinaryOperatingActivities>
+ <c:OtherFinanceIncome contextRef="c405" unitRef="u14" decimals="-3">281000</c:OtherFinanceIncome>
+ <c:OtherFinanceIncome contextRef="c409" unitRef="u14" decimals="-3">198000</c:OtherFinanceIncome>
+ <c:OtherFinanceExpenses contextRef="c405" unitRef="u14" decimals="-3">376000</c:OtherFinanceExpenses>
+ <c:OtherFinanceExpenses contextRef="c409" unitRef="u14" decimals="-3">349000</c:OtherFinanceExpenses>
+ <c:ProfitLossFromOrdinaryActivitiesBeforeTax contextRef="c405" unitRef="u14" decimals="-3">-4704000</c:ProfitLossFromOrdinaryActivitiesBeforeTax>
+ <c:ProfitLossFromOrdinaryActivitiesBeforeTax contextRef="c409" unitRef="u14" decimals="-3">4414000</c:ProfitLossFromOrdinaryActivitiesBeforeTax>
+ <c:TaxExpense contextRef="c405" unitRef="u14" decimals="-3">0</c:TaxExpense>
+ <c:TaxExpense contextRef="c409" unitRef="u14" decimals="-3">0</c:TaxExpense>
+ <c:ProfitLoss contextRef="c405" unitRef="u14" decimals="-3">-4704000</c:ProfitLoss>
+ <c:ProfitLoss contextRef="c409" unitRef="u14" decimals="-3">4414000</c:ProfitLoss>
+ <c:Goodwill contextRef="c515" unitRef="u14" decimals="-3">0</c:Goodwill>
+ <c:Goodwill contextRef="c413" unitRef="u14" decimals="-3">0</c:Goodwill>
+ <c:IntangibleAssets contextRef="c515" unitRef="u14" decimals="-3">15751000</c:IntangibleAssets>
+ <c:IntangibleAssets contextRef="c413" unitRef="u14" decimals="-3">10367000</c:IntangibleAssets>
+ <c:PropertyPlantAndEquipment contextRef="c515" unitRef="u14" decimals="-3">5590000</c:PropertyPlantAndEquipment>
+ <c:PropertyPlantAndEquipment contextRef="c413" unitRef="u14" decimals="-3">12573000</c:PropertyPlantAndEquipment>
+ <c:NoncurrentAssets contextRef="c515" unitRef="u14" decimals="-3">51447000</c:NoncurrentAssets>
+ <c:NoncurrentAssets contextRef="c413" unitRef="u14" decimals="-3">53041000</c:NoncurrentAssets>
+ <c:ShorttermTradeReceivables contextRef="c515" unitRef="u14" decimals="-3">103259000</c:ShorttermTradeReceivables>
+ <c:ShorttermTradeReceivables contextRef="c413" unitRef="u14" decimals="-3">57485000</c:ShorttermTradeReceivables>
+ <c:CashAndCashEquivalents contextRef="c515" unitRef="u14" decimals="-3">1357000</c:CashAndCashEquivalents>
+ <c:CashAndCashEquivalents contextRef="c413" unitRef="u14" decimals="-3">19281000</c:CashAndCashEquivalents>
+ <c:CurrentAssets contextRef="c515" unitRef="u14" decimals="-3">170005000</c:CurrentAssets>
+ <c:CurrentAssets contextRef="c413" unitRef="u14" decimals="-3">126516000</c:CurrentAssets>
+ <c:Assets contextRef="c515" unitRef="u14" decimals="-3">221452000</c:Assets>
+ <c:Assets contextRef="c413" unitRef="u14" decimals="-3">179557000</c:Assets>
+ <c:ContributedCapital contextRef="c515" unitRef="u14" decimals="-3">4100000</c:ContributedCapital>
+ <c:ContributedCapital contextRef="c413" unitRef="u14" decimals="-3">4100000</c:ContributedCapital>
+ <c:Equity contextRef="c515" unitRef="u14" decimals="-3">23168000</c:Equity>
+ <c:Equity contextRef="c413" unitRef="u14" decimals="-3">27872000</c:Equity>
+ <c:Provisions contextRef="c515" unitRef="u14" decimals="-3">0</c:Provisions>
+ <c:Provisions contextRef="c413" unitRef="u14" decimals="-3">159000</c:Provisions>
+ <c:ShorttermTradePayables contextRef="c515" unitRef="u14" decimals="-3">6831000</c:ShorttermTradePayables>
+ <c:ShorttermTradePayables contextRef="c413" unitRef="u14" decimals="-3">11283000</c:ShorttermTradePayables>
+ <c:ShorttermLiabilitiesOtherThanProvisions contextRef="c515" unitRef="u14" decimals="-3">198284000</c:ShorttermLiabilitiesOtherThanProvisions>
+ <c:ShorttermLiabilitiesOtherThanProvisions contextRef="c413" unitRef="u14" decimals="-3">151526000</c:ShorttermLiabilitiesOtherThanProvisions>
+ <c:LiabilitiesAndEquity contextRef="c515" unitRef="u14" decimals="-3">221452000</c:LiabilitiesAndEquity>
+ <c:LiabilitiesAndEquity contextRef="c413" unitRef="u14" decimals="-3">179557000</c:LiabilitiesAndEquity>
+ <xbrli:context id="c405">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">38635212</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2022-04-01</xbrli:startDate>
+   <xbrli:endDate>2023-03-31</xbrli:endDate>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="c409">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">38635212</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2021-04-01</xbrli:startDate>
+   <xbrli:endDate>2022-03-31</xbrli:endDate>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="c413">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">38635212</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2022-03-31</xbrli:instant>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="c515">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">38635212</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2023-03-31</xbrli:instant>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:unit id="u14">
+  <xbrli:measure>iso4217:DKK</xbrli:measure>
+ </xbrli:unit>
+ <xbrli:unit id="u20">
+  <xbrli:measure>iso4217:DKK</xbrli:measure>
+ </xbrli:unit>
+</xbrli:xbrl>

@@ -176,7 +176,7 @@ class Filing(BaseModel):
         ends = {
             f.period_end
             for f in self.facts()
-            if not f.dimensions
+            if self._is_main(f)
             and f.period_start is not None
             and 0 <= (self.period_end - f.period_end).days <= _PUBLICATION_LAG_DAYS
             and (f.period_end - f.period_start).days + 1 in _ANNUAL_DAYS
@@ -242,6 +242,10 @@ class Filing(BaseModel):
         """The client this filing was listed with."""
         return self._client or XbrlFilingsClient()
 
+    def _is_main(self, fact: Fact) -> bool:
+        """True for the facts of the main statements: here the non-dimensional ones."""
+        return not fact.dimensions
+
     def fact(self, concept: str, *, instant: bool) -> Fact | None:
         """Return the consolidated fact of ``concept`` for this filing's own fiscal year.
 
@@ -263,7 +267,7 @@ class Filing(BaseModel):
             f
             for f in self.facts()
             if f.concept == concept
-            and not f.dimensions
+            and self._is_main(f)
             and f.value is not None
             and f.period_end == self.period_end
             and f.is_instant == instant

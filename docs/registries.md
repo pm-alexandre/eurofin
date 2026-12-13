@@ -48,7 +48,7 @@ What this means in practice:
 
 Ranked by value for eurofin users divided by effort and legal friction:
 
-1. **Denmark**: the only registry that serves full machine-readable accounts (XBRL) for
+1. **Denmark** (implemented, see [Danish companies](danish-companies.md)): the only registry that serves full machine-readable accounts (XBRL) for
    listed *and* unlisted companies, over many years, with no account. One query by CVR returns
    every filed report with document links. Work: parse Danish GAAP XBRL (the Erhvervsstyrelsen
    taxonomy, not IFRS), map ~30 line items, filter `AARSRAPPORT` documents. Lookup by number

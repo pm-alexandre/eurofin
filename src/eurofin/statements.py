@@ -286,7 +286,7 @@ def _lookup(item: LineItem, filing: Filing) -> dict[str, Any] | None:
             return {
                 "item": item.name,
                 "fiscal_year": filing.fiscal_year,
-                "value": fact.value * item.sign,
+                "value": fact.value * item.sign + 0.0,  # + 0.0: no "-0" for a zero expense
                 "concept": fact.concept,
                 "xbrl_value": fact.value,
                 "sign": item.sign,
@@ -300,7 +300,12 @@ def _lookup(item: LineItem, filing: Filing) -> dict[str, Any] | None:
 
 
 def build_statement(
-    kind: StatementKind, company: str, filings: Sequence[Filing], *, include_empty: bool = False
+    kind: StatementKind,
+    company: str,
+    filings: Sequence[Filing],
+    *,
+    include_empty: bool = False,
+    items: Sequence[LineItem] | None = None,
 ) -> Statement:
     """Build a statement from annual filings, each year taken from its own filing (as reported).
 
@@ -309,6 +314,7 @@ def build_statement(
         company: Company name, for display.
         filings: One filing per fiscal year.
         include_empty: Keep line items with no value in any year (all ``NaN``).
+        items: Line items to read (default: the IFRS items of :mod:`eurofin.concepts`).
 
     Returns:
         A :class:`Statement` whose columns are fiscal years in ascending order.
@@ -321,7 +327,7 @@ def build_statement(
     by_year = {f.fiscal_year: f for f in sorted(filings, key=lambda f: f.period_end)}
     ordered = [by_year[y] for y in sorted(by_year)]
     years = [f.fiscal_year for f in ordered]
-    items = items_for(kind)
+    items = tuple(i for i in items if i.statement == kind) if items is not None else items_for(kind)
     records = [rec for item in items for f in ordered if (rec := _lookup(item, f)) is not None]
     details = pd.DataFrame(records, columns=_DETAIL_COLUMNS)
 

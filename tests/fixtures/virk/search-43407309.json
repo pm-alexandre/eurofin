@@ -1,0 +1,59 @@
+{
+ "hits": {
+  "total": 2,
+  "hits": [
+   {
+    "_source": {
+     "cvrNummer": 43407309,
+     "omgoerelse": false,
+     "offentliggoerelsestype": "regnskab",
+     "regnskab": {
+      "regnskabsperiode": {
+       "startDato": "2025-05-01",
+       "slutDato": "2026-04-30"
+      }
+     },
+     "offentliggoerelsesTidspunkt": "2026-10-02T10:00:56.556Z",
+     "dokumenter": [
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/90370434/amNsb3VkczovLzAzLzAwLzgwLzA0L2Q0LzFjYTEtNDJiYS1hMzVhLWIwODExNDMxYmQ1Nw.xml",
+       "dokumentMimeType": "application/xml",
+       "dokumentType": "AARSRAPPORT"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/90370434/amNsb3VkczovLzAzL2Y1LzZhLzUxL2RkL2VmZWUtNDIyMy04Y2JlLWI1Y2M2MDUxZTFkYw.xhtml",
+       "dokumentMimeType": "application/xhtml+xml",
+       "dokumentType": "AARSRAPPORT"
+      }
+     ]
+    }
+   },
+   {
+    "_source": {
+     "cvrNummer": 43407309,
+     "omgoerelse": false,
+     "offentliggoerelsestype": "regnskab",
+     "regnskab": {
+      "regnskabsperiode": {
+       "startDato": "2024-05-01",
+       "slutDato": "2025-04-30"
+      }
+     },
+     "offentliggoerelsesTidspunkt": "2025-10-06T10:55:46.078Z",
+     "dokumenter": [
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/90370434/amNsb3VkczovLzAzLzJiL2YyLzI3LzZmLzMwNDAtNDNiYy05MDE4LTY2Y2ZiMjMwZWVhOA.xml",
+       "dokumentMimeType": "application/xml",
+       "dokumentType": "AARSRAPPORT"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/90370434/amNsb3VkczovLzAzL2JiL2M2LzBlLzkwLzI5NTItNDQxYi05ZDk4LTJhZjNhNzBjYzQyZA.xhtml",
+       "dokumentMimeType": "application/xhtml+xml",
+       "dokumentType": "AARSRAPPORT"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

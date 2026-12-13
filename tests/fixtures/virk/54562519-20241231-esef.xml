@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xbrli:xbrl xmlns:arr="http://xbrl.dcca.dk/arr" xmlns:ixt="http://www.xbrl.org/inlineXBRL/transformation/2020-02-12" xmlns:cmn="http://xbrl.dcca.dk/cmn" xmlns:sob="http://xbrl.dcca.dk/sob" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:LEG="http://xbrl.customerdomain.com/2024-12-31" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" xmlns:mrv="http://xbrl.dcca.dk/mrv" xmlns:fsa="http://xbrl.dcca.dk/fsa" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:gsd="http://xbrl.dcca.dk/gsd" xmlns:ifrs-full="https://xbrl.ifrs.org/taxonomy/2022-03-24/ifrs-full" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en">
+ <link:schemaRef xlink:href="http://xbrl.customerdomain.com/2024-12-31/54562519-2024-12-31.xsd" xlink:type="simple" />
+ <xbrli:context id="ctx-4">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">54562519</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2024-01-01</xbrli:startDate>
+   <xbrli:endDate>2024-12-31</xbrli:endDate>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="ctx-5">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">54562519</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2023-01-01</xbrli:startDate>
+   <xbrli:endDate>2023-12-31</xbrli:endDate>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="ctx-6">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">54562519</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="ctx-7">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">54562519</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2023-12-31</xbrli:instant>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="ctx-28">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">54562519</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2022-12-31</xbrli:instant>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:unit id="dkk">
+  <xbrli:measure>iso4217:DKK</xbrli:measure>
+ </xbrli:unit>
+ <ifrs-full:Revenue contextRef="ctx-4" decimals="-6" id="f1__s2__3__5" unitRef="dkk">74325000000</ifrs-full:Revenue>
+ <ifrs-full:Revenue contextRef="ctx-5" decimals="-6" id="f1__s2__4__5" unitRef="dkk">65914000000</ifrs-full:Revenue>
+ <ifrs-full:CostOfSales contextRef="ctx-4" decimals="-6" id="f1__s2__3__6" unitRef="dkk">23570000000</ifrs-full:CostOfSales>
+ <ifrs-full:CostOfSales contextRef="ctx-5" decimals="-6" id="f1__s2__4__6" unitRef="dkk">21056000000</ifrs-full:CostOfSales>
+ <ifrs-full:GrossProfit contextRef="ctx-4" decimals="-6" id="f1__s2__3__7" unitRef="dkk">50755000000</ifrs-full:GrossProfit>
+ <ifrs-full:GrossProfit contextRef="ctx-5" decimals="-6" id="f1__s2__4__7" unitRef="dkk">44858000000</ifrs-full:GrossProfit>
+ <ifrs-full:ProfitLossFromOperatingActivities contextRef="ctx-4" decimals="-6" id="f1__s2__3__11" unitRef="dkk">18741000000</ifrs-full:ProfitLossFromOperatingActivities>
+ <ifrs-full:ProfitLossFromOperatingActivities contextRef="ctx-5" decimals="-6" id="f1__s2__4__11" unitRef="dkk">17108000000</ifrs-full:ProfitLossFromOperatingActivities>
+ <ifrs-full:FinanceIncome contextRef="ctx-4" decimals="-6" id="f1__s2__3__12" unitRef="dkk">281000000</ifrs-full:FinanceIncome>
+ <ifrs-full:FinanceIncome contextRef="ctx-5" decimals="-6" id="f1__s2__4__12" unitRef="dkk">217000000</ifrs-full:FinanceIncome>
+ <ifrs-full:FinanceCosts contextRef="ctx-4" decimals="-6" id="f1__s2__3__13" unitRef="dkk">976000000</ifrs-full:FinanceCosts>
+ <ifrs-full:FinanceCosts contextRef="ctx-5" decimals="-6" id="f1__s2__4__13" unitRef="dkk">266000000</ifrs-full:FinanceCosts>
+ <ifrs-full:ProfitLossBeforeTax contextRef="ctx-4" decimals="-6" id="f1__s2__3__14" unitRef="dkk">18046000000</ifrs-full:ProfitLossBeforeTax>
+ <ifrs-full:ProfitLossBeforeTax contextRef="ctx-5" decimals="-6" id="f1__s2__4__14" unitRef="dkk">17059000000</ifrs-full:ProfitLossBeforeTax>
+ <ifrs-full:IncomeTaxExpenseContinuingOperations contextRef="ctx-4" decimals="-6" id="f1__s2__3__15" unitRef="dkk">4254000000</ifrs-full:IncomeTaxExpenseContinuingOperations>
+ <ifrs-full:IncomeTaxExpenseContinuingOperations contextRef="ctx-5" decimals="-6" id="f1__s2__4__15" unitRef="dkk">3950000000</ifrs-full:IncomeTaxExpenseContinuingOperations>
+ <ifrs-full:ProfitLoss contextRef="ctx-4" decimals="-6" id="f1__s2__3__16" unitRef="dkk">13792000000</ifrs-full:ProfitLoss>
+ <ifrs-full:ProfitLoss contextRef="ctx-5" decimals="-6" id="f1__s2__4__16" unitRef="dkk">13109000000</ifrs-full:ProfitLoss>
+ <ifrs-full:ProfitLoss contextRef="ctx-4" decimals="-6" id="f1__s3__3__5" unitRef="dkk">13792000000</ifrs-full:ProfitLoss>
+ <ifrs-full:ProfitLoss contextRef="ctx-5" decimals="-6" id="f1__s3__4__5" unitRef="dkk">13109000000</ifrs-full:ProfitLoss>
+ <ifrs-full:PropertyPlantAndEquipment contextRef="ctx-6" decimals="-6" id="f1__s4__3__6" unitRef="dkk">31104000000</ifrs-full:PropertyPlantAndEquipment>
+ <ifrs-full:PropertyPlantAndEquipment contextRef="ctx-7" decimals="-6" id="f1__s4__4__6" unitRef="dkk">25193000000</ifrs-full:PropertyPlantAndEquipment>
+ <ifrs-full:RightofuseAssets contextRef="ctx-6" decimals="-6" id="f1__s4__3__7" unitRef="dkk">6385000000</ifrs-full:RightofuseAssets>
+ <ifrs-full:RightofuseAssets contextRef="ctx-7" decimals="-6" id="f1__s4__4__7" unitRef="dkk">5216000000</ifrs-full:RightofuseAssets>
+ <ifrs-full:NoncurrentAssets contextRef="ctx-6" decimals="-6" id="f1__s4__3__11" unitRef="dkk">39702000000</ifrs-full:NoncurrentAssets>
+ <ifrs-full:NoncurrentAssets contextRef="ctx-7" decimals="-6" id="f1__s4__4__11" unitRef="dkk">32213000000</ifrs-full:NoncurrentAssets>
+ <ifrs-full:Inventories contextRef="ctx-6" decimals="-6" id="f1__s4__3__14" unitRef="dkk">6052000000</ifrs-full:Inventories>
+ <ifrs-full:Inventories contextRef="ctx-7" decimals="-6" id="f1__s4__4__14" unitRef="dkk">5050000000</ifrs-full:Inventories>
+ <ifrs-full:CurrentAssets contextRef="ctx-6" decimals="-6" id="f1__s4__3__22" unitRef="dkk">28989000000</ifrs-full:CurrentAssets>
+ <ifrs-full:CurrentAssets contextRef="ctx-7" decimals="-6" id="f1__s4__4__22" unitRef="dkk">26643000000</ifrs-full:CurrentAssets>
+ <ifrs-full:Assets contextRef="ctx-6" decimals="-6" id="f1__s4__3__25" unitRef="dkk">68691000000</ifrs-full:Assets>
+ <ifrs-full:Assets contextRef="ctx-7" decimals="-6" id="f1__s4__4__25" unitRef="dkk">58856000000</ifrs-full:Assets>
+ <ifrs-full:Equity contextRef="ctx-6" decimals="-6" id="f1__s4__3__32" unitRef="dkk">41771000000</ifrs-full:Equity>
+ <ifrs-full:Equity contextRef="ctx-7" decimals="-6" id="f1__s4__4__32" unitRef="dkk">37662000000</ifrs-full:Equity>
+ <ifrs-full:NoncurrentLeaseLiabilities contextRef="ctx-6" decimals="-6" id="f1__s4__3__35" unitRef="dkk">5314000000</ifrs-full:NoncurrentLeaseLiabilities>
+ <ifrs-full:NoncurrentLeaseLiabilities contextRef="ctx-7" decimals="-6" id="f1__s4__4__35" unitRef="dkk">4167000000</ifrs-full:NoncurrentLeaseLiabilities>
+ <ifrs-full:NoncurrentLiabilities contextRef="ctx-6" decimals="-6" id="f1__s4__3__41" unitRef="dkk">6325000000</ifrs-full:NoncurrentLiabilities>
+ <ifrs-full:NoncurrentLiabilities contextRef="ctx-7" decimals="-6" id="f1__s4__4__41" unitRef="dkk">5007000000</ifrs-full:NoncurrentLiabilities>
+ <ifrs-full:ShorttermBorrowings contextRef="ctx-6" decimals="-6" id="f1__s4__3__44" unitRef="dkk">118000000</ifrs-full:ShorttermBorrowings>
+ <ifrs-full:ShorttermBorrowings contextRef="ctx-7" decimals="-6" id="f1__s4__4__44" unitRef="dkk">114000000</ifrs-full:ShorttermBorrowings>
+ <ifrs-full:CurrentLeaseLiabilities contextRef="ctx-6" decimals="-6" id="f1__s4__3__45" unitRef="dkk">965000000</ifrs-full:CurrentLeaseLiabilities>
+ <ifrs-full:CurrentLeaseLiabilities contextRef="ctx-7" decimals="-6" id="f1__s4__4__45" unitRef="dkk">870000000</ifrs-full:CurrentLeaseLiabilities>
+ <ifrs-full:CurrentLiabilities contextRef="ctx-6" decimals="-6" id="f1__s4__3__52" unitRef="dkk">20595000000</ifrs-full:CurrentLiabilities>
+ <ifrs-full:CurrentLiabilities contextRef="ctx-7" decimals="-6" id="f1__s4__4__52" unitRef="dkk">16187000000</ifrs-full:CurrentLiabilities>
+ <ifrs-full:Liabilities contextRef="ctx-6" decimals="-6" id="f1__s4__3__55" unitRef="dkk">26920000000</ifrs-full:Liabilities>
+ <ifrs-full:Liabilities contextRef="ctx-7" decimals="-6" id="f1__s4__4__55" unitRef="dkk">21194000000</ifrs-full:Liabilities>
+ <ifrs-full:EquityAndLiabilities contextRef="ctx-6" decimals="-6" id="f1__s4__3__58" unitRef="dkk">68691000000</ifrs-full:EquityAndLiabilities>
+ <ifrs-full:EquityAndLiabilities contextRef="ctx-7" decimals="-6" id="f1__s4__4__58" unitRef="dkk">58856000000</ifrs-full:EquityAndLiabilities>
+ <ifrs-full:Equity contextRef="ctx-7" decimals="-6" id="f1__s5__7__5" unitRef="dkk">37662000000</ifrs-full:Equity>
+ <ifrs-full:ProfitLoss contextRef="ctx-4" decimals="-6" id="f1__s5__7__6" unitRef="dkk">13792000000</ifrs-full:ProfitLoss>
+ <ifrs-full:DividendsPaid contextRef="ctx-4" decimals="-6" id="f1__s5__7__8" unitRef="dkk">9000000000</ifrs-full:DividendsPaid>
+ <ifrs-full:Equity contextRef="ctx-6" decimals="-6" id="f1__s5__7__9" unitRef="dkk">41771000000</ifrs-full:Equity>
+ <ifrs-full:Equity contextRef="ctx-28" decimals="-6" id="f1__s5__7__15" unitRef="dkk">33539000000</ifrs-full:Equity>
+ <ifrs-full:ProfitLoss contextRef="ctx-5" decimals="-6" id="f1__s5__7__16" unitRef="dkk">13109000000</ifrs-full:ProfitLoss>
+ <ifrs-full:DividendsPaid contextRef="ctx-5" decimals="-6" id="f1__s5__7__18" unitRef="dkk">9000000000</ifrs-full:DividendsPaid>
+ <ifrs-full:Equity contextRef="ctx-7" decimals="-6" id="f1__s5__7__19" unitRef="dkk">37662000000</ifrs-full:Equity>
+ <ifrs-full:ProfitLossFromOperatingActivities contextRef="ctx-4" decimals="-6" id="f1__s6__3__5" unitRef="dkk">18741000000</ifrs-full:ProfitLossFromOperatingActivities>
+ <ifrs-full:ProfitLossFromOperatingActivities contextRef="ctx-5" decimals="-6" id="f1__s6__4__5" unitRef="dkk">17108000000</ifrs-full:ProfitLossFromOperatingActivities>
+ <ifrs-full:CashFlowsFromUsedInOperatingActivities contextRef="ctx-4" decimals="-6" id="f1__s6__3__12" unitRef="dkk">19150000000</ifrs-full:CashFlowsFromUsedInOperatingActivities>
+ <ifrs-full:CashFlowsFromUsedInOperatingActivities contextRef="ctx-5" decimals="-6" id="f1__s6__4__12" unitRef="dkk">15397000000</ifrs-full:CashFlowsFromUsedInOperatingActivities>
+ <ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities contextRef="ctx-4" decimals="-6" id="f1__s6__3__15" unitRef="dkk">143000000</ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities>
+ <ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities contextRef="ctx-5" decimals="-6" id="f1__s6__4__15" unitRef="dkk">193000000</ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities>
+ <ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities contextRef="ctx-4" decimals="-6" id="f1__s6__3__16" unitRef="dkk">8817000000</ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities>
+ <ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities contextRef="ctx-5" decimals="-6" id="f1__s6__4__16" unitRef="dkk">8273000000</ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities>
+ <ifrs-full:CashFlowsFromUsedInInvestingActivities contextRef="ctx-4" decimals="-6" id="f1__s6__3__18" unitRef="dkk">-8957000000</ifrs-full:CashFlowsFromUsedInInvestingActivities>
+ <ifrs-full:CashFlowsFromUsedInInvestingActivities contextRef="ctx-5" decimals="-6" id="f1__s6__4__18" unitRef="dkk">-8463000000</ifrs-full:CashFlowsFromUsedInInvestingActivities>
+ <ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities contextRef="ctx-4" decimals="-6" id="f1__s6__3__24" unitRef="dkk">1058000000</ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities>
+ <ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities contextRef="ctx-5" decimals="-6" id="f1__s6__4__24" unitRef="dkk">1356000000</ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities>
+ <ifrs-full:DividendsPaidClassifiedAsFinancingActivities contextRef="ctx-4" decimals="-6" id="f1__s6__3__27" unitRef="dkk">9000000000</ifrs-full:DividendsPaidClassifiedAsFinancingActivities>
+ <ifrs-full:DividendsPaidClassifiedAsFinancingActivities contextRef="ctx-5" decimals="-6" id="f1__s6__4__27" unitRef="dkk">9000000000</ifrs-full:DividendsPaidClassifiedAsFinancingActivities>
+ <ifrs-full:CashFlowsFromUsedInFinancingActivities contextRef="ctx-4" decimals="-6" id="f1__s6__3__28" unitRef="dkk">-10633000000</ifrs-full:CashFlowsFromUsedInFinancingActivities>
+ <ifrs-full:CashFlowsFromUsedInFinancingActivities contextRef="ctx-5" decimals="-6" id="f1__s6__4__28" unitRef="dkk">-7045000000</ifrs-full:CashFlowsFromUsedInFinancingActivities>
+ <ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges contextRef="ctx-4" decimals="-6" id="f1__s6__3__31" unitRef="dkk">-440000000</ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges>
+ <ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges contextRef="ctx-5" decimals="-6" id="f1__s6__4__31" unitRef="dkk">-111000000</ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges>
+ <ifrs-full:CashAndCashEquivalents contextRef="ctx-7" decimals="-6" id="f1__s6__3__32" unitRef="dkk">1249000000</ifrs-full:CashAndCashEquivalents>
+ <ifrs-full:CashAndCashEquivalents contextRef="ctx-28" decimals="-6" id="f1__s6__4__32" unitRef="dkk">1380000000</ifrs-full:CashAndCashEquivalents>
+ <ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges contextRef="ctx-4" decimals="-6" id="f1__s6__3__33" unitRef="dkk">-440000000</ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges>
+ <ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges contextRef="ctx-5" decimals="-6" id="f1__s6__4__33" unitRef="dkk">-111000000</ifrs-full:IncreaseDecreaseInCashAndCashEquivalentsBeforeEffectOfExchangeRateChanges>
+ <ifrs-full:CashAndCashEquivalents contextRef="ctx-6" decimals="-6" id="f1__s6__3__35" unitRef="dkk">572000000</ifrs-full:CashAndCashEquivalents>
+ <ifrs-full:CashAndCashEquivalents contextRef="ctx-7" decimals="-6" id="f1__s6__4__35" unitRef="dkk">1249000000</ifrs-full:CashAndCashEquivalents>
+</xbrli:xbrl>

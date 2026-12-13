@@ -121,6 +121,18 @@ eurofin search "boulangerie de la fontaine" --source inpi   # find a SIREN, larg
 > shows both rows and warns that they are not like for like.
 > Small companies are shown in thousands or euros, large ones in millions.
 
+## Danish companies
+
+Danish companies, listed or not, by CVR number, with no account needed: consolidated IFRS
+accounts of unlisted groups such as LEGO, Danish GAAP group or company accounts otherwise
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/danish-companies.md)).
+Write `DK:` before the number: 8 digits alone are never guessed to be Danish.
+
+```powershell
+eurofin show DK:54562519 -s all      # LEGO A/S
+eurofin history DK:38635212 revenue
+```
+
 ## Into a spreadsheet
 
 - `--copy` puts the table on the clipboard: paste it into Excel, LibreOffice or Google Sheets

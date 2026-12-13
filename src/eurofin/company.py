@@ -23,6 +23,7 @@ from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_nam
 from eurofin.statements import Statement, build_statement
 
 if TYPE_CHECKING:
+    from eurofin.danish import DanishCompany
     from eurofin.french import FrenchCompany
 
 logger = logging.getLogger(__name__)
@@ -365,8 +366,10 @@ class Financials:
         notes: Sequence[Issue] = (),
         full_builder: StatementBuilder | None = None,
         accounts: AccountsKind = "consolidated",
+        basis: str | None = None,
     ) -> None:
         self.company = company
+        self.basis = basis  # plain-words description of the accounts, when the source has several
         self.filings = filings
         self.expected_years = expected_years  # the years asked for, to report those not found
         self._build: StatementBuilder = builder or build_statement
@@ -518,13 +521,13 @@ class Financials:
 
 
 def compare(
-    companies: Sequence[str | Company | FrenchCompany],
+    companies: Sequence[str | Company | FrenchCompany | DanishCompany],
     metric: str,
     *,
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
-    source: Literal["auto", "esef", "inpi"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk"] = "auto",
     client: XbrlFilingsClient | None = None,
 ) -> pd.DataFrame:
     """Compare one line item across companies.
@@ -571,7 +574,9 @@ def compare(
         if isinstance(entry, str):
             from eurofin.french import open_company  # french.py builds on this module
 
-            company: Company | FrenchCompany = open_company(entry, source=source, esef_client=client)
+            company: Company | FrenchCompany | DanishCompany = open_company(
+                entry, source=source, esef_client=client
+            )
         else:
             company = entry
         fin = company.financials(years, start=start, end=end)
@@ -585,7 +590,7 @@ def compare(
                 "cash_flow": fin.cash_flow,
             }
             table_t = builders[kind](include_empty=True).to_df().T
-        accounts = "consolidated" if isinstance(company, Company) else "statutory"
+        accounts = fin.accounts
         label = company.name
         if label in rows:  # e.g. a listed group and its parent company (SIREN) share one name
             if kinds.get(label) != accounts:
