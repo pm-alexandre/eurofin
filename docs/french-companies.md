@@ -8,6 +8,10 @@ not, from the accounts filed with the commercial courts and keyed in by INPI ("b
     the consolidated IFRS accounts of a group. For a listed group such as Michelin, the INPI
     figures are those of the holding company; use `Company` for the group.
 
+    The two can be far apart: in 2024 Michelin's parent company (SIREN 855200887) reported
+    €1.2bn net income, the group €1.9bn. `compare()` records which kind each row is
+    in `table.attrs["accounts"]`, and `eurofin compare` warns when a comparison mixes both.
+
 ## Set up access (free, once)
 
 1. Create a free account on [data.inpi.fr](https://data.inpi.fr) and ask for API access to the
@@ -45,6 +49,10 @@ lists the Michelin group first. A small company is picked automatically only whe
 matches exactly and no large company matches. Sole traders are left out.
 
 ## Command line
+
+The CLI shows small companies in thousands of euros or in euros, large ones in millions.
+There is no cash flow statement in French statutory accounts: `--statement all` says so.
+
 
 ```bash
 eurofin search "boulangerie dupont" --source inpi   # find the SIREN (largest companies first)

@@ -368,3 +368,52 @@ def test_name_search_puts_large_companies_first(tmp_path: Path) -> None:
         FrenchCompany("michelin", client=client, search=search)
     assert info.value.matches[0][0] == "855200887"
     assert "revenue 25,992 M€" in info.value.matches[0][1]
+
+
+def test_cli_small_company_in_readable_units(fake_inpi: FakeInpi) -> None:
+    import warnings
+
+    from typer.testing import CliRunner
+
+    from eurofin.cli import app
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", FutureWarning)  # pandas concat of empty frames
+        result = CliRunner().invoke(app, ["show", SIREN, "-s", "all"])
+    assert result.exit_code == 0, result.output
+    assert "Income statement (EUR)" in result.output  # amounts in euros, not rows of 0 in millions
+    assert "2,000" in result.output and "-0" not in result.output
+    assert "French statutory accounts have no cash flow statement" in result.output
+
+
+def test_compare_flags_mixed_kinds_of_accounts(fake_inpi: FakeInpi) -> None:
+    from eurofin import compare
+    from eurofin.french import mixed_accounts_warning
+
+    table = compare([SIREN], "revenue", years=1)
+    assert table.attrs["accounts"] == {"ACME": "statutory"}
+    assert mixed_accounts_warning(table.attrs["accounts"]) is None
+    warning = mixed_accounts_warning({"VINCI": "consolidated", "ACME": "statutory"})
+    assert warning is not None and "ACME" in warning and "consolidated" in warning
+
+
+def test_compare_keeps_a_group_and_its_parent_company_apart(
+    fake_inpi: FakeInpi, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A listed group and its parent company (SIREN) can share one name: both rows are kept."""
+    import pandas as pd
+
+    from eurofin import Company, compare
+    from eurofin.company import Financials
+    from eurofin.statements import Statement
+
+    group = object.__new__(Company)
+    group.lei, group.name = "LEI", "ACME"
+    income = pd.DataFrame({2023: [5000.0]}, index=pd.Index(["revenue"], name="item"))
+    statement = Statement("income", "ACME", income, pd.DataFrame())
+    builder = lambda kind, company, filings, include_empty=False: statement  # noqa: E731
+    monkeypatch.setattr(Company, "financials", lambda self, *a, **k: Financials("ACME", [], builder=builder))
+    table = compare([group, SIREN], "revenue", start=2023, end=2023)
+    assert table.loc["ACME (consolidated)", 2023] == 5000
+    assert table.loc["ACME (statutory)", 2023] == 2000
+    assert table.attrs["accounts"] == {"ACME (consolidated)": "consolidated", "ACME (statutory)": "statutory"}

@@ -107,8 +107,9 @@ def check_statements(
     """
     if not statements:
         return []
-    table = pd.concat([s.to_df() for s in statements])
-    details = pd.concat([s.details for s in statements], ignore_index=True)
+    table = pd.concat([s.to_df() for s in statements if not s.to_df().empty] or [statements[0].to_df()])
+    frames = [s.details for s in statements if not s.details.empty]  # e.g. no cash flow in French accounts
+    details = pd.concat(frames, ignore_index=True) if frames else statements[0].details
     issues: list[Issue] = []
 
     years = [int(y) for y in table.columns]

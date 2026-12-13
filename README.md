@@ -87,7 +87,7 @@ compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # rows = companies, column
 ## French companies, listed or not
 
 With a free INPI account, eurofin also reads the statutory accounts of any French company,
-by SIREN or name ([setup](docs/french-companies.md)):
+by SIREN or name ([setup](https://github.com/pm-alexandre/eurofin/blob/main/docs/french-companies.md)):
 
 ```python
 from eurofin import FrenchCompany
@@ -97,7 +97,15 @@ FrenchCompany("552081317").financials(start=2021).income_statement()
 
 ```powershell
 eurofin show 552081317 --copy
+eurofin search "boulangerie de la fontaine" --source inpi   # find a SIREN, largest companies first
 ```
+
+> **Group or company?** A name or ticker gives a listed group's **consolidated** accounts
+> (IFRS); a SIREN gives the **statutory** accounts of one French legal entity (French GAAP).
+> For a listed group they differ: in 2024 Michelin's parent company (SIREN 855200887) made
+> €1.2bn net income, the group €1.9bn. `eurofin compare michelin 855200887 -m net_income`
+> shows both rows and warns that they are not like for like.
+> Small companies are shown in thousands or euros, large ones in millions.
 
 ## Into a spreadsheet
 

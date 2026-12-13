@@ -22,7 +22,7 @@ from eurofin import __version__
 from eurofin.company import Company, compare
 from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
-from eurofin.french import open_company
+from eurofin.french import mixed_accounts_warning, open_company
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import Statement
@@ -180,6 +180,8 @@ def compare_companies(
             str(company): {str(year): _num(v) for year, v in row.dropna().items()}
             for company, row in table.iterrows()
         },
+        "accounts": table.attrs.get("accounts", {}),
+        "warnings": [w] if (w := mixed_accounts_warning(table.attrs.get("accounts", {}))) else [],
     }
 
 

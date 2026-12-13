@@ -380,6 +380,11 @@ def compare(
         ValueError: Unknown metric (the message suggests close names).
         NoFilingsFound: A company has no accounts for the request.
 
+    Note:
+        Listed companies give consolidated group accounts (IFRS); SIRENs give the statutory
+        accounts of one French legal entity. ``table.attrs["accounts"]`` says which is which:
+        do not compare the two kinds as if they were alike.
+
     Example:
         >>> compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # doctest: +SKIP
         fiscal_year          2021          2022          2023  ...
@@ -390,6 +395,7 @@ def compare(
     name, _, kind, _ = metric_info(metric)
     client = client or XbrlFilingsClient()
     rows: dict[str, pd.Series] = {}
+    kinds: dict[str, str] = {}
     for entry in companies:
         if isinstance(entry, str):
             from eurofin.french import open_company  # french.py builds on this module
@@ -402,12 +408,24 @@ def compare(
             kind
         ](include_empty=True)
         table_t = stmt.to_df().T
-        rows[company.name] = table_t[name] if name in table_t else pd.Series(dtype=float)
+        accounts = "consolidated" if isinstance(company, Company) else "statutory"
+        label = company.name
+        if label in rows:  # e.g. a listed group and its parent company (SIREN) share one name
+            if kinds.get(label) != accounts:
+                earlier = kinds.pop(label)
+                rows[f"{label} ({earlier})"] = rows.pop(label)
+                kinds[f"{label} ({earlier})"] = earlier
+                label = f"{label} ({accounts})"
+            else:
+                label = f"{label} #{sum(1 for k in rows if k.startswith(label)) + 1}"
+        rows[label] = table_t[name] if name in table_t else pd.Series(dtype=float)
+        kinds[label] = accounts
     table = pd.DataFrame(rows).T
     if start is not None:  # every requested year gets a column, even if nobody reported it
         last = end if end is not None else max([*table.columns, start])
         table = table.reindex(columns=sorted({*table.columns, *range(start, last + 1)}))
     table = table.sort_index(axis=1)
     table.index.name = "company"
+    table.attrs["accounts"] = kinds  # "consolidated" (group, IFRS) or "statutory" (one French entity)
     table.columns.name = "fiscal_year"
     return table
