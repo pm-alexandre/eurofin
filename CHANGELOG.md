@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
+Search by ticker; better French name search.
+
 ### Added
 - Find listed companies by stock ticker: `Company("MC.PA")`, `Company("DG")`,
   `eurofin show MC.PA`, `eurofin search MC`. A Yahoo-style suffix picks the exchange; tickers
@@ -88,6 +92,7 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/pm-alexandre/eurofin/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/pm-alexandre/eurofin/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/pm-alexandre/eurofin/releases/tag/v0.1.0
