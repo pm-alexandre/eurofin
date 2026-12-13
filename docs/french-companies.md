@@ -40,10 +40,14 @@ fin.check()  # confidential or unreadable accounts, 18-month years, inconsistenc
 `compare()` accepts SIRENs too, and mixes listed and French companies for shared metrics such as
 `revenue`, `operating_income`, `net_income`, `total_assets` or `total_equity`.
 
+Name search ranks large companies (GE, ETI) by revenue before small homonyms: `"michelin"`
+lists the Michelin group first. A small company is picked automatically only when its name
+matches exactly and no large company matches. Sole traders are left out.
+
 ## Command line
 
 ```bash
-eurofin search "boulangerie dupont" --source inpi   # find the SIREN
+eurofin search "boulangerie dupont" --source inpi   # find the SIREN (largest companies first)
 eurofin show 552081317                              # a SIREN uses INPI automatically
 eurofin show "ma petite entreprise" --source inpi --from 2021 --copy
 eurofin items --source inpi                         # metrics and their cerfa lines

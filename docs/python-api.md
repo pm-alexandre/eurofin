@@ -8,10 +8,15 @@ from eurofin import Company
 vinci = Company("Vinci")  # part of the name; case and accents are ignored
 loreal = Company("L'Oréal")  # finds "L'OREAL"
 vinci = Company("213800WFQ334R8UXUG83")  # or its LEI
+lvmh = Company("MC.PA")  # or its ticker; the suffix picks the exchange (PA, AS, MI, MC, DE...)
+vinci = Company("DG")  # a ticker in capitals is tried before names
 eiffage = Company("Eiffage", country="FR")  # narrow by filing country
 ```
 
-If several companies match, `AmbiguousCompany` lists them with their LEI.
+If several companies match, `AmbiguousCompany` lists them with their LEI (a company whose
+ticker matches comes first). Tickers come from Wikidata and are cached for 30 days. A US
+ticker such as `NVDA` gives an error pointing to
+[EdgarTools](https://github.com/dgunning/edgartools), which covers US companies.
 If none matches, `CompanyNotFound` suggests close names.
 
 ## Statements

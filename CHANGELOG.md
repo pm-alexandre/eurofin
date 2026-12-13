@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Find listed companies by stock ticker: `Company("MC.PA")`, `Company("DG")`,
+  `eurofin show MC.PA`, `eurofin search MC`. A Yahoo-style suffix picks the exchange; tickers
+  come from Wikidata and are cached for 30 days.
+- US companies (e.g. `nvda`) get a clear message pointing to EdgarTools instead of a bare
+  "not found".
+- French name search ranks large companies by revenue (`michelin` gives the Michelin group
+  first) and shows their latest revenue; sole traders are left out.
+
+### Changed
+- `AmbiguousCompany` messages list at most 10 companies.
+- Tests never touch the user's real cache.
+
 ## [0.2.0] - 2026-12-13
 
 French companies, listed or not, from INPI.

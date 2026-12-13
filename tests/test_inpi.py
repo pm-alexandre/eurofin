@@ -333,3 +333,38 @@ def test_compare_french_company(fake_inpi: FakeInpi) -> None:
 
     table = compare([SIREN], "cash", start=2023, end=2024)
     assert table.loc["ACME", 2023] == 150
+
+
+def test_name_search_puts_large_companies_first(tmp_path: Path) -> None:
+    """Like "michelin": the API returns small homonyms first and large companies further down."""
+    requests: list[httpx.Request] = []
+
+    def search_api(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        cgem = {
+            "siren": "855200887",
+            "nom_complet": "COMPAGNIE GENERALE DES ETABLISSEMENTS MICHELIN (CGEM)",
+            "nom_raison_sociale": "COMPAGNIE GENERALE DES ETABLISSEMENTS MICHELIN",
+            "sigle": "CGEM",
+            "categorie_entreprise": "GE",
+            "finances": {"2024": {"ca": 27_193_000_000}, "2025": {"ca": 25_992_000_000}},
+        }
+        unrelated = {"siren": "552049447", "nom_complet": "SOCIETE NATIONALE SNCF",
+                     "categorie_entreprise": "GE",
+                     "finances": {"2025": {"ca": 43_354_000_000}}}  # fmt: skip
+        sci = {"siren": "424622884", "nom_complet": "MICHELIN", "nom_raison_sociale": "MICHELIN"}
+        large = request.url.params.get("categorie_entreprise") == "GE,ETI"
+        return httpx.Response(200, json={"results": [unrelated, cgem] if large else [sci, cgem]})
+
+    search = FrenchCompanySearch(
+        http=httpx.Client(base_url="https://s.test", transport=httpx.MockTransport(search_api))
+    )
+    assert [m["siren"] for m in search.search("michelin")] == ["855200887", "424622884", "552049447"]
+    assert all(r.url.params["est_entrepreneur_individuel"] == "false" for r in requests)  # no sole traders
+
+    client = make_client(tmp_path, FakeInpi([]))
+    assert FrenchCompany("cgem", client=client, search=search).siren == "855200887"
+    with pytest.raises(AmbiguousCompany) as info:  # a small "MICHELIN" is never picked over the group
+        FrenchCompany("michelin", client=client, search=search)
+    assert info.value.matches[0][0] == "855200887"
+    assert "revenue 25,992 M€" in info.value.matches[0][1]

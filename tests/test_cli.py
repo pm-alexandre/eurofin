@@ -179,3 +179,13 @@ def test_decimal_auto_follows_the_system(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(cli.locale, "setlocale", lambda *a: "French_France.1252")
     assert cli._decimal_mark(cli.DecimalChoice.auto) == ","
     assert cli._decimal_mark(cli.DecimalChoice.dot) == "."
+
+
+@pytest.mark.vcr
+def test_search_by_ticker_and_us_hint() -> None:
+    result = runner.invoke(app, ["search", "MC.PA"])
+    assert result.exit_code == 0, result.output
+    assert "IOG4E947OATN0KJYSD45" in result.output and "ticker MC" in result.output
+    result = runner.invoke(app, ["search", "NVDA"])
+    assert result.exit_code == 1
+    assert "EdgarTools" in result.output

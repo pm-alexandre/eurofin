@@ -50,6 +50,8 @@ eurofin compare vinci airbus michelin -m revenue --from 2022 --to 2025 --copy --
 eurofin check lvmh                  # check the published data (exit code 3 if inconsistent)
 eurofin check lvmh --from 2022 --to 2024
 eurofin search total                # find companies and their LEI
+eurofin search MC.PA                # by ticker (suffix = exchange: PA Paris, AS Amsterdam...)
+eurofin search michelin --source inpi   # French companies, largest first, with revenue
 eurofin search total --country FR
 eurofin items                       # list metrics and the IFRS concepts behind them
 eurofin items --statement balance

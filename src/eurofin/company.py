@@ -15,6 +15,7 @@ from eurofin.checks import Issue, check_statements
 from eurofin.concepts import StatementKind, metric_info
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.filing import Filing
+from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_name
 from eurofin.statements import Statement, build_statement
 
@@ -55,9 +56,11 @@ class Company:
     """A listed company, identified by its LEI on filings.xbrl.org.
 
     Args:
-        query: Company name (or part of it, case-insensitive) or 20-character LEI.
+        query: Company name (or part of it, case-insensitive), 20-character LEI, or stock ticker
+            (``"MC"``, ``"DG.PA"``: a Yahoo-style suffix picks the exchange).
         country: Optional ISO country code (``"FR"``) to narrow a name search.
         client: Optional client (custom cache, tests).
+        tickers: Optional ticker lookup (tests).
 
     Raises:
         CompanyNotFound: Nothing matches; the error lists close names when it can.
@@ -67,12 +70,20 @@ class Company:
         >>> vinci = Company("Vinci")  # doctest: +SKIP
         >>> vinci.name, vinci.lei  # doctest: +SKIP
         ('VINCI', '213800WFQ334R8UXUG83')
+        >>> Company("MC.PA").name  # doctest: +SKIP
+        'LVMH Moët Hennessy - Louis Vuitton'
     """
 
     def __init__(
-        self, query: str, *, country: str | None = None, client: XbrlFilingsClient | None = None
+        self,
+        query: str,
+        *,
+        country: str | None = None,
+        client: XbrlFilingsClient | None = None,
+        tickers: TickerLookup | None = None,
     ) -> None:
         self._client = client or XbrlFilingsClient()
+        self._tickers = tickers
         self.lei, self.name = self._resolve(query.strip(), country)
         self._filings: list[Filing] | None = None
 
@@ -83,15 +94,60 @@ class Company:
                 raise CompanyNotFound(query)
             return entity["lei"], entity["name"]
 
+        ticker = split_ticker(query)
+        # "MC.PA" is a ticker; so is "MC" typed in capitals. Otherwise, names come first.
+        if ticker and (ticker[1] or (query.isupper() and len(query) <= 5)):
+            hits = self._ticker_hits(*ticker)
+            if len(hits) == 1:
+                return hits[0]
+            if ticker[1] and not hits:
+                raise CompanyNotFound(query, hint=self._not_covered(*ticker))
+
         matches = self._client.search_entities(query, country=country)
-        if not matches:
-            raise CompanyNotFound(query, self._suggest(query, country))
         exact = [m for m in matches if fold_name(m["name"]) == fold_name(query)]
         if len(exact) == 1:
             return exact[0]["lei"], exact[0]["name"]
         if len(matches) == 1:
             return matches[0]["lei"], matches[0]["name"]
-        raise AmbiguousCompany(query, [(m["lei"], m["name"]) for m in matches])
+        hits = self._ticker_hits(*ticker) if ticker else []
+        if not matches:
+            if len(hits) == 1:
+                return hits[0]
+            if not hits:
+                hint = self._not_covered(*ticker) if ticker else None
+                raise CompanyNotFound(query, None if hint else self._suggest(query, country), hint=hint)
+        listed = [(lei, f"{name} (ticker {ticker[0] if ticker else query})") for lei, name in hits]
+        others = [(m["lei"], m["name"]) for m in matches if m["lei"] not in {lei for lei, _ in hits}]
+        raise AmbiguousCompany(query, listed + others)
+
+    def _ticker_hits(self, symbol: str, suffix: str | None) -> list[tuple[str, str]]:
+        """Companies covered by filings.xbrl.org listed under ``symbol``: ``[(lei, name)]``."""
+        self._tickers = self._tickers or TickerLookup()
+        hits: dict[str, str] = {}
+        for listing in self._tickers.lookup(symbol):
+            if listing.lei and listing.lei not in hits and on_exchange(listing, suffix):
+                entity = self._client.get_entity(listing.lei)
+                if entity is not None:
+                    hits[entity["lei"]] = entity["name"]
+        return list(hits.items())
+
+    def _not_covered(self, symbol: str, suffix: str | None) -> str | None:
+        """Explain why a known ticker has no data (e.g. a US company), or ``None``."""
+        self._tickers = self._tickers or TickerLookup()
+        listings = [x for x in self._tickers.lookup(symbol) if on_exchange(x, suffix)]
+        if not listings:
+            return None
+        names = sorted({f"{x.name} ({x.exchange})" for x in listings})
+        text = f"{symbol} is the ticker of {', '.join(names[:3])}, which publishes no ESEF report: "
+        if all(x.in_us for x in listings):
+            return text + (
+                "eurofin covers companies listed in the EU. For US companies, use EdgarTools "
+                "(https://github.com/dgunning/edgartools)."
+            )
+        return (
+            text + "eurofin covers companies listed in the EU (UK, Swiss and German issuers are not "
+            "on filings.xbrl.org)."
+        )
 
     def _suggest(self, query: str, country: str | None) -> list[str]:
         words = [w for w in re.split(r"\W+", query) if len(w) >= 3]
