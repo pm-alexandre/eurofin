@@ -22,7 +22,8 @@ from rich.text import Text
 from eurofin import __version__
 from eurofin.checks import Issue
 from eurofin.company import _check_history_args, compare
-from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
+from eurofin.concepts import DK_LINE_ITEMS, FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
+from eurofin.danish import DanishCompany
 from eurofin.exceptions import EurofinError
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.ratios import RATIOS, Ratios, format_ratio
@@ -156,6 +157,7 @@ class SourceChoice(str, Enum):
     auto = "auto"
     esef = "esef"
     inpi = "inpi"
+    dk = "dk"
 
 
 SourceOpt = Annotated[
@@ -163,7 +165,8 @@ SourceOpt = Annotated[
     typer.Option(
         "--source",
         help="esef: listed companies (IFRS, by name or LEI); inpi: French companies (statutory "
-        "accounts, by SIREN or name; needs INPI_USERNAME/INPI_PASSWORD); auto: inpi for a SIREN.",
+        "accounts, by SIREN or name; needs INPI_USERNAME/INPI_PASSWORD); dk: Danish companies "
+        "(statutory accounts, by CVR number); auto: inpi for a SIREN, dk for DK:<CVR>.",
     ),
 ]
 
@@ -274,6 +277,12 @@ def search(
 ) -> None:
     """Find companies by name or ticker, with their LEI (listed) or SIREN (--source inpi)."""
     table = Table(header_style="bold")
+    if source is SourceChoice.dk:
+        err.print(
+            "Danish companies are looked up by CVR number, e.g. `eurofin show DK:38635212`; "
+            "find the number on https://datacvr.virk.dk."
+        )
+        raise typer.Exit(2)
     if source is SourceChoice.inpi:
         with _friendly_errors(), err.status("Searching the French company register…"):
             french = FrenchCompanySearch().search(name, limit=20)
@@ -318,7 +327,9 @@ def search(
 
 @app.command()
 def show(
-    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI or SIREN, e.g. vinci or MC.PA.")],
+    company: Annotated[
+        str, typer.Argument(help="Company name, ticker, LEI, SIREN or DK:<CVR>, e.g. vinci or MC.PA.")
+    ],
     statement: Annotated[
         StatementChoice, typer.Option("--statement", "-s", help="Which statement to show.")
     ] = StatementChoice.income,
@@ -366,6 +377,8 @@ def show(
                 why = (
                     "French statutory accounts have no cash flow statement"
                     if isinstance(target, FrenchCompany)
+                    else "Danish statutory cash flow items are not mapped yet"
+                    if isinstance(target, DanishCompany)
                     else "no cash flow item reported for these years"
                 )
                 out.print(f"[italic]{stmt.company} — Cash flow: {why}.[/italic]")
@@ -394,7 +407,7 @@ def _print_issues(issues: list[Issue]) -> None:
 
 @app.command()
 def check(
-    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI or SIREN.")],
+    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI, SIREN or DK:<CVR>.")],
     years: YearsOpt = None,
     from_year: FromOpt = None,
     to_year: ToOpt = None,
@@ -417,7 +430,9 @@ def check(
 
 @app.command()
 def ratios(
-    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI or SIREN, e.g. vinci or MC.PA.")],
+    company: Annotated[
+        str, typer.Argument(help="Company name, ticker, LEI, SIREN or DK:<CVR>, e.g. vinci or MC.PA.")
+    ],
     years: YearsOpt = None,
     from_year: FromOpt = None,
     to_year: ToOpt = None,
@@ -459,7 +474,9 @@ def ratios(
 
 @app.command()
 def history(
-    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI or SIREN, e.g. vinci or MC.PA.")],
+    company: Annotated[
+        str, typer.Argument(help="Company name, ticker, LEI, SIREN or DK:<CVR>, e.g. vinci or MC.PA.")
+    ],
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
     from_year: FromOpt = None,
     to_year: ToOpt = None,
@@ -520,7 +537,7 @@ def _history_table(frame: pd.DataFrame, per_share: bool) -> Table:
     table.add_column("filing", no_wrap=True)
     for year, row in frame.iterrows():
         start, end = row["period_start"], row["period_end"]
-        period = f"{start} → {end}" if start is not None and end is not None else str(end or "")
+        period = f"{start} to {end}" if start is not None and end is not None else str(end or "")
         filing = row["filing_id"] or "no report"
         table.add_row(
             str(year), _fmt(float(row["value"]), per_share, divisor), row["concept"] or "", period, filing
@@ -598,6 +615,13 @@ def items(
     table.add_column("item", no_wrap=True)
     table.add_column("statement", no_wrap=True)
     table.add_column("label")
+    if source is SourceChoice.dk:
+        table.add_column("Danish GAAP concept (fsa:)", overflow="fold")
+        for dk in DK_LINE_ITEMS:
+            if kind is None or dk.statement == kind:
+                table.add_row(dk.name, dk.statement, dk.label, dk.concepts[0].removeprefix("fsa:"))
+        out.print(table)
+        return
     if source is SourceChoice.inpi:
         table.add_column("complete accounts (C)", overflow="fold")
         table.add_column("simplified accounts (S)", overflow="fold")

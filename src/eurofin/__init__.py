@@ -9,6 +9,7 @@ __version__ = "0.5.0"
 
 from eurofin.checks import Issue  # noqa: E402
 from eurofin.company import Company, Financials, compare  # noqa: E402
+from eurofin.danish import DanishCompany  # noqa: E402
 from eurofin.exceptions import (  # noqa: E402
     AmbiguousCompany,
     CompanyNotFound,
@@ -23,6 +24,7 @@ __all__ = [
     "AmbiguousCompany",
     "Company",
     "CompanyNotFound",
+    "DanishCompany",
     "EurofinError",
     "Fact",
     "Filing",

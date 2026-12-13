@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `Financials.history(metric)` does the same over the years of a `Financials`.
 - `eurofin history COMPANY METRIC` command (`--from`, `--to`, `-o`, `--copy`, `--millions`).
 - MCP tool `get_history`.
+- Danish companies: `DanishCompany("38635212")`, `eurofin show DK:38635212` (or
+  `--country DK`), statutory Danish GAAP accounts from the reports filed with the Danish
+  Business Authority, no account needed. A national number needs its country (`DK:` prefix or
+  `country="DK"`); a bare 9/14-digit number stays a SIREN/SIRET. `eurofin items --source dk`,
+  MCP `get_statement` with `"DK:<CVR>"` and `list_line_items(source="dk")`.
+
+### Fixed
+- `eurofin history` no longer fails when the output is not UTF-8 (redirected on Windows).
 
 ## [0.5.0] - 2026-12-13
 

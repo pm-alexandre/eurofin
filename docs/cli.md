@@ -15,6 +15,8 @@ eurofin show vinci -s all -o vinci.xlsx     # save the three statements to Excel
 eurofin show vinci -o vinci_income.csv      # .csv, .xlsx or .json
 eurofin show vinci --full                   # every line as published, with headings and subtotals
 eurofin show vinci --full -s all -o vinci.xlsx
+eurofin show 552081317                      # a French company by SIREN (INPI account needed)
+eurofin show DK:38635212                    # a Danish company by CVR number (or --country DK)
 ```
 
 `--full` shows the statement the way the company published it (its lines, order and signs)

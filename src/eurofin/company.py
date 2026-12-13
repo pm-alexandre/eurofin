@@ -23,6 +23,7 @@ from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_nam
 from eurofin.statements import Statement, build_statement
 
 if TYPE_CHECKING:
+    from eurofin.danish import DanishCompany
     from eurofin.french import FrenchCompany
 
 logger = logging.getLogger(__name__)
@@ -518,13 +519,13 @@ class Financials:
 
 
 def compare(
-    companies: Sequence[str | Company | FrenchCompany],
+    companies: Sequence[str | Company | FrenchCompany | DanishCompany],
     metric: str,
     *,
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
-    source: Literal["auto", "esef", "inpi"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk"] = "auto",
     client: XbrlFilingsClient | None = None,
 ) -> pd.DataFrame:
     """Compare one line item across companies.
@@ -571,7 +572,9 @@ def compare(
         if isinstance(entry, str):
             from eurofin.french import open_company  # french.py builds on this module
 
-            company: Company | FrenchCompany = open_company(entry, source=source, esef_client=client)
+            company: Company | FrenchCompany | DanishCompany = open_company(
+                entry, source=source, esef_client=client
+            )
         else:
             company = entry
         fin = company.financials(years, start=start, end=end)

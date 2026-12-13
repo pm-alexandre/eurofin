@@ -1,0 +1,59 @@
+{
+ "hits": {
+  "total": 2,
+  "hits": [
+   {
+    "_source": {
+     "cvrNummer": 38635212,
+     "omgoerelse": false,
+     "offentliggoerelsestype": "regnskab",
+     "regnskab": {
+      "regnskabsperiode": {
+       "startDato": "2022-04-01",
+       "slutDato": "2023-03-31"
+      }
+     },
+     "offentliggoerelsesTidspunkt": "2023-10-13T08:15:47.996Z",
+     "dokumenter": [
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/21253683/amNsb3VkczovLzAzL2M0L2I4LzZlLzMzLzJhY2EtNDA5OC05Mjg4LWVmMGM4ZWYxN2NmOA.xml",
+       "dokumentMimeType": "application/xml",
+       "dokumentType": "AARSRAPPORT"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/21253683/amNsb3VkczovLzAzLzY4Lzg1LzVjL2I1LzFjMTMtNGFkOS05NDk1LTRkOWZlNGMxNWE0YQ.pdf",
+       "dokumentMimeType": "application/pdf",
+       "dokumentType": "AARSRAPPORT"
+      }
+     ]
+    }
+   },
+   {
+    "_source": {
+     "cvrNummer": 38635212,
+     "omgoerelse": false,
+     "offentliggoerelsestype": "regnskab",
+     "regnskab": {
+      "regnskabsperiode": {
+       "startDato": "2021-04-01",
+       "slutDato": "2022-03-31"
+      }
+     },
+     "offentliggoerelsesTidspunkt": "2022-10-14T10:35:43.954Z",
+     "dokumenter": [
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/21253683/amNsb3VkczovLzAzL2ZmL2M2LzZiLzhlL2MzZWMtNDIzMS05N2YwLWY3YmZmZDYyMDk5ZA.pdf",
+       "dokumentMimeType": "application/pdf",
+       "dokumentType": "AARSRAPPORT"
+      },
+      {
+       "dokumentUrl": "http://regnskaber.virk.dk/21253683/amNsb3VkczovLzAzL2MxL2VkLzVmLzZjL2I3OGItNGIyMS1hMWMwLTRlZDYwNzA3NGJiZA.xml",
+       "dokumentMimeType": "application/xml",
+       "dokumentType": "AARSRAPPORT"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

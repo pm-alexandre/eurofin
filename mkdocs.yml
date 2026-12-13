@@ -25,6 +25,7 @@ nav:
   - Python API: python-api.md
   - Command line: cli.md
   - French companies (INPI): french-companies.md
+  - Danish companies (CVR): danish-companies.md
   - MCP server: mcp.md
   - How numbers are produced: data.md
   - Other registries (research): registries.md
