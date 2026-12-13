@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-13
+
 ### Added
 - Ratios: `Financials.ratios()` (margins, return on equity and assets, effective tax rate,
   current ratio, equity ratio, liabilities to equity, interest cover, asset turnover, free cash
@@ -133,7 +135,8 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/pm-alexandre/eurofin/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/pm-alexandre/eurofin/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/pm-alexandre/eurofin/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/pm-alexandre/eurofin/compare/v0.2.0...v0.3.0
