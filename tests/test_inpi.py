@@ -417,3 +417,22 @@ def test_compare_keeps_a_group_and_its_parent_company_apart(
     assert table.loc["ACME (consolidated)", 2023] == 5000
     assert table.loc["ACME (statutory)", 2023] == 2000
     assert table.attrs["accounts"] == {"ACME (consolidated)": "consolidated", "ACME (statutory)": "statutory"}
+
+
+def test_ratios_of_french_statutory_accounts(fake_inpi: FakeInpi) -> None:
+    from .test_mcp_server import call
+
+    error, payload = call("get_ratios", {"company": SIREN, "years": 2})
+    assert not error, payload
+    assert payload["accounts"] == "statutory"
+    names = [r["ratio"] for r in payload["ratios"]]
+    assert "free_cash_flow" not in names and "current_ratio" not in names
+    roe = next(r for r in payload["ratios"] if r["ratio"] == "return_on_equity")
+    assert roe["formula"] == "net_income / total_equity"
+
+
+def test_compare_refuses_a_ratio_french_accounts_cannot_give(fake_inpi: FakeInpi) -> None:
+    from eurofin import compare
+
+    with pytest.raises(ValueError, match="not available for statutory"):
+        compare([SIREN], "free_cash_flow", start=2023, end=2024)

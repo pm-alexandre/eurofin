@@ -70,6 +70,7 @@ fin.cash_flow().to_csv("vinci_cash_flow.csv")
 fin.income_statement().to_clipboard(millions=True, decimal=",")  # then Ctrl+V in Excel
 fin.income_statement().details  # concept, raw XBRL value, unit, decimals, period, filing id
 fin.income_statement(full=True).to_df()  # every line, as the company presents it
+fin.ratios().to_df()  # margins, returns, structure, cash flow (formulas in .formulas)
 ```
 
 The standard statements give the same ~30 items for every company, ready to compare.
@@ -88,6 +89,7 @@ Compare companies:
 from eurofin import compare
 
 compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # rows = companies, columns = fiscal years
+compare(["Vinci", "Bouygues", "Eiffage"], "operating_margin")  # ratios too
 ```
 
 ## French companies, listed or not
@@ -129,6 +131,7 @@ uv run eurofin show vinci                                    # income statement,
 uv run eurofin show vinci --statement all -o vinci.xlsx      # all statements to Excel
 uv run eurofin show vinci --from 2021 --to 2024 --copy       # copy, then Ctrl+V in a spreadsheet
 uv run eurofin show vinci --full                             # every line, as published
+uv run eurofin ratios vinci                                  # ratios, with their formulas
 uv run eurofin compare vinci bouygues eiffage --metric revenue
 uv run eurofin check lvmh                                    # check the published data
 uv run eurofin search total                                  # find a company and its LEI

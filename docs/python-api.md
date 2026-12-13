@@ -101,8 +101,47 @@ compare(["Vinci", "Bouygues", "Eiffage"], "revenue", years=3)
 compare(["Vinci", "Airbus"], "net_income", start=2022, end=2024)
 ```
 
-Returns one row per company and one column per fiscal year. Run `eurofin items` to list
-the available metrics.
+Returns one row per company and one column per fiscal year. The metric can be a line item or
+a [ratio](#ratios). Run `eurofin items` to list the available metrics.
+
+## Ratios
+
+```python
+ratios = fin.ratios()
+ratios.to_df()  # rows = ratios, columns = fiscal years; percentages as fractions (0.12 = 12 %)
+ratios.formulas  # how each ratio is computed
+ratios.details  # the input values of every ratio and year
+ratios.to_excel("vinci_ratios.xlsx")  # sheets: ratios, formulas, details
+
+compare(["Vinci", "Bouygues", "Eiffage"], "operating_margin")  # ratios compare like line items
+```
+
+Every ratio is a fixed formula over the normalised statements, with their signs (expenses and
+cash outflows negative). Balance-sheet amounts are closing values of the same year. A ratio is
+`NaN` when an input is not reported or its denominator is zero: it is never computed from a
+substitute line. Net debt and gearing are not provided: companies split their borrowings in
+too many ways for a sum of standard lines to be reliable.
+
+| Ratio | Label | Formula | Unit | Accounts |
+|---|---|---|---|---|
+| `gross_margin` | Gross margin | `gross_profit / revenue` | percent | consolidated |
+| `operating_margin` | Operating margin | `operating_income / revenue` | percent | consolidated, statutory |
+| `net_margin` | Net margin | `net_income / revenue` | percent | consolidated, statutory |
+| `return_on_equity` | Return on equity (group share) | `net_income_attributable_to_parent / equity_attributable_to_parent` | percent | consolidated |
+| `return_on_equity` | Return on equity | `net_income / total_equity` | percent | statutory |
+| `return_on_assets` | Return on assets | `net_income / total_assets` | percent | consolidated, statutory |
+| `effective_tax_rate` | Effective tax rate | `-income_tax / profit_before_tax` | percent | consolidated |
+| `current_ratio` | Current ratio | `current_assets / current_liabilities` | times | consolidated |
+| `equity_ratio` | Equity ratio | `total_equity / total_assets` | percent | consolidated, statutory |
+| `liabilities_to_equity` | Liabilities to equity | `total_liabilities / total_equity` | times | consolidated |
+| `interest_cover` | Interest cover | `operating_income / -finance_costs` | times | consolidated |
+| `asset_turnover` | Asset turnover | `revenue / total_assets` | times | consolidated, statutory |
+| `free_cash_flow` | Free cash flow | `operating_cash_flow + capex_ppe + capex_intangibles` | amount | consolidated |
+| `free_cash_flow_margin` | Free cash flow margin | `(operating_cash_flow + capex_ppe + capex_intangibles) / revenue` | percent | consolidated |
+| `capex_to_revenue` | Capital expenditure to revenue | `-(capex_ppe + capex_intangibles) / revenue` | percent | consolidated |
+
+"consolidated" ratios apply to listed groups (IFRS), "statutory" ones to French companies
+(INPI); return on equity uses the group share for groups and total equity for a single entity.
 
 ## Filings and raw facts
 

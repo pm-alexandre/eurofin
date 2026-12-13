@@ -25,6 +25,7 @@ from eurofin.company import compare
 from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
+from eurofin.ratios import RATIOS, Ratios, format_ratio
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
@@ -209,6 +210,37 @@ def _decimal_mark(choice: DecimalChoice) -> str:
     return "," if mark == "," else "."
 
 
+def _ratios_table(ratios: Ratios) -> Table:
+    frame = ratios.to_df()
+    units = dict(zip(ratios.formulas["ratio"], ratios.formulas["unit"], strict=True))
+    formulas = dict(zip(ratios.formulas["ratio"], ratios.formulas["formula"], strict=True))
+    amounts = frame.loc[[r for r in frame.index if units[str(r)] == "amount"]]
+    divisor, unit = _scale(amounts, set())
+    currency = "/".join(ratios.currencies) or "?"
+    note = f" (amounts in {currency} {unit})".replace(" )", ")") if len(amounts) else ""
+    title = f"{ratios.company} — Ratios{note}"
+    table = Table(title=title, title_justify="left", header_style="bold")
+    table.add_column("ratio")
+    for col in frame.columns:
+        table.add_column(str(col), justify="right")
+    table.add_column("formula", style="dim")
+    for name, row in frame.iterrows():
+        cells = [format_ratio(float(v), units[str(name)], divisor) for v in row]
+        table.add_row(str(name), *cells, formulas[str(name)])
+    return table
+
+
+def _render_ratio(title: str, frame: pd.DataFrame, unit: str) -> Table:
+    # A narrow table would wrap the formula in the title: make the table at least as wide.
+    table = Table(title=title, title_justify="left", header_style="bold", min_width=len(title))
+    table.add_column("company")
+    for col in frame.columns:
+        table.add_column(str(col), justify="right")
+    for name, row in frame.iterrows():
+        table.add_row(str(name), *(format_ratio(float(v), unit) for v in row))
+    return table
+
+
 def _write(path: Path, stmt: Statement, *, millions: bool, decimal: str) -> None:
     suffix = path.suffix.lower()
     if suffix == ".csv":
@@ -383,11 +415,58 @@ def check(
     raise typer.Exit(3)
 
 
+@app.command()
+def ratios(
+    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI or SIREN, e.g. vinci or MC.PA.")],
+    years: YearsOpt = None,
+    from_year: FromOpt = None,
+    to_year: ToOpt = None,
+    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx (with formulas) or .json.")
+    ] = None,
+    copy: CopyOpt = False,
+    decimal: DecimalOpt = DecimalChoice.auto,
+    source: SourceOpt = SourceChoice.auto,
+) -> None:
+    """Show a company's financial ratios (margins, returns, structure, cash flow).
+
+    Every ratio is computed from the standard statements; "—" means an input is not reported.
+    Example: `eurofin ratios vinci --from 2022 -o vinci_ratios.xlsx`.
+    """
+    with _friendly_errors():
+        with err.status(f"Loading {company}…"):
+            target = open_company(company, source=source.value, country=country)
+            result = target.financials(years=years, start=from_year, end=to_year).ratios()
+        out.print(_ratios_table(result))
+        mark = _decimal_mark(decimal)
+        if output is not None:
+            suffix = output.suffix.lower()
+            if suffix == ".csv":
+                table_to_csv(result.to_df(), output, index_label="ratio", decimal=mark)
+            elif suffix == ".xlsx":
+                result.to_excel(output)
+            elif suffix == ".json":
+                result.to_json(output)
+            else:
+                raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
+            err.print(f"Saved to {output}")
+        if copy:
+            text = table_to_csv(result.to_df(), None, index_label="ratio", decimal=mark, sep="\t")
+            copy_to_clipboard(text or "")
+            err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
+
+
 @app.command("compare")
 def compare_cmd(
     companies: Annotated[list[str], typer.Argument(help="Company names or LEIs.")],
     metric: Annotated[
-        str, typer.Option("--metric", "-m", help="Line item, e.g. revenue (see `eurofin items`).")
+        str,
+        typer.Option(
+            "--metric",
+            "-m",
+            help="Line item or ratio, e.g. revenue or operating_margin (see `eurofin items`).",
+        ),
     ],
     years: YearsOpt = None,
     from_year: FromOpt = None,
@@ -398,20 +477,28 @@ def compare_cmd(
     decimal: DecimalOpt = DecimalChoice.auto,
     source: SourceOpt = SourceChoice.auto,
 ) -> None:
-    """Compare one line item across companies (listed, French, or both).
+    """Compare one line item or ratio across companies (listed, French, or both).
 
     Example: `eurofin compare vinci airbus michelin -m revenue --from 2022 --copy --millions`.
     """
     with _friendly_errors():
-        name, label, _, per_share = metric_info(metric)
+        ratio = next((r for r in RATIOS if r.name == metric), None)
+        if ratio is not None:
+            name, label, per_share = ratio.name, ratio.label, False
+        else:
+            name, label, _, per_share = metric_info(metric)
         with err.status("Loading companies…"):
             table = compare(companies, name, years=years, start=from_year, end=to_year, source=source.value)
-        rows = set(table.index) if per_share else set()
-        divisor, unit = (1.0, "per share") if per_share else _scale(table, set())
-        out.print(_render(f"{label} ({unit or 'units'})", table, rows, "company", divisor))
+        if ratio is not None and ratio.unit != "amount":
+            out.print(_render_ratio(f"{label} ({ratio.formula})", table, ratio.unit))
+        else:
+            rows = set(table.index) if per_share else set()
+            divisor, unit = (1.0, "per share") if per_share else _scale(table, set())
+            out.print(_render(f"{label} ({unit or 'units'})", table, rows, "company", divisor))
         if warning := mixed_accounts_warning(table.attrs.get("accounts", {})):
             err.print(f"[yellow]⚠ {warning}[/yellow]")
-        export = scale_to_millions(table) if millions and not per_share else table
+        is_amount = ratio is None or ratio.unit == "amount"
+        export = scale_to_millions(table) if millions and not per_share and is_amount else table
         mark = _decimal_mark(decimal)
         if output is not None:
             suffix = output.suffix.lower()
@@ -459,6 +546,17 @@ def items(
             concepts = "\n".join(c.removeprefix("ifrs-full:") for c in item.concepts)
             table.add_row(item.name, item.statement, item.label, concepts)
     out.print(table)
+    if kind is None:
+        out.print(_ratio_list())
+
+
+def _ratio_list() -> Table:
+    table = Table(title="Ratios (eurofin ratios, compare -m)", title_justify="left", header_style="bold")
+    for column in ("ratio", "label", "formula", "accounts"):
+        table.add_column(column, overflow="fold")
+    for ratio in RATIOS:
+        table.add_row(ratio.name, ratio.label, ratio.formula, ", ".join(ratio.accounts))
+    return table
 
 
 @app.command()

@@ -214,3 +214,29 @@ def test_show_full_income_statement(cache_dir: Path, tmp_path: Path) -> None:
     assert "8.53" in result.output
     sheets = pd.read_excel(out, sheet_name=None, index_col=0)
     assert sheets["balance"].loc["Total assets", 2024] == 129_491_000_000
+
+
+@pytest.mark.vcr
+def test_ratios_command(cache_dir: Path, tmp_path: Path) -> None:
+    out = tmp_path / "ratios.xlsx"
+    result = runner.invoke(app, ["ratios", "vinci", "-o", str(out)], env={"COLUMNS": "160"})
+    assert result.exit_code == 0, result.output
+    assert "operating_margin" in result.output and "12.1%" in result.output  # 2024
+    assert "net_income / revenue" in result.output  # formulas are shown
+    sheets = pd.read_excel(out, sheet_name=None, index_col=0)
+    assert set(sheets) == {"ratios", "formulas", "details"}
+    assert sheets["ratios"].loc["return_on_equity", 2024] == pytest.approx(4_863 / 29_947)
+
+
+@pytest.mark.vcr
+def test_compare_a_ratio(cache_dir: Path) -> None:
+    result = runner.invoke(app, ["compare", "vinci", "-m", "net_margin", "-y", "1"], env={"COLUMNS": "160"})
+    assert result.exit_code == 0, result.output
+    assert "Net margin (net_income / revenue)" in result.output
+    assert "7.0%" in result.output  # Vinci 2025
+
+
+def test_items_lists_ratios() -> None:
+    result = runner.invoke(app, ["items"], env={"COLUMNS": "160"})
+    assert result.exit_code == 0, result.output
+    assert "free_cash_flow" in result.output and "operating_income / revenue" in result.output

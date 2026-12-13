@@ -47,7 +47,18 @@ On Linux, `--copy` needs `xclip` or `xsel`.
 eurofin compare vinci bouygues eiffage --metric revenue
 eurofin compare vinci bouygues --metric net_income_attributable_to_parent --years 5 -o cmp.xlsx
 eurofin compare vinci airbus michelin -m revenue --from 2022 --to 2025 --copy --millions
+eurofin compare vinci bouygues eiffage -m operating_margin   # ratios too
 ```
+
+## Ratios
+
+```bash
+eurofin ratios vinci                        # margins, returns, structure, cash flow, with formulas
+eurofin ratios vinci --from 2021 -o vinci_ratios.xlsx   # sheets: ratios, formulas, details
+eurofin ratios 552081317                    # a French company (statutory accounts)
+```
+
+"—" means an input of the ratio is not reported for that year; see [Ratios](python-api.md#ratios).
 
 ## Other commands
 

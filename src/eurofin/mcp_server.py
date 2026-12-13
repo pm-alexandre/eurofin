@@ -23,6 +23,7 @@ from eurofin.company import Company, compare
 from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
 from eurofin.french import mixed_accounts_warning, open_company
+from eurofin.ratios import RATIOS
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import Statement
@@ -38,7 +39,9 @@ server = MCPServer(
         "Amounts are in full currency units (not millions) unless the item is per share. "
         "Expenses and cash outflows are negative. A null or missing value means the company does not report "
         "that IFRS item for that year: never guess it. Use list_line_items to know which metrics exist. "
-        "When get_statement returns warnings, mention them: the published data itself is inconsistent."
+        "When get_statement returns warnings, mention them: the published data itself is inconsistent. "
+        "Use get_ratios for margins and returns rather than computing them yourself; quote its formula "
+        "when you report a ratio."
     ),
 )
 
@@ -186,20 +189,26 @@ def compare_companies(
 
     Args:
         companies: Company names, tickers, LEIs or SIRENs (e.g. ["Vinci", "Bouygues", "Eiffage"]).
-        metric: Line item name such as "revenue", "net_income", "total_assets" (see list_line_items).
+        metric: Line item name such as "revenue", "net_income", "total_assets", or ratio name such
+            as "operating_margin", "return_on_equity" (see list_line_items).
         years: Number of most recent fiscal years per company (1 to 10); ignored when start_year is given.
         start_year: First fiscal year wanted, e.g. 2021.
         end_year: Last fiscal year wanted; defaults to the latest available.
         source: "auto" (SIRENs use INPI), "esef" (listed companies) or "inpi" (French companies).
     """
     with _tool_errors():
-        name, label, _, per_share = metric_info(metric)
+        ratio = next((r for r in RATIOS if r.name == metric), None)
+        if ratio is not None:
+            name, label, per_share = ratio.name, ratio.label, False
+        else:
+            name, label, _, per_share = metric_info(metric)
         span = _span(years, start_year, end_year)
         table = compare(companies, name, years=span, start=start_year, end=end_year, source=source)
     return {
         "metric": name,
         "label": label,
         "per_share": per_share,
+        **({"ratio_unit": ratio.unit, "formula": ratio.formula} if ratio is not None else {}),
         "values": {
             # Only years with a reported value: other years are outside the company's window or unreported.
             str(company): {str(year): _num(v) for year, v in row.dropna().items()}
@@ -211,15 +220,61 @@ def compare_companies(
 
 
 @server.tool()
+def get_ratios(
+    company: str,
+    years: int = 3,
+    start_year: int | None = None,
+    end_year: int | None = None,
+    source: Literal["auto", "esef", "inpi"] = "auto",
+) -> dict[str, Any]:
+    """Get financial ratios of a company (margins, returns, financial structure, cash flow).
+
+    Every ratio is a fixed formula over the normalised statements, returned with it. A null
+    value means an input is not reported for that year: never estimate it. "percent" ratios
+    are fractions (0.123 = 12.3 %), "times" ratios are multiples, "amount" ratios are in full
+    currency units.
+
+    Args:
+        company: Company name, stock ticker, LEI or SIREN (see get_statement).
+        years: Number of most recent fiscal years (1 to 10); ignored when start_year is given.
+        start_year: First fiscal year wanted, e.g. 2021.
+        end_year: Last fiscal year wanted; defaults to the latest available.
+        source: "auto" (a SIREN uses INPI, anything else EU-listed companies), "esef" or "inpi".
+    """
+    with _tool_errors():
+        target = open_company(company, source=source)
+        fin = target.financials(_span(years, start_year, end_year), start=start_year, end=end_year)
+        result = fin.ratios()
+    table = result.to_df()
+    info = result.formulas.to_dict("records")
+    return {
+        "company": target.name,
+        "accounts": fin.accounts,
+        "currency": result.currencies,
+        "fiscal_years": [int(c) for c in table.columns],
+        "ratios": [
+            {
+                "ratio": str(r["ratio"]),
+                "label": str(r["label"]),
+                "unit": str(r["unit"]),
+                "formula": str(r["formula"]),
+                "values": {str(y): _num(v) for y, v in table.loc[str(r["ratio"])].items()},
+            }
+            for r in info
+        ],
+    }
+
+
+@server.tool()
 def list_line_items(source: Literal["esef", "inpi"] = "esef") -> list[dict[str, Any]]:
-    """List every available metric (line item) with its statement and where it comes from.
+    """List every available metric (line item or ratio) with its statement and where it comes from.
 
     Args:
         source: "esef" (IFRS concepts of listed companies) or "inpi" (cerfa lines of French
             statutory accounts, for complete "C" and simplified "S" accounts).
     """
     if source == "inpi":
-        return [
+        french: list[dict[str, Any]] = [
             {
                 "item": i.name,
                 "label": i.label,
@@ -228,10 +283,23 @@ def list_line_items(source: Literal["esef", "inpi"] = "esef") -> list[dict[str, 
             }
             for i in FR_LINE_ITEMS
         ]
-    return [
+        french += [
+            {"item": r.name, "label": r.label, "statement": "ratio", "formula": r.formula, "unit": r.unit}
+            for r in RATIOS
+            if "statutory" in r.accounts
+        ]
+        return french
+    items: list[dict[str, Any]] = [
         {"item": i.name, "label": i.label, "statement": i.statement, "ifrs_concepts": list(i.concepts)}
         for i in LINE_ITEMS
     ]
+    # Ratios can be compared like line items (compare_companies) or listed with get_ratios.
+    items += [
+        {"item": r.name, "label": r.label, "statement": "ratio", "formula": r.formula, "unit": r.unit}
+        for r in RATIOS
+        if "consolidated" in r.accounts
+    ]
+    return items
 
 
 def run() -> None:
