@@ -21,7 +21,7 @@ from rich.text import Text
 
 from eurofin import __version__
 from eurofin.checks import Issue
-from eurofin.company import compare
+from eurofin.company import _check_history_args, compare
 from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
@@ -455,6 +455,77 @@ def ratios(
             text = table_to_csv(result.to_df(), None, index_label="ratio", decimal=mark, sep="\t")
             copy_to_clipboard(text or "")
             err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
+
+
+@app.command()
+def history(
+    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI or SIREN, e.g. vinci or MC.PA.")],
+    metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
+    from_year: FromOpt = None,
+    to_year: ToOpt = None,
+    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx or .json.")
+    ] = None,
+    copy: CopyOpt = False,
+    millions: MillionsOpt = False,
+    decimal: DecimalOpt = DecimalChoice.auto,
+    source: SourceOpt = SourceChoice.auto,
+) -> None:
+    """Show one line item over every year available, with the filing behind each value.
+
+    Example: `eurofin history vinci revenue`, `eurofin history 552081317 net_income -o michelin.xlsx`.
+    """
+    with _friendly_errors():
+        _check_history_args(metric, from_year, to_year)  # fail fast, before any download
+        name, label, _, per_share = metric_info(metric)
+        with err.status(f"Loading every annual report of {company}…"):
+            target = open_company(company, source=source.value, country=country)
+            frame = target.facts(name, start=from_year, end=to_year)
+        out.print(_history_table(frame, per_share))
+        values = frame[["value"]].rename(columns={"value": name})
+        export = scale_to_millions(values) if millions and not per_share else values
+        mark = _decimal_mark(decimal)
+        if output is not None:
+            suffix = output.suffix.lower()
+            if suffix == ".csv":
+                table_to_csv(
+                    export.join(frame.drop(columns="value")), output, index_label="fiscal_year", decimal=mark
+                )
+            elif suffix == ".xlsx":
+                export.join(frame.drop(columns="value")).to_excel(output)
+            elif suffix == ".json":
+                frame.reset_index().to_json(output, orient="records", indent=2, date_format="iso")
+            else:
+                raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
+            err.print(f"Saved to {output}")
+        if copy:
+            copy_to_clipboard(
+                table_to_csv(export, None, index_label="fiscal_year", decimal=mark, sep="\t") or ""
+            )
+            err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
+
+
+def _history_table(frame: pd.DataFrame, per_share: bool) -> Table:
+    units = sorted({str(u) for u in frame["unit"].dropna()})
+    currency = "/".join(u.split(":", 1)[-1] for u in units) or "?"
+    values = frame[["value"]].T
+    divisor, unit = (1.0, "per share") if per_share else _scale(values, set())
+    title = f"{frame.attrs['company']} — {frame.attrs['label']} ({currency} {unit})".replace(" )", ")")
+    table = Table(title=title, title_justify="left", header_style="bold")
+    table.add_column("year", no_wrap=True)
+    table.add_column("value", justify="right", no_wrap=True)
+    table.add_column("concept", overflow="fold")
+    table.add_column("period", no_wrap=True)
+    table.add_column("filing", no_wrap=True)
+    for year, row in frame.iterrows():
+        start, end = row["period_start"], row["period_end"]
+        period = f"{start} → {end}" if start is not None and end is not None else str(end or "")
+        filing = row["filing_id"] or "no report"
+        table.add_row(
+            str(year), _fmt(float(row["value"]), per_share, divisor), row["concept"] or "", period, filing
+        )
+    return table
 
 
 @app.command("compare")

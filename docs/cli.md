@@ -50,6 +50,20 @@ eurofin compare vinci airbus michelin -m revenue --from 2022 --to 2025 --copy --
 eurofin compare vinci bouygues eiffage -m operating_margin   # ratios too
 ```
 
+## History of one item
+
+```bash
+eurofin history vinci revenue               # every annual report available, with its filing
+eurofin history vinci net_income --from 2021 -o vinci_net_income.xlsx
+eurofin history 552081317 revenue           # a French company: INPI accounts since 2017
+eurofin history vinci revenue --copy --millions
+```
+
+Each row shows the value, the XBRL concept (or cerfa lines), the period and the filing it comes
+from. "—" with "no report" means no annual report for that year; "—" with a filing id means
+the report does not contain the item. Exports: `.csv`, `.xlsx` (value and provenance) or
+`.json`.
+
 ## Ratios
 
 ```bash

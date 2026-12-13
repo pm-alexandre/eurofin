@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 import re
 from collections.abc import Sequence
 from datetime import date
@@ -268,14 +269,8 @@ class Company:
         if years is None and start is None:
             years = 3
         filings = self.annual_filings(years, start=start, end=end)
-        span = _describe_span(years, start, end)
         if not filings:
-            raise NoFilingsFound(
-                f"filings.xbrl.org has no annual report with data for {self.name} (LEI {self.lei}){span}. "
-                "ESEF reports exist from fiscal year 2020 (2021 in some countries), and coverage is "
-                "incomplete for some countries: German companies, for example, file with the national "
-                "register, which it does not collect."
-            )
+            raise self._no_filings(_describe_span(years, start, end))
         expected = None
         if start is not None:
             last = end if end is not None else max(f.fiscal_year for f in filings)
@@ -284,8 +279,72 @@ class Company:
             logger.info("%s: only %d filing(s) available out of %d requested", self.name, len(filings), years)
         return Financials(self.name, filings, expected_years=expected)
 
+    def facts(self, metric: str, *, start: int | None = None, end: int | None = None) -> pd.DataFrame:
+        """Return the long history of one line item, across every annual report available.
+
+        Unlike :meth:`financials` (3 years by default), this reads all annual reports on
+        filings.xbrl.org (ESEF reports exist from fiscal 2020 at best). Each year's value comes
+        from that year's own report, as reported; years without a report or without the item
+        are ``NaN``, never filled in.
+
+        Args:
+            metric: Line item name, e.g. ``"revenue"`` (see :data:`eurofin.concepts.LINE_ITEMS`).
+            start: First fiscal year (inclusive); defaults to the oldest report.
+            end: Last fiscal year (inclusive); defaults to the latest report.
+
+        Returns:
+            DataFrame indexed by ``fiscal_year`` with the columns ``value`` (full currency units,
+            published sign), ``unit``, ``concept`` (XBRL concept used), ``period_start``,
+            ``period_end`` and ``filing_id`` (``None`` for a year without report). ``attrs``
+            holds ``company``, ``metric``, ``label`` and ``accounts``.
+
+        Raises:
+            ValueError: Unknown metric, a ratio, or ``start`` after ``end``.
+            NoFilingsFound: No annual report in the requested years.
+
+        Example:
+            >>> history = Company("Vinci").facts("revenue")  # doctest: +SKIP
+            >>> history.columns.tolist()  # doctest: +SKIP
+            ['value', 'unit', 'concept', 'period_start', 'period_end', 'filing_id']
+        """
+        _check_history_args(metric, start, end)
+        filings = self.annual_filings(start=start, end=end)
+        if not filings:
+            raise self._no_filings(_describe_span(None, start, end))
+        years = [f.fiscal_year for f in filings]
+        expected = _history_years(years, start, end)
+        return Financials(self.name, filings, expected).history(metric)
+
+    def _no_filings(self, span: str) -> NoFilingsFound:
+        return NoFilingsFound(
+            f"filings.xbrl.org has no annual report with data for {self.name} (LEI {self.lei}){span}. "
+            "ESEF reports exist from fiscal year 2020 (2021 in some countries), and coverage is "
+            "incomplete for some countries: German companies, for example, file with the national "
+            "register, which it does not collect."
+        )
+
     def __repr__(self) -> str:
         return f"Company(name={self.name!r}, lei={self.lei!r})"
+
+
+HISTORY_COLUMNS = ["value", "unit", "concept", "period_start", "period_end", "filing_id"]
+
+
+def _check_history_args(metric: str, start: int | None, end: int | None) -> None:
+    """Fail fast, before any download, on a ratio, an unknown metric or a reversed range."""
+    if is_ratio(metric):
+        raise ValueError(
+            f"{metric!r} is a ratio: facts() returns reported line items. "
+            "Use financials(start=...).ratios() for ratios over several years."
+        )
+    metric_info(metric)  # raises with suggestions
+    if start is not None and end is not None and start > end:
+        raise ValueError(f"start ({start}) is after end ({end})")
+
+
+def _history_years(years: Sequence[int], start: int | None, end: int | None) -> range:
+    """Every fiscal year of the history, so that years without a report show as ``NaN``."""
+    return range(start if start is not None else min(years), (end if end is not None else max(years)) + 1)
 
 
 class Financials:
@@ -370,6 +429,58 @@ class Financials:
                 "Full statements are available for listed companies (ESEF reports) only for now."
             )
         return self._build_full(kind, self.company, self.filings, include_empty=include_empty)
+
+    def history(self, metric: str) -> pd.DataFrame:
+        """One line item over every fiscal year of these financials, with its provenance.
+
+        Years asked for but without accounts, and years whose accounts do not report the item,
+        are ``NaN`` (``filing_id`` tells them apart: ``None`` when there are no accounts).
+
+        Args:
+            metric: Line item name, e.g. ``"revenue"``.
+
+        Returns:
+            DataFrame indexed by ``fiscal_year``: ``value``, ``unit``, ``concept``,
+            ``period_start``, ``period_end``, ``filing_id``.
+
+        Raises:
+            ValueError: Unknown metric, a ratio, or an item these accounts do not have (an IFRS
+                item for French statutory accounts, or the reverse).
+
+        Example:
+            >>> Company("Vinci").financials(start=2021).history("net_income")  # doctest: +SKIP
+        """
+        _check_history_args(metric, None, None)
+        name, label, kind, _ = metric_info(metric)
+        stmt = self._statement(kind, include_empty=True, full=False)
+        table = stmt.to_df()
+        if name not in table.index:
+            raise ValueError(f"{name!r} is not a line item of {self.accounts} accounts ({self.company}).")
+        by_year = {f.fiscal_year: f for f in self.filings}
+        years = sorted({*by_year, *(self.expected_years or [])})
+        found = stmt.details[stmt.details["item"] == name].set_index("fiscal_year")
+        rows = []
+        for year in years:
+            filing = by_year.get(year)
+            fact = found.loc[year] if year in found.index else None
+            rows.append(
+                {
+                    "value": float(fact["value"]) if fact is not None else math.nan,
+                    "unit": fact["unit"] if fact is not None else None,
+                    "concept": fact["concept"] if fact is not None else None,
+                    "period_start": fact["period_start"] if fact is not None else None,
+                    "period_end": fact["period_end"]
+                    if fact is not None
+                    else getattr(filing, "period_end", None),
+                    "filing_id": filing.id if filing is not None else None,
+                }
+            )
+        frame = pd.DataFrame(rows, index=pd.Index(years, name="fiscal_year"), columns=HISTORY_COLUMNS)
+        frame["value"] = frame["value"].astype(float)
+        for column in HISTORY_COLUMNS[1:]:  # None, not NaN, where there is no fact or no filing
+            frame[column] = frame[column].astype(object).where(frame[column].notna(), None)
+        frame.attrs.update(company=self.company, metric=name, label=label, accounts=self.accounts)
+        return frame
 
     def check(self) -> list[Issue]:
         """Check the statements' consistency (accounting identities, signs, missing years).

@@ -39,6 +39,7 @@ fin = acme.financials(start=2021, end=2024)
 fin.income_statement()
 fin.balance_sheet().to_excel("acme.xlsx", millions=True)
 fin.check()  # confidential or unreadable accounts, 18-month years, inconsistencies...
+acme.facts("revenue")  # one item over every year INPI holds (since 2017)
 ```
 
 `compare()` accepts SIRENs too, and mixes listed and French companies for shared metrics such as

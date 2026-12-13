@@ -16,7 +16,7 @@ from typing import Any, Literal
 import pandas as pd
 
 from eurofin.checks import Issue
-from eurofin.company import Company, Financials, _describe_span
+from eurofin.company import Company, Financials, _check_history_args, _describe_span, _history_years
 from eurofin.concepts import FrenchLineItem, StatementKind, cerfa_formula, french_items_for
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.sources.inpi import (
@@ -183,6 +183,46 @@ class FrenchCompany:
             notes=accounts_notes(accounts),
             accounts="statutory",
         )
+
+    def facts(self, metric: str, *, start: int | None = None, end: int | None = None) -> pd.DataFrame:
+        """Return the long history of one line item, across every set of accounts INPI holds.
+
+        INPI has accounts filed since 2017. Each year's value comes from that year's accounts;
+        years without accounts, with confidential or not keyed-in figures, are ``NaN``.
+
+        Args:
+            metric: French line item name, e.g. ``"revenue"`` (see ``eurofin items --source inpi``).
+            start: First fiscal year (inclusive); defaults to the oldest accounts.
+            end: Last fiscal year (inclusive); defaults to the latest accounts.
+
+        Returns:
+            DataFrame indexed by ``fiscal_year`` (see :meth:`eurofin.Company.facts`); ``concept``
+            is the cerfa formula used.
+
+        Raises:
+            ValueError: Unknown metric, a ratio, or ``start`` after ``end``.
+            NoFilingsFound: INPI has no complete or simplified accounts in the requested years.
+
+        Example:
+            >>> FrenchCompany("855200887").facts("revenue")["value"]  # doctest: +SKIP
+        """
+        _check_history_args(metric, start, end)
+        accounts = self.annual_accounts(start=start, end=end)
+        if not accounts:
+            raise NoFilingsFound(
+                f"INPI has no complete or simplified annual accounts for {self.name} (SIREN {self.siren})"
+                f"{_describe_span(None, start, end)}. INPI has accounts filed since 1 January 2017."
+            )
+        expected = _history_years([a.fiscal_year for a in accounts], start, end)
+        fin = Financials(
+            self.name,
+            accounts,
+            expected,
+            builder=build_french_statement,
+            notes=accounts_notes(accounts),
+            accounts="statutory",
+        )
+        return fin.history(metric)
 
     def __repr__(self) -> str:
         return f"FrenchCompany(name={self._name or '?'!r}, siren={self.siren!r})"

@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Long history of one line item: `Company.facts(metric)` and `FrenchCompany.facts(metric)`
+  read every annual report available (not only the last 3 years) and return a DataFrame
+  indexed by fiscal year with the value and its provenance (unit, concept, period, filing id).
+  Years without a report, or whose report lacks the item, are `NaN`, never filled in.
+  `Financials.history(metric)` does the same over the years of a `Financials`.
+- `eurofin history COMPANY METRIC` command (`--from`, `--to`, `-o`, `--copy`, `--millions`).
+- MCP tool `get_history`.
+
 ## [0.5.0] - 2026-12-13
 
 ### Added

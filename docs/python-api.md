@@ -104,6 +104,28 @@ compare(["Vinci", "Airbus"], "net_income", start=2022, end=2024)
 Returns one row per company and one column per fiscal year. The metric can be a line item or
 a [ratio](#ratios). Run `eurofin items` to list the available metrics.
 
+## Long history of one item
+
+`financials()` returns 3 years by default; `facts()` returns one line item over **every**
+annual report available, with the provenance of each value:
+
+```python
+vinci = Company("Vinci")
+history = vinci.facts("revenue")  # all ESEF reports (fiscal 2020 at best)
+history = vinci.facts("net_income", start=2021, end=2024)
+history["value"]  # pandas Series indexed by fiscal year, full currency units
+
+FrenchCompany("552081317").facts("revenue")  # INPI accounts since 2017
+```
+
+The result is a DataFrame indexed by `fiscal_year` with the columns `value`, `unit`,
+`concept` (XBRL concept, or cerfa lines for French accounts), `period_start`, `period_end` and
+`filing_id`. Each year comes from its own report, as published. A year without a report has
+`value` `NaN` and `filing_id` `None`; a year whose report does not contain the item has `NaN`
+with the report's `filing_id`. Nothing is filled in or interpolated. `history.attrs` holds the
+company, metric, label and kind of accounts. Ratios are not supported: use
+`financials(start=...).ratios()`.
+
 ## Ratios
 
 ```python

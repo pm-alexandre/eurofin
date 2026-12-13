@@ -19,7 +19,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from eurofin import __version__
-from eurofin.company import Company, compare
+from eurofin.company import Company, _check_history_args, compare
 from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_info
 from eurofin.exceptions import EurofinError
 from eurofin.french import mixed_accounts_warning, open_company
@@ -261,6 +261,56 @@ def get_ratios(
                 "values": {str(y): _num(v) for y, v in table.loc[str(r["ratio"])].items()},
             }
             for r in info
+        ],
+    }
+
+
+@server.tool()
+def get_history(
+    company: str,
+    metric: str = "revenue",
+    start_year: int | None = None,
+    end_year: int | None = None,
+    source: Literal["auto", "esef", "inpi"] = "auto",
+) -> dict[str, Any]:
+    """Get the long history of one line item, over every annual report available.
+
+    Use this for trends over many years (get_statement returns 3 years by default). Each
+    year's value comes from that year's own report, as reported; null means no report for that
+    year or the item is not reported: never interpolate it.
+
+    Args:
+        company: Company name, stock ticker, LEI or SIREN (see get_statement).
+        metric: Line item name, e.g. "revenue", "net_income", "total_assets" (see list_line_items;
+            ratios are not supported here, use get_ratios).
+        start_year: First fiscal year wanted; defaults to the oldest report (ESEF reports exist
+            from fiscal 2020 at best, INPI accounts from 2017).
+        end_year: Last fiscal year wanted; defaults to the latest report.
+        source: "auto" (a SIREN uses INPI, anything else EU-listed companies), "esef" or "inpi".
+    """
+    with _tool_errors():
+        _check_history_args(metric, start_year, end_year)
+        name, label, _, per_share = metric_info(metric)
+        target = open_company(company, source=source)
+        frame = target.facts(name, start=start_year, end=end_year)
+    return {
+        "company": target.name,
+        "metric": name,
+        "label": label,
+        "per_share": per_share,
+        "accounts": frame.attrs["accounts"],
+        "values": {str(year): _num(v) for year, v in frame["value"].items()},
+        "provenance": [
+            {
+                "fiscal_year": int(year),  # type: ignore[call-overload]
+                "value": _num(row["value"]),
+                "unit": row["unit"],
+                "concept": row["concept"],
+                "period_start": None if row["period_start"] is None else str(row["period_start"]),
+                "period_end": None if row["period_end"] is None else str(row["period_end"]),
+                "filing_id": row["filing_id"],
+            }
+            for year, row in frame.iterrows()
         ],
     }
 
