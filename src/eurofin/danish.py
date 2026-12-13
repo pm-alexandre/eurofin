@@ -4,9 +4,13 @@ Looked up by CVR number, always with an explicit country (8 digits are also UK a
 company numbers): ``DanishCompany("38635212")``, ``open_company("DK:38635212")`` or, on the
 command line, ``eurofin show DK:38635212``.
 
-The statements are the company's own statutory accounts (Danish Financial Statements Act),
-not the group's: like French accounts, a parent company's figures can be far from its
-group's.
+Three kinds of accounts, picked automatically from the latest report (or with ``accounts=``):
+
+- **consolidated IFRS**: groups reporting under IFRS, listed or not (LEGO, Danfoss...), file an
+  IFRS instance (ESEF format) next to their report;
+- **consolidated Danish GAAP**: groups under the Danish Financial Statements Act tag their
+  group figures with ``cmn:ConsolidatedSoloDimension`` in their report;
+- **statutory**: every other company, the accounts of the legal entity itself.
 """
 
 from __future__ import annotations
@@ -14,16 +18,17 @@ from __future__ import annotations
 import logging
 import re
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, Literal
 
 import pandas as pd
 from pydantic import PrivateAttr
 
+from eurofin.checks import Issue
 from eurofin.company import Financials, _check_history_args, _describe_span, _history_years
 from eurofin.concepts import DK_LINE_ITEMS, StatementKind
 from eurofin.exceptions import NoFilingsFound
 from eurofin.filing import Fact, Filing
-from eurofin.sources.virk import DanishReport, VirkClient, load_fact, normalise_cvr
+from eurofin.sources.virk import CONSOLIDATED, DanishReport, VirkClient, load_fact, normalise_cvr
 from eurofin.statements import Statement, build_statement
 
 logger = logging.getLogger(__name__)
@@ -31,6 +36,14 @@ logger = logging.getLogger(__name__)
 # "DK:38635212", "FR:552081317": an explicit country before a national company number.
 _PREFIX = re.compile(r"^\s*([A-Za-z]{2})\s*:\s*(.+)$")
 SUPPORTED_COUNTRIES = ("FR", "DK")
+
+Basis = Literal["ifrs", "group", "solo"]
+DanishAccounts = Literal["auto", "consolidated", "statutory"]
+BASIS_LABELS: dict[Basis, str] = {
+    "ifrs": "consolidated IFRS accounts (ESEF report)",
+    "group": "consolidated Danish GAAP accounts",
+    "solo": "statutory Danish GAAP accounts of the company itself",
+}
 
 
 def parse_national_id(query: str, country: str | None = None) -> tuple[str, str] | None:
@@ -70,30 +83,62 @@ def _normalise(country: str, number: str) -> str:
 
 
 class DanishFiling(Filing):
-    """A Danish annual report, read like an ESEF filing (facts loaded on first use)."""
+    """A Danish annual report, read like an ESEF filing (facts loaded on first use).
+
+    ``basis`` says which figures are the main statements: the IFRS instance (``"ifrs"``), the
+    group figures of the Danish GAAP report (``"group"``) or the company's own (``"solo"``).
+    """
 
     _report: DanishReport | None = PrivateAttr(default=None)
     _virk: VirkClient | None = PrivateAttr(default=None)
     _name: str | None = PrivateAttr(default=None)
+    _basis: Basis = PrivateAttr(default="solo")
 
     @classmethod
-    def from_report(cls, report: DanishReport, client: VirkClient) -> DanishFiling:
+    def from_report(cls, report: DanishReport, client: VirkClient, basis: Basis = "solo") -> DanishFiling:
         filing = cls(id=report.key, lei=report.cvr, period_end=report.period_end, json_url=report.xml_url)
-        filing._report, filing._virk = report, client
+        filing._report, filing._virk, filing._basis = report, client, basis
         return filing
+
+    def with_basis(self, basis: Basis) -> DanishFiling:
+        """The same report, read on another basis."""
+        assert self._report is not None and self._virk is not None
+        return DanishFiling.from_report(self._report, self._virk, basis)
+
+    @property
+    def basis(self) -> Basis:
+        return self._basis
+
+    @property
+    def has_ifrs(self) -> bool:
+        """True if the report comes with an IFRS (ESEF) instance."""
+        return self._report is not None and self._report.esef_url is not None
+
+    def has_group_figures(self) -> bool:
+        """True if the Danish GAAP report tags consolidated (group) figures."""
+        return any(f.dimensions == CONSOLIDATED for f in self._load(esef=False)[1])
+
+    def _load(self, *, esef: bool) -> tuple[str | None, list[Fact]]:
+        assert self._report is not None and self._virk is not None
+        document = self._virk.load_report(self._report, esef=esef)
+        return document.get("name"), [load_fact(f) for f in document["facts"]]
 
     def facts(self) -> list[Fact]:
         if self._facts is None:
-            assert self._report is not None and self._virk is not None
-            document = self._virk.load_report(self._report)
-            self._name = document.get("name")
-            self._facts = [load_fact(f) for f in document["facts"]]
+            name, self._facts = self._load(esef=self._basis == "ifrs")
+            self._name = self._name or name
         return self._facts
+
+    def _is_main(self, fact: Fact) -> bool:
+        if self._basis == "group":
+            return fact.dimensions == CONSOLIDATED
+        return not fact.dimensions
 
     @property
     def company_name(self) -> str | None:
         """Name of the reporting company, as written in the report."""
-        self.facts()
+        if self._name is None:
+            self._name = self._load(esef=False)[0]
         return self._name
 
     @property
@@ -101,11 +146,16 @@ class DanishFiling(Filing):
         """The report as filed (PDF), when there is one."""
         return self._report.pdf_url if self._report else None
 
+    @property
+    def report_url(self) -> str | None:
+        """The report as published: the PDF, or the HTML (iXBRL) version for recent years."""
+        return (self._report.pdf_url or self._report.html_url) if self._report else None
+
 
 def build_danish_statement(
     kind: StatementKind, company: str, filings: Sequence[Any], *, include_empty: bool = False
 ) -> Statement:
-    """Build a statement from Danish annual reports (the company's own accounts).
+    """Build a statement from Danish GAAP reports (group or company figures, per filing basis).
 
     Cash flow statements are not mapped yet: ``"cash_flow"`` is empty.
 
@@ -117,11 +167,12 @@ def build_danish_statement(
 
 
 class DanishCompany:
-    """A Danish company, by CVR number (statutory accounts filed with the Danish Business Authority).
+    """A Danish company, by CVR number (annual reports filed with the Danish Business Authority).
 
     Example:
         >>> konica = DanishCompany("38635212")  # doctest: +SKIP
         >>> konica.financials(years=2).income_statement()  # doctest: +SKIP
+        >>> lego = DanishCompany("54562519")  # consolidated IFRS  # doctest: +SKIP
     """
 
     def __init__(self, cvr: str, *, client: VirkClient | None = None) -> None:
@@ -166,12 +217,28 @@ class DanishCompany:
         return selected[:count] if count is not None else selected
 
     def financials(
-        self, years: int | None = None, *, start: int | None = None, end: int | None = None
+        self,
+        years: int | None = None,
+        *,
+        start: int | None = None,
+        end: int | None = None,
+        accounts: DanishAccounts = "auto",
     ) -> Financials:
         """Statements of the most recent fiscal years (3 by default), or of a range.
 
+        Args:
+            years: Number of most recent fiscal years.
+            start: First fiscal year.
+            end: Last fiscal year.
+            accounts: ``"consolidated"`` (the group: IFRS if the latest report has an IFRS
+                instance, else the group figures of the Danish GAAP report), ``"statutory"``
+                (the company itself, Danish GAAP) or ``"auto"`` (consolidated when the latest
+                report has group figures, statutory otherwise). One basis is used for every
+                year, so years are comparable; a year whose report lacks it is ``NaN``.
+
         Raises:
-            NoFilingsFound: No annual report with XBRL data for the request.
+            NoFilingsFound: No annual report with XBRL data for the request, or no
+                consolidated accounts when ``accounts="consolidated"``.
         """
         if years is None and start is None:
             years = 3
@@ -181,9 +248,16 @@ class DanishCompany:
         expected = None
         if start is not None:
             expected = range(start, (end if end is not None else max(f.fiscal_year for f in filings)) + 1)
-        return Financials(self.name, filings, expected, builder=build_danish_statement, accounts="statutory")
+        return self._financials(filings, expected, accounts)
 
-    def facts(self, metric: str, *, start: int | None = None, end: int | None = None) -> pd.DataFrame:
+    def facts(
+        self,
+        metric: str,
+        *,
+        start: int | None = None,
+        end: int | None = None,
+        accounts: DanishAccounts = "auto",
+    ) -> pd.DataFrame:
         """Long history of one line item across every annual report with XBRL data (since ~2013).
 
         Example:
@@ -194,8 +268,50 @@ class DanishCompany:
         if not filings:
             raise self._no_reports(_describe_span(None, start, end))
         expected = _history_years([f.fiscal_year for f in filings], start, end)
-        fin = Financials(self.name, filings, expected, builder=build_danish_statement, accounts="statutory")
-        return fin.history(metric)
+        return self._financials(filings, expected, accounts).history(metric)
+
+    def _financials(
+        self, filings: list[DanishFiling], expected: Sequence[int] | None, accounts: DanishAccounts
+    ) -> Financials:
+        basis = self._basis(filings[0], accounts)
+        chosen = [f.with_basis(basis) for f in filings]
+        notes = []
+        if basis == "ifrs":
+            notes = [
+                Issue(f.fiscal_year, "no IFRS report", "no IFRS (ESEF) instance filed for this year")
+                for f in filings
+                if not f.has_ifrs
+            ]
+        elif basis == "group":
+            notes = [
+                Issue(f.fiscal_year, "no group figures", "the report tags no consolidated (group) figures")
+                for f in filings
+                if not f.has_group_figures()
+            ]
+        builder = build_statement if basis == "ifrs" else build_danish_statement
+        return Financials(
+            self.name,
+            chosen,
+            expected,
+            builder=builder,
+            notes=notes,
+            accounts="statutory" if basis == "solo" else "consolidated",
+            basis=BASIS_LABELS[basis],
+        )
+
+    def _basis(self, latest: DanishFiling, accounts: DanishAccounts) -> Basis:
+        if accounts == "statutory":
+            return "solo"
+        if latest.has_ifrs:
+            return "ifrs"
+        if latest.has_group_figures():
+            return "group"
+        if accounts == "consolidated":
+            raise NoFilingsFound(
+                f"The {latest.fiscal_year} report of CVR {self.cvr} has no consolidated accounts "
+                "(no IFRS instance, no group figures tagged). Use accounts='statutory'."
+            )
+        return "solo"
 
     def _no_reports(self, span: str) -> NoFilingsFound:
         return NoFilingsFound(

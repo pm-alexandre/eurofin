@@ -1,9 +1,15 @@
 """Danish companies (reports filed with the Danish Business Authority), offline.
 
-The fixtures are the two real XBRL reports of Konica Minolta Business Solutions Denmark a/s
-(CVR 38635212) for the years ending 31 March 2022 and 2023, trimmed to the mapped concepts.
-Values checked by hand against the 2022/23 annual report (PDF, page 18 "Income statement",
-page 8 "Financial highlights"; DKK thousands).
+Fixtures (``scripts/make_danish_fixtures.py``) are real reports trimmed to the mapped concepts,
+each checked by hand against the published annual report:
+
+- Konica Minolta Business Solutions Denmark a/s (CVR 38635212), company accounts, years to
+  31 March 2022 and 2023: 2022/23 report (PDF), page 18 "Income statement" and page 8
+  "Financial highlights" (DKK thousands);
+- LEGO A/S (CVR 54562519), consolidated IFRS from its ESEF instance, 2023 and 2024: 2024
+  report as published (HTML), Statement of Profit or Loss, Financial Position, Cash Flow (mDKK);
+- Iver C. Weilbach Holding A/S (CVR 43407309), Danish GAAP group, first consolidated in
+  2025/26: 2025/26 report, "Hovedtal og nøgletal for koncernen" and income statement.
 """
 
 from __future__ import annotations
@@ -28,6 +34,8 @@ from eurofin.sources.virk import VirkClient, normalise_cvr, parse_instance
 
 FIXTURES = Path(__file__).parent / "fixtures" / "virk"
 CVR = "38635212"
+LEGO = "54562519"
+WEILBACH = "43407309"
 
 
 class FakeVirk:
@@ -35,22 +43,27 @@ class FakeVirk:
 
     def __init__(self) -> None:
         self.requests: list[httpx.Request] = []
-        search = json.loads((FIXTURES / f"search-{CVR}.json").read_text(encoding="utf-8"))
-        self.reports = {}
-        for hit in search["hits"]["hits"]:
-            source = hit["_source"]
-            end = source["regnskab"]["regnskabsperiode"]["slutDato"].replace("-", "")
-            for doc in source["dokumenter"]:
-                if doc["dokumentMimeType"] == "application/xml":
-                    self.reports[httpx.URL(doc["dokumentUrl"]).path] = FIXTURES / f"{CVR}-{end}.xml"
-        self.search = search
+        self.searches: dict[str, object] = {}
+        self.reports: dict[str, Path] = {}
+        suffixes = {"AARSRAPPORT": "", "AARSRAPPORT_ESEF": "-esef"}
+        for path in FIXTURES.glob("search-*.json"):
+            cvr = path.stem.removeprefix("search-")
+            search = json.loads(path.read_text(encoding="utf-8"))
+            self.searches[cvr] = search
+            for hit in search["hits"]["hits"]:
+                source = hit["_source"]
+                end = source["regnskab"]["regnskabsperiode"]["slutDato"].replace("-", "")
+                for doc in source["dokumenter"]:
+                    suffix = suffixes.get(doc["dokumentType"])
+                    if doc["dokumentMimeType"] == "application/xml" and suffix is not None:
+                        fixture = FIXTURES / f"{cvr}-{end}{suffix}.xml"
+                        self.reports[httpx.URL(doc["dokumentUrl"]).path] = fixture
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(request)
         if request.url.path.endswith("/_search"):
-            if request.url.params["q"] == f"cvrNummer:{CVR}":
-                return httpx.Response(200, json=self.search)
-            return httpx.Response(200, json={"hits": {"total": 0, "hits": []}})
+            cvr = request.url.params["q"].removeprefix("cvrNummer:")
+            return httpx.Response(200, json=self.searches.get(cvr, {"hits": {"total": 0, "hits": []}}))
         path = self.reports.get(request.url.path)
         if path is None:
             return httpx.Response(404)
@@ -108,7 +121,17 @@ def test_parse_instance_keeps_concepts_units_and_dimensions() -> None:
         ("2022-03-31", 262_728_000),
     }
     assert all(f.unit == "iso4217:DKK" and f.decimals == -3 for f in revenue)
-    assert any(f.dimensions for f in facts)  # key figures of earlier years are dimensional
+
+
+def test_parse_instance_standard_prefixes() -> None:
+    # Weilbach's report calls the fsa namespace "e" and cmn "c": names come out standard.
+    _, facts = parse_instance((FIXTURES / f"{WEILBACH}-20260430.xml").read_bytes())
+    group = [f for f in facts if f.concept == "fsa:GrossProfitLoss" and f.dimensions]
+    assert group and all(
+        f.dimensions == {"cmn:ConsolidatedSoloDimension": "cmn:ConsolidatedMember"} for f in group
+    )
+    _, facts = parse_instance((FIXTURES / f"{LEGO}-20241231-esef.xml").read_bytes())
+    assert any(f.concept == "ifrs-full:Revenue" and f.value == 74_325_000_000 for f in facts)
 
 
 def test_statements_match_the_annual_report(fake: FakeVirk) -> None:
@@ -116,6 +139,9 @@ def test_statements_match_the_annual_report(fake: FakeVirk) -> None:
     fin = company.financials()
     assert company.name == "Konica Minolta Business Solutions Denmark a/s"
     assert fin.accounts == "statutory"
+    assert fin.basis == "statutory Danish GAAP accounts of the company itself"
+    with pytest.raises(NoFilingsFound, match="no consolidated accounts"):
+        company.financials(accounts="consolidated")
     income = fin.income_statement().to_df()
     assert list(income.columns) == [2022, 2023]
     assert income.loc["revenue", 2023] == 339_288_000
@@ -144,6 +170,59 @@ def test_statements_match_the_annual_report(fake: FakeVirk) -> None:
     detail = balance.details.query("item == 'total_assets' and fiscal_year == 2023").iloc[0]
     assert detail["concept"] == "fsa:Assets" and detail["unit"] == "iso4217:DKK"
     assert fin.cash_flow().to_df().empty
+
+
+def test_unlisted_ifrs_group_from_its_esef_instance(fake: FakeVirk) -> None:
+    lego = DanishCompany(LEGO)
+    fin = lego.financials()
+    assert lego.name == "LEGO A/S"
+    assert fin.accounts == "consolidated" and fin.basis == "consolidated IFRS accounts (ESEF report)"
+    income = fin.income_statement().to_df() / 1e6
+    assert list(income.columns) == [2023, 2024]
+    assert income.loc["revenue", 2024] == 74_325 and income.loc["revenue", 2023] == 65_914
+    assert income.loc["cost_of_sales", 2024] == -23_570
+    assert income.loc["gross_profit", 2024] == 50_755
+    assert income.loc["operating_income", 2024] == 18_741 and income.loc["operating_income", 2023] == 17_108
+    assert income.loc["finance_income", 2024] == 281
+    assert income.loc["finance_costs", 2024] == -976
+    assert income.loc["profit_before_tax", 2024] == 18_046
+    assert income.loc["income_tax", 2024] == -4_254
+    assert income.loc["net_income", 2024] == 13_792 and income.loc["net_income", 2023] == 13_109
+    balance = fin.balance_sheet().to_df() / 1e6
+    assert balance.loc["total_equity", 2024] == 41_771
+    assert balance.loc["current_liabilities", 2024] == 20_595
+    assert balance.loc["total_liabilities", 2024] == 26_920
+    assert balance.loc["total_equity_and_liabilities", 2024] == 68_691
+    assert balance.loc["total_equity_and_liabilities", 2023] == 58_856
+    cash = fin.cash_flow().to_df() / 1e6
+    assert cash.loc["operating_cash_flow", 2024] == 19_150 and cash.loc["operating_cash_flow", 2023] == 15_397
+    assert cash.loc["capex_intangibles", 2024] == -143
+    details = fin.income_statement().details
+    assert set(details["concept"].str.split(":").str[0]) == {"ifrs-full"}
+    ratios = fin.ratios().to_df()
+    assert ratios.loc["net_margin", 2024] == pytest.approx(13_792 / 74_325)
+    # The Danish GAAP instance of an IFRS reporter has no figures: statutory gives nothing.
+    assert lego.financials(accounts="statutory").income_statement().to_df().empty
+
+
+def test_danish_gaap_group_figures(fake: FakeVirk) -> None:
+    weilbach = DanishCompany(WEILBACH)
+    fin = weilbach.financials(years=2)
+    assert fin.accounts == "consolidated" and fin.basis == "consolidated Danish GAAP accounts"
+    income = fin.income_statement().to_df()
+    assert income.loc["gross_result", 2026] == 51_451_344
+    assert income.loc["net_income", 2026] == round(income.loc["net_income", 2026], 0)
+    assert round(income.loc["net_income", 2026] / 1000) == -2_820
+    assert round(income.loc["operating_income", 2026] / 1000) == -201
+    balance = fin.balance_sheet().to_df()
+    assert round(balance.loc["total_assets", 2026] / 1000) == 96_101
+    assert round(balance.loc["total_equity", 2026] / 1000) == 67_069
+    # 2024/25 was filed before the company had a group: no figures, and a note says why.
+    assert 2025 not in income.columns or income[2025].isna().all()
+    assert any("2025: the report tags no consolidated" in str(i) for i in fin.check())
+    # The parent company alone, on request.
+    solo = weilbach.financials(years=2, accounts="statutory").income_statement().to_df()
+    assert solo.loc["gross_result", 2026] == -107_803
 
 
 def test_ratios_history_and_cache(fake: FakeVirk) -> None:
@@ -183,8 +262,24 @@ def test_mcp_get_statement_and_items(fake: FakeVirk) -> None:
 
     error, payload = call("get_statement", {"company": "DK:38635212", "statement": "income", "years": 2})
     assert not error, payload
-    assert payload["cvr"] == CVR and payload["accounts"] == "Danish GAAP statutory accounts"
+    assert payload["cvr"] == CVR
+    assert payload["accounts"] == "statutory Danish GAAP accounts of the company itself"
     revenue = next(i for i in payload["items"] if i["item"] == "revenue")
     assert revenue["values"]["2023"] == 339_288_000
     error, payload = call("list_line_items", {"source": "dk"})
     assert not error and any(i.get("fsa_concepts") == ["fsa:Assets"] for i in payload)
+
+
+def test_cli_and_mcp_say_which_accounts(fake: FakeVirk) -> None:
+    from tests.test_mcp_server import call
+
+    result = CliRunner().invoke(
+        app, ["show", f"DK:{LEGO}", "--statement", "cash-flow"], env={"COLUMNS": "120"}
+    )
+    assert result.exit_code == 0, result.output
+    assert "consolidated IFRS" in result.output and "19,150" in result.output
+    error, payload = call("get_statement", {"company": f"DK:{LEGO}", "statement": "cash_flow", "years": 2})
+    assert not error, payload
+    assert payload["accounts"] == "consolidated IFRS accounts (ESEF report)" and "note" not in payload
+    error, payload = call("get_statement", {"company": f"DK:{CVR}", "statement": "cash_flow", "years": 2})
+    assert not error and "not mapped yet" in payload["note"]

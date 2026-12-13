@@ -1,0 +1,214 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xbrli:xbrl xmlns:b="http://xbrl.dcca.dk/entryBalanceSheetAccountFormIncomeStatementByNature" xmlns:c="http://xbrl.dcca.dk/cmn" xmlns:d="http://xbrl.dcca.dk/mrv" xmlns:ixt="http://www.xbrl.org/inlineXBRL/transformation/2015-02-26" xmlns:g="http://xbrl.dcca.dk/arr" xmlns:h="http://xbrl.dcca.dk/sob" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" xmlns:e="http://xbrl.dcca.dk/fsa" xmlns:f="http://xbrl.dcca.dk/gsd" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <link:schemaRef xlink:href="http://archprod.service.eogs.dk/taxonomy/20241001/entryDanishGAAPBalanceSheetAccountFormIncomeStatementByNatureIncludingManagementsReviewStatisticsAndTax20241001.xsd" xlink:type="simple" />
+ <xbrli:context id="c0">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">43407309</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2025-05-01</xbrli:startDate>
+   <xbrli:endDate>2026-04-30</xbrli:endDate>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="c:ConsolidatedSoloDimension">
+								c:ConsolidatedMember
+							</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="c127">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">43407309</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2024-05-01</xbrli:startDate>
+   <xbrli:endDate>2025-04-30</xbrli:endDate>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="c:ConsolidatedSoloDimension">
+								c:ConsolidatedMember
+							</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="c1">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">43407309</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2025-05-01</xbrli:startDate>
+   <xbrli:endDate>2026-04-30</xbrli:endDate>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="c2">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">43407309</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2024-05-01</xbrli:startDate>
+   <xbrli:endDate>2025-04-30</xbrli:endDate>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="c47">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">43407309</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2026-04-30</xbrli:instant>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="c46">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">43407309</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2025-04-30</xbrli:instant>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="c444">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">43407309</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2026-04-30</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="c:ConsolidatedSoloDimension">
+								c:ConsolidatedMember
+							</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="c445">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">43407309</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2025-04-30</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="c:ConsolidatedSoloDimension">
+								c:ConsolidatedMember
+							</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:unit id="u1">
+  <xbrli:measure>iso4217:DKK</xbrli:measure>
+ </xbrli:unit>
+ <f:NameOfReportingEntity contextRef="c0" id="ParaIndex_14888_CellNumber_XB1.C15_CellInstance_0">Iver C. Weilbach Holding A/S</f:NameOfReportingEntity>
+ <e:GrossProfitLoss contextRef="c0" decimals="0" unitRef="u1">51451344</e:GrossProfitLoss>
+ <e:GrossProfitLoss contextRef="c127" decimals="0" unitRef="u1">43498550</e:GrossProfitLoss>
+ <e:GrossProfitLoss contextRef="c1" decimals="0" unitRef="u1">-107803</e:GrossProfitLoss>
+ <e:GrossProfitLoss contextRef="c2" decimals="0" unitRef="u1">-45928</e:GrossProfitLoss>
+ <e:EmployeeBenefitsExpense contextRef="c0" decimals="0" unitRef="u1">46206867</e:EmployeeBenefitsExpense>
+ <e:EmployeeBenefitsExpense contextRef="c127" decimals="0" unitRef="u1">37036886</e:EmployeeBenefitsExpense>
+ <e:EmployeeBenefitsExpense contextRef="c1" decimals="0" unitRef="u1">205000</e:EmployeeBenefitsExpense>
+ <e:EmployeeBenefitsExpense contextRef="c2" decimals="0" unitRef="u1">192500</e:EmployeeBenefitsExpense>
+ <e:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss contextRef="c0" decimals="0" unitRef="u1">5361921</e:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss>
+ <e:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss contextRef="c127" decimals="0" unitRef="u1">5257820</e:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss>
+ <e:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss contextRef="c1" decimals="0" unitRef="u1">0</e:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss>
+ <e:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss contextRef="c2" decimals="0" unitRef="u1">0</e:DepreciationAmortisationExpenseAndImpairmentLossesOfPropertyPlantAndEquipmentAndIntangibleAssetsRecognisedInProfitOrLoss>
+ <e:ProfitLossFromOrdinaryOperatingActivities contextRef="c0" decimals="0" unitRef="u1">-201322</e:ProfitLossFromOrdinaryOperatingActivities>
+ <e:ProfitLossFromOrdinaryOperatingActivities contextRef="c127" decimals="0" unitRef="u1">1203844</e:ProfitLossFromOrdinaryOperatingActivities>
+ <e:ProfitLossFromOrdinaryOperatingActivities contextRef="c1" decimals="0" unitRef="u1">-312803</e:ProfitLossFromOrdinaryOperatingActivities>
+ <e:ProfitLossFromOrdinaryOperatingActivities contextRef="c2" decimals="0" unitRef="u1">-238428</e:ProfitLossFromOrdinaryOperatingActivities>
+ <e:OtherFinanceIncome contextRef="c0" decimals="0" unitRef="u1">722353</e:OtherFinanceIncome>
+ <e:OtherFinanceIncome contextRef="c127" decimals="0" unitRef="u1">495222</e:OtherFinanceIncome>
+ <e:OtherFinanceIncome contextRef="c1" decimals="0" unitRef="u1">363300</e:OtherFinanceIncome>
+ <e:OtherFinanceIncome contextRef="c2" decimals="0" unitRef="u1">184401</e:OtherFinanceIncome>
+ <e:OtherFinanceExpenses contextRef="c0" decimals="0" unitRef="u1">537239</e:OtherFinanceExpenses>
+ <e:OtherFinanceExpenses contextRef="c127" decimals="0" unitRef="u1">268404</e:OtherFinanceExpenses>
+ <e:OtherFinanceExpenses contextRef="c1" decimals="0" unitRef="u1">0</e:OtherFinanceExpenses>
+ <e:OtherFinanceExpenses contextRef="c2" decimals="0" unitRef="u1">252083</e:OtherFinanceExpenses>
+ <e:ProfitLossFromOrdinaryActivitiesBeforeTax contextRef="c0" decimals="0" unitRef="u1">113237</e:ProfitLossFromOrdinaryActivitiesBeforeTax>
+ <e:ProfitLossFromOrdinaryActivitiesBeforeTax contextRef="c127" decimals="0" unitRef="u1">1667553</e:ProfitLossFromOrdinaryActivitiesBeforeTax>
+ <e:ProfitLossFromOrdinaryActivitiesBeforeTax contextRef="c1" decimals="0" unitRef="u1">-2819350</e:ProfitLossFromOrdinaryActivitiesBeforeTax>
+ <e:ProfitLossFromOrdinaryActivitiesBeforeTax contextRef="c2" decimals="0" unitRef="u1">726420</e:ProfitLossFromOrdinaryActivitiesBeforeTax>
+ <e:TaxExpense contextRef="c0" decimals="0" unitRef="u1">2932897</e:TaxExpense>
+ <e:TaxExpense contextRef="c127" decimals="0" unitRef="u1">941133</e:TaxExpense>
+ <e:TaxExpense contextRef="c1" decimals="0" unitRef="u1">310</e:TaxExpense>
+ <e:TaxExpense contextRef="c2" decimals="0" unitRef="u1">0</e:TaxExpense>
+ <e:ProfitLoss contextRef="c0" decimals="0" unitRef="u1">-2819660</e:ProfitLoss>
+ <e:ProfitLoss contextRef="c127" decimals="0" unitRef="u1">726420</e:ProfitLoss>
+ <e:ProfitLoss contextRef="c1" decimals="0" unitRef="u1">-2819660</e:ProfitLoss>
+ <e:ProfitLoss contextRef="c2" decimals="0" unitRef="u1">726420</e:ProfitLoss>
+ <e:Goodwill contextRef="c444" decimals="0" unitRef="u1">11169695</e:Goodwill>
+ <e:Goodwill contextRef="c445" decimals="0" unitRef="u1">15797176</e:Goodwill>
+ <e:Goodwill contextRef="c47" decimals="0" unitRef="u1">0</e:Goodwill>
+ <e:Goodwill contextRef="c46" decimals="0" unitRef="u1">0</e:Goodwill>
+ <e:IntangibleAssets contextRef="c444" decimals="0" unitRef="u1">11169695</e:IntangibleAssets>
+ <e:IntangibleAssets contextRef="c445" decimals="0" unitRef="u1">15797176</e:IntangibleAssets>
+ <e:IntangibleAssets contextRef="c47" decimals="0" unitRef="u1">0</e:IntangibleAssets>
+ <e:IntangibleAssets contextRef="c46" decimals="0" unitRef="u1">0</e:IntangibleAssets>
+ <e:PropertyPlantAndEquipment contextRef="c444" decimals="0" unitRef="u1">2053889</e:PropertyPlantAndEquipment>
+ <e:PropertyPlantAndEquipment contextRef="c445" decimals="0" unitRef="u1">1740278</e:PropertyPlantAndEquipment>
+ <e:PropertyPlantAndEquipment contextRef="c47" decimals="0" unitRef="u1">0</e:PropertyPlantAndEquipment>
+ <e:PropertyPlantAndEquipment contextRef="c46" decimals="0" unitRef="u1">0</e:PropertyPlantAndEquipment>
+ <e:NoncurrentAssets contextRef="c444" decimals="0" unitRef="u1">14690810</e:NoncurrentAssets>
+ <e:NoncurrentAssets contextRef="c445" decimals="0" unitRef="u1">18552492</e:NoncurrentAssets>
+ <e:NoncurrentAssets contextRef="c47" decimals="0" unitRef="u1">45848252</e:NoncurrentAssets>
+ <e:NoncurrentAssets contextRef="c46" decimals="0" unitRef="u1">48728809</e:NoncurrentAssets>
+ <e:Inventories contextRef="c444" decimals="0" unitRef="u1">3101030</e:Inventories>
+ <e:Inventories contextRef="c445" decimals="0" unitRef="u1">3848823</e:Inventories>
+ <e:Inventories contextRef="c47" decimals="0" unitRef="u1">0</e:Inventories>
+ <e:Inventories contextRef="c46" decimals="0" unitRef="u1">0</e:Inventories>
+ <e:ShorttermTradeReceivables contextRef="c444" decimals="0" unitRef="u1">29999535</e:ShorttermTradeReceivables>
+ <e:ShorttermTradeReceivables contextRef="c445" decimals="0" unitRef="u1">28752788</e:ShorttermTradeReceivables>
+ <e:ShorttermTradeReceivables contextRef="c47" decimals="0" unitRef="u1">0</e:ShorttermTradeReceivables>
+ <e:ShorttermTradeReceivables contextRef="c46" decimals="0" unitRef="u1">0</e:ShorttermTradeReceivables>
+ <e:CashAndCashEquivalents contextRef="c444" decimals="0" unitRef="u1">30060065</e:CashAndCashEquivalents>
+ <e:CashAndCashEquivalents contextRef="c445" decimals="0" unitRef="u1">22335890</e:CashAndCashEquivalents>
+ <e:CashAndCashEquivalents contextRef="c47" decimals="0" unitRef="u1">5802672</e:CashAndCashEquivalents>
+ <e:CashAndCashEquivalents contextRef="c46" decimals="0" unitRef="u1">2090407</e:CashAndCashEquivalents>
+ <e:CurrentAssets contextRef="c444" decimals="0" unitRef="u1">81410031</e:CurrentAssets>
+ <e:CurrentAssets contextRef="c445" decimals="0" unitRef="u1">76971476</e:CurrentAssets>
+ <e:CurrentAssets contextRef="c47" decimals="0" unitRef="u1">22004583</e:CurrentAssets>
+ <e:CurrentAssets contextRef="c46" decimals="0" unitRef="u1">22332233</e:CurrentAssets>
+ <e:Assets contextRef="c444" decimals="0" unitRef="u1">96100841</e:Assets>
+ <e:Assets contextRef="c445" decimals="0" unitRef="u1">95523968</e:Assets>
+ <e:Assets contextRef="c47" decimals="0" unitRef="u1">67852835</e:Assets>
+ <e:Assets contextRef="c46" decimals="0" unitRef="u1">71061042</e:Assets>
+ <e:ContributedCapital contextRef="c444" decimals="0" unitRef="u1">50000000</e:ContributedCapital>
+ <e:ContributedCapital contextRef="c445" decimals="0" unitRef="u1">50000000</e:ContributedCapital>
+ <e:ContributedCapital contextRef="c47" decimals="0" unitRef="u1">50000000</e:ContributedCapital>
+ <e:ContributedCapital contextRef="c46" decimals="0" unitRef="u1">50000000</e:ContributedCapital>
+ <e:Equity contextRef="c444" decimals="0" unitRef="u1">67068753</e:Equity>
+ <e:Equity contextRef="c445" decimals="0" unitRef="u1">70399123</e:Equity>
+ <e:Equity contextRef="c47" decimals="0" unitRef="u1">67068753</e:Equity>
+ <e:Equity contextRef="c46" decimals="0" unitRef="u1">70399123</e:Equity>
+ <e:Provisions contextRef="c444" decimals="0" unitRef="u1">224388</e:Provisions>
+ <e:Provisions contextRef="c445" decimals="0" unitRef="u1">144576</e:Provisions>
+ <e:Provisions contextRef="c47" decimals="0" unitRef="u1">0</e:Provisions>
+ <e:Provisions contextRef="c46" decimals="0" unitRef="u1">0</e:Provisions>
+ <e:LongtermLiabilitiesOtherThanProvisions contextRef="c444" decimals="0" unitRef="u1">1392493</e:LongtermLiabilitiesOtherThanProvisions>
+ <e:LongtermLiabilitiesOtherThanProvisions contextRef="c445" decimals="0" unitRef="u1">1411873</e:LongtermLiabilitiesOtherThanProvisions>
+ <e:LongtermLiabilitiesOtherThanProvisions contextRef="c47" decimals="0" unitRef="u1">0</e:LongtermLiabilitiesOtherThanProvisions>
+ <e:LongtermLiabilitiesOtherThanProvisions contextRef="c46" decimals="0" unitRef="u1">0</e:LongtermLiabilitiesOtherThanProvisions>
+ <e:ShorttermTradePayables contextRef="c444" decimals="0" unitRef="u1">14540107</e:ShorttermTradePayables>
+ <e:ShorttermTradePayables contextRef="c445" decimals="0" unitRef="u1">10958166</e:ShorttermTradePayables>
+ <e:ShorttermTradePayables contextRef="c47" decimals="0" unitRef="u1">75000</e:ShorttermTradePayables>
+ <e:ShorttermTradePayables contextRef="c46" decimals="0" unitRef="u1">28125</e:ShorttermTradePayables>
+ <e:ShorttermLiabilitiesOtherThanProvisions contextRef="c444" decimals="0" unitRef="u1">27415207</e:ShorttermLiabilitiesOtherThanProvisions>
+ <e:ShorttermLiabilitiesOtherThanProvisions contextRef="c445" decimals="0" unitRef="u1">23568396</e:ShorttermLiabilitiesOtherThanProvisions>
+ <e:ShorttermLiabilitiesOtherThanProvisions contextRef="c47" decimals="0" unitRef="u1">784082</e:ShorttermLiabilitiesOtherThanProvisions>
+ <e:ShorttermLiabilitiesOtherThanProvisions contextRef="c46" decimals="0" unitRef="u1">661919</e:ShorttermLiabilitiesOtherThanProvisions>
+ <e:LiabilitiesAndEquity contextRef="c444" decimals="0" unitRef="u1">96100841</e:LiabilitiesAndEquity>
+ <e:LiabilitiesAndEquity contextRef="c445" decimals="0" unitRef="u1">95523968</e:LiabilitiesAndEquity>
+ <e:LiabilitiesAndEquity contextRef="c47" decimals="0" unitRef="u1">67852835</e:LiabilitiesAndEquity>
+ <e:LiabilitiesAndEquity contextRef="c46" decimals="0" unitRef="u1">71061042</e:LiabilitiesAndEquity>
+ <e:ProfitLoss contextRef="c0" decimals="0" unitRef="u1">-2819660</e:ProfitLoss>
+ <e:ProfitLoss contextRef="c127" decimals="0" unitRef="u1">726420</e:ProfitLoss>
+ <e:CashFlowsFromUsedInOperatingActivities contextRef="c0" decimals="0" unitRef="u1">5520448</e:CashFlowsFromUsedInOperatingActivities>
+ <e:CashFlowsFromUsedInOperatingActivities contextRef="c127" decimals="0" unitRef="u1">1001717</e:CashFlowsFromUsedInOperatingActivities>
+ <e:CashFlowsFromUsedInInvestingActivities contextRef="c0" decimals="0" unitRef="u1">2700202</e:CashFlowsFromUsedInInvestingActivities>
+ <e:CashFlowsFromUsedInInvestingActivities contextRef="c127" decimals="0" unitRef="u1">-9717997</e:CashFlowsFromUsedInInvestingActivities>
+ <e:CashFlowsFromUsedInFinancingActivities contextRef="c0" decimals="0" unitRef="u1">-496475</e:CashFlowsFromUsedInFinancingActivities>
+ <e:CashFlowsFromUsedInFinancingActivities contextRef="c127" decimals="0" unitRef="u1">-708572</e:CashFlowsFromUsedInFinancingActivities>
+ <e:CashAndCashEquivalents contextRef="c444" decimals="0" unitRef="u1">30060065</e:CashAndCashEquivalents>
+ <e:CashAndCashEquivalents contextRef="c445" decimals="0" unitRef="u1">22335890</e:CashAndCashEquivalents>
+ <e:EmployeeBenefitsExpense contextRef="c0" decimals="0" unitRef="u1">46206867</e:EmployeeBenefitsExpense>
+ <e:EmployeeBenefitsExpense contextRef="c127" decimals="0" unitRef="u1">37036886</e:EmployeeBenefitsExpense>
+ <e:EmployeeBenefitsExpense contextRef="c1" decimals="0" unitRef="u1">205000</e:EmployeeBenefitsExpense>
+ <e:EmployeeBenefitsExpense contextRef="c2" decimals="0" unitRef="u1">192500</e:EmployeeBenefitsExpense>
+ <e:OtherFinanceExpenses contextRef="c0" decimals="0" unitRef="u1">537239</e:OtherFinanceExpenses>
+ <e:OtherFinanceExpenses contextRef="c127" decimals="0" unitRef="u1">268404</e:OtherFinanceExpenses>
+ <e:OtherFinanceExpenses contextRef="c1" decimals="0" unitRef="u1">0</e:OtherFinanceExpenses>
+ <e:OtherFinanceExpenses contextRef="c2" decimals="0" unitRef="u1">252083</e:OtherFinanceExpenses>
+</xbrli:xbrl>

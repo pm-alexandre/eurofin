@@ -36,7 +36,8 @@ class CompanyNotFound(EurofinError):
         elif identifier == "LEI":
             msg += (
                 " Try a shorter part of the name, the LEI or the ticker (e.g. MC.PA). eurofin covers "
-                "companies listed in the EU and, with the INPI source, French companies."
+                "companies listed in the EU, French companies (SIREN, INPI source) and Danish "
+                "companies (DK:<CVR number>)."
             )
         else:
             msg += f" Try a shorter part of the name, or the company's {identifier}."

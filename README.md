@@ -123,12 +123,13 @@ eurofin search "boulangerie de la fontaine" --source inpi   # find a SIREN, larg
 
 ## Danish companies
 
-Danish companies, listed or not, by CVR number, with no account needed
+Danish companies, listed or not, by CVR number, with no account needed: consolidated IFRS
+accounts of unlisted groups such as LEGO, Danish GAAP group or company accounts otherwise
 ([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/danish-companies.md)).
 Write `DK:` before the number: 8 digits alone are never guessed to be Danish.
 
 ```powershell
-eurofin show DK:38635212
+eurofin show DK:54562519 -s all      # LEGO A/S
 eurofin history DK:38635212 revenue
 ```
 

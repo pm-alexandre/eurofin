@@ -36,12 +36,20 @@ SEARCH_URL = "http://distribution.virk.dk/offentliggoerelser/_search"
 USER_AGENT = f"eurofin/{__version__} (+https://github.com/pm-alexandre/eurofin)"
 _X = "{http://www.xbrl.org/2003/instance}"
 _DI = "{http://xbrl.org/2006/xbrldi}"
-# Namespace -> prefix used in concept names, whatever prefix the filer chose.
+# Namespace -> prefix used in concept names, whatever prefix the filer chose. Other
+# namespaces (company extensions) keep the filer's prefix.
 NAMESPACES = {
     "http://xbrl.dcca.dk/fsa": "fsa",
     "http://xbrl.dcca.dk/gsd": "gsd",
     "http://xbrl.dcca.dk/cmn": "cmn",
+    "http://xbrl.dcca.dk/arr": "arr",
+    "http://xbrl.dcca.dk/mrv": "mrv",
+    "http://xbrl.dcca.dk/sob": "sob",
 }
+_IFRS = re.compile(r"^https?://xbrl\.ifrs\.org/taxonomy/[\d-]+/ifrs-full$")
+_XMLNS = re.compile(rb'xmlns:([\w.-]+)\s*=\s*"([^"]+)"')
+# The group's figures in a Danish GAAP report (the parent's own are non-dimensional).
+CONSOLIDATED = {"cmn:ConsolidatedSoloDimension": "cmn:ConsolidatedMember"}
 _CVR = re.compile(r"^\d{8}$")
 _MIN_INTERVAL = 0.5  # seconds between requests
 
@@ -71,11 +79,13 @@ class DanishReport:
     xml_url: str
     published: str  # ISO timestamp of publication
     pdf_url: str | None = None
+    esef_url: str | None = None  # IFRS (ESEF) instance: consolidated IFRS statements
+    html_url: str | None = None  # the report as published (iXBRL), recent years
 
     @property
     def key(self) -> str:
         """Cache key, unique per filed report."""
-        return f"dk-{self.cvr}-{self.period_end:%Y%m%d}-{re.sub(r'[^0-9]', '', self.published)[:8]}"
+        return f"dk2-{self.cvr}-{self.period_end:%Y%m%d}-{re.sub(r'[^0-9]', '', self.published)[:8]}"
 
 
 class VirkClient:
@@ -116,7 +126,10 @@ class VirkClient:
         hits = self._get(SEARCH_URL, q=f"cvrNummer:{cvr}", size=500).json()["hits"]["hits"]
         if not hits:
             raise CompanyNotFound(
-                cvr, source="the Danish Business Authority (virk.dk)", identifier="CVR number"
+                cvr,
+                source="the Danish Business Authority (virk.dk)",
+                identifier="CVR number",
+                hint="Check the CVR number on https://datacvr.virk.dk.",
             )
         latest: dict[date, DanishReport] = {}
         for hit in hits:
@@ -127,74 +140,89 @@ class VirkClient:
                 latest[report.period_end] = report
         return [latest[d] for d in sorted(latest)]
 
-    def load_report(self, report: DanishReport) -> dict[str, Any]:
-        """Company name and facts of one report (downloaded once, then cached).
+    def load_report(self, report: DanishReport, *, esef: bool = False) -> dict[str, Any]:
+        """Company name and numeric facts of one report (downloaded once, then cached).
+
+        Args:
+            report: The report.
+            esef: Read its IFRS (ESEF) instance instead of the Danish GAAP one.
 
         Returns:
             ``{"name": str | None, "facts": [ {concept, value, unit, decimals, period_start,
-            period_end, dimensions}, ... ]}``.
+            period_end, dimensions}, ... ]}``; no facts when ``esef`` and the report has none.
         """
-        cached = self.cache.get(report.key)
+        url = report.esef_url if esef else report.xml_url
+        if url is None:
+            return {"name": None, "facts": []}
+        key = f"{report.key}-esef" if esef else report.key
+        cached = self.cache.get(key)
         if cached is not None:
             return cached
-        raw = self._get(report.xml_url).content
+        raw = self._get(url).content
         if raw[:2] == b"\x1f\x8b":  # served gzipped without Content-Encoding
             raw = gzip.decompress(raw)
         name, facts = parse_instance(raw)
         document = {"name": name, "facts": [_dump(f) for f in facts]}
-        self.cache.set(report.key, document)
+        self.cache.set(key, document)
         return document
+
+
+def _document(documents: list[dict[str, Any]], kind: str, mime: str) -> str | None:
+    return next(
+        (
+            str(d["dokumentUrl"])
+            for d in documents
+            if d.get("dokumentType") == kind and d.get("dokumentMimeType") == mime and d.get("dokumentUrl")
+        ),
+        None,
+    )
 
 
 def _report(cvr: str, source: dict[str, Any]) -> DanishReport | None:
     documents = source.get("dokumenter") or []
-    xml = next(
-        (
-            d
-            for d in documents
-            if d.get("dokumentType") == "AARSRAPPORT" and d.get("dokumentMimeType") == "application/xml"
-        ),
-        None,
-    )
+    xml = _document(documents, "AARSRAPPORT", "application/xml")
     period = (source.get("regnskab") or {}).get("regnskabsperiode") or {}
     if xml is None or not period.get("startDato") or not period.get("slutDato"):
         return None
-    pdf = next(
-        (
-            d
-            for d in documents
-            if d.get("dokumentType") == "AARSRAPPORT" and d.get("dokumentMimeType") == "application/pdf"
-        ),
-        None,
-    )
     return DanishReport(
         cvr=cvr,
         period_start=date.fromisoformat(period["startDato"][:10]),
         period_end=date.fromisoformat(period["slutDato"][:10]),
-        xml_url=xml["dokumentUrl"],
+        xml_url=xml,
         published=str(source.get("offentliggoerelsesTidspunkt") or ""),
-        pdf_url=pdf["dokumentUrl"] if pdf else None,
+        pdf_url=_document(documents, "AARSRAPPORT", "application/pdf"),
+        esef_url=_document(documents, "AARSRAPPORT_ESEF", "application/xml"),
+        html_url=_document(documents, "AARSRAPPORT", "application/xhtml+xml"),
     )
 
 
 def parse_instance(data: bytes) -> tuple[str | None, list[Fact]]:
-    """Read the company name and the numeric ``fsa`` facts of a Danish XBRL instance.
+    """Read the company name and the numeric facts of a Danish XBRL instance.
 
-    Dimensional facts are kept with their dimensions: the parent company's own accounts are
-    the non-dimensional facts, the group's are tagged ``cmn:ConsolidatedSoloDimension``.
+    Concepts are named with standard prefixes whatever the filer chose (``fsa:``,
+    ``ifrs-full:``, ``cmn:``...); company extensions keep their own prefix. Dimensions are
+    kept, with standard prefixes too: in a Danish GAAP report the parent company's own
+    accounts are the non-dimensional facts and the group's are tagged :data:`CONSOLIDATED`.
     """
+    prefixes = {}  # filer's prefix -> standard prefix
+    namespaces = {}  # namespace -> standard prefix
+    for raw_prefix, raw_uri in _XMLNS.findall(data):
+        prefix, uri = raw_prefix.decode(), raw_uri.decode()
+        standard = NAMESPACES.get(uri) or ("ifrs-full" if _IFRS.match(uri) else prefix)
+        prefixes[prefix] = standard
+        namespaces[uri] = standard
     root: Element = ElementTree.fromstring(data)
-    contexts = {c.get("id"): _context(c) for c in root.iter(f"{_X}context")}
+    contexts = {c.get("id"): _context(c, prefixes) for c in root.iter(f"{_X}context")}
     units = {u.get("id"): _unit(u) for u in root.iter(f"{_X}unit")}
     name = None
     facts = []
     for element in root:
         tag = element.tag if isinstance(element.tag, str) else ""
         namespace, _, local = tag[1:].partition("}")
-        prefix = NAMESPACES.get(namespace)
-        if prefix == "gsd" and local == "NameOfReportingEntity" and element.text:
+        prefix = namespaces.get(namespace)
+        if prefix == "gsd" and local == "NameOfReportingEntity" and element.text and name is None:
             name = " ".join(element.text.split())
-        if prefix != "fsa" or element.get("unitRef") is None or element.get("contextRef") not in contexts:
+        if prefix is None or element.get("unitRef") is None or element.get("contextRef") not in contexts:
             continue
         start, end, dimensions = contexts[element.get("contextRef")]
         try:
@@ -204,7 +232,7 @@ def parse_instance(data: bytes) -> tuple[str | None, list[Fact]]:
         decimals = element.get("decimals")
         facts.append(
             Fact(
-                concept=f"fsa:{local}",
+                concept=f"{prefix}:{local}",
                 value=value,
                 unit=units.get(element.get("unitRef")),
                 decimals=int(decimals) if decimals and decimals.lstrip("-").isdigit() else None,
@@ -216,16 +244,24 @@ def parse_instance(data: bytes) -> tuple[str | None, list[Fact]]:
     return name, facts
 
 
-def _context(element: Element) -> tuple[date | None, date, dict[str, str]]:
+def _qname(value: str, prefixes: dict[str, str]) -> str:
+    prefix, sep, local = value.strip().partition(":")
+    return f"{prefixes.get(prefix, prefix)}:{local}" if sep else value.strip()
+
+
+def _context(element: Element, prefixes: dict[str, str]) -> tuple[date | None, date, dict[str, str]]:
     period = element.find(f"{_X}period")
     assert period is not None
     instant = period.findtext(f"{_X}instant")
     start = period.findtext(f"{_X}startDate")
     end = instant or period.findtext(f"{_X}endDate") or ""
     dimensions = {
-        m.get("dimension", ""): (m.text or "").strip() for m in element.iter(f"{_DI}explicitMember")
+        _qname(m.get("dimension", ""), prefixes): _qname(m.text or "", prefixes)
+        for m in element.iter(f"{_DI}explicitMember")
     }
-    dimensions.update({m.get("dimension", ""): "typed" for m in element.iter(f"{_DI}typedMember")})
+    dimensions.update(
+        {_qname(m.get("dimension", ""), prefixes): "typed" for m in element.iter(f"{_DI}typedMember")}
+    )
     return (
         (None if instant else date.fromisoformat(start.strip()[:10]) if start else None),
         date.fromisoformat(end.strip()[:10]),

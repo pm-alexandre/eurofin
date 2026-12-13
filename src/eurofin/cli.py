@@ -372,12 +372,14 @@ def show(
             chosen = list(builders.values()) if statement is StatementChoice.all else [builders[statement]]
             stmts = [build(full=full) for build in chosen]
             issues = fin.check()
+        if fin.basis:
+            err.print(f"[italic]Accounts: {fin.basis}.[/italic]")
         for stmt in stmts:
             if stmt.kind == "cash_flow" and stmt.to_df().empty:
                 why = (
                     "French statutory accounts have no cash flow statement"
                     if isinstance(target, FrenchCompany)
-                    else "Danish statutory cash flow items are not mapped yet"
+                    else "Danish GAAP cash flow items are not mapped yet"
                     if isinstance(target, DanishCompany)
                     else "no cash flow item reported for these years"
                 )

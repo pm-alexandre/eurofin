@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xbrli:xbrl xmlns:arr="http://xbrl.dcca.dk/arr" xmlns:ixt="http://www.xbrl.org/inlineXBRL/transformation/2020-02-12" xmlns:cmn="http://xbrl.dcca.dk/cmn" xmlns:sob="http://xbrl.dcca.dk/sob" xmlns:ifrs-full="https://xbrl.ifrs.org/taxonomy/2022-03-24/ifrs-full" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:LEG="http://xbrl.customerdomain.com/2023-12-31" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" xmlns:mrv="http://xbrl.dcca.dk/mrv" xmlns:fsa="http://xbrl.dcca.dk/fsa" xmlns:gsd="http://xbrl.dcca.dk/gsd" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink" id="DKGAAP" xml:lang="en">
+ <link:schemaRef xlink:href="http://archprod.service.eogs.dk/taxonomy/20221001/entryDanishGAAPExcludingBalanceSheetIncomeStatementIncludingManagementsReview20221001.xsd" xlink:type="simple" />
+ <xbrli:context id="ctx-1">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://www.dcca.dk/cvr">54562519</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:startDate>2023-01-01</xbrli:startDate>
+   <xbrli:endDate>2023-12-31</xbrli:endDate>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="cmn:ConsolidatedSoloDimension">cmn:ConsolidatedMember</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <gsd:NameOfReportingEntity contextRef="ctx-1" xml:lang="en">LEGO A/S</gsd:NameOfReportingEntity>
+</xbrli:xbrl>

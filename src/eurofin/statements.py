@@ -286,7 +286,7 @@ def _lookup(item: LineItem, filing: Filing) -> dict[str, Any] | None:
             return {
                 "item": item.name,
                 "fiscal_year": filing.fiscal_year,
-                "value": fact.value * item.sign,
+                "value": fact.value * item.sign + 0.0,  # + 0.0: no "-0" for a zero expense
                 "concept": fact.concept,
                 "xbrl_value": fact.value,
                 "sign": item.sign,

@@ -366,8 +366,10 @@ class Financials:
         notes: Sequence[Issue] = (),
         full_builder: StatementBuilder | None = None,
         accounts: AccountsKind = "consolidated",
+        basis: str | None = None,
     ) -> None:
         self.company = company
+        self.basis = basis  # plain-words description of the accounts, when the source has several
         self.filings = filings
         self.expected_years = expected_years  # the years asked for, to report those not found
         self._build: StatementBuilder = builder or build_statement
@@ -588,7 +590,7 @@ def compare(
                 "cash_flow": fin.cash_flow,
             }
             table_t = builders[kind](include_empty=True).to_df().T
-        accounts = "consolidated" if isinstance(company, Company) else "statutory"
+        accounts = fin.accounts
         label = company.name
         if label in rows:  # e.g. a listed group and its parent company (SIREN) share one name
             if kinds.get(label) != accounts:

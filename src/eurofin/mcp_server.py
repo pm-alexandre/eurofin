@@ -19,7 +19,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from eurofin import __version__
-from eurofin.company import Company, _check_history_args, compare
+from eurofin.company import Company, Financials, _check_history_args, compare
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     FR_LINE_ITEMS,
@@ -45,8 +45,9 @@ server = MCPServer(
         "(source 'esef', consolidated IFRS), and of any French company from the annual accounts filed "
         "with the commercial courts (source 'inpi', statutory French GAAP accounts of the legal entity, "
         "by SIREN; consolidated group figures are not included), and of Danish companies from the reports "
-        "filed with the Danish Business Authority (source 'dk', statutory Danish GAAP accounts, by CVR "
-        "number written 'DK:38635212'; no name search, no cash flow). "
+        "filed with the Danish Business Authority (source 'dk', by CVR number written 'DK:54562519', "
+        "no name search): consolidated IFRS accounts of groups, listed or not, else Danish GAAP group "
+        "or company accounts; the 'accounts' field of results says which. "
         "Amounts are in full currency units (not millions) unless the item is per share. "
         "Expenses and cash outflows are negative. A null or missing value means the company does not report "
         "that IFRS item for that year: never guess it. Use list_line_items to know which metrics exist. "
@@ -133,17 +134,18 @@ def search_company(
         return XbrlFilingsClient().search_entities(name, country=country)
 
 
-def _identity(target: Company | FrenchCompany | DanishCompany) -> dict[str, str]:
+def _identity(target: Company | FrenchCompany | DanishCompany, fin: Financials) -> dict[str, str]:
     """Identifier and kind of accounts of a company, for tool results."""
     if isinstance(target, Company):
         return {"lei": target.lei, "accounts": "consolidated IFRS"}
     if isinstance(target, DanishCompany):
-        return {"cvr": target.cvr, "accounts": "Danish GAAP statutory accounts"}
+        return {"cvr": target.cvr, "accounts": fin.basis or fin.accounts}
     return {"siren": target.siren, "accounts": "French GAAP statutory accounts"}
 
 
-def _is_dk_cash(target: object, statement: str) -> bool:
-    return isinstance(target, DanishCompany) and statement == "cash_flow"
+def _is_dk_cash(target: object, statement: str, stmt: Statement) -> bool:
+    """Danish GAAP accounts: cash flow items are not mapped yet (IFRS ones are)."""
+    return isinstance(target, DanishCompany) and statement == "cash_flow" and stmt.to_df().empty
 
 
 def _span(years: int, start_year: int | None, end_year: int | None) -> int | None:
@@ -187,7 +189,7 @@ def get_statement(
         issues = fin.check()
     return {
         "company": target.name,
-        **_identity(target),
+        **_identity(target, fin),
         "statement": statement,
         "currency": stmt.currencies,
         "units": (
@@ -203,8 +205,8 @@ def get_statement(
             else [target.source_url]
         ),
         **(
-            {"note": "cash flow items of Danish accounts are not mapped yet"}
-            if _is_dk_cash(target, statement)
+            {"note": "cash flow items of Danish GAAP accounts are not mapped yet"}
+            if _is_dk_cash(target, statement, stmt)
             else {}
         ),
         # Inconsistencies in the published data (values are returned as published, never corrected).
@@ -286,7 +288,7 @@ def get_ratios(
     info = result.formulas.to_dict("records")
     return {
         "company": target.name,
-        "accounts": fin.accounts,
+        "accounts": fin.basis or fin.accounts,
         "currency": result.currencies,
         "fiscal_years": [int(c) for c in table.columns],
         "ratios": [
