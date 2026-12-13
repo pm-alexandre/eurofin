@@ -1,0 +1,948 @@
+{
+ "labels": {
+  "VINCI:Adjustmentsforinterestexpenseonleaseliabilities": {
+   "label": "AdjustmentsForInterestExpenseOnLeaseLiabilities"
+  },
+  "VINCI:Adjustmentsfornetfinancecosts": {
+   "label": "AdjustmentsForNetFinanceCosts"
+  },
+  "VINCI:Adjustmentsforprovisionsandadjustmentsforimpairmentlossreversalofimpairmentlossrecognisedinprofitorloss": {
+   "label": "AdjustmentsForProvisionsAndAdjustmentsForImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss"
+  },
+  "VINCI:Autreaugmentationdiminutiondelatresorerieetdesequivalentsdetresorerie": {
+   "label": "OtherIncreaseDecreaseInCashAndCashEquivalents"
+  },
+  "VINCI:CapitalIncreasesAndReductionsOfSubsidiariesSubscribedByThirdParties": {
+   "label": "Capital increases and reductions of subsidiaries subscribed by third parties"
+  },
+  "VINCI:CashFlowsFromUsedInOperationsBeforeChangesInWorkingCapitalAbstract": {
+   "label": "Cash flows from (used in) operations before changes in working capital"
+  },
+  "VINCI:Cashflowsfromlosingcontrolofsubsidiariesorotherbusinessesproceedsfromsalesofinvestmentsaccountedforusingequitymethodandproceedsfromsalesofinvestmentsotherthaninvestmentsaccountedforusingequitymethodclassifiedasinvestingactivities": {
+   "label": "CashFlowsFromLosingControlOfSubsidiariesOrOtherBusinessesProceedsFromSalesOfInvestmentsAccountedForUsingEquityMethodAndProceedsFromSalesOfInvestmentsOtherThanInvestmentsAccountedForUsingEquityMethodClassifiedAsInvestingActivities"
+  },
+  "VINCI:Cashflowsusedinobtainingcontrolofsubsidiariesorotherbusinessespurchaseofinterestsininvestmentsaccountedforusingequitymethodandpurchaseofinvestmentsotherthaninvestmentsaccountedforusingequitymethodclassifiedasinvestingactivities": {
+   "label": "CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesPurchaseOfInterestsInInvestmentsAccountedForUsingEquityMethodAndPurchaseOfInvestmentsOtherThanInvestmentsAccountedForUsingEquityMethodClassifiedAsInvestingActivities",
+   "negatedLabel": "CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesPurchaseOfInterestsInInvestmentsAccountedForUsingEquityMethodAndPurchaseOfInvestmentsOtherThanInvestmentsAccountedForUsingEquityMethodClassifiedAsInvestingActivities"
+  },
+  "VINCI:Currentcashmanagementfinancialassets": {
+   "label": "CurrentCashManagementFinancialAssets"
+  },
+  "VINCI:DividendsPaidClassifiedAsFinancingActivitiesAbstract": {
+   "label": "Dividends paid, classified as financing activities"
+  },
+  "VINCI:Dividendsreceivedfrominvestmentsaccountedforusingequitymethodclassifiedasoperatingactivities": {
+   "label": "DividendsReceivedFromInvestmentsAccountedForUsingEquityMethodClassifiedAsOperatingActivities"
+  },
+  "VINCI:EquityAttributableToOwnersOfParentAbstract": {
+   "label": "Equity attributable to owners of parent",
+   "totalLabel": "Total equity attributable to owners of parent"
+  },
+  "VINCI:Grossfinancecosts": {
+   "label": "GrossFinanceCosts",
+   "negatedLabel": "GrossFinanceCosts"
+  },
+  "VINCI:Growthinvestmentsinconcessionsandpppsclassifiedasinvestingactivities": {
+   "label": "GrowthInvestmentsInConcessionsAndPppsClassifiedAsInvestingActivities",
+   "negatedTotalLabel": "GrowthInvestmentsInConcessionsAndPppsClassifiedAsInvestingActivities"
+  },
+  "VINCI:GrowthinvestmentsinconcessionsandpppsclassifiedasinvestingactivitiesAbstract": {
+   "label": "GrowthInvestmentsInConcessionsAndPppsClassifiedAsInvestingActivities"
+  },
+  "VINCI:IncreaseDecreaseInCashAndCashEquivalentsAbstract": {
+   "label": "Increase (decrease) in cash and cash equivalents after effect of exchange rate changes"
+  },
+  "VINCI:Increasedecreaseincurrentcashmanagementfinancialassetsandothercurrentfinancialliabilitiesclassifiedasfinancingactivities": {
+   "label": "IncreaseDecreaseInCurrentCashManagementFinancialAssetsAndOtherCurrentFinancialLiabilitiesClassifiedAsFinancingActivities",
+   "negatedLabel": "IncreaseDecreaseInCurrentCashManagementFinancialAssetsAndOtherCurrentFinancialLiabilitiesClassifiedAsFinancingActivities"
+  },
+  "VINCI:Increasedecreaseinfinancialreceivablespppcontractsandothersclassifiedasinvestingactivities": {
+   "label": "IncreaseDecreaseInFinancialReceivablesPppContractsAndOthersClassifiedAsInvestingActivities",
+   "negatedLabel": "IncreaseDecreaseInFinancialReceivablesPppContractsAndOthersClassifiedAsInvestingActivities"
+  },
+  "VINCI:Increasedecreaseininvestmentsclassifiedasinvestingactivities": {
+   "label": "IncreaseDecreaseInInvestmentsClassifiedAsInvestingActivities",
+   "negatedTotalLabel": "IncreaseDecreaseInInvestmentsClassifiedAsInvestingActivities"
+  },
+  "VINCI:IncreasedecreaseininvestmentsclassifiedasinvestingactivitiesAbstract": {
+   "label": "Cash flows from (used in) investing activities"
+  },
+  "VINCI:Increasedecreaseinpropertyplantandequipmentandintangibleassetsclassifiedasinvestingactivities": {
+   "label": "IncreaseDecreaseInPropertyPlantAndEquipmentAndIntangibleAssetsClassifiedAsInvestingActivities",
+   "negatedTotalLabel": "IncreaseDecreaseInPropertyPlantAndEquipmentAndIntangibleAssetsClassifiedAsInvestingActivities"
+  },
+  "VINCI:IncreasedecreaseinpropertyplantandequipmentandintangibleassetsclassifiedasinvestingactivitiesAbstract": {
+   "label": "Cash flows from (used in) investing activities"
+  },
+  "VINCI:Interestpaidandinterestreceivedclassifiedasoperatingactivities": {
+   "label": "InterestPaidAndInterestReceivedClassifiedAsOperatingActivities",
+   "negatedLabel": "InterestPaidAndInterestReceivedClassifiedAsOperatingActivities"
+  },
+  "VINCI:Netfinancecosts": {
+   "label": "NetFinanceCosts",
+   "negatedTotalLabel": "NetFinanceCosts"
+  },
+  "VINCI:NetfinancecostsAbstract": {
+   "label": "Finance income (cost)"
+  },
+  "VINCI:Otheroperatingincomeexpensenonrecurring": {
+   "label": "OtherOperatingIncomeExpenseNonRecurring"
+  },
+  "VINCI:Otheroperatingincomeexpenserecurring": {
+   "label": "OtherOperatingIncomeExpenseRecurring"
+  },
+  "VINCI:Otherreservesandretainedearningsexcludingprofitlossforreportingperiod": {
+   "label": "OtherReservesAndRetainedEarningsExcludingProfitLossForReportingPeriod"
+  },
+  "VINCI:Paymentstoacquireorredeementityssharesandproceedsfromsaleorissueoftreasuryshares": {
+   "label": "PaymentsToAcquireOrRedeemEntitysSharesAndProceedsFromSaleOrIssueOfTreasuryShares"
+  },
+  "VINCI:Proceedsfromchangesinownershipinterestsinsubsidiariesandpaymentsfromchangesinownershipinterestsinsubsidiaries": {
+   "label": "ProceedsFromChangesInOwnershipInterestsInSubsidiariesAndPaymentsFromChangesInOwnershipInterestsInSubsidiaries"
+  },
+  "VINCI:Proceedsfromissuingsharesproceedsfromissuingotherequityinstrumentsandpaymentsofotherequityinstrumentsclassifiedasfinancingactivities": {
+   "label": "ProceedsFromIssuingSharesProceedsFromIssuingOtherEquityInstrumentsAndPaymentsOfOtherEquityInstrumentsClassifiedAsFinancingActivities"
+  },
+  "VINCI:Proceedsfromsalesofpropertyplantandequipmentandproceedsfromsalesofintangibleassetsclassifiedasinvestingactivities": {
+   "label": "ProceedsFromSalesOfPropertyPlantAndEquipmentAndProceedsFromSalesOfIntangibleAssetsClassifiedAsInvestingActivities"
+  },
+  "VINCI:ProfitLossAbstract1": {
+   "label": "Profit (loss) [abstract]"
+  },
+  "VINCI:ProfitLossFromOperatingActivitiesAbstract": {
+   "label": "Profit (loss) from operating activities",
+   "totalLabel": "Profit (loss) from operating activities"
+  },
+  "VINCI:Profitlossfromoperatingactivitiesrecurring": {
+   "label": "ProfitLossFromOperatingActivitiesRecurring",
+   "totalLabel": "ProfitLossFromOperatingActivitiesRecurring"
+  },
+  "VINCI:ProfitlossfromoperatingactivitiesrecurringAbstract": {
+   "label": "Profit (loss) from operating activities",
+   "totalLabel": "Profit (loss) from operating activities"
+  },
+  "VINCI:Profitlossfromordinaryoperatingactivities": {
+   "label": "ProfitLossFromOrdinaryOperatingActivities",
+   "totalLabel": "ProfitLossFromOrdinaryOperatingActivities"
+  },
+  "VINCI:ProfitlossfromordinaryoperatingactivitiesAbstract": {
+   "label": "ProfitLossFromOrdinaryOperatingActivities"
+  },
+  "VINCI:Purchaseofconcessionfixedassetsnetofgrantsreceivedclassifiedasinvestingactivities": {
+   "label": "PurchaseOfConcessionFixedAssetsNetOfGrantsReceivedClassifiedAsInvestingActivities",
+   "negatedLabel": "PurchaseOfConcessionFixedAssetsNetOfGrantsReceivedClassifiedAsInvestingActivities"
+  },
+  "VINCI:Purchaseofpropertyplantandequipmentandpurchaseofintangibleassetsclassifiedasinvestingactivities": {
+   "label": "PurchaseOfPropertyPlantAndEquipmentAndPurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+   "negatedLabel": "PurchaseOfPropertyPlantAndEquipmentAndPurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"
+  },
+  "VINCI:RevenueFromContractsWithCustomersAbstract": {
+   "label": "Revenue from contracts with customers"
+  },
+  "VINCI:Revenuefromconcessionsubsidiariesderivedfromworkcarriedoutbynongroupcompanies": {
+   "label": "RevenueFromConcessionSubsidiariesDerivedFromWorkCarriedOutByNonGroupCompanies"
+  },
+  "VINCI:Revenuefromcontractswithcustomersotherthanrevenuefromconcessionsubsidiariesderivedfromworkcarriedoutbynongroupcompanies": {
+   "label": "RevenueFromContractsWithCustomersOtherThanRevenueFromConcessionSubsidiariesDerivedFromWorkCarriedOutByNonGroupCompanies"
+  },
+  "VINCI:Serviceconcessionrights": {
+   "label": "ServiceConcessionRights"
+  },
+  "ifrs-full:AdjustmentsForUndistributedProfitsOfInvestmentsAccountedForUsingEquityMethod": {
+   "negatedLabel": "Adjustments for undistributed profits of investments accounted for using equity method"
+  },
+  "ifrs-full:CashFlowsFromUsedInFinancingActivities": {
+   "totalLabel": "Cash flows from (used in) financing activities"
+  },
+  "ifrs-full:CashFlowsFromUsedInInvestingActivities": {
+   "totalLabel": "Cash flows from (used in) investing activities"
+  },
+  "ifrs-full:CashFlowsFromUsedInOperatingActivities": {
+   "totalLabel": "Cash flows from (used in) operating activities"
+  },
+  "ifrs-full:CashFlowsFromUsedInOperationsBeforeChangesInWorkingCapital": {
+   "totalLabel": "Cash flows from (used in) operations before changes in working capital"
+  },
+  "ifrs-full:DividendsPaidClassifiedAsFinancingActivities": {
+   "negatedTotalLabel": "Dividends paid, classified as financing activities"
+  },
+  "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities": {
+   "negatedLabel": "Dividends paid to equity holders of parent, classified as financing activities"
+  },
+  "ifrs-full:DividendsPaidToNoncontrollingInterestsClassifiedAsFinancingActivities": {
+   "negatedLabel": "Dividends paid to non-controlling interests, classified as financing activities"
+  },
+  "ifrs-full:ExpenseFromSharebasedPaymentTransactionsWithEmployees": {
+   "negatedLabel": "Expense from share-based payment transactions with employees"
+  },
+  "ifrs-full:FinanceCostsPaidClassifiedAsOperatingActivities": {
+   "negatedLabel": "Finance costs paid, classified as operating activities"
+  },
+  "ifrs-full:IncomeTaxExpenseContinuingOperations": {
+   "negatedLabel": "Tax expense (income)"
+  },
+  "ifrs-full:IncomeTaxesPaidClassifiedAsOperatingActivities": {
+   "negatedLabel": "Income taxes paid, classified as operating activities"
+  },
+  "ifrs-full:IncreaseDecreaseInCashAndCashEquivalents": {
+   "totalLabel": "Increase (decrease) in cash and cash equivalents after effect of exchange rate changes"
+  },
+  "ifrs-full:IncreaseDecreaseInWorkingCapital": {
+   "negatedLabel": "Increase (decrease) in working capital"
+  },
+  "ifrs-full:OperatingExpense": {
+   "negatedLabel": "Operating expense"
+  },
+  "ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities": {
+   "negatedLabel": "Payments of lease liabilities, classified as financing activities"
+  },
+  "ifrs-full:RepaymentsOfNoncurrentBorrowings": {
+   "negatedLabel": "Repayments of non-current borrowings"
+  },
+  "ifrs-full:RevenueFromContractsWithCustomers": {
+   "totalLabel": "Revenue from contracts with customers"
+  }
+ },
+ "roles": [
+  {
+   "nodes": [
+    [
+     "ifrs-full:StatementOfFinancialPositionAbstract",
+     0,
+     "label"
+    ],
+    [
+     "ifrs-full:AssetsAbstract",
+     1,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentAssetsAbstract",
+     2,
+     "label"
+    ],
+    [
+     "VINCI:Serviceconcessionrights",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:Goodwill",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:OtherIntangibleAssets",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:InvestmentAccountedForUsingEquityMethod",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:OtherNoncurrentFinancialAssets",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentDerivativeFinancialAssets",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:DeferredTaxAssets",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentAssets",
+     3,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:CurrentAssetsAbstract",
+     2,
+     "label"
+    ],
+    [
+     "ifrs-full:Inventories",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:TradeAndOtherCurrentReceivables",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:OtherCurrentAssets",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CurrentTaxAssetsCurrent",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:OtherCurrentFinancialAssets",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CurrentDerivativeFinancialAssets",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:Currentcashmanagementfinancialassets",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CashAndCashEquivalents",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners",
+     3,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSale",
+     2,
+     "label"
+    ],
+    [
+     "ifrs-full:Assets",
+     2,
+     "totalLabel"
+    ]
+   ],
+   "uri": "https://www.vinci.com/role/BilanActif"
+  },
+  {
+   "nodes": [
+    [
+     "ifrs-full:StatementOfFinancialPositionAbstract",
+     0,
+     "label"
+    ],
+    [
+     "ifrs-full:EquityAndLiabilitiesAbstract",
+     1,
+     "label"
+    ],
+    [
+     "ifrs-full:EquityAbstract",
+     2,
+     "label"
+    ],
+    [
+     "VINCI:EquityAttributableToOwnersOfParentAbstract",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:IssuedCapital",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:SharePremium",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:TreasuryShares",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Otherreservesandretainedearningsexcludingprofitlossforreportingperiod",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:ReserveOfExchangeDifferencesOnTranslation",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:RetainedEarningsProfitLossForReportingPeriod",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:AccumulatedOtherComprehensiveIncome",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:EquityAttributableToOwnersOfParent",
+     4,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:NoncontrollingInterests",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:Equity",
+     3,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:NoncurrentLiabilitiesAbstract",
+     2,
+     "label"
+    ],
+    [
+     "ifrs-full:OtherLongtermProvisions",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentProvisionsForEmployeeBenefits",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentPortionOfNoncurrentBondsIssued",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentPortionOfOtherNoncurrentBorrowings",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentDerivativeFinancialLiabilities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentLeaseLiabilities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:OtherNoncurrentLiabilities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:DeferredTaxLiabilities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:NoncurrentLiabilities",
+     3,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:CurrentLiabilitiesAbstract",
+     2,
+     "label"
+    ],
+    [
+     "ifrs-full:CurrentProvisions",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:TradeAndOtherPayablesToTradeSuppliers",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:OtherCurrentLiabilities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CurrentTaxLiabilitiesCurrent",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CurrentLeaseLiabilities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CurrentDerivativeFinancialLiabilities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:ShorttermBorrowings",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CurrentLiabilitiesOtherThanLiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale",
+     3,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:LiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale",
+     2,
+     "label"
+    ],
+    [
+     "ifrs-full:EquityAndLiabilities",
+     2,
+     "totalLabel"
+    ]
+   ],
+   "uri": "https://www.vinci.com/role/BilanPassif"
+  },
+  {
+   "nodes": [
+    [
+     "ifrs-full:IncomeStatementAbstract",
+     0,
+     "label"
+    ],
+    [
+     "VINCI:ProfitLossAbstract1",
+     1,
+     "label"
+    ],
+    [
+     "ifrs-full:ProfitLossAbstract",
+     2,
+     "label"
+    ],
+    [
+     "VINCI:ProfitLossFromOperatingActivitiesAbstract",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:ProfitlossfromoperatingactivitiesrecurringAbstract",
+     4,
+     "label"
+    ],
+    [
+     "VINCI:ProfitlossfromordinaryoperatingactivitiesAbstract",
+     5,
+     "label"
+    ],
+    [
+     "VINCI:RevenueFromContractsWithCustomersAbstract",
+     6,
+     "label"
+    ],
+    [
+     "VINCI:Revenuefromcontractswithcustomersotherthanrevenuefromconcessionsubsidiariesderivedfromworkcarriedoutbynongroupcompanies",
+     7,
+     "label"
+    ],
+    [
+     "VINCI:Revenuefromconcessionsubsidiariesderivedfromworkcarriedoutbynongroupcompanies",
+     7,
+     "label"
+    ],
+    [
+     "ifrs-full:RevenueFromContractsWithCustomers",
+     7,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:OtherRevenue",
+     6,
+     "label"
+    ],
+    [
+     "ifrs-full:OperatingExpense",
+     6,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Profitlossfromordinaryoperatingactivities",
+     6,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:ExpenseFromSharebasedPaymentTransactionsWithEmployees",
+     5,
+     "negatedLabel"
+    ],
+    [
+     "ifrs-full:ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod",
+     5,
+     "label"
+    ],
+    [
+     "VINCI:Otheroperatingincomeexpenserecurring",
+     5,
+     "label"
+    ],
+    [
+     "VINCI:Profitlossfromoperatingactivitiesrecurring",
+     5,
+     "totalLabel"
+    ],
+    [
+     "VINCI:Otheroperatingincomeexpensenonrecurring",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:ProfitLossFromOperatingActivities",
+     4,
+     "totalLabel"
+    ],
+    [
+     "VINCI:NetfinancecostsAbstract",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:Grossfinancecosts",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "ifrs-full:InterestIncomeOnCashAndCashEquivalents",
+     4,
+     "label"
+    ],
+    [
+     "VINCI:Netfinancecosts",
+     4,
+     "negatedTotalLabel"
+    ],
+    [
+     "ifrs-full:OtherFinanceIncomeCost",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:IncomeTaxExpenseContinuingOperations",
+     3,
+     "negatedLabel"
+    ],
+    [
+     "ifrs-full:ProfitLoss",
+     3,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:ProfitLossAttributableToNoncontrollingInterests",
+     2,
+     "label"
+    ],
+    [
+     "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+     2,
+     "label"
+    ],
+    [
+     "ifrs-full:BasicEarningsLossPerShare",
+     1,
+     "label"
+    ],
+    [
+     "ifrs-full:DilutedEarningsLossPerShare",
+     1,
+     "label"
+    ]
+   ],
+   "uri": "https://www.vinci.com/role/CompteDeResultat"
+  },
+  {
+   "nodes": [
+    [
+     "ifrs-full:StatementOfCashFlowsAbstract",
+     0,
+     "label"
+    ],
+    [
+     "VINCI:IncreaseDecreaseInCashAndCashEquivalentsAbstract",
+     1,
+     "label"
+    ],
+    [
+     "ifrs-full:CashFlowsFromUsedInOperatingActivitiesAbstract",
+     2,
+     "label"
+    ],
+    [
+     "VINCI:CashFlowsFromUsedInOperationsBeforeChangesInWorkingCapitalAbstract",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:ProfitLoss",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense",
+     4,
+     "label"
+    ],
+    [
+     "VINCI:Adjustmentsforprovisionsandadjustmentsforimpairmentlossreversalofimpairmentlossrecognisedinprofitorloss",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:AdjustmentsForSharebasedPayments",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:AdjustmentsForLossesGainsOnDisposalOfNoncurrentAssets",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:AdjustmentsForFairValueGainsLosses",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:AdjustmentsForUndistributedProfitsOfInvestmentsAccountedForUsingEquityMethod",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Adjustmentsfornetfinancecosts",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:FinanceCostsPaidClassifiedAsOperatingActivities",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Adjustmentsforinterestexpenseonleaseliabilities",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:AdjustmentsForIncomeTaxExpense",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:CashFlowsFromUsedInOperationsBeforeChangesInWorkingCapital",
+     4,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:IncreaseDecreaseInWorkingCapital",
+     3,
+     "negatedLabel"
+    ],
+    [
+     "ifrs-full:IncomeTaxesPaidClassifiedAsOperatingActivities",
+     3,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Interestpaidandinterestreceivedclassifiedasoperatingactivities",
+     3,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Dividendsreceivedfrominvestmentsaccountedforusingequitymethodclassifiedasoperatingactivities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+     3,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:CashFlowsFromUsedInInvestingActivitiesAbstract",
+     2,
+     "label"
+    ],
+    [
+     "VINCI:IncreasedecreaseinpropertyplantandequipmentandintangibleassetsclassifiedasinvestingactivitiesAbstract",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:Purchaseofpropertyplantandequipmentandpurchaseofintangibleassetsclassifiedasinvestingactivities",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Proceedsfromsalesofpropertyplantandequipmentandproceedsfromsalesofintangibleassetsclassifiedasinvestingactivities",
+     4,
+     "label"
+    ],
+    [
+     "VINCI:Increasedecreaseinpropertyplantandequipmentandintangibleassetsclassifiedasinvestingactivities",
+     4,
+     "negatedTotalLabel"
+    ],
+    [
+     "VINCI:GrowthinvestmentsinconcessionsandpppsclassifiedasinvestingactivitiesAbstract",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:Purchaseofconcessionfixedassetsnetofgrantsreceivedclassifiedasinvestingactivities",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Increasedecreaseinfinancialreceivablespppcontractsandothersclassifiedasinvestingactivities",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Growthinvestmentsinconcessionsandpppsclassifiedasinvestingactivities",
+     4,
+     "negatedTotalLabel"
+    ],
+    [
+     "VINCI:IncreasedecreaseininvestmentsclassifiedasinvestingactivitiesAbstract",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:Cashflowsusedinobtainingcontrolofsubsidiariesorotherbusinessespurchaseofinterestsininvestmentsaccountedforusingequitymethodandpurchaseofinvestmentsotherthaninvestmentsaccountedforusingequitymethodclassifiedasinvestingactivities",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Cashflowsfromlosingcontrolofsubsidiariesorotherbusinessesproceedsfromsalesofinvestmentsaccountedforusingequitymethodandproceedsfromsalesofinvestmentsotherthaninvestmentsaccountedforusingequitymethodclassifiedasinvestingactivities",
+     4,
+     "label"
+    ],
+    [
+     "ifrs-full:CashAndCashEquivalentsInSubsidiaryOrBusinessesAcquiredOrDisposed2013",
+     4,
+     "label"
+    ],
+    [
+     "VINCI:Increasedecreaseininvestmentsclassifiedasinvestingactivities",
+     4,
+     "negatedTotalLabel"
+    ],
+    [
+     "ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsInvestingActivities",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:CashFlowsFromUsedInInvestingActivities",
+     3,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:CashFlowsFromUsedInFinancingActivitiesAbstract",
+     2,
+     "label"
+    ],
+    [
+     "VINCI:Proceedsfromissuingsharesproceedsfromissuingotherequityinstrumentsandpaymentsofotherequityinstrumentsclassifiedasfinancingactivities",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:Paymentstoacquireorredeementityssharesandproceedsfromsaleorissueoftreasuryshares",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:CapitalIncreasesAndReductionsOfSubsidiariesSubscribedByThirdParties",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:Proceedsfromchangesinownershipinterestsinsubsidiariesandpaymentsfromchangesinownershipinterestsinsubsidiaries",
+     3,
+     "label"
+    ],
+    [
+     "VINCI:DividendsPaidClassifiedAsFinancingActivitiesAbstract",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+     4,
+     "negatedTotalLabel"
+    ],
+    [
+     "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "ifrs-full:DividendsPaidToNoncontrollingInterestsClassifiedAsFinancingActivities",
+     4,
+     "negatedLabel"
+    ],
+    [
+     "ifrs-full:ProceedsFromNoncurrentBorrowings",
+     3,
+     "label"
+    ],
+    [
+     "ifrs-full:RepaymentsOfNoncurrentBorrowings",
+     3,
+     "negatedLabel"
+    ],
+    [
+     "ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities",
+     3,
+     "negatedLabel"
+    ],
+    [
+     "VINCI:Increasedecreaseincurrentcashmanagementfinancialassetsandothercurrentfinancialliabilitiesclassifiedasfinancingactivities",
+     3,
+     "negatedLabel"
+    ],
+    [
+     "ifrs-full:CashFlowsFromUsedInFinancingActivities",
+     3,
+     "totalLabel"
+    ],
+    [
+     "VINCI:Autreaugmentationdiminutiondelatresorerieetdesequivalentsdetresorerie",
+     2,
+     "label"
+    ],
+    [
+     "ifrs-full:IncreaseDecreaseInCashAndCashEquivalents",
+     2,
+     "totalLabel"
+    ],
+    [
+     "ifrs-full:CashAndCashEquivalentsIfDifferentFromStatementOfFinancialPosition",
+     1,
+     "label"
+    ]
+   ],
+   "uri": "https://www.vinci.com/role/Tft"
+  }
+ ]
+}

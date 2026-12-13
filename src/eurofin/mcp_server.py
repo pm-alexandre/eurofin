@@ -60,7 +60,24 @@ def _num(value: Any) -> float | None:
     return None if value is None or (isinstance(value, float) and math.isnan(value)) else float(value)
 
 
+def _full_payload(stmt: Statement) -> list[dict[str, Any]]:
+    assert stmt.outline is not None
+    table = stmt.to_df()
+    payload = []
+    for line in stmt.outline.to_dict("records"):
+        entry: dict[str, Any] = {"label": str(line["item"]), "depth": int(line["depth"])}
+        if line["abstract"]:
+            entry["heading"] = True
+        else:
+            entry["values"] = {str(y): _num(v) for y, v in table.loc[str(line["item"])].items()}
+        entry["xbrl_concept"] = str(line["concept"])
+        payload.append(entry)
+    return payload
+
+
 def _statement_payload(stmt: Statement) -> list[dict[str, Any]]:
+    if stmt.outline is not None:
+        return _full_payload(stmt)
     french = stmt.details["concept"].astype(str).str.startswith("cerfa:").any()
     primary, other = (FR_LINE_ITEMS, LINE_ITEMS) if french else (LINE_ITEMS, FR_LINE_ITEMS)
     labels = {i.name: i.label for i in other}
@@ -109,6 +126,7 @@ def get_statement(
     start_year: int | None = None,
     end_year: int | None = None,
     source: Literal["auto", "esef", "inpi"] = "auto",
+    full: bool = False,
 ) -> dict[str, Any]:
     """Get a normalised financial statement of a company over several fiscal years.
 
@@ -123,11 +141,14 @@ def get_statement(
         start_year: First fiscal year wanted, e.g. 2021 (reports exist from fiscal 2020 at best).
         end_year: Last fiscal year wanted; defaults to the latest available.
         source: "auto" (a SIREN uses INPI, anything else EU-listed companies), "esef" or "inpi".
+        full: Every line as the company presents it (its labels, order, subtotals and signs:
+            expenses usually negative), each with its depth and XBRL concept, instead of the
+            normalised items. Listed companies only; slower the first time (reads the report layout).
     """
     with _tool_errors():
         target = open_company(company, source=source)
         fin = target.financials(_span(years, start_year, end_year), start=start_year, end=end_year)
-        stmt: Statement = getattr(fin, _STATEMENT_METHODS[statement])()
+        stmt: Statement = getattr(fin, _STATEMENT_METHODS[statement])(full=full)
         issues = fin.check()
     return {
         "company": target.name,
@@ -135,7 +156,11 @@ def get_statement(
         "accounts": "consolidated IFRS" if isinstance(target, Company) else "French GAAP statutory accounts",
         "statement": statement,
         "currency": stmt.currencies,
-        "units": "full currency units; *_per_share / eps items in currency per share",
+        "units": (
+            "full currency units; per share lines in currency per share, share counts in shares"
+            if full
+            else "full currency units; *_per_share / eps items in currency per share"
+        ),
         "fiscal_years": [int(c) for c in stmt.to_df().columns],
         "items": _statement_payload(stmt),
         "source": (

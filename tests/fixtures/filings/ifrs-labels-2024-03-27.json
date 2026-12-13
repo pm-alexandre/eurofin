@@ -1,0 +1,341 @@
+{
+ "labels": {
+  "ifrs-full:AccumulatedOtherComprehensiveIncome": {
+   "label": "Accumulated other comprehensive income",
+   "totalLabel": "Total accumulated other comprehensive income"
+  },
+  "ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense": {
+   "label": "Adjustments for depreciation and amortisation expense"
+  },
+  "ifrs-full:AdjustmentsForFairValueGainsLosses": {
+   "label": "Adjustments for fair value losses (gains)"
+  },
+  "ifrs-full:AdjustmentsForIncomeTaxExpense": {
+   "label": "Adjustments for income tax expense"
+  },
+  "ifrs-full:AdjustmentsForLossesGainsOnDisposalOfNoncurrentAssets": {
+   "label": "Adjustments for losses (gains) on disposal of non-current assets"
+  },
+  "ifrs-full:AdjustmentsForSharebasedPayments": {
+   "label": "Adjustments for share-based payments"
+  },
+  "ifrs-full:AdjustmentsForUndistributedProfitsOfInvestmentsAccountedForUsingEquityMethod": {
+   "label": "Adjustments for undistributed profits of investments accounted for using equity method"
+  },
+  "ifrs-full:Assets": {
+   "label": "Assets",
+   "periodEndLabel": "Assets at end of period",
+   "periodStartLabel": "Assets at beginning of period",
+   "totalLabel": "Total assets"
+  },
+  "ifrs-full:AssetsAbstract": {
+   "label": "Assets [abstract]"
+  },
+  "ifrs-full:BasicEarningsLossPerShare": {
+   "label": "Basic earnings (loss) per share",
+   "totalLabel": "Total basic earnings (loss) per share"
+  },
+  "ifrs-full:CashAndCashEquivalents": {
+   "label": "Cash and cash equivalents",
+   "periodEndLabel": "Cash and cash equivalents at end of period",
+   "periodStartLabel": "Cash and cash equivalents at beginning of period",
+   "totalLabel": "Total cash and cash equivalents"
+  },
+  "ifrs-full:CashAndCashEquivalentsIfDifferentFromStatementOfFinancialPosition": {
+   "label": "Cash and cash equivalents if different from statement of financial position",
+   "totalLabel": "Total cash and cash equivalents if different from statement of financial position"
+  },
+  "ifrs-full:CashAndCashEquivalentsInSubsidiaryOrBusinessesAcquiredOrDisposed2013": {
+   "label": "Cash and cash equivalents in subsidiary or businesses acquired or disposed"
+  },
+  "ifrs-full:CashFlowsFromUsedInFinancingActivities": {
+   "label": "Cash flows from (used in) financing activities",
+   "netLabel": "Net cash flows from (used in) financing activities"
+  },
+  "ifrs-full:CashFlowsFromUsedInFinancingActivitiesAbstract": {
+   "label": "Cash flows from (used in) financing activities [abstract]"
+  },
+  "ifrs-full:CashFlowsFromUsedInInvestingActivities": {
+   "label": "Cash flows from (used in) investing activities",
+   "netLabel": "Net cash flows from (used in) investing activities"
+  },
+  "ifrs-full:CashFlowsFromUsedInInvestingActivitiesAbstract": {
+   "label": "Cash flows from (used in) investing activities [abstract]"
+  },
+  "ifrs-full:CashFlowsFromUsedInOperatingActivities": {
+   "label": "Cash flows from (used in) operating activities",
+   "netLabel": "Net cash flows from (used in) operating activities"
+  },
+  "ifrs-full:CashFlowsFromUsedInOperatingActivitiesAbstract": {
+   "label": "Cash flows from (used in) operating activities [abstract]"
+  },
+  "ifrs-full:CashFlowsFromUsedInOperationsBeforeChangesInWorkingCapital": {
+   "label": "Cash flows from (used in) operations before changes in working capital"
+  },
+  "ifrs-full:CurrentAssetsAbstract": {
+   "label": "Current assets [abstract]"
+  },
+  "ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners": {
+   "label": "Current assets other than non-current assets or disposal groups classified as held for sale or as held for distribution to owners",
+   "totalLabel": "Total current assets other than non-current assets or disposal groups classified as held for sale or as held for distribution to owners"
+  },
+  "ifrs-full:CurrentDerivativeFinancialAssets": {
+   "label": "Current derivative financial assets"
+  },
+  "ifrs-full:CurrentDerivativeFinancialLiabilities": {
+   "label": "Current derivative financial liabilities"
+  },
+  "ifrs-full:CurrentLeaseLiabilities": {
+   "label": "Current lease liabilities"
+  },
+  "ifrs-full:CurrentLiabilitiesAbstract": {
+   "label": "Current liabilities [abstract]"
+  },
+  "ifrs-full:CurrentLiabilitiesOtherThanLiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale": {
+   "label": "Current liabilities other than liabilities included in disposal groups classified as held for sale",
+   "totalLabel": "Total current liabilities other than liabilities included in disposal groups classified as held for sale"
+  },
+  "ifrs-full:CurrentProvisions": {
+   "label": "Current provisions",
+   "totalLabel": "Total current provisions"
+  },
+  "ifrs-full:CurrentTaxAssetsCurrent": {
+   "label": "Current tax assets, current"
+  },
+  "ifrs-full:CurrentTaxLiabilitiesCurrent": {
+   "label": "Current tax liabilities, current"
+  },
+  "ifrs-full:DeferredTaxAssets": {
+   "label": "Deferred tax assets",
+   "negatedLabel": "Deferred tax assets"
+  },
+  "ifrs-full:DeferredTaxLiabilities": {
+   "label": "Deferred tax liabilities"
+  },
+  "ifrs-full:DilutedEarningsLossPerShare": {
+   "label": "Diluted earnings (loss) per share",
+   "totalLabel": "Total diluted earnings (loss) per share"
+  },
+  "ifrs-full:DividendsPaidClassifiedAsFinancingActivities": {
+   "label": "Dividends paid, classified as financing activities",
+   "negatedTerseLabel": "Dividends paid"
+  },
+  "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities": {
+   "label": "Dividends paid to equity holders of parent, classified as financing activities"
+  },
+  "ifrs-full:DividendsPaidToNoncontrollingInterestsClassifiedAsFinancingActivities": {
+   "label": "Dividends paid to non-controlling interests, classified as financing activities"
+  },
+  "ifrs-full:Equity": {
+   "label": "Equity",
+   "periodEndLabel": "Equity at end of period",
+   "periodStartLabel": "Equity at beginning of period",
+   "totalLabel": "Total equity"
+  },
+  "ifrs-full:EquityAbstract": {
+   "label": "Equity [abstract]"
+  },
+  "ifrs-full:EquityAndLiabilities": {
+   "label": "Equity and liabilities",
+   "totalLabel": "Total equity and liabilities"
+  },
+  "ifrs-full:EquityAndLiabilitiesAbstract": {
+   "label": "Equity and liabilities [abstract]"
+  },
+  "ifrs-full:EquityAttributableToOwnersOfParent": {
+   "label": "Equity attributable to owners of parent",
+   "totalLabel": "Total equity attributable to owners of parent"
+  },
+  "ifrs-full:ExpenseFromSharebasedPaymentTransactionsWithEmployees": {
+   "label": "Expense from share-based payment transactions with employees"
+  },
+  "ifrs-full:FinanceCostsPaidClassifiedAsOperatingActivities": {
+   "label": "Finance costs paid, classified as operating activities"
+  },
+  "ifrs-full:Goodwill": {
+   "label": "Goodwill",
+   "periodEndLabel": "Goodwill at end of period",
+   "periodStartLabel": "Goodwill at beginning of period"
+  },
+  "ifrs-full:IncomeStatementAbstract": {
+   "label": "Profit or loss [abstract]"
+  },
+  "ifrs-full:IncomeTaxExpenseContinuingOperations": {
+   "label": "Tax expense (income)",
+   "negatedTerseLabel": "Tax income (expense)",
+   "totalLabel": "Total tax expense (income)"
+  },
+  "ifrs-full:IncomeTaxesPaidClassifiedAsOperatingActivities": {
+   "label": "Income taxes paid, classified as operating activities"
+  },
+  "ifrs-full:IncreaseDecreaseInCashAndCashEquivalents": {
+   "label": "Increase (decrease) in cash and cash equivalents after effect of exchange rate changes",
+   "netLabel": "Net increase (decrease) in cash and cash equivalents after effect of exchange rate changes"
+  },
+  "ifrs-full:IncreaseDecreaseInWorkingCapital": {
+   "label": "Increase (decrease) in working capital"
+  },
+  "ifrs-full:InterestIncomeOnCashAndCashEquivalents": {
+   "label": "Interest income on cash and cash equivalents"
+  },
+  "ifrs-full:Inventories": {
+   "label": "Current inventories",
+   "totalLabel": "Total current inventories"
+  },
+  "ifrs-full:InvestmentAccountedForUsingEquityMethod": {
+   "label": "Investments accounted for using equity method",
+   "totalLabel": "Total investments accounted for using equity method"
+  },
+  "ifrs-full:IssuedCapital": {
+   "label": "Issued capital",
+   "totalLabel": "Total issued capital"
+  },
+  "ifrs-full:LiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale": {
+   "label": "Liabilities included in disposal groups classified as held for sale"
+  },
+  "ifrs-full:NoncontrollingInterests": {
+   "label": "Non-controlling interests"
+  },
+  "ifrs-full:NoncurrentAssets": {
+   "label": "Non-current assets",
+   "totalLabel": "Total non-current assets"
+  },
+  "ifrs-full:NoncurrentAssetsAbstract": {
+   "label": "Non-current assets [abstract]"
+  },
+  "ifrs-full:NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSale": {
+   "label": "Non-current assets or disposal groups classified as held for sale"
+  },
+  "ifrs-full:NoncurrentDerivativeFinancialAssets": {
+   "label": "Non-current derivative financial assets"
+  },
+  "ifrs-full:NoncurrentDerivativeFinancialLiabilities": {
+   "label": "Non-current derivative financial liabilities"
+  },
+  "ifrs-full:NoncurrentLeaseLiabilities": {
+   "label": "Non-current lease liabilities"
+  },
+  "ifrs-full:NoncurrentLiabilities": {
+   "label": "Non-current liabilities",
+   "totalLabel": "Total non-current liabilities"
+  },
+  "ifrs-full:NoncurrentLiabilitiesAbstract": {
+   "label": "Non-current liabilities [abstract]"
+  },
+  "ifrs-full:NoncurrentPortionOfNoncurrentBondsIssued": {
+   "label": "Non-current portion of non-current bonds issued"
+  },
+  "ifrs-full:NoncurrentPortionOfOtherNoncurrentBorrowings": {
+   "label": "Non-current portion of other non-current borrowings"
+  },
+  "ifrs-full:NoncurrentProvisionsForEmployeeBenefits": {
+   "label": "Non-current provisions for employee benefits"
+  },
+  "ifrs-full:OperatingExpense": {
+   "label": "Operating expense"
+  },
+  "ifrs-full:OtherCurrentAssets": {
+   "label": "Other current assets"
+  },
+  "ifrs-full:OtherCurrentFinancialAssets": {
+   "label": "Other current financial assets"
+  },
+  "ifrs-full:OtherCurrentLiabilities": {
+   "label": "Other current liabilities"
+  },
+  "ifrs-full:OtherFinanceIncomeCost": {
+   "label": "Other finance income (cost)"
+  },
+  "ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsInvestingActivities": {
+   "label": "Other inflows (outflows) of cash, classified as investing activities",
+   "terseLabel": "Other inflows (outflows) of cash"
+  },
+  "ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities": {
+   "label": "Other inflows (outflows) of cash, classified as operating activities",
+   "terseLabel": "Other inflows (outflows) of cash"
+  },
+  "ifrs-full:OtherIntangibleAssets": {
+   "label": "Other intangible assets"
+  },
+  "ifrs-full:OtherLongtermProvisions": {
+   "label": "Other non-current provisions"
+  },
+  "ifrs-full:OtherNoncurrentFinancialAssets": {
+   "label": "Other non-current financial assets"
+  },
+  "ifrs-full:OtherNoncurrentLiabilities": {
+   "label": "Other non-current liabilities"
+  },
+  "ifrs-full:OtherRevenue": {
+   "label": "Other revenue"
+  },
+  "ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities": {
+   "label": "Payments of lease liabilities, classified as financing activities",
+   "negatedTerseLabel": "Payments of lease liabilities"
+  },
+  "ifrs-full:ProceedsFromNoncurrentBorrowings": {
+   "label": "Proceeds from non-current borrowings"
+  },
+  "ifrs-full:ProfitLoss": {
+   "label": "Profit (loss)",
+   "totalLabel": "Profit (loss)"
+  },
+  "ifrs-full:ProfitLossAbstract": {
+   "label": "Profit (loss) [abstract]"
+  },
+  "ifrs-full:ProfitLossAttributableToNoncontrollingInterests": {
+   "label": "Profit (loss), attributable to non-controlling interests"
+  },
+  "ifrs-full:ProfitLossAttributableToOwnersOfParent": {
+   "label": "Profit (loss), attributable to owners of parent"
+  },
+  "ifrs-full:ProfitLossFromOperatingActivities": {
+   "label": "Profit (loss) from operating activities",
+   "totalLabel": "Profit (loss) from operating activities"
+  },
+  "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets": {
+   "label": "Property, plant and equipment including right-of-use assets",
+   "periodEndLabel": "Property, plant and equipment including right-of-use assets at end of period",
+   "periodStartLabel": "Property, plant and equipment including right-of-use assets at beginning of period"
+  },
+  "ifrs-full:RepaymentsOfNoncurrentBorrowings": {
+   "label": "Repayments of non-current borrowings"
+  },
+  "ifrs-full:ReserveOfExchangeDifferencesOnTranslation": {
+   "label": "Reserve of exchange differences on translation"
+  },
+  "ifrs-full:RetainedEarningsProfitLossForReportingPeriod": {
+   "label": "Retained earnings, profit (loss) for reporting period"
+  },
+  "ifrs-full:RevenueFromContractsWithCustomers": {
+   "label": "Revenue from contracts with customers"
+  },
+  "ifrs-full:ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod": {
+   "label": "Share of profit (loss) of associates and joint ventures accounted for using equity method",
+   "totalLabel": "Total share of profit (loss) of associates and joint ventures accounted for using equity method"
+  },
+  "ifrs-full:SharePremium": {
+   "label": "Share premium"
+  },
+  "ifrs-full:ShorttermBorrowings": {
+   "label": "Current borrowings"
+  },
+  "ifrs-full:StatementOfCashFlowsAbstract": {
+   "label": "Statement of cash flows [abstract]"
+  },
+  "ifrs-full:StatementOfFinancialPositionAbstract": {
+   "label": "Statement of financial position [abstract]"
+  },
+  "ifrs-full:TradeAndOtherCurrentReceivables": {
+   "label": "Trade and other current receivables",
+   "totalLabel": "Total trade and other current receivables"
+  },
+  "ifrs-full:TradeAndOtherPayablesToTradeSuppliers": {
+   "label": "Trade payables"
+  },
+  "ifrs-full:TreasuryShares": {
+   "label": "Treasury shares",
+   "negatedLabel": "Treasury shares"
+  }
+ }
+}

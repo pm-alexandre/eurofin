@@ -41,6 +41,32 @@ use full units.
 Line items without a reported value are dropped from the table; pass `include_empty=True`
 to keep them as `NaN`.
 
+## Full statements
+
+The statements above are normalised: the same items for every company, so that they can be
+compared. To see a statement the way the company published it, pass `full=True`:
+
+```python
+income = fin.income_statement(full=True)
+income.to_df()  # every line of the published statement, in the company's order
+income.outline  # per line: XBRL concept, depth, and whether it is a heading
+income.details  # per value: raw XBRL value, sign applied, unit, decimals, period, filing id
+fin.to_excel("vinci.xlsx", full=True)  # the three full statements in one workbook
+```
+
+- Lines, order, headings and subtotals come from the presentation of the most recent report
+  (its XBRL presentation linkbase). Each year's values come from that year's own report.
+- Signs follow the report: a line the company shows in brackets (an expense, a tax) is
+  negative. The value as tagged in XBRL is kept in `details["xbrl_value"]`, with the `sign`
+  applied.
+- Labels are the company's English labels when it publishes them, else the official IFRS
+  taxonomy labels. Company-specific lines (extension concepts) are included, under the
+  company's label.
+- Lines with no value in any year are dropped (`include_empty=True` keeps them).
+- Listed companies only (ESEF reports); French statutory accounts raise an error. The first
+  call reads two small files of the report package (about 300 KB) and the IFRS labels
+  (about 3.5 MB, once per taxonomy version); both are cached.
+
 ## Exports
 
 ```python

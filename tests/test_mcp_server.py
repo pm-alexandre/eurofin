@@ -95,3 +95,19 @@ def test_get_statement_year_range(cache_dir: Path) -> None:
     error, payload = call("get_statement", args)
     assert not error, payload
     assert payload["fiscal_years"] == [2024, 2025]
+
+
+@pytest.mark.vcr
+def test_get_full_statement(cache_dir: Path) -> None:
+    args = {"company": "Vinci", "statement": "income", "years": 2, "full": True}
+    error, payload = call("get_statement", args)
+    assert not error, payload
+    assert payload["items"][0] == {
+        "label": "Profit or loss:",
+        "depth": 0,
+        "heading": True,
+        "xbrl_concept": "ifrs-full:IncomeStatementAbstract",
+    }
+    expense = next(i for i in payload["items"] if i["label"] == "Operating expense")
+    assert expense["values"]["2024"] == -63_770_000_000
+    assert expense["xbrl_concept"] == "ifrs-full:OperatingExpense"

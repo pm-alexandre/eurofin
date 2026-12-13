@@ -110,11 +110,21 @@ class Statement:
         2025    7.537200e+10
     """
 
-    def __init__(self, kind: StatementKind, company: str, table: pd.DataFrame, details: pd.DataFrame) -> None:
+    def __init__(
+        self,
+        kind: StatementKind,
+        company: str,
+        table: pd.DataFrame,
+        details: pd.DataFrame,
+        *,
+        outline: pd.DataFrame | None = None,
+    ) -> None:
         self.kind = kind
         self.company = company
         self._table = table
         self.details = details
+        # Full statements only: each line's concept, depth and whether it is a heading.
+        self.outline = outline
 
     @property
     def currencies(self) -> list[str]:
@@ -142,7 +152,7 @@ class Statement:
         """
         if not millions:
             return self._table.copy()
-        return scale_to_millions(self._table, self._per_share_items())
+        return scale_to_millions(self._table, self.per_share_items())
 
     def to_csv(
         self,
@@ -196,8 +206,16 @@ class Statement:
             self.to_df(millions=millions).to_excel(writer, sheet_name="statement", index_label="item")
             self.details.to_excel(writer, sheet_name="details", index=False)
 
-    def _per_share_items(self) -> set[str]:
-        return {i.name for i in items_for(self.kind) if i.per_share}
+    def per_share_items(self) -> set[str]:
+        """Lines not in a currency (per share amounts, share counts): never scaled to millions."""
+        mapped = {i.name for i in items_for(self.kind) if i.per_share}
+        units = self.details.dropna(subset=["unit"]) if "unit" in self.details else self.details
+        other = {
+            str(row["item"])
+            for _, row in units.iterrows()
+            if not (str(row["unit"]).startswith("iso4217:") and "/" not in str(row["unit"]))
+        }
+        return mapped | other
 
     def to_json(self, path: str | Path | None = None) -> str:
         """Serialise the statement and its details to JSON; also write it to ``path`` if given.
@@ -229,7 +247,7 @@ class Statement:
 
     def _display(self) -> tuple[str, pd.DataFrame]:
         """Readable view for printing: amounts in millions, per-share amounts as is."""
-        per_share = self._per_share_items()
+        per_share = self.per_share_items()
         currency = "/".join(self.currencies) or "?"
         view = pd.DataFrame(index=self._table.index, columns=self._table.columns, dtype=object)
         for item, row in self._table.iterrows():

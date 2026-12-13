@@ -13,8 +13,9 @@ import pandas as pd
 
 from eurofin.checks import Issue, check_statements
 from eurofin.concepts import StatementKind, metric_info
-from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
+from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, EurofinError, NoFilingsFound
 from eurofin.filing import Filing
+from eurofin.full_statements import build_full_statement
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_name
 from eurofin.statements import Statement, build_statement
@@ -302,24 +303,56 @@ class Financials:
         *,
         builder: StatementBuilder | None = None,
         notes: Sequence[Issue] = (),
+        full_builder: StatementBuilder | None = None,
     ) -> None:
         self.company = company
         self.filings = filings
         self.expected_years = expected_years  # the years asked for, to report those not found
         self._build: StatementBuilder = builder or build_statement
+        # Every line as presented; only ESEF reports carry a presentation (default when builder is None).
+        self._build_full: StatementBuilder | None = full_builder or (
+            None if builder else build_full_statement
+        )
         self._notes = list(notes)  # source-specific remarks (confidential accounts...), shown by check()
 
-    def income_statement(self, *, include_empty: bool = False) -> Statement:
-        """Income statement (flows of each fiscal year)."""
-        return self._build("income", self.company, self.filings, include_empty=include_empty)
+    def income_statement(self, *, include_empty: bool = False, full: bool = False) -> Statement:
+        """Income statement (flows of each fiscal year).
 
-    def balance_sheet(self, *, include_empty: bool = False) -> Statement:
-        """Balance sheet at each closing date."""
-        return self._build("balance", self.company, self.filings, include_empty=include_empty)
+        Args:
+            include_empty: Keep lines with no value in any year.
+            full: Every line as the company presents it (labels, order, subtotals) instead of
+                the normalised items. Listed companies only.
+        """
+        return self._statement("income", include_empty=include_empty, full=full)
 
-    def cash_flow(self, *, include_empty: bool = False) -> Statement:
-        """Cash flow statement (empty for French statutory accounts, which have none)."""
-        return self._build("cash_flow", self.company, self.filings, include_empty=include_empty)
+    def balance_sheet(self, *, include_empty: bool = False, full: bool = False) -> Statement:
+        """Balance sheet at each closing date.
+
+        Args:
+            include_empty: Keep lines with no value in any year.
+            full: Every line as the company presents it (labels, order, subtotals) instead of
+                the normalised items. Listed companies only.
+        """
+        return self._statement("balance", include_empty=include_empty, full=full)
+
+    def cash_flow(self, *, include_empty: bool = False, full: bool = False) -> Statement:
+        """Cash flow statement (empty for French statutory accounts, which have none).
+
+        Args:
+            include_empty: Keep lines with no value in any year.
+            full: Every line as the company presents it (labels, order, subtotals) instead of
+                the normalised items. Listed companies only.
+        """
+        return self._statement("cash_flow", include_empty=include_empty, full=full)
+
+    def _statement(self, kind: StatementKind, *, include_empty: bool, full: bool) -> Statement:
+        if not full:
+            return self._build(kind, self.company, self.filings, include_empty=include_empty)
+        if self._build_full is None:
+            raise EurofinError(
+                "Full statements are available for listed companies (ESEF reports) only for now."
+            )
+        return self._build_full(kind, self.company, self.filings, include_empty=include_empty)
 
     def check(self) -> list[Issue]:
         """Check the statements' consistency (accounting identities, signs, missing years).
@@ -333,17 +366,22 @@ class Financials:
         statements = [self.income_statement(), self.balance_sheet(), self.cash_flow()]
         return self._notes + check_statements(statements, expected_years=self.expected_years)
 
-    def to_excel(self, path: str | Path, *, millions: bool = False) -> None:
+    def to_excel(self, path: str | Path, *, millions: bool = False, full: bool = False) -> None:
         """Write the three statements to one workbook (one sheet each, plus a ``details`` sheet).
 
         Args:
             path: Destination ``.xlsx`` file.
             millions: Amounts in millions (per-share items unchanged); ``details`` stays in full units.
+            full: Every line as presented by the company (listed companies only).
 
         Example:
             >>> Company("Vinci").financials().to_excel("vinci.xlsx", millions=True)  # doctest: +SKIP
         """
-        statements = [self.income_statement(), self.balance_sheet(), self.cash_flow()]
+        statements = [
+            self.income_statement(full=full),
+            self.balance_sheet(full=full),
+            self.cash_flow(full=full),
+        ]
         with pd.ExcelWriter(path, engine="openpyxl") as writer:
             for stmt in statements:
                 stmt.to_df(millions=millions).to_excel(writer, sheet_name=stmt.kind, index_label="item")

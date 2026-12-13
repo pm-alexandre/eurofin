@@ -57,6 +57,244 @@
    },
    "value": "71623000000.0"
   },
+  "fact10": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashAndCashEquivalentsInSubsidiaryOrBusinessesAcquiredOrDisposed2013",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "links": {
+    "ftTyp_fact-footnote": {
+     "ftGrp_default": [
+      "footnote6x48x0",
+      "footnote6x49x0",
+      "footnote6x50x0"
+     ]
+    }
+   },
+   "value": "358000000.0"
+  },
+  "fact11": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashAndCashEquivalentsInSubsidiaryOrBusinessesAcquiredOrDisposed2013",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "links": {
+    "ftTyp_fact-footnote": {
+     "ftGrp_default": [
+      "footnote6x48x0",
+      "footnote6x49x0",
+      "footnote6x50x0"
+     ]
+    }
+   },
+   "value": "287000000.0"
+  },
+  "fact12": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Increasedecreaseininvestmentsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "links": {
+    "ftTyp_fact-footnote": {
+     "ftGrp_default": [
+      "footnote6x48x0",
+      "footnote6x49x0",
+      "footnote6x50x0"
+     ]
+    }
+   },
+   "value": "801000000.0"
+  },
+  "fact13": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Increasedecreaseininvestmentsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "links": {
+    "ftTyp_fact-footnote": {
+     "ftGrp_default": [
+      "footnote6x48x0",
+      "footnote6x49x0",
+      "footnote6x50x0"
+     ]
+    }
+   },
+   "value": "4596000000.0"
+  },
+  "fact6": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "links": {
+    "ftTyp_fact-footnote": {
+     "ftGrp_default": [
+      "footnote6x47x0"
+     ]
+    }
+   },
+   "value": "-76000000.0"
+  },
+  "fact7": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsOperatingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "links": {
+    "ftTyp_fact-footnote": {
+     "ftGrp_default": [
+      "footnote6x47x0"
+     ]
+    }
+   },
+   "value": "-6000000.0"
+  },
+  "fact8": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Cashflowsusedinobtainingcontrolofsubsidiariesorotherbusinessespurchaseofinterestsininvestmentsaccountedforusingequitymethodandpurchaseofinvestmentsotherthaninvestmentsaccountedforusingequitymethodclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "links": {
+    "ftTyp_fact-footnote": {
+     "ftGrp_default": [
+      "footnote6x48x0",
+      "footnote6x49x0",
+      "footnote6x50x0"
+     ]
+    }
+   },
+   "value": "1449000000.0"
+  },
+  "fact9": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Cashflowsusedinobtainingcontrolofsubsidiariesorotherbusinessespurchaseofinterestsininvestmentsaccountedforusingequitymethodandpurchaseofinvestmentsotherthaninvestmentsaccountedforusingequitymethodclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "links": {
+    "ftTyp_fact-footnote": {
+     "ftGrp_default": [
+      "footnote6x48x0",
+      "footnote6x49x0",
+      "footnote6x50x0"
+     ]
+    }
+   },
+   "value": "5006000000.0"
+  },
+  "reg-ix-10": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OperatingExpense",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "66145000000.0"
+  },
+  "reg-ix-100": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentTaxAssetsCurrent",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "419000000.0"
+  },
+  "reg-ix-101": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentTaxAssetsCurrent",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "415000000.0"
+  },
+  "reg-ix-102": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherCurrentFinancialAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "119000000.0"
+  },
+  "reg-ix-103": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherCurrentFinancialAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "76000000.0"
+  },
+  "reg-ix-104": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentDerivativeFinancialAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "188000000.0"
+  },
+  "reg-ix-105": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentDerivativeFinancialAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "137000000.0"
+  },
+  "reg-ix-106": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Currentcashmanagementfinancialassets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1244000000.0"
+  },
+  "reg-ix-107": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Currentcashmanagementfinancialassets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "895000000.0"
+  },
   "reg-ix-108": {
    "decimals": -6,
    "dimensions": {
@@ -77,6 +315,56 @@
    },
    "value": "15199000000.0"
   },
+  "reg-ix-11": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OperatingExpense",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "63770000000.0"
+  },
+  "reg-ix-110": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "48695000000.0"
+  },
+  "reg-ix-111": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "46192000000.0"
+  },
+  "reg-ix-112": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSale",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "860000000.0"
+  },
+  "reg-ix-113": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSale",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "739000000.0"
+  },
   "reg-ix-114": {
    "decimals": -6,
    "dimensions": {
@@ -96,6 +384,166 @@
     "unit": "iso4217:EUR"
    },
    "value": "129491000000.0"
+  },
+  "reg-ix-116": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IssuedCapital",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1455000000.0"
+  },
+  "reg-ix-117": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IssuedCapital",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1455000000.0"
+  },
+  "reg-ix-118": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:SharePremium",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14811000000.0"
+  },
+  "reg-ix-119": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:SharePremium",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14059000000.0"
+  },
+  "reg-ix-12": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Profitlossfromordinaryoperatingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "9558000000.0"
+  },
+  "reg-ix-120": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TreasuryShares",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2796000000.0"
+  },
+  "reg-ix-121": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TreasuryShares",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1566000000.0"
+  },
+  "reg-ix-122": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Otherreservesandretainedearningsexcludingprofitlossforreportingperiod",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "13454000000.0"
+  },
+  "reg-ix-123": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Otherreservesandretainedearningsexcludingprofitlossforreportingperiod",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "11724000000.0"
+  },
+  "reg-ix-124": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ReserveOfExchangeDifferencesOnTranslation",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-906000000.0"
+  },
+  "reg-ix-125": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ReserveOfExchangeDifferencesOnTranslation",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-32000000.0"
+  },
+  "reg-ix-126": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:RetainedEarningsProfitLossForReportingPeriod",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4903000000.0"
+  },
+  "reg-ix-127": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:RetainedEarningsProfitLossForReportingPeriod",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4863000000.0"
+  },
+  "reg-ix-128": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AccumulatedOtherComprehensiveIncome",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-168000000.0"
+  },
+  "reg-ix-129": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AccumulatedOtherComprehensiveIncome",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-555000000.0"
+  },
+  "reg-ix-13": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Profitlossfromordinaryoperatingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "8997000000.0"
   },
   "reg-ix-130": {
    "decimals": -6,
@@ -157,6 +605,116 @@
    },
    "value": "34032000000.0"
   },
+  "reg-ix-136": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherLongtermProvisions",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1068000000.0"
+  },
+  "reg-ix-137": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherLongtermProvisions",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1011000000.0"
+  },
+  "reg-ix-138": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentProvisionsForEmployeeBenefits",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1169000000.0"
+  },
+  "reg-ix-139": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentProvisionsForEmployeeBenefits",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1224000000.0"
+  },
+  "reg-ix-14": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ExpenseFromSharebasedPaymentTransactionsWithEmployees",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "567000000.0"
+  },
+  "reg-ix-140": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentPortionOfNoncurrentBondsIssued",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "24787000000.0"
+  },
+  "reg-ix-141": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentPortionOfNoncurrentBondsIssued",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "24454000000.0"
+  },
+  "reg-ix-142": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentPortionOfOtherNoncurrentBorrowings",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "5185000000.0"
+  },
+  "reg-ix-143": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentPortionOfOtherNoncurrentBorrowings",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4664000000.0"
+  },
+  "reg-ix-144": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentDerivativeFinancialLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "809000000.0"
+  },
+  "reg-ix-145": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentDerivativeFinancialLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1014000000.0"
+  },
   "reg-ix-146": {
    "decimals": -6,
    "dimensions": {
@@ -176,6 +734,56 @@
     "unit": "iso4217:EUR"
    },
    "value": "1949000000.0"
+  },
+  "reg-ix-148": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherNoncurrentLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "747000000.0"
+  },
+  "reg-ix-149": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherNoncurrentLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1117000000.0"
+  },
+  "reg-ix-15": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ExpenseFromSharebasedPaymentTransactionsWithEmployees",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "462000000.0"
+  },
+  "reg-ix-150": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DeferredTaxLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4764000000.0"
+  },
+  "reg-ix-151": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DeferredTaxLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4991000000.0"
   },
   "reg-ix-152": {
    "decimals": -6,
@@ -197,6 +805,66 @@
    },
    "value": "40424000000.0"
   },
+  "reg-ix-154": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentProvisions",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "8353000000.0"
+  },
+  "reg-ix-155": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentProvisions",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "7828000000.0"
+  },
+  "reg-ix-156": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TradeAndOtherPayablesToTradeSuppliers",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14868000000.0"
+  },
+  "reg-ix-157": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TradeAndOtherPayablesToTradeSuppliers",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14463000000.0"
+  },
+  "reg-ix-158": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherCurrentLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "25612000000.0"
+  },
+  "reg-ix-159": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherCurrentLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "24144000000.0"
+  },
   "reg-ix-16": {
    "decimals": -6,
    "dimensions": {
@@ -206,6 +874,26 @@
     "unit": "iso4217:EUR"
    },
    "value": "300000000.0"
+  },
+  "reg-ix-160": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentTaxLiabilitiesCurrent",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "709000000.0"
+  },
+  "reg-ix-161": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentTaxLiabilitiesCurrent",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "746000000.0"
   },
   "reg-ix-162": {
    "decimals": -6,
@@ -227,6 +915,26 @@
    },
    "value": "639000000.0"
   },
+  "reg-ix-164": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentDerivativeFinancialLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "399000000.0"
+  },
+  "reg-ix-165": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentDerivativeFinancialLiabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "535000000.0"
+  },
   "reg-ix-166": {
    "decimals": -6,
    "dimensions": {
@@ -247,6 +955,26 @@
    },
    "value": "6152000000.0"
   },
+  "reg-ix-168": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentLiabilitiesOtherThanLiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "57418000000.0"
+  },
+  "reg-ix-169": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentLiabilitiesOtherThanLiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "54508000000.0"
+  },
   "reg-ix-17": {
    "decimals": -6,
    "dimensions": {
@@ -256,6 +984,26 @@
     "unit": "iso4217:EUR"
    },
    "value": "219000000.0"
+  },
+  "reg-ix-170": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:LiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "678000000.0"
+  },
+  "reg-ix-171": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:LiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "527000000.0"
   },
   "reg-ix-172": {
    "decimals": -6,
@@ -297,6 +1045,336 @@
    },
    "value": "5274000000.0"
   },
+  "reg-ix-176": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4206000000.0"
+  },
+  "reg-ix-177": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "3998000000.0"
+  },
+  "reg-ix-178": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Adjustmentsforprovisionsandadjustmentsforimpairmentlossreversalofimpairmentlossrecognisedinprofitorloss",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "129000000.0"
+  },
+  "reg-ix-179": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Adjustmentsforprovisionsandadjustmentsforimpairmentlossreversalofimpairmentlossrecognisedinprofitorloss",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "55000000.0"
+  },
+  "reg-ix-18": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Otheroperatingincomeexpenserecurring",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "110000000.0"
+  },
+  "reg-ix-180": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForSharebasedPayments",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "318000000.0"
+  },
+  "reg-ix-181": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForSharebasedPayments",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "230000000.0"
+  },
+  "reg-ix-182": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForLossesGainsOnDisposalOfNoncurrentAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-63000000.0"
+  },
+  "reg-ix-183": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForLossesGainsOnDisposalOfNoncurrentAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-35000000.0"
+  },
+  "reg-ix-184": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForFairValueGainsLosses",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "15000000.0"
+  },
+  "reg-ix-185": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForFairValueGainsLosses",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "78000000.0"
+  },
+  "reg-ix-186": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForUndistributedProfitsOfInvestmentsAccountedForUsingEquityMethod",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "341000000.0"
+  },
+  "reg-ix-187": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForUndistributedProfitsOfInvestmentsAccountedForUsingEquityMethod",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "260000000.0"
+  },
+  "reg-ix-188": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Adjustmentsfornetfinancecosts",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1247000000.0"
+  },
+  "reg-ix-189": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Adjustmentsfornetfinancecosts",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1191000000.0"
+  },
+  "reg-ix-19": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Otheroperatingincomeexpenserecurring",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "97000000.0"
+  },
+  "reg-ix-190": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:FinanceCostsPaidClassifiedAsOperatingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "125000000.0"
+  },
+  "reg-ix-191": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:FinanceCostsPaidClassifiedAsOperatingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "127000000.0"
+  },
+  "reg-ix-192": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Adjustmentsforinterestexpenseonleaseliabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "185000000.0"
+  },
+  "reg-ix-193": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Adjustmentsforinterestexpenseonleaseliabilities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "185000000.0"
+  },
+  "reg-ix-194": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForIncomeTaxExpense",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2661000000.0"
+  },
+  "reg-ix-195": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:AdjustmentsForIncomeTaxExpense",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2102000000.0"
+  },
+  "reg-ix-196": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInOperationsBeforeChangesInWorkingCapital",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "13507000000.0"
+  },
+  "reg-ix-197": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashFlowsFromUsedInOperationsBeforeChangesInWorkingCapital",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "12689000000.0"
+  },
+  "reg-ix-198": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IncreaseDecreaseInWorkingCapital",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-2496000000.0"
+  },
+  "reg-ix-199": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IncreaseDecreaseInWorkingCapital",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-2311000000.0"
+  },
+  "reg-ix-20": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Profitlossfromoperatingactivitiesrecurring",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "9401000000.0"
+  },
+  "reg-ix-200": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IncomeTaxesPaidClassifiedAsOperatingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "3005000000.0"
+  },
+  "reg-ix-201": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:IncomeTaxesPaidClassifiedAsOperatingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2220000000.0"
+  },
+  "reg-ix-202": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Interestpaidandinterestreceivedclassifiedasoperatingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1318000000.0"
+  },
+  "reg-ix-203": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Interestpaidandinterestreceivedclassifiedasoperatingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1177000000.0"
+  },
+  "reg-ix-204": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Dividendsreceivedfrominvestmentsaccountedforusingequitymethodclassifiedasoperatingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "282000000.0"
+  },
+  "reg-ix-205": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Dividendsreceivedfrominvestmentsaccountedforusingequitymethodclassifiedasoperatingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "117000000.0"
+  },
   "reg-ix-206": {
    "decimals": -6,
    "dimensions": {
@@ -316,6 +1394,186 @@
     "unit": "iso4217:EUR"
    },
    "value": "11714000000.0"
+  },
+  "reg-ix-208": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Purchaseofpropertyplantandequipmentandpurchaseofintangibleassetsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "3011000000.0"
+  },
+  "reg-ix-209": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Purchaseofpropertyplantandequipmentandpurchaseofintangibleassetsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2878000000.0"
+  },
+  "reg-ix-21": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Profitlossfromoperatingactivitiesrecurring",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "8850000000.0"
+  },
+  "reg-ix-210": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Proceedsfromsalesofpropertyplantandequipmentandproceedsfromsalesofintangibleassetsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "179000000.0"
+  },
+  "reg-ix-211": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Proceedsfromsalesofpropertyplantandequipmentandproceedsfromsalesofintangibleassetsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "170000000.0"
+  },
+  "reg-ix-212": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Increasedecreaseinpropertyplantandequipmentandintangibleassetsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2832000000.0"
+  },
+  "reg-ix-213": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Increasedecreaseinpropertyplantandequipmentandintangibleassetsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2708000000.0"
+  },
+  "reg-ix-214": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Purchaseofconcessionfixedassetsnetofgrantsreceivedclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "862000000.0"
+  },
+  "reg-ix-215": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Purchaseofconcessionfixedassetsnetofgrantsreceivedclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1174000000.0"
+  },
+  "reg-ix-216": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Increasedecreaseinfinancialreceivablespppcontractsandothersclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "311000000.0"
+  },
+  "reg-ix-217": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Increasedecreaseinfinancialreceivablespppcontractsandothersclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "279000000.0"
+  },
+  "reg-ix-218": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Growthinvestmentsinconcessionsandpppsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1173000000.0"
+  },
+  "reg-ix-219": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Growthinvestmentsinconcessionsandpppsclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1453000000.0"
+  },
+  "reg-ix-22": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Otheroperatingincomeexpensenonrecurring",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-37000000.0"
+  },
+  "reg-ix-220": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Cashflowsfromlosingcontrolofsubsidiariesorotherbusinessesproceedsfromsalesofinvestmentsaccountedforusingequitymethodandproceedsfromsalesofinvestmentsotherthaninvestmentsaccountedforusingequitymethodclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "290000000.0"
+  },
+  "reg-ix-221": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Cashflowsfromlosingcontrolofsubsidiariesorotherbusinessesproceedsfromsalesofinvestmentsaccountedforusingequitymethodandproceedsfromsalesofinvestmentsotherthaninvestmentsaccountedforusingequitymethodclassifiedasinvestingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "122000000.0"
+  },
+  "reg-ix-222": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsInvestingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-305000000.0"
+  },
+  "reg-ix-223": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherInflowsOutflowsOfCashClassifiedAsInvestingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-294000000.0"
   },
   "reg-ix-224": {
    "decimals": -6,
@@ -337,6 +1595,96 @@
    },
    "value": "-9051000000.0"
   },
+  "reg-ix-226": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Proceedsfromissuingsharesproceedsfromissuingotherequityinstrumentsandpaymentsofotherequityinstrumentsclassifiedasfinancingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "771000000.0"
+  },
+  "reg-ix-227": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Proceedsfromissuingsharesproceedsfromissuingotherequityinstrumentsandpaymentsofotherequityinstrumentsclassifiedasfinancingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "668000000.0"
+  },
+  "reg-ix-228": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Paymentstoacquireorredeementityssharesandproceedsfromsaleorissueoftreasuryshares",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-2002000000.0"
+  },
+  "reg-ix-229": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Paymentstoacquireorredeementityssharesandproceedsfromsaleorissueoftreasuryshares",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-1912000000.0"
+  },
+  "reg-ix-23": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Otheroperatingincomeexpensenonrecurring",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-68000000.0"
+  },
+  "reg-ix-230": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:CapitalIncreasesAndReductionsOfSubsidiariesSubscribedByThirdParties",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "11000000.0"
+  },
+  "reg-ix-231": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:CapitalIncreasesAndReductionsOfSubsidiariesSubscribedByThirdParties",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-2000000.0"
+  },
+  "reg-ix-232": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Proceedsfromchangesinownershipinterestsinsubsidiariesandpaymentsfromchangesinownershipinterestsinsubsidiaries",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-19000000.0"
+  },
+  "reg-ix-233": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Proceedsfromchangesinownershipinterestsinsubsidiariesandpaymentsfromchangesinownershipinterestsinsubsidiaries",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-77000000.0"
+  },
   "reg-ix-234": {
    "decimals": -6,
    "dimensions": {
@@ -357,6 +1705,46 @@
    },
    "value": "3472000000.0"
   },
+  "reg-ix-236": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2665000000.0"
+  },
+  "reg-ix-237": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2570000000.0"
+  },
+  "reg-ix-238": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaidToNoncontrollingInterestsClassifiedAsFinancingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "805000000.0"
+  },
+  "reg-ix-239": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DividendsPaidToNoncontrollingInterestsClassifiedAsFinancingActivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "902000000.0"
+  },
   "reg-ix-24": {
    "decimals": -6,
    "dimensions": {
@@ -366,6 +1754,46 @@
     "unit": "iso4217:EUR"
    },
    "value": "9364000000.0"
+  },
+  "reg-ix-240": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProceedsFromNoncurrentBorrowings",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "5651000000.0"
+  },
+  "reg-ix-241": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:ProceedsFromNoncurrentBorrowings",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4117000000.0"
+  },
+  "reg-ix-242": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:RepaymentsOfNoncurrentBorrowings",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "4315000000.0"
+  },
+  "reg-ix-243": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:RepaymentsOfNoncurrentBorrowings",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1993000000.0"
   },
   "reg-ix-244": {
    "decimals": -6,
@@ -386,6 +1814,26 @@
     "unit": "iso4217:EUR"
    },
    "value": "745000000.0"
+  },
+  "reg-ix-246": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Increasedecreaseincurrentcashmanagementfinancialassetsandothercurrentfinancialliabilitiesclassifiedasfinancingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "26000000.0"
+  },
+  "reg-ix-247": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Increasedecreaseincurrentcashmanagementfinancialassetsandothercurrentfinancialliabilitiesclassifiedasfinancingactivities",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-387000000.0"
   },
   "reg-ix-248": {
    "decimals": -6,
@@ -417,6 +1865,26 @@
    },
    "value": "8783000000.0"
   },
+  "reg-ix-250": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Autreaugmentationdiminutiondelatresorerieetdesequivalentsdetresorerie",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-142000000.0"
+  },
+  "reg-ix-251": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Autreaugmentationdiminutiondelatresorerieetdesequivalentsdetresorerie",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-40000000.0"
+  },
   "reg-ix-252": {
    "decimals": -6,
    "dimensions": {
@@ -437,6 +1905,46 @@
    },
    "value": "-404000000.0"
   },
+  "reg-ix-254": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashAndCashEquivalentsIfDifferentFromStatementOfFinancialPosition",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14297000000.0"
+  },
+  "reg-ix-255": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashAndCashEquivalentsIfDifferentFromStatementOfFinancialPosition",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14701000000.0"
+  },
+  "reg-ix-256": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashAndCashEquivalentsIfDifferentFromStatementOfFinancialPosition",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "16660000000.0"
+  },
+  "reg-ix-257": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CashAndCashEquivalentsIfDifferentFromStatementOfFinancialPosition",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "14297000000.0"
+  },
   "reg-ix-259": {
    "decimals": -6,
    "dimensions": {
@@ -447,6 +1955,16 @@
     "unit": "iso4217:EUR"
    },
    "value": "1473000000.0"
+  },
+  "reg-ix-26": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Grossfinancecosts",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1760000000.0"
   },
   "reg-ix-260": {
    "decimals": -6,
@@ -557,6 +2075,16 @@
    },
    "value": "0.0"
   },
+  "reg-ix-27": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Grossfinancecosts",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1785000000.0"
+  },
   "reg-ix-270": {
    "decimals": -6,
    "dimensions": {
@@ -654,6 +2182,66 @@
     "unit": "iso4217:EUR"
    },
    "value": "5274000000.0"
+  },
+  "reg-ix-28": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:InterestIncomeOnCashAndCashEquivalents",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "513000000.0"
+  },
+  "reg-ix-29": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:InterestIncomeOnCashAndCashEquivalents",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "595000000.0"
+  },
+  "reg-ix-30": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Netfinancecosts",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1247000000.0"
+  },
+  "reg-ix-31": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Netfinancecosts",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1191000000.0"
+  },
+  "reg-ix-32": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherFinanceIncomeCost",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-181000000.0"
+  },
+  "reg-ix-33": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherFinanceIncomeCost",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-217000000.0"
   },
   "reg-ix-34": {
    "decimals": -6,
@@ -835,6 +2423,16 @@
     "unit": "iso4217:EUR"
    },
    "value": "-32000000.0"
+  },
+  "reg-ix-4": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Revenuefromconcessionsubsidiariesderivedfromworkcarriedoutbynongroupcompanies",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "772000000.0"
   },
   "reg-ix-40": {
    "decimals": -6,
@@ -1122,6 +2720,16 @@
    },
    "value": "5274000000.0"
   },
+  "reg-ix-5": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Revenuefromconcessionsubsidiariesderivedfromworkcarriedoutbynongroupcompanies",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "837000000.0"
+  },
   "reg-ix-529": {
    "decimals": -6,
    "dimensions": {
@@ -1251,6 +2859,26 @@
    },
    "value": "72459000000.0"
   },
+  "reg-ix-76": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Serviceconcessionrights",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "29007000000.0"
+  },
+  "reg-ix-77": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "VINCI:Serviceconcessionrights",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "29672000000.0"
+  },
   "reg-ix-78": {
    "decimals": -6,
    "dimensions": {
@@ -1270,6 +2898,146 @@
     "unit": "iso4217:EUR"
    },
    "value": "19519000000.0"
+  },
+  "reg-ix-8": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherRevenue",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "331000000.0"
+  },
+  "reg-ix-80": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherIntangibleAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "11258000000.0"
+  },
+  "reg-ix-81": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherIntangibleAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "11786000000.0"
+  },
+  "reg-ix-82": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "16681000000.0"
+  },
+  "reg-ix-83": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "15300000000.0"
+  },
+  "reg-ix-84": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:InvestmentAccountedForUsingEquityMethod",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1995000000.0"
+  },
+  "reg-ix-85": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:InvestmentAccountedForUsingEquityMethod",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2105000000.0"
+  },
+  "reg-ix-86": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherNoncurrentFinancialAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2909000000.0"
+  },
+  "reg-ix-87": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherNoncurrentFinancialAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2743000000.0"
+  },
+  "reg-ix-88": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentDerivativeFinancialAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "151000000.0"
+  },
+  "reg-ix-89": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:NoncurrentDerivativeFinancialAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "167000000.0"
+  },
+  "reg-ix-9": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherRevenue",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "308000000.0"
+  },
+  "reg-ix-90": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DeferredTaxAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1333000000.0"
+  },
+  "reg-ix-91": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DeferredTaxAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "1268000000.0"
   },
   "reg-ix-92": {
    "decimals": -6,
@@ -1330,6 +3098,26 @@
     "unit": "iso4217:EUR"
    },
    "value": "19365000000.0"
+  },
+  "reg-ix-98": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherCurrentAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2026-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "8265000000.0"
+  },
+  "reg-ix-99": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:OtherCurrentAssets",
+    "entity": "scheme:213800WFQ334R8UXUG83",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "8333000000.0"
   }
  }
 }
