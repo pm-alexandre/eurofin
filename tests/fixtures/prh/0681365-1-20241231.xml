@@ -1,0 +1,306 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xbrli:xbrl xmlns:fi_MC="http://www.suomi.fi/xbrl/crr/dict/dom/MC" xmlns:fi_RF="http://www.suomi.fi/xbrl/crr/dict/dom/RF" xmlns:fi_SC="http://www.suomi.fi/xbrl/crr/dict/dom/SC" xmlns:fi_dim="http://www.suomi.fi/xbrl/crr/dict/dim" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:negated="http://www.xbrl.org/2009/role/negated" xmlns:net="http://www.xbrl.org/2009/role/net" xmlns:nonnum="http://www.xbrl.org/dtr/type/non-numeric" xmlns:num="http://www.xbrl.org/dtr/type/numeric" xmlns:vk_mod_oytp_gaap_ind="http://www.valtiokonttori.fi/xbrl/crr/fws/oytp/kpl-2016-12/2019-03-28/mod/oytp_gaap_ind" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:xl="http://www.xbrl.org/2003/XLink" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:fi_met="http://www.suomi.fi/xbrl/crr/dict/met" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xbrl.org/2006/xbrldi xbrldi-2006.xsd">
+ <link:schemaRef xlink:href="http://www.valtiokonttori.fi/fi/fr/xbrl/crr/fws/oytp/kpl-2016-12/2019-03-28/mod/oytp_gaap_ind.xsd" xlink:type="simple" />
+ <xbrli:context id="_ctx1">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+ </xbrli:context>
+ <xbrli:context id="_ctx58">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x816</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx65">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x583</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx66">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x513</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx82">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x1769</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx94">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x399</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx95">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x435</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx96">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x360</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx97">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x4116</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx109">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x376</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx138">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x1819</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx142">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x1811</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx143">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x424</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx144">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x481</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx2">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x673</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx5">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x49</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx10">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x758</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx15">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x5</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx19">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x448</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx20">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x1869</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx21">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x689</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx35">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x12</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx36">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x738</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx41">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x541</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:context id="_ctx42">
+  <xbrli:entity>
+   <xbrli:identifier scheme="http://ytj.fi">0681365-1</xbrli:identifier>
+  </xbrli:entity>
+  <xbrli:period>
+   <xbrli:instant>2024-12-31</xbrli:instant>
+  </xbrli:period>
+  <xbrli:scenario>
+   <xbrldi:explicitMember dimension="fi_dim:MCY">fi_MC:x740</xbrldi:explicitMember>
+  </xbrli:scenario>
+ </xbrli:context>
+ <xbrli:unit id="ISO4217_EUR">
+  <xbrli:measure>iso4217:EUR</xbrli:measure>
+ </xbrli:unit>
+ <fi_met:si168 contextRef="_ctx1">Suomen ympäristöopisto SYKLI Oy</fi_met:si168>
+ <fi_met:di120 contextRef="_ctx1">2024-01-01</fi_met:di120>
+ <fi_met:di121 contextRef="_ctx1">2024-12-31</fi_met:di121>
+ <fi_met:mi53 contextRef="_ctx58" decimals="2" unitRef="ISO4217_EUR">1454.97</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx65" decimals="2" unitRef="ISO4217_EUR">1900000.00</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx66" decimals="2" unitRef="ISO4217_EUR">1901454.97</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx82" decimals="2" unitRef="ISO4217_EUR">190082.35</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx94" decimals="2" unitRef="ISO4217_EUR">598542.95</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx95" decimals="2" unitRef="ISO4217_EUR">1480056.25</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx96" decimals="2" unitRef="ISO4217_EUR">3381511.22</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx97" decimals="2" unitRef="ISO4217_EUR">25000.00</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx109" decimals="2" unitRef="ISO4217_EUR">1433797.48</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx138" decimals="2" unitRef="ISO4217_EUR">109211.27</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx142" decimals="2" unitRef="ISO4217_EUR">1947713.74</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx143" decimals="2" unitRef="ISO4217_EUR">1947713.74</fi_met:mi53>
+ <fi_met:mi53 contextRef="_ctx144" decimals="2" unitRef="ISO4217_EUR">3381511.22</fi_met:mi53>
+ <fi_met:md103 contextRef="_ctx2" decimals="2" unitRef="ISO4217_EUR">4387821.51</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx5" decimals="2" unitRef="ISO4217_EUR">3333.33</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx10" decimals="2" unitRef="ISO4217_EUR">-330993.68</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx15" decimals="2" unitRef="ISO4217_EUR">-3142177.61</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx19" decimals="2" unitRef="ISO4217_EUR">-1454.97</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx20" decimals="2" unitRef="ISO4217_EUR">-867285.26</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx21" decimals="2" unitRef="ISO4217_EUR">49243.32</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx35" decimals="2" unitRef="ISO4217_EUR">-61162.91</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx36" decimals="2" unitRef="ISO4217_EUR">-11919.59</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx41" decimals="2" unitRef="ISO4217_EUR">0.00</fi_met:md103>
+ <fi_met:md103 contextRef="_ctx42" decimals="2" unitRef="ISO4217_EUR">-11919.59</fi_met:md103>
+</xbrli:xbrl>

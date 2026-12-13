@@ -21,9 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   from the latest report or with `financials(accounts=...)`; `Financials.basis` says which.
   Danish GAAP cash flow statements too (operating, investing, financing, capex, dividends).
   `eurofin search NAME --source dk` and MCP `search_company(source="dk")` find CVR numbers
-  by name, with free CVR register credentials (`CVR_USERNAME` / `CVR_PASSWORD`). A national number needs its country (`DK:` prefix or
+  by name, with free CVR register credentials (`CVR_USERNAME` / `CVR_PASSWORD`).
+  A national number needs its country (`DK:` prefix or
   `country="DK"`); a bare 9/14-digit number stays a SIREN/SIRET. `eurofin items --source dk`,
   MCP `get_statement` with `"DK:<CVR>"` and `list_line_items(source="dk")`.
+- Finnish companies: `FinnishCompany("0681365-1")`, `eurofin show FI:0681365-1` (or
+  `--country FI`), from the statements filed digitally with the Finnish Trade Register (PRH
+  open data, no account needed): statutory income statement and balance sheet from 2021.
+  Each statement's sign convention (expenses negative or positive) is read from its own
+  subtotals; expenses are always shown negative. `eurofin search NAME --source fi` and MCP
+  `search_company(source="fi")` find Business IDs by name (YTJ, no account).
 
 ### Fixed
 - `eurofin history` no longer fails when the output is not UTF-8 (redirected on Windows).

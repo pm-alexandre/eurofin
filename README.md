@@ -133,6 +133,18 @@ eurofin show DK:54562519 -s all      # LEGO A/S
 eurofin history DK:38635212 revenue
 ```
 
+## Finnish companies
+
+Finnish companies by Business ID, with no account needed: the statutory accounts that
+companies file digitally with the Finnish Trade Register, mostly small and medium-sized
+companies, from 2021
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/finnish-companies.md)).
+
+```powershell
+eurofin search sykli --source fi     # find the Business ID
+eurofin show FI:0681365-1 -s all
+```
+
 ## Into a spreadsheet
 
 - `--copy` puts the table on the clipboard: paste it into Excel, LibreOffice or Google Sheets

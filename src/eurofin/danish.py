@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 
 # "DK:38635212", "FR:552081317": an explicit country before a national company number.
 _PREFIX = re.compile(r"^\s*([A-Za-z]{2})\s*:\s*(.+)$")
-SUPPORTED_COUNTRIES = ("FR", "DK")
+SUPPORTED_COUNTRIES = ("FR", "DK", "FI")
 
 Basis = Literal["ifrs", "group", "solo"]
 DanishAccounts = Literal["auto", "consolidated", "statutory"]
@@ -60,6 +60,8 @@ def parse_national_id(query: str, country: str | None = None) -> tuple[str, str]
     Example:
         >>> parse_national_id("DK:38 63 52 12"), parse_national_id("38635212", "dk")
         (('DK', '38635212'), ('DK', '38635212'))
+        >>> parse_national_id("FI:0681365-1")
+        ('FI', '0681365-1')
         >>> parse_national_id("Vinci", "FR") is None
         True
     """
@@ -69,14 +71,22 @@ def parse_national_id(query: str, country: str | None = None) -> tuple[str, str]
         if country is not None and country.upper() != prefix:
             raise ValueError(f"{query!r} says {prefix} but country={country!r}")
         return prefix, _normalise(prefix, number)
-    if country is not None and country.upper() == "DK" and re.fullmatch(r"[\d\s.\-]{8,11}", query.strip()):
-        return "DK", _normalise("DK", query)
+    if (
+        country is not None
+        and country.upper() in ("DK", "FI")
+        and re.fullmatch(r"[\d\s.\-]{8,11}", query.strip())
+    ):
+        return country.upper(), _normalise(country.upper(), query)
     return None
 
 
 def _normalise(country: str, number: str) -> str:
     if country == "DK":
         return normalise_cvr(number)
+    if country == "FI":
+        from eurofin.sources.prh import normalise_business_id
+
+        return normalise_business_id(number)
     from eurofin.sources.inpi import normalise_siren
 
     return normalise_siren(number)

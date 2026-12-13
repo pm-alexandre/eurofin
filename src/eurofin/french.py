@@ -20,6 +20,7 @@ from eurofin.company import Company, Financials, _check_history_args, _describe_
 from eurofin.concepts import FrenchLineItem, StatementKind, cerfa_formula, french_items_for
 from eurofin.danish import DanishCompany, parse_national_id
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
+from eurofin.finnish import FinnishCompany
 from eurofin.sources.inpi import (
     CONFIDENTIALITY,
     NOT_KEYED_REASONS,
@@ -339,7 +340,7 @@ def build_french_statement(
     return Statement(kind, company, table, pd.DataFrame(records, columns=_DETAIL_COLUMNS))
 
 
-Source = Literal["auto", "esef", "inpi", "dk"]
+Source = Literal["auto", "esef", "inpi", "dk", "fi"]
 
 
 def open_company(
@@ -348,13 +349,13 @@ def open_company(
     source: Source = "auto",
     country: str | None = None,
     esef_client: XbrlFilingsClient | None = None,
-) -> Company | FrenchCompany | DanishCompany:
+) -> Company | FrenchCompany | DanishCompany | FinnishCompany:
     """Open a company from the right source.
 
     ``"esef"``: listed company (consolidated IFRS, filings.xbrl.org), by name or LEI.
     ``"inpi"``: French company (statutory accounts, INPI), by SIREN or name.
     ``"auto"``: INPI for a SIREN/SIRET, the national registry for a number with an explicit
-    country (``"DK:38635212"`` or ``country="DK"``), ESEF otherwise.
+    country (``"DK:38635212"``, ``"FI:0681365-1"`` or ``country="DK"``), ESEF otherwise.
 
     Example:
         >>> open_company("855200887")  # a SIREN: INPI  # doctest: +SKIP
@@ -365,9 +366,15 @@ def open_company(
     national = parse_national_id(query, country) if source == "auto" else None
     if national is not None:
         code, number = national
-        return DanishCompany(number) if code == "DK" else FrenchCompany(number)
+        if code == "DK":
+            return DanishCompany(number)
+        if code == "FI":
+            return FinnishCompany(number)
+        return FrenchCompany(number)
     if source == "dk":
         return DanishCompany(query)
+    if source == "fi":
+        return FinnishCompany(query)
     if source == "inpi" or (source == "auto" and is_siren(query)):
         return FrenchCompany(query)
     return Company(query, country=country, client=esef_client)
