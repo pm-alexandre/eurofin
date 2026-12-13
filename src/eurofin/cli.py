@@ -21,13 +21,13 @@ from rich.text import Text
 
 from eurofin import __version__
 from eurofin.checks import Issue
-from eurofin.company import _check_history_args, compare
+from eurofin.company import _check_history_args, compare, load_facts, load_financials
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     FI_LINE_ITEMS,
-    FR_LINE_ITEMS,
     LINE_ITEMS,
     cerfa_formula,
+    french_items_all,
     metric_info,
 )
 from eurofin.danish import DanishCompany
@@ -195,6 +195,13 @@ YearsOpt = Annotated[
 ]
 FromOpt = Annotated[int | None, typer.Option("--from", help="First fiscal year, e.g. 2021.")]
 ToOpt = Annotated[int | None, typer.Option("--to", help="Last fiscal year, e.g. 2024.")]
+ConsolidatedOpt = Annotated[
+    bool,
+    typer.Option(
+        "--consolidated",
+        help="French companies: the group's consolidated accounts (INPI) instead of the company's own.",
+    ),
+]
 CopyOpt = Annotated[
     bool, typer.Option("--copy", help="Copy the table to the clipboard, ready to paste into a spreadsheet.")
 ]
@@ -394,6 +401,7 @@ def show(
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
     source: SourceOpt = SourceChoice.auto,
+    consolidated: ConsolidatedOpt = False,
     full: Annotated[
         bool,
         typer.Option(
@@ -410,7 +418,7 @@ def show(
     with _friendly_errors():
         with err.status(f"Loading {company}…"):
             target = open_company(company, source=source.value, country=country)
-            fin = target.financials(years=years, start=from_year, end=to_year)
+            fin = load_financials(target, years, start=from_year, end=to_year, consolidated=consolidated)
             builders = {
                 StatementChoice.income: fin.income_statement,
                 StatementChoice.balance: fin.balance_sheet,
@@ -424,7 +432,9 @@ def show(
         for stmt in stmts:
             if stmt.kind == "cash_flow" and stmt.to_df().empty:
                 why = (
-                    "French statutory accounts have no cash flow statement"
+                    "INPI keys in no cash flow statement of consolidated accounts"
+                    if isinstance(target, FrenchCompany) and fin.accounts == "consolidated"
+                    else "French statutory accounts have no cash flow statement"
                     if isinstance(target, FrenchCompany)
                     else "no cash flow statement tagged (small and medium-sized Danish companies may omit it)"
                     if isinstance(target, DanishCompany)
@@ -466,6 +476,7 @@ def check(
     to_year: ToOpt = None,
     country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
     source: SourceOpt = SourceChoice.auto,
+    consolidated: ConsolidatedOpt = False,
 ) -> None:
     """Check a company's published data: accounting identities, signs, missing years.
 
@@ -473,7 +484,8 @@ def check(
     """
     with _friendly_errors(), err.status(f"Checking {company}…"):
         target = open_company(company, source=source.value, country=country)
-        issues = target.financials(years=years, start=from_year, end=to_year).check()
+        fin = load_financials(target, years, start=from_year, end=to_year, consolidated=consolidated)
+        issues = fin.check()
     if not issues:
         out.print(f"[green]✓[/] {target.name}: no inconsistency found.")
         return
@@ -499,6 +511,7 @@ def ratios(
     copy: CopyOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
     source: SourceOpt = SourceChoice.auto,
+    consolidated: ConsolidatedOpt = False,
 ) -> None:
     """Show a company's financial ratios (margins, returns, structure, cash flow).
 
@@ -508,7 +521,8 @@ def ratios(
     with _friendly_errors():
         with err.status(f"Loading {company}…"):
             target = open_company(company, source=source.value, country=country)
-            result = target.financials(years=years, start=from_year, end=to_year).ratios()
+            fin = load_financials(target, years, start=from_year, end=to_year, consolidated=consolidated)
+            result = fin.ratios()
         out.print(_ratios_table(result))
         mark = _decimal_mark(decimal)
         if output is not None:
@@ -547,6 +561,7 @@ def history(
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
     source: SourceOpt = SourceChoice.auto,
+    consolidated: ConsolidatedOpt = False,
 ) -> None:
     """Show one line item over every year available, with the filing behind each value.
 
@@ -557,7 +572,7 @@ def history(
         name, label, _, per_share = metric_info(metric)
         with err.status(f"Loading every annual report of {company}…"):
             target = open_company(company, source=source.value, country=country)
-            frame = target.facts(name, start=from_year, end=to_year)
+            frame = load_facts(target, name, start=from_year, end=to_year, consolidated=consolidated)
         out.print(_history_table(frame, per_share))
         values = frame[["value"]].rename(columns={"value": name})
         export = scale_to_millions(values) if millions and not per_share else values
@@ -623,6 +638,7 @@ def compare_cmd(
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
     source: SourceOpt = SourceChoice.auto,
+    consolidated: ConsolidatedOpt = False,
 ) -> None:
     """Compare one line item or ratio across companies (listed, French, or both).
 
@@ -635,7 +651,15 @@ def compare_cmd(
         else:
             name, label, _, per_share = metric_info(metric)
         with err.status("Loading companies…"):
-            table = compare(companies, name, years=years, start=from_year, end=to_year, source=source.value)
+            table = compare(
+                companies,
+                name,
+                years=years,
+                start=from_year,
+                end=to_year,
+                source=source.value,
+                consolidated=consolidated,
+            )
         if ratio is not None and ratio.unit != "amount":
             out.print(_render_ratio(f"{label} ({ratio.formula})", table, ratio.unit))
         else:
@@ -695,12 +719,13 @@ def items(
     if source is SourceChoice.inpi:
         table.add_column("complete accounts (C)", overflow="fold")
         table.add_column("simplified accounts (S)", overflow="fold")
-        for fr in FR_LINE_ITEMS:
+        table.add_column("consolidated (K)", overflow="fold")
+        for fr in french_items_all():
             if kind is None or fr.statement == kind:
                 cells = [
                     cerfa_formula(fr.layouts.get(t, ()), prefix="").replace("+", " + ").replace("-", " − ")
                     or "—"
-                    for t in ("C", "S")
+                    for t in ("C", "S", "K")
                 ]
                 table.add_row(fr.name, fr.statement, fr.label, *cells)
         out.print(table)

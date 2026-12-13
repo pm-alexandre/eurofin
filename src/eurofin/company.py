@@ -8,7 +8,7 @@ import re
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Literal, Protocol
+from typing import TYPE_CHECKING, Any, Literal, Protocol, Union
 
 import pandas as pd
 
@@ -521,6 +521,65 @@ class Financials:
             details.to_excel(writer, sheet_name="details", index=False)
 
 
+AnyCompany = Union["Company", "FrenchCompany", "DanishCompany", "FinnishCompany"]
+
+
+def load_financials(
+    company: AnyCompany,
+    years: int | None = None,
+    *,
+    start: int | None = None,
+    end: int | None = None,
+    consolidated: bool = False,
+) -> Financials:
+    """A company's financials; with ``consolidated=True``, its group accounts.
+
+    Listed companies always give consolidated accounts; French companies give them on request
+    (INPI); other national registries hold only the company's own accounts.
+
+    Raises:
+        ValueError: ``consolidated`` asked for a source that has no group accounts.
+
+    Example:
+        >>> load_financials(FrenchCompany("855200887"), consolidated=True)  # doctest: +SKIP
+    """
+    from eurofin.french import FrenchCompany  # french.py builds on this module
+
+    if isinstance(company, FrenchCompany):
+        return company.financials(years, start=start, end=end, consolidated=consolidated)
+    if consolidated and not isinstance(company, Company):
+        raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
+    return company.financials(years, start=start, end=end)
+
+
+def load_facts(
+    company: AnyCompany,
+    metric: str,
+    *,
+    start: int | None = None,
+    end: int | None = None,
+    consolidated: bool = False,
+) -> pd.DataFrame:
+    """Long history of one item (see :meth:`Company.facts`); group accounts with ``consolidated``.
+
+    Example:
+        >>> load_facts(FrenchCompany("855200887"), "revenue", consolidated=True)  # doctest: +SKIP
+    """
+    from eurofin.french import FrenchCompany  # french.py builds on this module
+
+    if isinstance(company, FrenchCompany):
+        return company.facts(metric, start=start, end=end, consolidated=consolidated)
+    if consolidated and not isinstance(company, Company):
+        raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
+    return company.facts(metric, start=start, end=end)
+
+
+_NO_GROUP_ACCOUNTS = (
+    "{name}: consolidated accounts are available for listed companies and for French companies "
+    "(INPI); this registry holds only the company's own accounts. Remove the consolidated option."
+)
+
+
 def compare(
     companies: Sequence[str | Company | FrenchCompany | DanishCompany | FinnishCompany],
     metric: str,
@@ -530,6 +589,7 @@ def compare(
     end: int | None = None,
     source: Literal["auto", "esef", "inpi", "dk", "fi"] = "auto",
     client: XbrlFilingsClient | None = None,
+    consolidated: bool = False,
 ) -> pd.DataFrame:
     """Compare one line item across companies.
 
@@ -542,6 +602,8 @@ def compare(
         end: Last fiscal year (inclusive).
         source: ``"auto"`` (SIREN: INPI, otherwise listed companies), ``"esef"`` or ``"inpi"``.
         client: Optional client shared by listed-company lookups.
+        consolidated: Group accounts for French companies too (INPI consolidated accounts), so
+            that they compare with listed groups.
 
     Returns:
         DataFrame with one row per company and one column per fiscal year (full units, ``NaN``
@@ -580,7 +642,7 @@ def compare(
             )
         else:
             company = entry
-        fin = company.financials(years, start=start, end=end)
+        fin = load_financials(company, years, start=start, end=end, consolidated=consolidated)
         if kind is None:
             get_ratio(metric, fin.accounts)  # raises if the ratio does not apply to these accounts
             table_t = fin.ratios().to_df().T

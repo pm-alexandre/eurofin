@@ -3,6 +3,9 @@
 - ``michelin_2024_complete.json``: Compagnie Générale des Établissements Michelin (SIREN 855200887),
   complete accounts at 31 December 2024, compared with the "Comptes annuels" pages of the
   filed document (balance sheet p. 443, income statement p. 444 of the 2024 URD), in k€.
+- ``michelin_2024_consolidated.json``: the Michelin group's consolidated accounts at 31 December
+  2024 (INPI type "K"), compared with the consolidated statements of the 2024 URD (income
+  statement, balance sheet) and Michelin's ESEF report for the same year, in € millions.
 - ``sample_2024_simplified.json``: a small company's simplified accounts (cerfa 2033-A/B) at
   31 December 2024, identifiers removed; compared with the filed cerfa forms, in €.
 """
@@ -46,6 +49,19 @@ MICHELIN_2024 = {  # thousands of euros, as published
     "total_equity_and_liabilities": 16_685_508,
 }
 
+MICHELIN_GROUP_2024 = {  # millions of euros, as published in the consolidated statements
+    "revenue": 27_193,
+    "operating_income": 2_631,
+    "net_income": 1_890,
+    "net_income_attributable_to_parent": 1_884,
+    "net_income_attributable_to_nci": 6,
+    "goodwill": 2_829,
+    "non_current_assets": 22_013,
+    "current_assets": 15_339,
+    "total_assets": 37_352,
+    "total_equity_and_liabilities": 37_352,
+}
+
 SIMPLIFIED_2024 = {  # euros
     "revenue": 83_215,  # services (218)
     "operating_revenue": 83_438,
@@ -71,6 +87,7 @@ SIMPLIFIED_2024 = {  # euros
     [
         ("michelin_2024_complete.json", MICHELIN_2024, 1000),
         ("sample_2024_simplified.json", SIMPLIFIED_2024, 1),
+        ("michelin_2024_consolidated.json", MICHELIN_GROUP_2024, 1_000_000),
     ],
 )
 def test_values_match_the_filed_accounts(fixture: str, expected: dict[str, int], scale: int) -> None:
@@ -91,7 +108,11 @@ def test_items_not_filled_in_are_missing_not_zero() -> None:
 
 
 def test_published_accounts_pass_the_consistency_checks() -> None:
-    for fixture in ("michelin_2024_complete.json", "sample_2024_simplified.json"):
+    for fixture in (
+        "michelin_2024_complete.json",
+        "sample_2024_simplified.json",
+        "michelin_2024_consolidated.json",
+    ):
         acc = accounts(fixture)
         statements = [build_french_statement(k, "X", [acc]) for k in ("income", "balance", "cash_flow")]
         assert check_statements(statements) == [], fixture
@@ -102,3 +123,15 @@ def test_provenance_of_signed_sums() -> None:
     row = details.set_index("item").loc["exceptional_result"]
     assert row["concept"] == "cerfa:290-cerfa:300"
     assert str(row["period_start"]) == "2024-01-01"
+
+
+def test_consolidated_leaves_out_ambiguous_lines() -> None:
+    acc = accounts("michelin_2024_consolidated.json")
+    assert acc.kind == "K"
+    balance = build_french_statement("balance", "X", [acc]).to_df()
+    income = build_french_statement("income", "X", [acc]).to_df()
+    # DL (18,634) and HK (-555) are keyed in, but their meaning varies between groups.
+    assert acc.amount(2, "DL", "m1") == 18_634_000_000 and acc.amount(4, "HK", "m1") == -555_000_000
+    assert "total_equity" not in balance.index and "income_tax" not in income.index
+    statements = [balance, income]
+    assert all(not s.empty for s in statements)

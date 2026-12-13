@@ -154,7 +154,8 @@ class InpiAccounts:
             siren=str(entry.get("siren") or ident.get("siren", "")).strip(),
             name=str(ident.get("denomination") or entry.get("denomination") or "").strip(),
             period_end=date.fromisoformat(closing),
-            months=int(months) if months and str(months).strip().isdigit() else None,
+            # 0 or blank: not keyed in
+            months=int(months) if months and str(months).strip().isdigit() and int(months) > 0 else None,
             kind=str(ident.get("codeTypeBilan") or entry.get("typeBilan") or "").strip(),
             currency=str(ident.get("codeDevise") or "EUR").strip() or "EUR",
             filed_on=date.fromisoformat(filed) if filed else None,

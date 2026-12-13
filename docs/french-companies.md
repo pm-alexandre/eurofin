@@ -4,9 +4,11 @@ Besides EU-listed groups, eurofin reads the **annual accounts of any French comp
 not, from the accounts filed with the commercial courts and keyed in by INPI ("bilans saisis").
 
 !!! note "Statutory accounts, not group accounts"
-    These are the accounts of one legal entity under French GAAP (plan comptable général), not
-    the consolidated IFRS accounts of a group. For a listed group such as Michelin, the INPI
-    figures are those of the holding company; use `Company` for the group.
+    By default these are the accounts of one legal entity under French GAAP (plan comptable
+    général), not the consolidated accounts of a group. For a listed group such as Michelin, the
+    INPI figures are those of the holding company; use `Company` for the group, or
+    `consolidated=True` for the group accounts filed with INPI (see
+    [below](#consolidated-accounts-of-a-group)).
 
     The two can be far apart: in 2024 Michelin's parent company (SIREN 855200887) reported
     €1.2bn net income, the group €1.9bn. `compare()` records which kind each row is
@@ -62,6 +64,66 @@ eurofin show "ma petite entreprise" --source inpi --from 2021 --copy
 eurofin items --source inpi                         # metrics and their cerfa lines
 ```
 
+## Consolidated accounts of a group
+
+The parent company of a group also files the group's consolidated accounts, which INPI keys in
+on a French consolidated form. This is the way to the group figures of an **unlisted** group,
+which has no ESEF report:
+
+```python
+group = FrenchCompany("855200887").financials(start=2022, consolidated=True)
+group.income_statement()  # revenue, operating income, net income and its group share...
+group.check()  # read this: see the caveats below
+FrenchCompany("855200887").facts("revenue", consolidated=True)
+```
+
+```bash
+eurofin show 855200887 --consolidated
+eurofin compare vinci 855200887 -m revenue --consolidated   # group against group
+```
+
+`--consolidated` (`consolidated=True` in Python and in the MCP tools) works with `show`,
+`check`, `ratios`, `history` and `compare`. Listed companies are always consolidated; the
+Danish and Finnish registries hold no group accounts.
+
+| Item | Line of the consolidated form |
+|------|------|
+| `revenue` | FJ |
+| `operating_revenue` | FR |
+| `operating_income` | GG |
+| `finance_income` / `finance_costs` | GP / GU |
+| `financial_result` | GV |
+| `exceptional_result` | HI |
+| `net_income` | R6 (résultat net de l'ensemble consolidé) |
+| `net_income_attributable_to_parent` | R8 (part du groupe) |
+| `net_income_attributable_to_nci` | R7 (intérêts minoritaires) |
+| `goodwill` | A1 or A2 (net) |
+| `non_current_assets` / `current_assets` / `cash` | BJ / CJ / CF (net) |
+| `total_assets` | CO (net) |
+| `share_capital` | DA |
+| `provisions` / `total_debts` | DR / EC |
+| `total_equity_and_liabilities` | EE |
+
+!!! warning "Read `check()` with these figures"
+    Most groups prepare IFRS accounts, which INPI's keyers fit into the French form by hand.
+    Compared with the ESEF reports of 19 listed groups, revenue, net income and the balance
+    sheet totals usually match exactly, but:
+
+    - **Equity and income tax are not given.** INPI keys in the equity line (DL) sometimes as
+      the group share, sometimes as total equity, minorities included; and income tax with
+      either sign. eurofin cannot tell which, so it leaves them out (the raw lines stay in
+      `FrenchCompany.accounts()`).
+    - **Some accounts are keyed in wrongly**, for instance the parent company's own balance
+      sheet in place of the group's (Michelin 2023: total assets €14.0bn instead of €35.2bn).
+      Each set of accounts also gives the previous year's figures: `check()` flags every year
+      whose revenue, net income or total assets differ from the comparative in the next
+      year's accounts.
+    - **Subtotals differ between groups**: "operating income" is the IFRS subtotal the keyer
+      chose (Vinci 2024: €9.0bn "résultat opérationnel sur activité", not the €8.8bn operating
+      income); the split between provisions and debts can change from one year to the next.
+
+    For a listed group, prefer `Company` (ESEF): its figures come tagged by the group itself.
+
 ## Line items
 
 | Item | Complete accounts (cerfa 2050-2053) | Simplified accounts (cerfa 2033) |
@@ -97,8 +159,8 @@ included in 210, 214 and 218. `details` keeps the cerfa lines behind every value
   confidential: the values are `NaN` and `check()` says so.
 - **Accounts not keyed in.** INPI does not key in illegible, incomplete or summary-only
   documents: `check()` gives the reason.
-- **Accounts filed before 2017**, consolidated, bank and insurance accounts, and **cash flow** (French
-  statutory accounts have no cash flow statement).
+- **Accounts filed before 2017**, bank and insurance accounts, and **cash flow** (French
+  statutory accounts have no cash flow statement, and INPI keys in none from consolidated ones).
 
 INPI's licence asks re-users not to download data in bulk and to respect personal data: eurofin
 fetches one company at a time, on demand.

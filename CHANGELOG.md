@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- French consolidated accounts (INPI type "K"): `FrenchCompany.financials(consolidated=True)`,
+  `facts(..., consolidated=True)`, `compare(..., consolidated=True)`, `--consolidated` in the CLI
+  and `consolidated` in the MCP tools. This gives the group figures of unlisted French groups.
+  Items: revenue, operating income, financial items, net income with its group and minority
+  shares, goodwill, balance sheet totals. Equity and income tax are left out because INPI keys
+  them in two incompatible ways. `check()` flags years whose figures differ from the prior-year
+  comparative of the next accounts (restatements, or keying errors).
 - Long history of one line item: `Company.facts(metric)` and `FrenchCompany.facts(metric)`
   read every annual report available (not only the last 3 years) and return a DataFrame
   indexed by fiscal year with the value and its provenance (unit, concept, period, filing id).

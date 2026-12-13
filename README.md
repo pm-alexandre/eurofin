@@ -121,6 +121,10 @@ eurofin search "boulangerie de la fontaine" --source inpi   # find a SIREN, larg
 > shows both rows and warns that they are not like for like.
 > Small companies are shown in thousands or euros, large ones in millions.
 
+The group accounts that the parent company of an unlisted French group files are available
+too: `FrenchCompany("855200887").financials(consolidated=True)` or `eurofin show 855200887
+--consolidated` (fewer items; [caveats](https://github.com/pm-alexandre/eurofin/blob/main/docs/french-companies.md#consolidated-accounts-of-a-group)).
+
 ## Danish companies
 
 Danish companies, listed or not, by CVR number, with no account needed: consolidated IFRS
