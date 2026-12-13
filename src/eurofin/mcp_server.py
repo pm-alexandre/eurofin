@@ -87,7 +87,8 @@ def search_company(
         name: Part of the company name, case-insensitive (e.g. "vinci").
         country: Optional ISO 3166 alpha-2 country code to narrow listed companies (e.g. "FR").
         source: "esef" for EU-listed companies (returns name and LEI); "inpi" for any French
-            company, listed or not (returns name, SIREN, postcode, city, size category).
+            company, listed or not (returns name, SIREN, postcode, city, size category and
+            latest revenue in euros), largest companies first.
     """
     with _tool_errors():
         if source == "inpi":
@@ -115,7 +116,8 @@ def get_statement(
     company, statutory French GAAP accounts of the legal entity, no cash flow statement).
 
     Args:
-        company: Company name (e.g. "Vinci"), 20-character LEI or 9-digit SIREN.
+        company: Company name (e.g. "Vinci"), stock ticker (e.g. "MC.PA"), 20-character LEI or
+            9-digit SIREN. US companies are not covered.
         statement: "income" (income statement), "balance" (balance sheet) or "cash_flow".
         years: Number of most recent fiscal years (1 to 10); ignored when start_year is given.
         start_year: First fiscal year wanted, e.g. 2021 (reports exist from fiscal 2020 at best).
@@ -158,7 +160,7 @@ def compare_companies(
     """Compare one financial metric across several companies.
 
     Args:
-        companies: Company names, LEIs or SIRENs (e.g. ["Vinci", "Bouygues", "Eiffage"]).
+        companies: Company names, tickers, LEIs or SIRENs (e.g. ["Vinci", "Bouygues", "Eiffage"]).
         metric: Line item name such as "revenue", "net_income", "total_assets" (see list_line_items).
         years: Number of most recent fiscal years per company (1 to 10); ignored when start_year is given.
         start_year: First fiscal year wanted, e.g. 2021.

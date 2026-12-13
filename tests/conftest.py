@@ -19,6 +19,12 @@ BOUYGUES = ("969500MOCLNQFNZN0D63", "17703", "2024-12-31")
 EIFFAGE = ("969500OQXKE5WDM9M994", "13309", "2023-12-31")
 
 
+@pytest.fixture(autouse=True)
+def _isolated_cache(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Never read or write the user's real cache: every test starts from an empty one."""
+    monkeypatch.setenv("EUROFIN_CACHE_DIR", str(tmp_path_factory.mktemp("cache")))
+
+
 @pytest.fixture
 def cache_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """A cache pre-filled with the trimmed real filings, used by default by every client."""

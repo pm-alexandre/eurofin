@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+_MAX_LISTED = 10  # companies listed in an AmbiguousCompany message
+
 
 class EurofinError(Exception):
     """Base class for every error raised by eurofin."""
@@ -22,12 +24,20 @@ class CompanyNotFound(EurofinError):
         *,
         source: str = "filings.xbrl.org",
         identifier: str = "LEI",
+        hint: str | None = None,
     ) -> None:
         self.query = query
         self.suggestions = suggestions or []
         msg = f"No company found for {query!r} on {source}."
-        if self.suggestions:
+        if hint:
+            msg += f" {hint}"
+        elif self.suggestions:
             msg += " Did you mean: " + ", ".join(self.suggestions) + "?"
+        elif identifier == "LEI":
+            msg += (
+                " Try a shorter part of the name, the LEI or the ticker (e.g. MC.PA). eurofin covers "
+                "companies listed in the EU and, with the INPI source, French companies."
+            )
         else:
             msg += f" Try a shorter part of the name, or the company's {identifier}."
         super().__init__(msg)
@@ -45,7 +55,10 @@ class AmbiguousCompany(EurofinError):
     def __init__(self, query: str, matches: list[tuple[str, str]], *, identifier: str = "LEI") -> None:
         self.query = query
         self.matches = matches
-        listing = "\n".join(f"  - {name} ({identifier} {key})" for key, name in matches)
+        shown = matches[:_MAX_LISTED]
+        listing = "\n".join(f"  - {name} ({identifier} {key})" for key, name in shown)
+        if len(matches) > len(shown):
+            listing += f"\n  ... and {len(matches) - len(shown)} more"
         super().__init__(
             f"{len(matches)} companies match {query!r}. "
             f"Use a more precise name or pass the {identifier}:\n{listing}"

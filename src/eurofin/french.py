@@ -27,8 +27,8 @@ from eurofin.sources.inpi import (
     is_siren,
     normalise_siren,
 )
-from eurofin.sources.recherche_entreprises import FrenchCompanySearch
-from eurofin.sources.xbrl_filings import XbrlFilingsClient, fold_name
+from eurofin.sources.recherche_entreprises import FrenchCompanySearch, match_tier
+from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import _DETAIL_COLUMNS, Statement
 
 logger = logging.getLogger(__name__)
@@ -78,12 +78,16 @@ class FrenchCompany:
         matches = self._search.search(query, limit=10)
         if not matches:
             raise CompanyNotFound(query, source="the French company register", identifier="SIREN")
-        exact = [m for m in matches if fold_name(m["name"]) == fold_name(query)]
-        if len(exact) == 1:
-            return exact[0]["siren"], exact[0]["name"]
+        tiers = [match_tier(query, m) for m in matches]
+        exact_large = [m for m, t in zip(matches, tiers, strict=True) if t == 0]
+        exact_small = [m for m, t in zip(matches, tiers, strict=True) if t == 2]
+        # A large company named exactly so wins; a small one only if no large company matches.
+        chosen = exact_large if exact_large or 1 in tiers else exact_small
+        if len(chosen) == 1:
+            return chosen[0]["siren"], chosen[0]["name"]
         if len(matches) == 1:
             return matches[0]["siren"], matches[0]["name"]
-        listing = [(m["siren"], _describe(m)) for m in (exact or matches)]
+        listing = [(m["siren"], _describe(m)) for m in matches]  # largest and closest first
         raise AmbiguousCompany(query, listing, identifier="SIREN")
 
     @property
@@ -180,7 +184,15 @@ class FrenchCompany:
 
 
 def _describe(match: dict[str, Any]) -> str:
-    parts = [match["name"], match.get("postcode", ""), match.get("city", ""), match.get("category", "")]
+    revenue = match.get("revenue")
+    turnover = f"revenue {revenue / 1e6:,.0f} M€" if revenue else ""
+    parts = [
+        match["name"],
+        match.get("postcode", ""),
+        match.get("city", ""),
+        match.get("category", ""),
+        turnover,
+    ]
     return " · ".join(p for p in parts if p)
 
 

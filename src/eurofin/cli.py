@@ -25,6 +25,7 @@ from eurofin.concepts import FR_LINE_ITEMS, LINE_ITEMS, cerfa_formula, metric_in
 from eurofin.exceptions import EurofinError
 from eurofin.french import open_company
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
+from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import Statement, copy_to_clipboard, scale_to_millions, table_to_csv
 
@@ -201,7 +202,7 @@ def search(
     country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code, e.g. FR.")] = None,
     source: SourceOpt = SourceChoice.esef,
 ) -> None:
-    """Find companies and their LEI (listed) or SIREN (--source inpi, French companies)."""
+    """Find companies by name or ticker, with their LEI (listed) or SIREN (--source inpi)."""
     table = Table(header_style="bold")
     if source is SourceChoice.inpi:
         with _friendly_errors(), err.status("Searching the French company register…"):
@@ -211,25 +212,43 @@ def search(
             raise typer.Exit(1)
         for column in ("Company", "SIREN", "Postcode", "City", "Size"):
             table.add_column(column)
+        table.add_column("Revenue (M€)", justify="right")
         for m in french:
-            table.add_row(m["name"], m["siren"], m["postcode"], m["city"], m["category"])
+            revenue = f"{m['revenue'] / 1e6:,.0f}" if m["revenue"] else ""
+            table.add_row(m["name"], m["siren"], m["postcode"], m["city"], m["category"], revenue)
         out.print(table)
         return
     with _friendly_errors(), err.status("Searching filings.xbrl.org…"):
-        matches = XbrlFilingsClient().search_entities(name, country=country)
-    if not matches:
+        client = XbrlFilingsClient()
+        matches = client.search_entities(name, country=country)
+        ticker = split_ticker(name)
+        listings = (
+            [x for x in TickerLookup().lookup(ticker[0]) if on_exchange(x, ticker[1])] if ticker else []
+        )
+        by_ticker = {}
+        for x in listings:
+            if x.lei and x.lei not in by_ticker and (entity := client.get_entity(x.lei)) is not None:
+                by_ticker[x.lei] = (entity["name"], f"ticker {x.ticker} · {x.exchange}")
+    if not matches and not by_ticker:
         err.print(f"No company matches {name!r}.")
+        us = [x for x in listings if x.in_us]
+        if us:
+            err.print(f"{us[0].ticker} is {us[0].name} ({us[0].exchange}): for US companies, use EdgarTools.")
         raise typer.Exit(1)
     table.add_column("Company")
     table.add_column("LEI")
+    table.add_column("Match")
+    for lei, (company, how) in by_ticker.items():
+        table.add_row(company, lei, how)
     for m in sorted(matches, key=lambda m: m["name"].casefold()):
-        table.add_row(m["name"], m["lei"])
+        if m["lei"] not in by_ticker:
+            table.add_row(m["name"], m["lei"], "name")
     out.print(table)
 
 
 @app.command()
 def show(
-    company: Annotated[str, typer.Argument(help="Company name, LEI or SIREN, e.g. vinci.")],
+    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI or SIREN, e.g. vinci or MC.PA.")],
     statement: Annotated[
         StatementChoice, typer.Option("--statement", "-s", help="Which statement to show.")
     ] = StatementChoice.income,
@@ -290,7 +309,7 @@ def _print_issues(issues: list[Issue]) -> None:
 
 @app.command()
 def check(
-    company: Annotated[str, typer.Argument(help="Company name or LEI.")],
+    company: Annotated[str, typer.Argument(help="Company name, ticker, LEI or SIREN.")],
     years: YearsOpt = None,
     from_year: FromOpt = None,
     to_year: ToOpt = None,

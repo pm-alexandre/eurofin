@@ -71,8 +71,10 @@ fin.income_statement().to_clipboard(millions=True, decimal=",")  # then Ctrl+V i
 fin.income_statement().details  # concept, raw XBRL value, unit, decimals, period, filing id
 ```
 
-`Company("Total")` matches several companies: the error lists them with their LEI.
-Narrow a search with `Company("Eiffage", country="FR")`.
+Find a company by name, stock ticker or LEI: `Company("Vinci")`, `Company("DG.PA")`,
+`Company("MC")`. `Company("Total")` matches several companies: the error lists them with
+their LEI. Narrow a search with `Company("Eiffage", country="FR")`. US companies are not
+covered: use [EdgarTools](https://github.com/dgunning/edgartools) for them.
 
 Compare companies:
 
@@ -115,6 +117,7 @@ uv run eurofin show vinci --from 2021 --to 2024 --copy       # copy, then Ctrl+V
 uv run eurofin compare vinci bouygues eiffage --metric revenue
 uv run eurofin check lvmh                                    # check the published data
 uv run eurofin search total                                  # find a company and its LEI
+uv run eurofin search MC.PA                                  # or by ticker
 uv run eurofin items                                         # available metrics
 ```
 
