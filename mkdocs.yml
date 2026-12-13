@@ -27,6 +27,7 @@ nav:
   - French companies (INPI): french-companies.md
   - MCP server: mcp.md
   - How numbers are produced: data.md
+  - Other registries (research): registries.md
   - Development: development.md
 
 markdown_extensions:
