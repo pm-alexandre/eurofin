@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Items: revenue, operating income, financial items, net income with its group and minority
   shares, goodwill, balance sheet totals. Equity and income tax are left out because INPI keys
   them in two incompatible ways. `check()` flags years whose figures differ from the prior-year
-  comparative of the next accounts (restatements, or keying errors).
+  comparative of the next accounts (restatements or keying errors), or repeat the previous
+  year's figures exactly.
 - Long history of one line item: `Company.facts(metric)` and `FrenchCompany.facts(metric)`
   read every annual report available (not only the last 3 years) and return a DataFrame
   indexed by fiscal year with the value and its provenance (unit, concept, period, filing id).

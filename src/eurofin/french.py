@@ -19,6 +19,7 @@ from eurofin.checks import Issue
 from eurofin.company import Company, Financials, _check_history_args, _describe_span, _history_years
 from eurofin.concepts import (
     FR_CONSOLIDATED_ITEMS,
+    CerfaLine,
     FrenchLineItem,
     StatementKind,
     cerfa_formula,
@@ -326,32 +327,54 @@ def prior_year_notes(accounts: Sequence[InpiAccounts], pool: Sequence[InpiAccoun
         >>> [str(i) for i in prior_year_notes(accounts, accounts)][:1]  # doctest: +SKIP
         ['2023: total assets: 13,958,000,000 in the 2023 accounts, 35,195,000,000 ...']
     """
-    following = {a.fiscal_year - 1: a for a in pool if a.kind == CONSOLIDATED_KIND}
+    by_year = {a.fiscal_year: a for a in pool if a.kind == CONSOLIDATED_KIND and a.keyed_in}
     notes = []
     for acc in sorted(accounts, key=lambda a: a.fiscal_year):
-        nxt = following.get(acc.fiscal_year)
-        if acc.kind != CONSOLIDATED_KIND or nxt is None or not (acc.keyed_in and nxt.keyed_in):
+        if acc.kind != CONSOLIDATED_KIND or not acc.keyed_in:
             continue
+        nxt, prev = by_year.get(acc.fiscal_year + 1), by_year.get(acc.fiscal_year - 1)
         for item in FR_CONSOLIDATED_ITEMS:
             if item.name not in _CROSS_CHECKED:
                 continue
             lines = item.layouts[CONSOLIDATED_KIND]
-            own = [acc.amount(line.page, line.code, line.column) for line in lines]
-            prior = [nxt.amount(line.page, line.code, _PRIOR_COLUMN[line.column]) for line in lines]
-            if all(v is None for v in own) or all(v is None for v in prior):
-                continue
-            a, b = math.fsum(v or 0.0 for v in own), math.fsum(v or 0.0 for v in prior)
-            if abs(a - b) > 0.005 * max(abs(a), abs(b)):
+            name = item.label.split(" (")[0].lower()
+            own = _sum_lines(acc, lines)
+            later = _sum_lines(nxt, lines, prior=True) if nxt else None
+            # A prior-year column keyed in as 0 means left blank (seen at Air Liquide): no comparison.
+            if own is not None and later and abs(own - later) > 0.005 * max(abs(own), abs(later)):
                 notes.append(
                     Issue(
                         acc.fiscal_year,
                         "prior year",
-                        f"{item.label.split(' (')[0].lower()}: {a:,.0f} in the {acc.fiscal_year} accounts, "
-                        f"{b:,.0f} as prior-year figure in the {nxt.fiscal_year} accounts "
-                        "(restated, or keyed in differently by INPI)",
+                        f"{name}: {own:,.0f} in the {acc.fiscal_year} accounts, {later:,.0f} as prior-year "
+                        f"figure in the {acc.fiscal_year + 1} accounts (restated, or keyed in differently "
+                        "by INPI)",
+                    )
+                )
+            # An unchanged figure to the euro is no coincidence: the document of the year before
+            # was keyed in again (seen at Air Liquide and Danone).
+            before = _sum_lines(prev, lines) if prev else None
+            if own and own == before:
+                notes.append(
+                    Issue(
+                        acc.fiscal_year,
+                        "repeated",
+                        f"{name}: {own:,.0f}, exactly as in the {acc.fiscal_year - 1} accounts (probably "
+                        "the previous year's figures keyed in again)",
                     )
                 )
     return notes
+
+
+def _sum_lines(acc: InpiAccounts, lines: Sequence[CerfaLine], *, prior: bool = False) -> float | None:
+    """Sum of the lines filled in (year N, or the prior-year column), ``None`` if none is."""
+    values = [
+        acc.amount(line.page, line.code, _PRIOR_COLUMN[line.column] if prior else line.column)
+        for line in lines
+    ]
+    if all(v is None for v in values):
+        return None
+    return math.fsum(v or 0.0 for v in values)
 
 
 def _period_start(acc: InpiAccounts) -> date | None:

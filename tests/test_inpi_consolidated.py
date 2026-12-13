@@ -94,6 +94,16 @@ def test_restated_prior_year_is_flagged(group: FakeInpi) -> None:
     assert not any("revenue" in i for i in issues)  # 5,000 both times
 
 
+def test_figures_repeated_from_the_year_before_are_flagged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    again = {**GROUP_2024, 3: {"FJ": {"m3": 5_000, "m4": 4_600}}}  # 2023 revenue keyed in again
+    fake = FakeInpi([entry("k23", "2023-12-31", "K", GROUP_2023), entry("k24", "2024-12-31", "K", again)])
+    monkeypatch.setattr("eurofin.french.InpiClient", lambda: make_client(tmp_path, fake))
+    issues = [str(i) for i in FrenchCompany(SIREN).financials(consolidated=True).check()]
+    assert any(i.startswith("2024: revenue: 5,000, exactly as in the 2023 accounts") for i in issues), issues
+
+
 def test_no_consolidated_accounts_explains(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from eurofin import NoFilingsFound
 

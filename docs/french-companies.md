@@ -106,8 +106,8 @@ Danish and Finnish registries hold no group accounts.
 
 !!! warning "Read `check()` with these figures"
     Most groups prepare IFRS accounts, which INPI's keyers fit into the French form by hand.
-    Compared with the ESEF reports of 19 listed groups, revenue, net income and the balance
-    sheet totals usually match exactly, but:
+    Compared with the ESEF reports of 19 listed groups (77 years), revenue, net income and
+    total assets match exactly in 85 to 90% of the years, operating income in 70%. So:
 
     - **Equity and income tax are not given.** INPI keys in the equity line (DL) sometimes as
       the group share, sometimes as total equity, minorities included; and income tax with
@@ -115,9 +115,10 @@ Danish and Finnish registries hold no group accounts.
       `FrenchCompany.accounts()`).
     - **Some accounts are keyed in wrongly**, for instance the parent company's own balance
       sheet in place of the group's (Michelin 2023: total assets €14.0bn instead of €35.2bn).
-      Each set of accounts also gives the previous year's figures: `check()` flags every year
-      whose revenue, net income or total assets differ from the comparative in the next
-      year's accounts.
+      Others repeat the previous year's figures (Air Liquide 2023, Danone 2022), or are in
+      the wrong unit. Each set of accounts also gives the previous year's figures: `check()`
+      flags every year whose revenue, net income or total assets differ from the comparative
+      in the next year's accounts, or equal the previous year's figures to the euro.
     - **Subtotals differ between groups**: "operating income" is the IFRS subtotal the keyer
       chose (Vinci 2024: €9.0bn "résultat opérationnel sur activité", not the €8.8bn operating
       income); the split between provisions and debts can change from one year to the next.
