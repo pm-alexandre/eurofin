@@ -121,12 +121,14 @@ Danish and Norwegian numbers both use modulus 11, and some valid SIRENs pass it 
 # eurofin/registries.py (sketch)
 @dataclass(frozen=True)
 class Registry:
-    country: str                      # "DK"
-    name: str                         # "Danish Business Authority (CVR)"
-    pattern: re.Pattern[str]          # r"^\d{8}$" after removing spaces, dots, hyphens
+    country: str  # "DK"
+    name: str  # "Danish Business Authority (CVR)"
+    pattern: re.Pattern[str]  # r"^\d{8}$" after removing spaces, dots, hyphens
     open: Callable[[str], NationalCompany]
 
+
 REGISTRIES: dict[str, Registry] = {"FR": ..., "DK": ...}
+
 
 def parse_national_id(query: str, country: str | None) -> tuple[Registry, str] | None:
     """("DK", "24256790") for "DK:24256790" or ("24256790", country="DK"); None otherwise."""
