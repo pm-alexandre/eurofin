@@ -16,6 +16,7 @@ from eurofin.concepts import StatementKind, metric_info
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, EurofinError, NoFilingsFound
 from eurofin.filing import Filing
 from eurofin.full_statements import build_full_statement
+from eurofin.ratios import AccountsKind, Ratios, compute_ratios, get_ratio, is_ratio
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_name
 from eurofin.statements import Statement, build_statement
@@ -304,11 +305,13 @@ class Financials:
         builder: StatementBuilder | None = None,
         notes: Sequence[Issue] = (),
         full_builder: StatementBuilder | None = None,
+        accounts: AccountsKind = "consolidated",
     ) -> None:
         self.company = company
         self.filings = filings
         self.expected_years = expected_years  # the years asked for, to report those not found
         self._build: StatementBuilder = builder or build_statement
+        self.accounts = accounts  # "consolidated" (listed group, IFRS) or "statutory" (French entity)
         # Every line as presented; only ESEF reports carry a presentation (default when builder is None).
         self._build_full: StatementBuilder | None = full_builder or (
             None if builder else build_full_statement
@@ -344,6 +347,20 @@ class Financials:
                 the normalised items. Listed companies only.
         """
         return self._statement("cash_flow", include_empty=include_empty, full=full)
+
+    def ratios(self) -> Ratios:
+        """Financial ratios for each fiscal year (margins, returns, structure, cash flow).
+
+        Each ratio is a fixed formula over the normalised statements (see ``.formulas``) and is
+        ``NaN`` when an input is not reported. Percentages are fractions (``0.12`` = 12 %).
+
+        Example:
+            >>> Company("Vinci").financials().ratios().to_df().loc["operating_margin"]  # doctest: +SKIP
+            fiscal_year
+            2023    0.122...
+        """
+        statements = [self.income_statement(), self.balance_sheet(), self.cash_flow()]
+        return compute_ratios(self.company, statements, self.accounts)
 
     def _statement(self, kind: StatementKind, *, include_empty: bool, full: bool) -> Statement:
         if not full:
@@ -403,7 +420,8 @@ def compare(
 
     Args:
         companies: Company names, LEIs, SIRENs, :class:`Company` or ``FrenchCompany`` objects.
-        metric: Line item name, e.g. ``"revenue"`` (see :data:`eurofin.concepts.LINE_ITEMS`).
+        metric: Line item name, e.g. ``"revenue"`` (see :data:`eurofin.concepts.LINE_ITEMS`), or
+            ratio name, e.g. ``"operating_margin"`` (see :data:`eurofin.ratios.RATIOS`).
         years: Number of most recent fiscal years per company (default 3 when no ``start``).
         start: First fiscal year (inclusive).
         end: Last fiscal year (inclusive).
@@ -430,7 +448,11 @@ def compare(
     """
     if years is None and start is None:
         years = 3
-    name, _, kind, _ = metric_info(metric)
+    kind: StatementKind | None
+    if is_ratio(metric):
+        name, kind = metric, None
+    else:
+        name, _, kind, _ = metric_info(metric)
     client = client or XbrlFilingsClient()
     rows: dict[str, pd.Series] = {}
     kinds: dict[str, str] = {}
@@ -442,10 +464,16 @@ def compare(
         else:
             company = entry
         fin = company.financials(years, start=start, end=end)
-        stmt = {"income": fin.income_statement, "balance": fin.balance_sheet, "cash_flow": fin.cash_flow}[
-            kind
-        ](include_empty=True)
-        table_t = stmt.to_df().T
+        if kind is None:
+            get_ratio(metric, fin.accounts)  # raises if the ratio does not apply to these accounts
+            table_t = fin.ratios().to_df().T
+        else:
+            builders = {
+                "income": fin.income_statement,
+                "balance": fin.balance_sheet,
+                "cash_flow": fin.cash_flow,
+            }
+            table_t = builders[kind](include_empty=True).to_df().T
         accounts = "consolidated" if isinstance(company, Company) else "statutory"
         label = company.name
         if label in rows:  # e.g. a listed group and its parent company (SIREN) share one name

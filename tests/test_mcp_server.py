@@ -36,6 +36,7 @@ def test_tools_are_listed() -> None:
         "search_company",
         "get_statement",
         "compare_companies",
+        "get_ratios",
         "list_line_items",
     }
 
@@ -111,3 +112,28 @@ def test_get_full_statement(cache_dir: Path) -> None:
     expense = next(i for i in payload["items"] if i["label"] == "Operating expense")
     assert expense["values"]["2024"] == -63_770_000_000
     assert expense["xbrl_concept"] == "ifrs-full:OperatingExpense"
+
+
+@pytest.mark.vcr
+def test_get_ratios(cache_dir: Path) -> None:
+    error, payload = call("get_ratios", {"company": "Vinci", "years": 2})
+    assert not error, payload
+    assert payload["accounts"] == "consolidated" and payload["currency"] == ["EUR"]
+    margin = next(r for r in payload["ratios"] if r["ratio"] == "operating_margin")
+    assert margin["formula"] == "operating_income / revenue" and margin["unit"] == "percent"
+    assert margin["values"]["2024"] == pytest.approx(8_783 / 72_459)
+    tax = next(r for r in payload["ratios"] if r["ratio"] == "effective_tax_rate")
+    assert tax["values"]["2024"] is None  # not reported: never estimated
+
+
+def test_ratios_are_listed_as_metrics() -> None:
+    error, items = call("list_line_items")
+    assert not error
+    margin = next(i for i in items if i["item"] == "operating_margin")
+    assert margin == {
+        "item": "operating_margin",
+        "label": "Operating margin",
+        "statement": "ratio",
+        "formula": "operating_income / revenue",
+        "unit": "percent",
+    }

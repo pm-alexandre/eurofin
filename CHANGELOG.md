@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Ratios: `Financials.ratios()` (margins, return on equity and assets, effective tax rate,
+  current ratio, equity ratio, liabilities to equity, interest cover, asset turnover, free cash
+  flow, free cash flow margin, capex to revenue), each a fixed formula over the normalised
+  statements, `NaN` when an input is not reported. `.formulas` and `.details` show how every
+  value is computed. French statutory accounts get the ratios that apply to them.
+- `eurofin ratios`, ratios as `compare()` / `eurofin compare -m` metrics, `get_ratios` in the
+  MCP server, and ratios in `eurofin items` / `list_line_items`.
+
 ## [0.4.0] - 2026-12-13
 
 ### Added

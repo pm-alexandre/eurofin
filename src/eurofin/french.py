@@ -176,7 +176,12 @@ class FrenchCompany:
         if start is not None:
             expected = range(start, (end if end is not None else max(a.fiscal_year for a in accounts)) + 1)
         return Financials(
-            self.name, accounts, expected, builder=build_french_statement, notes=accounts_notes(accounts)
+            self.name,
+            accounts,
+            expected,
+            builder=build_french_statement,
+            notes=accounts_notes(accounts),
+            accounts="statutory",
         )
 
     def __repr__(self) -> str:
