@@ -11,6 +11,7 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | `get_statement(company, statement, years, start_year, end_year, full)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line; `full=true` returns every line as published (label, depth, headings) |
 | `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
 | `get_ratios(company, years, start_year, end_year)` | Margins, returns, financial structure and cash flow ratios, each with its formula |
+| `get_history(company, metric, start_year, end_year)` | One line item over every annual report available, with the filing, concept and period of each value |
 | `list_line_items()` | Available metrics and their IFRS concepts |
 
 Amounts are returned in full currency units. A missing or `null` value means the company

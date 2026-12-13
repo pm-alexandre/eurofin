@@ -83,6 +83,12 @@ Find a company by name, stock ticker or LEI: `Company("Vinci")`, `Company("DG.PA
 their LEI. Narrow a search with `Company("Eiffage", country="FR")`. US companies are not
 covered: use [EdgarTools](https://github.com/dgunning/edgartools) for them.
 
+Long history of one item, over every annual report available:
+
+```python
+vinci.facts("revenue")  # value, XBRL concept, period and filing id of each fiscal year
+```
+
 Compare companies:
 
 ```python
@@ -133,6 +139,7 @@ uv run eurofin show vinci --from 2021 --to 2024 --copy       # copy, then Ctrl+V
 uv run eurofin show vinci --full                             # every line, as published
 uv run eurofin ratios vinci                                  # ratios, with their formulas
 uv run eurofin compare vinci bouygues eiffage --metric revenue
+uv run eurofin history vinci revenue                         # every year available
 uv run eurofin check lvmh                                    # check the published data
 uv run eurofin search total                                  # find a company and its LEI
 uv run eurofin search MC.PA                                  # or by ticker
@@ -154,7 +161,8 @@ Add to `claude_desktop_config.json` (use the folder where you cloned eurofin), t
 }
 ```
 
-Tools: `search_company`, `get_statement`, `compare_companies`, `list_line_items`.
+Tools: `search_company`, `get_statement`, `compare_companies`, `get_ratios`, `get_history`,
+`list_line_items`.
 
 ## How numbers are produced
 
