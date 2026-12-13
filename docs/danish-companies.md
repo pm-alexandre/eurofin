@@ -34,8 +34,24 @@ eurofin history DK:38635212 revenue
 eurofin items --source dk   # the Danish GAAP concepts behind each line item
 ```
 
-Find a company's CVR number on [datacvr.virk.dk](https://datacvr.virk.dk): eurofin has no
-name search for Danish companies yet.
+## Find a CVR number
+
+On [datacvr.virk.dk](https://datacvr.virk.dk), or with eurofin:
+
+```powershell
+eurofin search lego --source dk
+```
+
+Name search reads the CVR register, whose system-to-system access needs free credentials from
+the Danish Business Authority: e-mail cvrselvbetjening@erst.dk (subject "CVR API access"), then
+set them once (PowerShell, the password is not shown or kept in the history):
+
+```powershell
+[Environment]::SetEnvironmentVariable("CVR_USERNAME", "your-user-name", "User")
+$p = Read-Host "CVR password" -AsSecureString; [Environment]::SetEnvironmentVariable("CVR_PASSWORD", [Net.NetworkCredential]::new("", $p).Password, "User"); Remove-Variable p
+```
+
+Everything else (statements, history, ratios) works by CVR number without any account.
 
 ## Which accounts
 

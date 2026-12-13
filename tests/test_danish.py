@@ -24,6 +24,7 @@ import pytest
 from typer.testing import CliRunner
 
 import eurofin.danish
+import eurofin.sources.cvr_search
 import eurofin.sources.virk
 from eurofin import CompanyNotFound, DanishCompany, NoFilingsFound
 from eurofin.cache import DiskCache
@@ -263,8 +264,6 @@ def test_cli_show_and_items(fake: FakeVirk) -> None:
     assert "may omit it" in result.output
     result = runner.invoke(app, ["items", "--source", "dk"], env={"COLUMNS": "160"})
     assert result.exit_code == 0 and "GrossProfitLoss" in result.output
-    result = runner.invoke(app, ["search", "konica", "--source", "dk"])
-    assert result.exit_code == 2 and "CVR" in result.output
 
 
 def test_mcp_get_statement_and_items(fake: FakeVirk) -> None:
@@ -293,3 +292,88 @@ def test_cli_and_mcp_say_which_accounts(fake: FakeVirk) -> None:
     assert payload["accounts"] == "consolidated IFRS accounts (ESEF report)" and "note" not in payload
     error, payload = call("get_statement", {"company": f"DK:{CVR}", "statement": "cash_flow", "years": 2})
     assert not error and "may omit it" in payload["note"]
+
+
+def _cvr_record(cvr: int, names: list[tuple[str, str | None]], status: str = "NORMAL") -> dict[str, object]:
+    """A CVR register record in the historical format: the current entry has no end date."""
+    return {
+        "_source": {
+            "Vrvirksomhed": {
+                "cvrNummer": cvr,
+                "navne": [
+                    {"navn": n, "periode": {"gyldigFra": "2000-01-01", "gyldigTil": end}} for n, end in names
+                ],
+                "beliggenhedsadresse": [
+                    {"postnummer": 7190, "postdistrikt": "Billund", "periode": {"gyldigTil": None}}
+                ],
+                "hovedbranche": [
+                    {"branchetekst": "Fremstilling af spil og legetøj", "periode": {"gyldigTil": None}}
+                ],
+                "virksomhedsform": [{"kortBeskrivelse": "A/S", "periode": {"gyldigTil": None}}],
+                "virksomhedsstatus": [{"status": status, "periode": {"gyldigTil": None}}],
+            }
+        }
+    }
+
+
+def test_danish_name_search(monkeypatch: pytest.MonkeyPatch) -> None:
+    from eurofin.sources.cvr_search import CvrCredentialsMissing, DanishCompanySearch
+
+    seen: list[httpx.Request] = []
+
+    def register(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        hits = [
+            _cvr_record(12345674, [("LEGO HOLDING ApS", None)], status="UNDER FRIVILLIG LIKVIDATION"),
+            _cvr_record(int(LEGO), [("LEGO SYSTEM A/S", "1999-12-31"), ("LEGO A/S", None)]),
+            _cvr_record(int(LEGO), [("LEGO A/S", None)]),  # the same company twice: one row
+            {
+                "_source": {
+                    "Vrvirksomhed": {
+                        "cvrNummer": 98765437,
+                        "virksomhedMetadata": {
+                            "nyesteNavn": {"navn": "LEGO SHOP ApS"},
+                            "sammensatStatus": "Aktiv",
+                            "nyesteBeliggenhedsadresse": {"postnummer": 1000, "postdistrikt": "København K"},
+                        },
+                    }
+                }
+            },
+        ]
+        return httpx.Response(200, json={"hits": {"hits": hits}})
+
+    http = httpx.Client(transport=httpx.MockTransport(register))
+    monkeypatch.setattr(eurofin.sources.cvr_search, "_MIN_INTERVAL", 0)
+    monkeypatch.delenv("CVR_USERNAME", raising=False)
+    monkeypatch.delenv("CVR_PASSWORD", raising=False)
+    with pytest.raises(CvrCredentialsMissing, match="CVR_USERNAME"):
+        DanishCompanySearch(http=http).search("lego")
+    assert not seen  # nothing is sent without credentials
+
+    found = DanishCompanySearch("me", "secret", http=http).search("lego", limit=5)
+    assert [r["cvr"] for r in found] == [LEGO, "98765437", "12345674"]  # active first, exact name first
+    assert found[0] == {
+        "cvr": LEGO,
+        "name": "LEGO A/S",
+        "form": "A/S",
+        "postcode": "7190",
+        "city": "Billund",
+        "industry": "Fremstilling af spil og legetøj",
+        "status": "NORMAL",
+    }
+    assert found[1]["name"] == "LEGO SHOP ApS" and found[1]["status"] == "NORMAL"
+    assert seen[0].headers["authorization"].startswith("Basic ")
+    assert json.loads(seen[0].content)["query"]["match"]["Vrvirksomhed.navne.navn"]["query"] == "lego"
+
+
+def test_danish_name_search_refused_and_cli_help(monkeypatch: pytest.MonkeyPatch) -> None:
+    from eurofin import EurofinError
+    from eurofin.sources.cvr_search import DanishCompanySearch
+
+    http = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(401)))
+    with pytest.raises(EurofinError, match="refused the credentials"):
+        DanishCompanySearch("me", "wrong", http=http).search("lego")
+    monkeypatch.delenv("CVR_USERNAME", raising=False)
+    monkeypatch.delenv("CVR_PASSWORD", raising=False)
+    result = CliRunner().invoke(app, ["search", "lego", "--source", "dk"], env={"COLUMNS": "200"})
+    assert result.exit_code == 2 and "cvrselvbetjening@erst.dk" in result.output

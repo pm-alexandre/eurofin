@@ -27,6 +27,7 @@ from eurofin.danish import DanishCompany
 from eurofin.exceptions import EurofinError
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.ratios import RATIOS, Ratios, format_ratio
+from eurofin.sources.cvr_search import ACCESS_HELP, DanishCompanySearch
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
@@ -275,14 +276,26 @@ def search(
     country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code, e.g. FR.")] = None,
     source: SourceOpt = SourceChoice.esef,
 ) -> None:
-    """Find companies by name or ticker, with their LEI (listed) or SIREN (--source inpi)."""
+    """Find companies by name or ticker: LEI (listed), SIREN (--source inpi) or CVR (--source dk)."""
     table = Table(header_style="bold")
     if source is SourceChoice.dk:
-        err.print(
-            "Danish companies are looked up by CVR number, e.g. `eurofin show DK:38635212`; "
-            "find the number on https://datacvr.virk.dk."
-        )
-        raise typer.Exit(2)
+        finder = DanishCompanySearch()
+        if not finder.available:
+            err.print(ACCESS_HELP)
+            raise typer.Exit(2)
+        with _friendly_errors(), err.status("Searching the Danish company register…"):
+            danish = finder.search(name, limit=20)
+        if not danish:
+            err.print(f"No Danish company matches {name!r}.")
+            raise typer.Exit(1)
+        for column in ("Company", "CVR", "Form", "Postcode", "City", "Industry", "Status"):
+            table.add_column(column)
+        for m in danish:
+            table.add_row(
+                m["name"], f"DK:{m['cvr']}", m["form"], m["postcode"], m["city"], m["industry"], m["status"]
+            )
+        out.print(table)
+        return
     if source is SourceChoice.inpi:
         with _friendly_errors(), err.status("Searching the French company register…"):
             french = FrenchCompanySearch().search(name, limit=20)

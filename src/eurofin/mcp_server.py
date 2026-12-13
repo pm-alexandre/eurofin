@@ -33,6 +33,7 @@ from eurofin.danish import DanishCompany
 from eurofin.exceptions import EurofinError
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.ratios import RATIOS
+from eurofin.sources.cvr_search import DanishCompanySearch
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import Statement
@@ -117,7 +118,7 @@ def _statement_payload(stmt: Statement) -> list[dict[str, Any]]:
 
 @server.tool()
 def search_company(
-    name: str, country: str | None = None, source: Literal["esef", "inpi"] = "esef"
+    name: str, country: str | None = None, source: Literal["esef", "inpi", "dk"] = "esef"
 ) -> list[dict[str, Any]]:
     """Search companies by (part of) their name.
 
@@ -126,9 +127,14 @@ def search_company(
         country: Optional ISO 3166 alpha-2 country code to narrow listed companies (e.g. "FR").
         source: "esef" for EU-listed companies (returns name and LEI); "inpi" for any French
             company, listed or not (returns name, SIREN, postcode, city, size category and
-            latest revenue in euros), largest companies first.
+            latest revenue in euros), largest companies first; "dk" for Danish companies (returns
+            name, CVR as "DK:<number>" to pass to the other tools, form, city, industry, status;
+            needs CVR register credentials on the server).
     """
     with _tool_errors():
+        if source == "dk":
+            found = DanishCompanySearch().search(name, limit=20)
+            return [{**r, "cvr": f"DK:{r['cvr']}"} for r in found]
         if source == "inpi":
             return FrenchCompanySearch().search(name, limit=20)
         return XbrlFilingsClient().search_entities(name, country=country)
