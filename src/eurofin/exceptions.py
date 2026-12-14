@@ -37,8 +37,8 @@ class CompanyNotFound(EurofinError):
             msg += (
                 " Try a shorter part of the name, the LEI or the ticker (e.g. MC.PA). eurofin covers "
                 "companies listed in the EU, French companies (SIREN, INPI source), Danish "
-                "companies (DK:<CVR number>), Finnish companies (FI:<Business ID>) and Slovak "
-                "companies (SK:<IČO>)."
+                "companies (DK:<CVR number>), Finnish companies (FI:<Business ID>), Slovak "
+                "companies (SK:<IČO>) and Latvian companies (LV:<registration number>)."
             )
         else:
             msg += f" Try a shorter part of the name, or the company's {identifier}."

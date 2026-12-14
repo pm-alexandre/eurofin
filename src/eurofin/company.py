@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from eurofin.danish import DanishCompany
     from eurofin.finnish import FinnishCompany
     from eurofin.french import FrenchCompany
+    from eurofin.latvian import LatvianCompany
     from eurofin.slovak import SlovakCompany
 
 logger = logging.getLogger(__name__)
@@ -541,7 +542,9 @@ class Financials:
         return "".join(parts)
 
 
-AnyCompany = Union["Company", "FrenchCompany", "DanishCompany", "FinnishCompany", "SlovakCompany"]
+AnyCompany = Union[
+    "Company", "FrenchCompany", "DanishCompany", "FinnishCompany", "SlovakCompany", "LatvianCompany"
+]
 
 
 def load_financials(
@@ -554,8 +557,8 @@ def load_financials(
 ) -> Financials:
     """A company's financials; with ``consolidated=True``, its group accounts.
 
-    Listed companies always give consolidated accounts; French companies give them on request
-    (INPI); other national registries hold only the company's own accounts.
+    Listed companies always give consolidated accounts; French (INPI) and Latvian companies give
+    them on request; other national registries hold only the company's own accounts.
 
     Raises:
         ValueError: ``consolidated`` asked for a source that has no group accounts.
@@ -564,8 +567,9 @@ def load_financials(
         >>> load_financials(FrenchCompany("855200887"), consolidated=True)  # doctest: +SKIP
     """
     from eurofin.french import FrenchCompany  # french.py builds on this module
+    from eurofin.latvian import LatvianCompany
 
-    if isinstance(company, FrenchCompany):
+    if isinstance(company, (FrenchCompany, LatvianCompany)):
         return company.financials(years, start=start, end=end, consolidated=consolidated)
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
@@ -586,8 +590,9 @@ def load_facts(
         >>> load_facts(FrenchCompany("855200887"), "revenue", consolidated=True)  # doctest: +SKIP
     """
     from eurofin.french import FrenchCompany  # french.py builds on this module
+    from eurofin.latvian import LatvianCompany
 
-    if isinstance(company, FrenchCompany):
+    if isinstance(company, (FrenchCompany, LatvianCompany)):
         return company.facts(metric, start=start, end=end, consolidated=consolidated)
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
@@ -595,19 +600,22 @@ def load_facts(
 
 
 _NO_GROUP_ACCOUNTS = (
-    "{name}: consolidated accounts are available for listed companies and for French companies "
-    "(INPI); this registry holds only the company's own accounts. Remove the consolidated option."
+    "{name}: consolidated accounts are available for listed companies and for French (INPI) and "
+    "Latvian companies; this registry holds only the company's own accounts. Remove the "
+    "consolidated option."
 )
 
 
 def compare(
-    companies: Sequence[str | Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany],
+    companies: Sequence[
+        str | Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany | LatvianCompany
+    ],
     metric: str,
     *,
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv"] = "auto",
     client: XbrlFilingsClient | None = None,
     consolidated: bool = False,
 ) -> pd.DataFrame:
@@ -657,9 +665,9 @@ def compare(
         if isinstance(entry, str):
             from eurofin.french import open_company  # french.py builds on this module
 
-            company: Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany = open_company(
-                entry, source=source, esef_client=client
-            )
+            company: (
+                Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany | LatvianCompany
+            ) = open_company(entry, source=source, esef_client=client)
         else:
             company = entry
         fin = load_financials(company, years, start=start, end=end, consolidated=consolidated)

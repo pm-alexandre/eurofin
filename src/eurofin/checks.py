@@ -147,6 +147,7 @@ def check_statements(
                     Issue(year, "sign", f"{item} is positive ({col[item]:,.0f}); expected an outflow")
                 )
         for item in POSITIVE_ITEMS:
-            if item in col.index and not math.isnan(col[item]) and col[item] <= 0:
-                issues.append(Issue(year, "sign", f"{item} is not positive ({col[item]:,.0f})"))
+            # A nil amount (a dormant company's revenue) is not a sign error; a negative one is.
+            if item in col.index and not math.isnan(col[item]) and col[item] < 0:
+                issues.append(Issue(year, "sign", f"{item} is negative ({col[item]:,.0f})"))
     return issues

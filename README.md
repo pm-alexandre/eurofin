@@ -163,6 +163,17 @@ and have no figures)
 eurofin show SK:00681300 -s all
 ```
 
+## Latvian companies
+
+Latvian companies by registration number or name, with no account needed: the annual reports
+the Register of Enterprises publishes as open data, from 2006, company or group accounts
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/latvian-companies.md)).
+
+```powershell
+eurofin search latvenergo --source lv   # find the registration number
+eurofin show LV:40003032949 -s all
+```
+
 ## Into a spreadsheet
 
 - `--copy` puts the table on the clipboard: paste it into Excel, LibreOffice or Google Sheets

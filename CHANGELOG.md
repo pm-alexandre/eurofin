@@ -6,7 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `check()` no longer reports a nil revenue or total (a dormant company) as a sign error; only
+  a negative one.
+
 ### Added
+- Latvian companies: `LatvianCompany("40003032949")`, `eurofin show LV:40003032949` (or
+  `--country LV`), `eurofin search NAME --source lv`, from the annual reports the Register of
+  Enterprises publishes as open data (CC0, no account): balance sheet, income statement and
+  cash flow totals since 2006, the company's own accounts or, with `consolidated=True`, the
+  group's. Each value keeps its data column, rounding and currency. Cash flow totals that do
+  not add up to the change in cash are left out, and gaps between net income and profit before
+  tax less taxes are flagged by `check()`. `--consolidated` (CLI) and `consolidated` (MCP) give a
+  Latvian group's accounts.
 - French consolidated accounts (INPI type "K"): `FrenchCompany.financials(consolidated=True)`,
   `facts(..., consolidated=True)`, `compare(..., consolidated=True)`, `--consolidated` in the CLI
   and `consolidated` in the MCP tools. This gives the group figures of unlisted French groups.

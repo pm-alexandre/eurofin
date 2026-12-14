@@ -19,6 +19,7 @@ eurofin show 552081317                      # a French company by SIREN (INPI ac
 eurofin show DK:54562519                    # a Danish company by CVR number (or --country DK)
 eurofin show FI:0681365-1                   # a Finnish company by Business ID (or --country FI)
 eurofin show SK:00681300                    # a Slovak company by IČO (or --country SK)
+eurofin show LV:40003032949                 # a Latvian company by registration number (or --country LV)
 ```
 
 `--full` shows the statement the way the company published it (its lines, order and signs)

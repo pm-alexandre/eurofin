@@ -15,6 +15,7 @@ from eurofin.concepts import (
     DK_LINE_ITEMS,
     FI_LINE_ITEMS,
     LINE_ITEMS,
+    LV_LINE_ITEMS,
     SK_LINE_ITEMS,
     LineItem,
     StatementKind,
@@ -271,6 +272,7 @@ class Statement:
             DK_LINE_ITEMS,
             FI_LINE_ITEMS,
             SK_LINE_ITEMS,
+            LV_LINE_ITEMS,
         ]
         primary = next(
             (
@@ -280,6 +282,7 @@ class Statement:
                     ("fsa:", DK_LINE_ITEMS),
                     ("fi_MC:", FI_LINE_ITEMS),
                     ("ruz:", SK_LINE_ITEMS),
+                    ("lv:", LV_LINE_ITEMS),
                 )
                 if concepts.str.startswith(prefix).any()
             ),
