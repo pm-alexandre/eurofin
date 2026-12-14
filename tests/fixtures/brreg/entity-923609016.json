@@ -1,0 +1,15 @@
+{
+ "organisasjonsnummer": "923609016",
+ "navn": "EQUINOR ASA",
+ "registreringsdatoEnhetsregisteret": "1995-03-12",
+ "konkurs": false,
+ "underAvvikling": false,
+ "harRegistrertAntallAnsatte": true,
+ "antallAnsatte": 21182,
+ "organisasjonsform": {
+  "kode": "ASA"
+ },
+ "naeringskode1": {
+  "kode": "06.100"
+ }
+}

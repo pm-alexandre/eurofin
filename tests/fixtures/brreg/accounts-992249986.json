@@ -1,0 +1,510 @@
+[
+ {
+  "id": 4926775,
+  "journalnr": "2024466392",
+  "regnskapstype": "KONSERN",
+  "virksomhet": {
+   "organisasjonsnummer": "992249986",
+   "organisasjonsform": "ASA",
+   "morselskap": true
+  },
+  "regnskapsperiode": {
+   "fraDato": "2023-01-01",
+   "tilDato": "2023-12-31"
+  },
+  "valuta": "NOK",
+  "avviklingsregnskap": false,
+  "oppstillingsplan": "store",
+  "revisjon": {
+   "ikkeRevidertAarsregnskap": false,
+   "fravalgRevisjon": false
+  },
+  "regnkapsprinsipper": {
+   "smaaForetak": false,
+   "regnskapsregler": "IFRS"
+  },
+  "egenkapitalGjeld": {
+   "sumEgenkapitalGjeld": 17328000000.0,
+   "egenkapital": {
+    "sumEgenkapital": 5588000000.0,
+    "opptjentEgenkapital": {
+     "sumOpptjentEgenkapital": 2663000000.0
+    },
+    "innskuttEgenkapital": {
+     "sumInnskuttEgenkaptial": 2924000000.0
+    }
+   },
+   "gjeldOversikt": {
+    "sumGjeld": 11740000000.0,
+    "kortsiktigGjeld": {
+     "sumKortsiktigGjeld": 3084000000.0
+    },
+    "langsiktigGjeld": {
+     "sumLangsiktigGjeld": 8656000000.0
+    }
+   }
+  },
+  "eiendeler": {
+   "goodwill": 769000000.0,
+   "sumFordringer": 1706000000.0,
+   "sumBankinnskuddOgKontanter": 1404000000.0,
+   "sumEiendeler": 17328000000.0,
+   "omloepsmidler": {
+    "sumOmloepsmidler": 3110000000.0
+   },
+   "anleggsmidler": {
+    "sumAnleggsmidler": 14218000000.0
+   }
+  },
+  "resultatregnskapResultat": {
+   "ordinaertResultatFoerSkattekostnad": 468000000.0,
+   "ordinaertResultatSkattekostnad": 105000000.0,
+   "aarsresultat": 363000000.0,
+   "finansresultat": {
+    "nettoFinans": -1110000000.0,
+    "finansinntekt": {
+     "sumFinansinntekter": 26000000.0
+    },
+    "finanskostnad": {
+     "sumFinanskostnad": 1136000000.0
+    }
+   },
+   "driftsresultat": {
+    "driftsresultat": 1578000000.0,
+    "driftsinntekter": {
+     "salgsinntekter": 2840000000.0,
+     "sumDriftsinntekter": 4129000000.0
+    },
+    "driftskostnad": {
+     "loennskostnad": 1027000000.0,
+     "sumDriftskostnad": 2551000000.0
+    }
+   }
+  }
+ },
+ {
+  "id": 6064997,
+  "journalnr": "2025533412",
+  "regnskapstype": "KONSERN",
+  "virksomhet": {
+   "organisasjonsnummer": "992249986",
+   "organisasjonsform": "ASA",
+   "morselskap": true
+  },
+  "regnskapsperiode": {
+   "fraDato": "2024-01-01",
+   "tilDato": "2024-12-31"
+  },
+  "valuta": "NOK",
+  "avviklingsregnskap": false,
+  "oppstillingsplan": "store",
+  "revisjon": {
+   "ikkeRevidertAarsregnskap": false,
+   "fravalgRevisjon": false
+  },
+  "regnkapsprinsipper": {
+   "smaaForetak": false,
+   "regnskapsregler": "IFRS"
+  },
+  "egenkapitalGjeld": {
+   "sumEgenkapitalGjeld": 16888000000.0,
+   "egenkapital": {
+    "sumEgenkapital": 5618000000.0,
+    "opptjentEgenkapital": {
+     "sumOpptjentEgenkapital": 2737000000.0
+    },
+    "innskuttEgenkapital": {
+     "sumInnskuttEgenkaptial": 2881000000.0
+    }
+   },
+   "gjeldOversikt": {
+    "sumGjeld": 11270000000.0,
+    "kortsiktigGjeld": {
+     "sumKortsiktigGjeld": 1175000000.0
+    },
+    "langsiktigGjeld": {
+     "sumLangsiktigGjeld": 10095000000.0
+    }
+   }
+  },
+  "eiendeler": {
+   "goodwill": 807000000.0,
+   "sumFordringer": 1936000000.0,
+   "sumBankinnskuddOgKontanter": 516000000.0,
+   "sumEiendeler": 16888000000.0,
+   "omloepsmidler": {
+    "sumOmloepsmidler": 2452000000.0
+   },
+   "anleggsmidler": {
+    "sumAnleggsmidler": 14436000000.0
+   }
+  },
+  "resultatregnskapResultat": {
+   "ordinaertResultatFoerSkattekostnad": 358000000.0,
+   "ordinaertResultatSkattekostnad": 81000000.0,
+   "aarsresultat": 277000000.0,
+   "finansresultat": {
+    "nettoFinans": -1142000000.0,
+    "finansinntekt": {
+     "sumFinansinntekter": 42000000.0
+    },
+    "finanskostnad": {
+     "sumFinanskostnad": 1184000000.0
+    }
+   },
+   "driftsresultat": {
+    "driftsresultat": 1500000000.0,
+    "driftsinntekter": {
+     "salgsinntekter": 2784000000.0,
+     "sumDriftsinntekter": 3683000000.0
+    },
+    "driftskostnad": {
+     "loennskostnad": 1054000000.0,
+     "sumDriftskostnad": 2183000000.0
+    }
+   }
+  }
+ },
+ {
+  "id": 7079953,
+  "journalnr": "2026604202",
+  "regnskapstype": "KONSERN",
+  "virksomhet": {
+   "organisasjonsnummer": "992249986",
+   "organisasjonsform": "ASA",
+   "morselskap": true
+  },
+  "regnskapsperiode": {
+   "fraDato": "2025-01-01",
+   "tilDato": "2025-12-31"
+  },
+  "valuta": "NOK",
+  "avviklingsregnskap": false,
+  "oppstillingsplan": "store",
+  "revisjon": {
+   "ikkeRevidertAarsregnskap": false,
+   "fravalgRevisjon": false
+  },
+  "regnkapsprinsipper": {
+   "smaaForetak": false,
+   "regnskapsregler": "IFRS"
+  },
+  "egenkapitalGjeld": {
+   "sumEgenkapitalGjeld": 17663000000.0,
+   "egenkapital": {
+    "sumEgenkapital": 5709000000.0,
+    "opptjentEgenkapital": {
+     "sumOpptjentEgenkapital": 2823000000.0
+    },
+    "innskuttEgenkapital": {
+     "sumInnskuttEgenkaptial": 2886000000.0
+    }
+   },
+   "gjeldOversikt": {
+    "sumGjeld": 11954000000.0,
+    "kortsiktigGjeld": {
+     "sumKortsiktigGjeld": 1308000000.0
+    },
+    "langsiktigGjeld": {
+     "sumLangsiktigGjeld": 10646000000.0
+    }
+   }
+  },
+  "eiendeler": {
+   "goodwill": 834000000.0,
+   "sumVarer": 0.0,
+   "sumFordringer": 1439000000.0,
+   "sumInvesteringer": 0.0,
+   "sumBankinnskuddOgKontanter": 428000000.0,
+   "sumEiendeler": 17663000000.0,
+   "omloepsmidler": {
+    "sumOmloepsmidler": 1867000000.0
+   },
+   "anleggsmidler": {
+    "sumAnleggsmidler": 15795000000.0
+   }
+  },
+  "resultatregnskapResultat": {
+   "ordinaertResultatFoerSkattekostnad": 802000000.0,
+   "ordinaertResultatSkattekostnad": -180000000.0,
+   "aarsresultat": 621000000.0,
+   "totalresultat": 686000000.0,
+   "finansresultat": {
+    "nettoFinans": -932000000.0,
+    "finansinntekt": {
+     "sumFinansinntekter": 0.0
+    },
+    "finanskostnad": {
+     "sumFinanskostnad": 948000000.0
+    }
+   },
+   "driftsresultat": {
+    "driftsresultat": 1734000000.0,
+    "driftsinntekter": {
+     "sumDriftsinntekter": 3778000000.0
+    },
+    "driftskostnad": {
+     "loennskostnad": 908000000.0,
+     "sumDriftskostnad": 2044000000.0
+    }
+   }
+  }
+ },
+ {
+  "id": 4926773,
+  "journalnr": "2024466392",
+  "regnskapstype": "SELSKAP",
+  "virksomhet": {
+   "organisasjonsnummer": "992249986",
+   "organisasjonsform": "ASA",
+   "morselskap": true
+  },
+  "regnskapsperiode": {
+   "fraDato": "2023-01-01",
+   "tilDato": "2023-12-31"
+  },
+  "valuta": "NOK",
+  "avviklingsregnskap": false,
+  "oppstillingsplan": "store",
+  "revisjon": {
+   "ikkeRevidertAarsregnskap": false,
+   "fravalgRevisjon": false
+  },
+  "regnkapsprinsipper": {
+   "smaaForetak": false,
+   "regnskapsregler": "regnskapslovenAlminneligRegler"
+  },
+  "egenkapitalGjeld": {
+   "sumEgenkapitalGjeld": 10109000000.0,
+   "egenkapital": {
+    "sumEgenkapital": 3553000000.0,
+    "opptjentEgenkapital": {
+     "sumOpptjentEgenkapital": 641000000.0
+    },
+    "innskuttEgenkapital": {
+     "sumInnskuttEgenkaptial": 2912000000.0
+    }
+   },
+   "gjeldOversikt": {
+    "sumGjeld": 6556000000.0,
+    "kortsiktigGjeld": {
+     "sumKortsiktigGjeld": 3184000000.0
+    },
+    "langsiktigGjeld": {
+     "sumLangsiktigGjeld": 3372000000.0
+    }
+   }
+  },
+  "eiendeler": {
+   "goodwill": 29000000.0,
+   "sumVarer": 0.0,
+   "sumFordringer": 1233000000.0,
+   "sumInvesteringer": 0.0,
+   "sumBankinnskuddOgKontanter": 4000000.0,
+   "sumEiendeler": 10109000000.0,
+   "omloepsmidler": {
+    "sumOmloepsmidler": 1237000000.0
+   },
+   "anleggsmidler": {
+    "sumAnleggsmidler": 8872000000.0
+   }
+  },
+  "resultatregnskapResultat": {
+   "ordinaertResultatFoerSkattekostnad": 796000000.0,
+   "aarsresultat": 796000000.0,
+   "finansresultat": {
+    "nettoFinans": 901000000.0,
+    "finansinntekt": {
+     "sumFinansinntekter": 1901000000.0
+    },
+    "finanskostnad": {
+     "rentekostnadSammeKonsern": 4000000.0,
+     "annenRentekostnad": 579000000.0,
+     "sumFinanskostnad": 1000000000.0
+    }
+   },
+   "driftsresultat": {
+    "driftsresultat": -105000000.0,
+    "driftsinntekter": {
+     "salgsinntekter": 133000000.0,
+     "sumDriftsinntekter": 133000000.0
+    },
+    "driftskostnad": {
+     "loennskostnad": 89000000.0,
+     "sumDriftskostnad": 238000000.0
+    }
+   }
+  }
+ },
+ {
+  "id": 6064995,
+  "journalnr": "2025533412",
+  "regnskapstype": "SELSKAP",
+  "virksomhet": {
+   "organisasjonsnummer": "992249986",
+   "organisasjonsform": "ASA",
+   "morselskap": true
+  },
+  "regnskapsperiode": {
+   "fraDato": "2024-01-01",
+   "tilDato": "2024-12-31"
+  },
+  "valuta": "NOK",
+  "avviklingsregnskap": false,
+  "oppstillingsplan": "store",
+  "revisjon": {
+   "ikkeRevidertAarsregnskap": false,
+   "fravalgRevisjon": false
+  },
+  "regnkapsprinsipper": {
+   "smaaForetak": false,
+   "regnskapsregler": "regnskapslovenAlminneligRegler"
+  },
+  "egenkapitalGjeld": {
+   "sumEgenkapitalGjeld": 9153000000.0,
+   "egenkapital": {
+    "sumEgenkapital": 3106000000.0,
+    "opptjentEgenkapital": {
+     "sumOpptjentEgenkapital": 225000000.0
+    },
+    "innskuttEgenkapital": {
+     "sumInnskuttEgenkaptial": 2881000000.0
+    }
+   },
+   "gjeldOversikt": {
+    "sumGjeld": 6047000000.0,
+    "kortsiktigGjeld": {
+     "sumKortsiktigGjeld": 739000000.0
+    },
+    "langsiktigGjeld": {
+     "sumLangsiktigGjeld": 5308000000.0
+    }
+   }
+  },
+  "eiendeler": {
+   "goodwill": 26000000.0,
+   "sumVarer": 0.0,
+   "sumFordringer": 897000000.0,
+   "sumInvesteringer": 0.0,
+   "sumBankinnskuddOgKontanter": 4000000.0,
+   "sumEiendeler": 9153000000.0,
+   "omloepsmidler": {
+    "sumOmloepsmidler": 901000000.0
+   },
+   "anleggsmidler": {
+    "sumAnleggsmidler": 8252000000.0
+   }
+  },
+  "resultatregnskapResultat": {
+   "ordinaertResultatFoerSkattekostnad": 330000000.0,
+   "aarsresultat": 330000000.0,
+   "finansresultat": {
+    "nettoFinans": 431000000.0,
+    "finansinntekt": {
+     "sumFinansinntekter": 1219000000.0
+    },
+    "finanskostnad": {
+     "rentekostnadSammeKonsern": 52000000.0,
+     "annenRentekostnad": 497000000.0,
+     "sumFinanskostnad": 788000000.0
+    }
+   },
+   "driftsresultat": {
+    "driftsresultat": -101000000.0,
+    "driftsinntekter": {
+     "salgsinntekter": 155000000.0,
+     "sumDriftsinntekter": 155000000.0
+    },
+    "driftskostnad": {
+     "loennskostnad": 92000000.0,
+     "sumDriftskostnad": 256000000.0
+    }
+   }
+  }
+ },
+ {
+  "id": 7079951,
+  "journalnr": "2026604202",
+  "regnskapstype": "SELSKAP",
+  "virksomhet": {
+   "organisasjonsnummer": "992249986",
+   "organisasjonsform": "ASA",
+   "morselskap": true
+  },
+  "regnskapsperiode": {
+   "fraDato": "2025-01-01",
+   "tilDato": "2025-12-31"
+  },
+  "valuta": "NOK",
+  "avviklingsregnskap": false,
+  "oppstillingsplan": "store",
+  "revisjon": {
+   "ikkeRevidertAarsregnskap": false,
+   "fravalgRevisjon": false
+  },
+  "regnkapsprinsipper": {
+   "smaaForetak": false,
+   "regnskapsregler": "regnskapslovenAlminneligRegler"
+  },
+  "egenkapitalGjeld": {
+   "sumEgenkapitalGjeld": 11831000000.0,
+   "egenkapital": {
+    "sumEgenkapital": 3061000000.0,
+    "opptjentEgenkapital": {
+     "sumOpptjentEgenkapital": 139000000.0
+    },
+    "innskuttEgenkapital": {
+     "sumInnskuttEgenkaptial": 2921000000.0
+    }
+   },
+   "gjeldOversikt": {
+    "sumGjeld": 8772000000.0,
+    "kortsiktigGjeld": {
+     "sumKortsiktigGjeld": 1666000000.0
+    },
+    "langsiktigGjeld": {
+     "sumLangsiktigGjeld": 7106000000.0
+    }
+   }
+  },
+  "eiendeler": {
+   "sumVarer": 0.0,
+   "sumFordringer": 593000000.0,
+   "sumInvesteringer": 0.0,
+   "sumEiendeler": 11831000000.0,
+   "omloepsmidler": {
+    "sumOmloepsmidler": 593000000.0
+   },
+   "anleggsmidler": {
+    "sumAnleggsmidler": 11239000000.0
+   }
+  },
+  "resultatregnskapResultat": {
+   "ordinaertResultatFoerSkattekostnad": 330000000.0,
+   "aarsresultat": 691000000.0,
+   "totalresultat": 691000000.0,
+   "finansresultat": {
+    "nettoFinans": 780000000.0,
+    "finansinntekt": {
+     "sumFinansinntekter": 1343000000.0
+    },
+    "finanskostnad": {
+     "rentekostnadSammeKonsern": 7000000.0,
+     "annenRentekostnad": 440000000.0,
+     "sumFinanskostnad": 562000000.0
+    }
+   },
+   "driftsresultat": {
+    "driftsresultat": -89000000.0,
+    "driftsinntekter": {
+     "salgsinntekter": 162000000.0,
+     "sumDriftsinntekter": 162000000.0
+    },
+    "driftskostnad": {
+     "loennskostnad": 83000000.0,
+     "sumDriftskostnad": 251000000.0
+    }
+   }
+  }
+ }
+]

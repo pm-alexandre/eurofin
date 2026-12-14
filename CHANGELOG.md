@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Norwegian companies: `NorwegianCompany("923609016")`, `eurofin show NO:923609016` (or
+  `--country NO`), `eurofin search NAME --source no`, MCP source `no`, `find_company`: the last
+  three years of every company's annual accounts published by the Brønnøysund Register of
+  Company Accounts (no account or key): income statement from operating revenue to profit for
+  the year, balance sheet from fixed and current assets to equity and debt, the company's own
+  or with `consolidated=True` a parent company's group accounts, in the accounts' currency.
+  Organisation numbers are checked with their check digit. An expense filed with the wrong
+  sign (its subtotal only adds up reversed) is left empty and reported by `check()`.
 - UK companies: `UKCompany("02897158")`, `eurofin show GB:02897158` (or `--country GB`),
   `eurofin search NAME --source gb`, from the accounts filed with Companies House as iXBRL (free
   API key in `CH_API_KEY`): the UK balance sheet (fixed and current assets, creditors within and

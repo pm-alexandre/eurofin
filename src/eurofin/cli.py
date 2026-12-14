@@ -31,6 +31,7 @@ from eurofin.concepts import (
     FI_LINE_ITEMS,
     LINE_ITEMS,
     LV_LINE_ITEMS,
+    NO_LINE_ITEMS,
     RO_LINE_ITEMS,
     SK_LINE_ITEMS,
     UK_LINE_ITEMS,
@@ -46,11 +47,13 @@ from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings
 from eurofin.latvian import LatvianCompany
+from eurofin.norwegian import NorwegianCompany
 from eurofin.ratios import RATIOS, Ratios, format_ratio
 from eurofin.romanian import RomanianCompany
 from eurofin.screener import screen
 from eurofin.slovak import SlovakCompany
 from eurofin.sources.ariregister import AriregisterClient
+from eurofin.sources.brreg import BrregClient
 from eurofin.sources.companies_house import CompaniesHouseClient
 from eurofin.sources.cvr_search import ACCESS_HELP, DanishCompanySearch
 from eurofin.sources.prh import PrhClient
@@ -183,6 +186,7 @@ class SourceChoice(str, Enum):
     ee = "ee"
     gb = "gb"
     ro = "ro"
+    no = "no"
 
 
 SourceOpt = Annotated[
@@ -195,9 +199,10 @@ SourceOpt = Annotated[
         "companies (statutory accounts, by IČO); lv: Latvian companies (company or group accounts, "
         "by registration number or name); ee: Estonian companies (key figures, company or group, by "
         "registry code or name); gb: UK companies (Companies House accounts, by company number or name; "
-        "needs CH_API_KEY); ro: Romanian companies (ANAF key figures, by CUI); auto: inpi for a "
-        "SIREN, dk for DK:<CVR>, fi for FI:<Business ID>, sk for SK:<IČO>, lv for LV:<registration "
-        "number>, ee for EE:<registry code>, gb for GB:<company number>, ro for RO:<CUI>.",
+        "needs CH_API_KEY); ro: Romanian companies (ANAF key figures, by CUI); no: Norwegian companies "
+        "(company or group accounts, by organisation number or name); auto: inpi for a SIREN, dk for "
+        "DK:<CVR>, fi for FI:<Business ID>, sk for SK:<IČO>, lv for LV:<registration number>, ee for "
+        "EE:<registry code>, gb for GB:<company number>, ro for RO:<CUI>, no for NO:<org. number>.",
     ),
 ]
 
@@ -327,6 +332,18 @@ def search(
             table.add_row(r["name"], f"GB:{r['number']}", r["status"], r["type"], r["created"])
         out.print(table)
         return
+    if source is SourceChoice.no:
+        with _friendly_errors(), err.status("Searching the Norwegian register of legal entities…"):
+            norwegian = BrregClient().search(name, limit=20)
+        if not norwegian:
+            err.print(f"No Norwegian company matches {name!r}.")
+            raise typer.Exit(1)
+        for column in ("Company", "Organisation number", "Form", "Status", "Registered"):
+            table.add_column(column)
+        for r in norwegian:
+            table.add_row(r["name"], f"NO:{r['number']}", r["form"], r["status"], r["registered"])
+        out.print(table)
+        return
     if source is SourceChoice.ro:
         err.print(
             "ANAF has no name search: look up a Romanian company by its fiscal code (CUI), e.g. "
@@ -443,7 +460,7 @@ def show(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:)."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:, NO:)."
         ),
     ],
     statement: Annotated[
@@ -512,6 +529,8 @@ def show(
                     if isinstance(target, UKCompany)
                     else "ANAF publishes no cash flow figures for Romanian companies"
                     if isinstance(target, RomanianCompany)
+                    else "the Norwegian register publishes no cash flow figures"
+                    if isinstance(target, NorwegianCompany)
                     else "no cash flow item reported for these years"
                 )
                 out.print(f"[italic]{stmt.company} — Cash flow: {why}.[/italic]")
@@ -543,7 +562,7 @@ def check(
     company: Annotated[
         str,
         typer.Argument(
-            help="Company name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:)."
+            help="Company name, ticker, LEI, SIREN or a national number such as DK:, GB:, RO: or NO:."
         ),
     ],
     years: YearsOpt = None,
@@ -573,7 +592,7 @@ def ratios(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:)."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:, NO:)."
         ),
     ],
     years: YearsOpt = None,
@@ -622,7 +641,7 @@ def history(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:)."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:, NO:)."
         ),
     ],
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
@@ -871,6 +890,13 @@ def items(
         for uk in UK_LINE_ITEMS:
             if kind is None or uk.statement == kind:
                 table.add_row(uk.name, uk.statement, uk.label, "\n".join(uk.concepts))
+    if source is SourceChoice.no:
+        table.add_column("Figure of the published accounts (no:)", overflow="fold")
+        for no in NO_LINE_ITEMS:
+            if kind is None or no.statement == kind:
+                table.add_row(no.name, no.statement, no.label, no.layouts["no"][0].code)
+        out.print(table)
+        return
     if source is SourceChoice.ro:
         table.add_column("ANAF indicators (ro:)", overflow="fold")
         for ro in RO_LINE_ITEMS:

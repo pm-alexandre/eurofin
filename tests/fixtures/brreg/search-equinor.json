@@ -1,0 +1,166 @@
+{
+ "_embedded": {
+  "enheter": [
+   {
+    "organisasjonsnummer": "923609016",
+    "navn": "EQUINOR ASA",
+    "registreringsdatoEnhetsregisteret": "1995-03-12",
+    "organisasjonsform": {
+     "kode": "ASA"
+    }
+   },
+   {
+    "organisasjonsnummer": "959733600",
+    "navn": "EQUINOR PENSJON",
+    "registreringsdatoEnhetsregisteret": "1995-03-12",
+    "organisasjonsform": {
+     "kode": "PK"
+    }
+   },
+   {
+    "organisasjonsnummer": "983908179",
+    "navn": "EQUINOR STORBAND",
+    "registreringsdatoEnhetsregisteret": "2004-09-09",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "985418624",
+    "navn": "EQUINOR TEATERFORENING",
+    "registreringsdatoEnhetsregisteret": "2003-03-24",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "932699141",
+    "navn": "EQUINOR TOASTMASTERS",
+    "registreringsdatoEnhetsregisteret": "2023-12-18",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "987234725",
+    "navn": "STYRKE EQUINOR",
+    "registreringsdatoEnhetsregisteret": "2004-10-21",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "935950082",
+    "navn": "TEKNA EQUINOR",
+    "registreringsdatoEnhetsregisteret": "2025-08-11",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "884058562",
+    "navn": "BEDRIFTSKUNSTFORENINGEN EQUINOR STAVANGER",
+    "registreringsdatoEnhetsregisteret": "2005-04-19",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "993888621",
+    "navn": "EQUINOR - SENIORKLUBB HARSTAD",
+    "registreringsdatoEnhetsregisteret": "2009-05-14",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "985619433",
+    "navn": "EQUINOR ALGERIA AS",
+    "registreringsdatoEnhetsregisteret": "2003-04-16",
+    "organisasjonsform": {
+     "kode": "AS"
+    }
+   },
+   {
+    "organisasjonsnummer": "960533577",
+    "navn": "EQUINOR ANGOLA AS",
+    "registreringsdatoEnhetsregisteret": "1995-02-20",
+    "organisasjonsform": {
+     "kode": "AS"
+    }
+   },
+   {
+    "organisasjonsnummer": "975798658",
+    "navn": "EQUINOR APSHERON AS",
+    "registreringsdatoEnhetsregisteret": "1995-10-10",
+    "organisasjonsform": {
+     "kode": "AS"
+    }
+   },
+   {
+    "organisasjonsnummer": "922031843",
+    "navn": "EQUINOR ARGENTINA AS",
+    "registreringsdatoEnhetsregisteret": "2019-01-09",
+    "organisasjonsform": {
+     "kode": "AS"
+    }
+   },
+   {
+    "organisasjonsnummer": "981906063",
+    "navn": "EQUINOR BEDRIFTSIDRETTSLAG STAVANGER",
+    "registreringsdatoEnhetsregisteret": "2000-05-25",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "993561355",
+    "navn": "EQUINOR BEDRIFTSKUNSTFORENING STJØRDAL",
+    "registreringsdatoEnhetsregisteret": "2014-03-01",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "999145671",
+    "navn": "EQUINOR BERGEN BÅTLAG",
+    "registreringsdatoEnhetsregisteret": "2013-01-15",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "999281370",
+    "navn": "EQUINOR BERGEN HAGELAG",
+    "registreringsdatoEnhetsregisteret": "2012-12-20",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "993015253",
+    "navn": "EQUINOR BIL BERGEN",
+    "registreringsdatoEnhetsregisteret": "2008-08-26",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "921072732",
+    "navn": "EQUINOR BIL HAMMERFEST",
+    "registreringsdatoEnhetsregisteret": "2018-06-27",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   },
+   {
+    "organisasjonsnummer": "920907326",
+    "navn": "EQUINOR BIL HARSTAD",
+    "registreringsdatoEnhetsregisteret": "2018-05-28",
+    "organisasjonsform": {
+     "kode": "FLI"
+    }
+   }
+  ]
+ }
+}

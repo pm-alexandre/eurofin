@@ -23,6 +23,7 @@ from eurofin.finnish import FinnishCompany  # noqa: E402
 from eurofin.french import FrenchCompany  # noqa: E402
 from eurofin.latest import latest_filings  # noqa: E402
 from eurofin.latvian import LatvianCompany  # noqa: E402
+from eurofin.norwegian import NorwegianCompany  # noqa: E402
 from eurofin.notes import Note, Notes  # noqa: E402
 from eurofin.romanian import RomanianCompany  # noqa: E402
 from eurofin.screener import screen, screen_metrics  # noqa: E402
@@ -39,6 +40,7 @@ __all__ = [
     "EstonianCompany",
     "UKCompany",
     "RomanianCompany",
+    "NorwegianCompany",
     "EurofinError",
     "Fact",
     "Filing",
