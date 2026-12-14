@@ -441,6 +441,110 @@ SK_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
 )
 
 
+def _lv(
+    name: str, label: str, statement: StatementKind, *fields: str, sign: Literal[1, -1] = 1
+) -> FrenchLineItem:
+    """A Latvian line: columns of the annual report figures datasets, summed."""
+    table = {"balance": 1, "income": 2, "cash_flow": 3}[statement]
+    lines = tuple(CerfaLine(table, f, "N") for f in fields)
+    return FrenchLineItem(name, label, statement, statement == "balance", {"lv": lines}, sign)
+
+
+# Latvian annual reports, from the figures the Register of Enterprises publishes as open data
+# (one column per line, the same for every company, statutory and consolidated reports alike).
+# The income statement gives expenses as positive costs, hence ``sign=-1``; it has no operating
+# profit line, so ``operating_income`` is missing rather than computed. The register lists
+# provisions apart from liabilities. Cash flow lines other than the totals are left out: their
+# sign differs from one report to the next (about a quarter of reports give capital expenditure
+# as a negative amount), and a sign is never guessed.
+LV_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
+    _lv("revenue", "Net turnover (neto apgrozījums)", "income", "net_turnover"),
+    _lv(
+        "cost_of_sales",
+        "Cost of sales (function of expense format)",
+        "income",
+        "by_function_cost_of_goods_sold",
+        sign=-1,
+    ),
+    _lv("gross_profit", "Gross profit (function of expense format)", "income", "by_function_gross_profit"),
+    _lv(
+        "employee_expenses",
+        "Staff costs (nature of expense format)",
+        "income",
+        "by_nature_labour_expenses",
+        sign=-1,
+    ),
+    _lv(
+        "depreciation_amortisation",
+        "Depreciation, amortisation and write-downs (nature of expense format)",
+        "income",
+        "by_nature_depreciation_expenses",
+        sign=-1,
+    ),
+    _lv("finance_income", "Other interest and similar income", "income", "other_interest_revenues"),
+    _lv("finance_costs", "Interest and similar expenses", "income", "interest_expenses", sign=-1),
+    _lv("profit_before_tax", "Profit before corporate income tax", "income", "income_before_income_taxes"),
+    _lv("income_tax", "Corporate income tax for the year", "income", "provision_for_income_taxes", sign=-1),
+    _lv("net_income", "Profit or loss for the year", "income", "net_income"),
+    _lv("intangible_assets", "Intangible assets", "balance", "intangible_assets"),
+    _lv("property_plant_equipment", "Fixed assets (pamatlīdzekļi)", "balance", "fixed_assets"),
+    _lv("non_current_assets", "Total non-current assets", "balance", "total_non_current_assets"),
+    _lv("inventories", "Inventories", "balance", "inventories"),
+    _lv("trade_receivables", "Receivables (debitori)", "balance", "accounts_receivable"),
+    _lv("current_assets", "Total current assets", "balance", "total_current_assets"),
+    _lv("cash", "Cash", "balance", "cash"),
+    _lv("total_assets", "Total assets", "balance", "total_assets"),
+    _lv("total_equity", "Equity (non-controlling interests included in group reports)", "balance", "equity"),
+    _lv("provisions", "Provisions", "balance", "provisions"),
+    _lv(
+        "non_current_liabilities",
+        "Non-current liabilities (provisions excluded)",
+        "balance",
+        "non_current_liabilities",
+    ),
+    _lv("current_liabilities", "Current liabilities", "balance", "current_liabilities"),
+    _lv(
+        "total_liabilities",
+        "Liabilities and provisions",
+        "balance",
+        "non_current_liabilities",
+        "current_liabilities",
+        "provisions",
+    ),
+    _lv("total_equity_and_liabilities", "Total equity and liabilities", "balance", "total_equities"),
+    _lv(
+        "operating_cash_flow",
+        "Net cash flow from operating activities",
+        "cash_flow",
+        "cfo_im_net_operating_cash_flow",
+        "cfo_dm_net_operating_cash_flow",
+    ),
+    _lv(
+        "investing_cash_flow",
+        "Net cash flow from investing activities",
+        "cash_flow",
+        "cfi_net_investing_cash_flow",
+    ),
+    _lv(
+        "financing_cash_flow",
+        "Net cash flow from financing activities",
+        "cash_flow",
+        "cff_net_financing_cash_flow",
+    ),
+    _lv("net_change_in_cash", "Net change in cash", "cash_flow", "net_increase"),
+)
+
+
+def latvian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
+    """Latvian line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in latvian_items_for("cash_flow")][:2]
+        ['operating_cash_flow', 'investing_cash_flow']
+    """
+    return tuple(item for item in LV_LINE_ITEMS if item.statement == statement)
+
+
 def slovak_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     """Slovak line items of one statement, in display order.
 
@@ -729,5 +833,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for sk in SK_LINE_ITEMS:
         if sk.name == name:
             return sk.name, sk.label, sk.statement, False
+    for lv in LV_LINE_ITEMS:
+        if lv.name == name:
+            return lv.name, lv.label, lv.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover

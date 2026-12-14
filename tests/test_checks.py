@@ -53,6 +53,17 @@ def test_outflow_reported_with_wrong_sign_is_reported() -> None:
     assert "dividends_paid is positive" in issues[0].message
 
 
+def test_nil_revenue_is_not_a_sign_error_but_negative_revenue_is() -> None:
+    def revenue(value: str) -> list[str]:
+        filing = Filing(id="1", lei="X", period_end=date(2024, 12, 31), json_url="/x.json")
+        dims = {"concept": "ifrs-full:Revenue", "period": "2024-01-01/2024-12-31", "unit": "iso4217:EUR"}
+        filing._facts = [Fact.from_xbrl_json({"value": value, "decimals": 0, "dimensions": dims})]
+        return [i.message for i in check_statements([build_statement("income", "X", [filing])])]
+
+    assert revenue("0") == []  # a dormant company
+    assert revenue("-5") == ["revenue is negative (-5)"]
+
+
 def test_philips_continuing_operations_cash_flow_is_a_distinct_line(client: XbrlFilingsClient) -> None:
     cash = build_statement("cash_flow", "PHILIPS", [make_filing(client, *PHILIPS)]).to_df()
     assert "operating_cash_flow" not in cash.index  # never filled with a different concept

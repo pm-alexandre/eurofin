@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from eurofin.danish import DanishCompany
     from eurofin.finnish import FinnishCompany
     from eurofin.french import FrenchCompany
+    from eurofin.latvian import LatvianCompany
     from eurofin.slovak import SlovakCompany
 
 logger = logging.getLogger(__name__)
@@ -523,13 +524,15 @@ class Financials:
 
 
 def compare(
-    companies: Sequence[str | Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany],
+    companies: Sequence[
+        str | Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany | LatvianCompany
+    ],
     metric: str,
     *,
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv"] = "auto",
     client: XbrlFilingsClient | None = None,
 ) -> pd.DataFrame:
     """Compare one line item across companies.
@@ -576,9 +579,9 @@ def compare(
         if isinstance(entry, str):
             from eurofin.french import open_company  # french.py builds on this module
 
-            company: Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany = open_company(
-                entry, source=source, esef_client=client
-            )
+            company: (
+                Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany | LatvianCompany
+            ) = open_company(entry, source=source, esef_client=client)
         else:
             company = entry
         fin = company.financials(years, start=start, end=end)

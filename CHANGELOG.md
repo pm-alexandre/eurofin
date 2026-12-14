@@ -6,7 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `check()` no longer reports a nil revenue or total (a dormant company) as a sign error; only
+  a negative one.
+
 ### Added
+- Latvian companies: `LatvianCompany("40003032949")`, `eurofin show LV:40003032949` (or
+  `--country LV`), `eurofin search NAME --source lv`, from the annual reports the Register of
+  Enterprises publishes as open data (CC0, no account): balance sheet, income statement and
+  cash flow totals since 2006, the company's own accounts or, with `consolidated=True`, the
+  group's. Each value keeps its data column, rounding and currency. Cash flow totals that do
+  not add up to the change in cash are left out, and gaps between net income and profit before
+  tax less taxes are flagged by `check()`.
 - Slovak companies: `SlovakCompany("00681300")`, `eurofin show SK:00681300` (or `--country SK`),
   from the Register of Financial Statements' open API (CC0, no account): the statutory Slovak
   GAAP accounts every company files, from 2014 (standard and micro-entity forms), with the form
