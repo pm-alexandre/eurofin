@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `screen(country, metric, year=, top=, consolidated=, ascending=)`, `eurofin screen` and the
+  MCP tool `screen_companies`: every Estonian or Latvian company, listed or not, ranked by one
+  figure of one fiscal year (revenue, net income, total assets...), with its id to open it. Each
+  value is the one the company's own `financials()` gives: same report, same element, same sign.
 - Estonian companies: `EstonianCompany("10238429")`, `eurofin show EE:10238429` (or
   `--country EE`), `eurofin search NAME --source ee`, from the key figures the e-Business
   Register publishes as open data for every annual report since 2019 (CC BY 4.0, no account):

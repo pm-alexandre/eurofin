@@ -42,6 +42,7 @@ def test_tools_are_listed() -> None:
         "latest_filings",
         "get_report_notes",
         "get_company_info",
+        "screen_companies",
     }
 
 

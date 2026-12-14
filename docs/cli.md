@@ -80,6 +80,18 @@ eurofin ratios 552081317                    # a French company (statutory accoun
 
 "—" means an input of the ratio is not reported for that year; see [Ratios](python-api.md#ratios).
 
+## Rank companies
+
+Every company of a country, listed or not, ranked by one figure (Estonia and Latvia):
+
+```bash
+eurofin screen EE                                 # largest Estonian companies by revenue
+eurofin screen LV -m net_income --ascending       # largest Latvian losses, latest year
+eurofin screen EE -m total_assets -y 2024 --consolidated -n 100 -o ee-groups.xlsx
+```
+
+See [Ranking companies](screening.md).
+
 ## Latest reports
 
 ```bash

@@ -110,6 +110,16 @@ latest_filings("FR", limit=20)  # company, LEI, closing date, date added, link
 latest_filings("DK", year=2025, limit=500)  # every Danish report of fiscal 2025
 ```
 
+Rank every company of a country, listed or not, by one figure (Estonia and Latvia, where every
+company's accounts are open data):
+
+```python
+from eurofin import screen
+
+screen("EE", "revenue", year=2024, top=20)  # the 20 largest Estonian companies by revenue
+screen("LV", "net_income", ascending=True)  # the largest losses in Latvia, latest year
+```
+
 Read the annual report itself: the notes to the accounts as text, what the company says about
 itself, and a link to the report.
 

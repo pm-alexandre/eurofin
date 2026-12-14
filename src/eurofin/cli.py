@@ -44,6 +44,7 @@ from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings
 from eurofin.latvian import LatvianCompany
 from eurofin.ratios import RATIOS, Ratios, format_ratio
+from eurofin.screener import screen
 from eurofin.slovak import SlovakCompany
 from eurofin.sources.ariregister import AriregisterClient
 from eurofin.sources.cvr_search import ACCESS_HELP, DanishCompanySearch
@@ -982,6 +983,65 @@ def latest(
                 raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
             err.print(f"Saved to {output}")
         err.print("Read one with `eurofin show <LEI>`; interim reports are included.")
+
+
+@app.command("screen")
+def screen_command(
+    country: Annotated[str, typer.Argument(help="EE (Estonia) or LV (Latvia).")],
+    metric: Annotated[str, typer.Option("--metric", "-m", help="Line item to rank by.")] = "revenue",
+    year: Annotated[
+        int | None, typer.Option("--year", "-y", help="Fiscal year (default: latest filed).")
+    ] = None,
+    top: Annotated[int, typer.Option("--top", "-n", help="Number of companies.")] = 25,
+    consolidated: Annotated[
+        bool, typer.Option("--consolidated", help="Rank groups by their consolidated figures.")
+    ] = False,
+    ascending: Annotated[
+        bool, typer.Option("--ascending", help="Smallest values first (largest losses for net_income).")
+    ] = False,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx or .json.")
+    ] = None,
+) -> None:
+    """Rank every company of a country, listed or not, by one figure.
+
+    Example: `eurofin screen EE`, `eurofin screen LV -m net_income -y 2024 --ascending`,
+    `eurofin screen EE -m total_assets --consolidated -n 100 -o ee.xlsx`.
+    """
+    with _friendly_errors():
+        label = {"EE": "the Estonian", "LV": "the Latvian"}.get(country.upper(), "the national")
+        with err.status(f"Ranking the companies in {label} registry's open data…"):
+            frame = screen(
+                country, metric, year=year, top=top, consolidated=consolidated, ascending=ascending
+            )
+        if frame.empty:
+            err.print("No company reports this figure for that year (yet).")
+            raise typer.Exit(1)
+        kind = "groups" if consolidated else "companies"
+        first = frame.iloc[0]
+        title = (
+            f"{country.upper()} {kind} by {metric}, fiscal year {first['fiscal_year']} ({first['currency']})"
+        )
+        table = Table(title=title, title_justify="left", header_style="bold")
+        for column in ("#", "company", "id", metric, "closing date"):
+            table.add_column(column, justify="right" if column in ("#", metric) else "left", overflow="fold")
+        for row in frame.itertuples():
+            table.add_row(
+                str(row.rank), str(row.company), str(row.id), f"{row.value:,.0f}", str(row.period_end)
+            )
+        out.print(table)
+        if output is not None:
+            suffix = output.suffix.lower()
+            if suffix == ".csv":
+                frame.to_csv(output, index=False)
+            elif suffix == ".xlsx":
+                frame.to_excel(output, index=False)
+            elif suffix == ".json":
+                frame.to_json(output, orient="records", indent=2, date_format="iso")
+            else:
+                raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
+            err.print(f"Saved to {output}")
+        err.print("Open one with `eurofin show <id>`.")
 
 
 @app.command()

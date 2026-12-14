@@ -23,6 +23,7 @@ from eurofin.french import FrenchCompany  # noqa: E402
 from eurofin.latest import latest_filings  # noqa: E402
 from eurofin.latvian import LatvianCompany  # noqa: E402
 from eurofin.notes import Note, Notes  # noqa: E402
+from eurofin.screener import screen, screen_metrics  # noqa: E402
 from eurofin.slovak import SlovakCompany  # noqa: E402
 from eurofin.statements import Statement  # noqa: E402
 
@@ -48,4 +49,6 @@ __all__ = [
     "__version__",
     "compare",
     "latest_filings",
+    "screen",
+    "screen_metrics",
 ]
