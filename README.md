@@ -47,6 +47,7 @@ that publish them as data. Every source is free; one needs a free account.
 | Slovakia, every company | `SK:` IČO | statutory (Slovak GAAP forms) | 2014 onwards | no |
 | Latvia, every company | `LV:` registration number or name | statutory or group | 2006 onwards | no |
 | Estonia, every company | `EE:` registry code or name | key figures, company or group | 2019 onwards | no |
+| United Kingdom, every company | `GB:` company number or name | UK GAAP accounts filed as iXBRL, company or group | 2010s onwards | free Companies House key |
 | Romania, every company | `RO:` fiscal code (CUI) | key figures of the company's accounts | 2019 onwards | no |
 
 `find_company("name")` searches every source at once; `screen("EE" / "LV" / "RO", "revenue")`
@@ -227,6 +228,18 @@ companies, from 2021
 ```powershell
 eurofin search sykli --source fi     # find the Business ID
 eurofin show FI:0681365-1 -s all
+```
+
+## UK companies
+
+Every UK company by company number or name, from the accounts it files with Companies House
+(iXBRL): the balance sheet for nearly every company, the income statement for those that file
+one (medium and large companies). Needs a free Companies House API key in `CH_API_KEY`
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/uk-companies.md)).
+
+```powershell
+eurofin search "pendle print" --source gb   # find the company number
+eurofin show GB:02897158 -s all
 ```
 
 ## Slovak companies

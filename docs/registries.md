@@ -58,9 +58,9 @@ Ranked by value for eurofin users divided by effort and legal friction:
    every filed report with document links. Work: parse Danish GAAP XBRL (the Erhvervsstyrelsen
    taxonomy, not IFRS), map ~30 line items, filter `AARSRAPPORT` documents. Lookup by number
    works without an account; name search would need the CVR register (free registration).
-2. **United Kingdom**: by far the largest population of accounts (millions of companies,
-   iXBRL). Needs a free API key (the user must create a Companies House account) and an iXBRL
-   parser for UK GAAP (FRS 102) taxonomies. Highest adoption potential.
+2. **United Kingdom** (implemented, see [UK companies](uk-companies.md)): by far the largest
+   population of accounts (millions of companies, iXBRL). Needs a free API key (the user must
+   create a Companies House account); eurofin reads the iXBRL figures itself.
 3. **Finland** (implemented, see [Finnish companies](finnish-companies.md)): open, no
    account, CC BY 4.0; smaller market and partial coverage (digitally filed statements only,
    mostly small and medium-sized companies, from 2021). The data is XBRL with one accounting

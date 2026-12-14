@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- UK companies: `UKCompany("02897158")`, `eurofin show GB:02897158` (or `--country GB`),
+  `eurofin search NAME --source gb`, from the accounts filed with Companies House as iXBRL (free
+  API key in `CH_API_KEY`): the UK balance sheet (fixed and current assets, creditors within and
+  after one year, net current assets, net assets, equity) for nearly every company, and the
+  income statement (turnover to profit for the year) when the company filed one. Amounts in the
+  accounts' own currency; `check()` flags PDF-only years, accounts without an income statement,
+  and tagged figures that contradict each other (a missing minus sign). Group accounts with
+  `consolidated=True` / `--consolidated`. `find_company` searches Companies House when the key
+  is set.
+- An iXBRL reader (`eurofin.sources.ixbrl`), validated on a day of UK filings (12,300 accounts).
 - `check()` compares a listed company's basic EPS with its net income (group share) divided by
   the weighted average number of shares, and reports a mismatch of a factor of 2 or more: one of
   the three published figures is mis-scaled (Renault Group's 2021 report tags an EPS of 326 for

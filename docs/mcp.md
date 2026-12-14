@@ -23,6 +23,7 @@ Claude Desktop can look up company financials and cite their XBRL source.
 A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"`,
 Finnish Business ID written `"FI:0681365-1"`, Slovak IČO written `"SK:00681300"`, Latvian
 registration number written `"LV:40003032949"`, Estonian registry code written `"EE:10238429"` or
+UK company number written `"GB:02897158"` (the server then needs `CH_API_KEY`).
 Romanian fiscal code written `"RO:160796"`.
 Amounts are returned in full currency units. A missing or `null` value means the company
 does not report that item: the server tells the assistant never to guess it.

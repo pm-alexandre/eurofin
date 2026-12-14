@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     from eurofin.latvian import LatvianCompany
     from eurofin.romanian import RomanianCompany
     from eurofin.slovak import SlovakCompany
+    from eurofin.uk import UKCompany
 
 logger = logging.getLogger(__name__)
 
@@ -760,6 +761,7 @@ AnyCompany = Union[
     "SlovakCompany",
     "LatvianCompany",
     "EstonianCompany",
+    "UKCompany",
     "RomanianCompany",
 ]
 
@@ -786,8 +788,9 @@ def load_financials(
     from eurofin.estonian import EstonianCompany
     from eurofin.french import FrenchCompany  # french.py builds on this module
     from eurofin.latvian import LatvianCompany
+    from eurofin.uk import UKCompany
 
-    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany)):
+    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany, UKCompany)):
         return company.financials(years, start=start, end=end, consolidated=consolidated)
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
@@ -797,7 +800,7 @@ def load_financials(
 def load_report(company: AnyCompany, year: int | None = None, *, consolidated: bool = False) -> Filing:
     """The XBRL report of fiscal ``year`` (the latest by default), to query its raw facts.
 
-    Listed companies (ESEF), Danish and Finnish companies file XBRL reports. French, Slovak,
+    Listed companies (ESEF), Danish, Finnish and UK companies file XBRL reports. French, Slovak,
     Latvian and Estonian registries publish form lines instead: their values and the line behind
     each are in ``statement.details``.
 
@@ -816,8 +819,8 @@ def load_report(company: AnyCompany, year: int | None = None, *, consolidated: b
     reports = [f for f in fin.filings if isinstance(f, Filing)]
     if fin.filings and not reports:
         raise ValueError(
-            f"{company.name}: raw facts exist only in XBRL reports (listed companies, Danish "
-            "and Finnish companies). This registry publishes form lines instead: see each "
+            f"{company.name}: raw facts exist only in XBRL reports (listed companies, Danish, "
+            "Finnish and UK companies). This registry publishes form lines instead: see each "
             "statement's details (the line behind every value)."
         )
     with_facts = [f for f in reports if f.fiscal_year == year] if year else reports
@@ -842,8 +845,9 @@ def load_facts(
     from eurofin.estonian import EstonianCompany
     from eurofin.french import FrenchCompany  # french.py builds on this module
     from eurofin.latvian import LatvianCompany
+    from eurofin.uk import UKCompany
 
-    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany)):
+    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany, UKCompany)):
         return company.facts(metric, start=start, end=end, consolidated=consolidated)
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
@@ -852,7 +856,7 @@ def load_facts(
 
 _NO_GROUP_ACCOUNTS = (
     "{name}: consolidated accounts are available for listed companies and for French (INPI), "
-    "Latvian and Estonian companies; this registry holds only the company's own accounts. Remove the "
+    "Latvian, Estonian and UK companies; this registry holds only the company's own accounts. Remove the "
     "consolidated option."
 )
 
@@ -867,6 +871,7 @@ def compare(
         | SlovakCompany
         | LatvianCompany
         | EstonianCompany
+        | UKCompany
         | RomanianCompany
     ],
     metric: str,
@@ -874,7 +879,7 @@ def compare(
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "ro"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro"] = "auto",
     client: XbrlFilingsClient | None = None,
     consolidated: bool = False,
 ) -> pd.DataFrame:
@@ -932,6 +937,7 @@ def compare(
                 | SlovakCompany
                 | LatvianCompany
                 | EstonianCompany
+                | UKCompany
                 | RomanianCompany
             ) = open_company(entry, source=source, esef_client=client)
         else:
