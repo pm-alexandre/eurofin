@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Belgian companies: `BelgianCompany("0403170701")`, `eurofin show BE:0403170701` (or
+  `--country BE`), `eurofin search NAME --source be`, MCP source `be`, `find_company`: the
+  annual accounts filed with the National Bank of Belgium's Central Balance Sheet Office (no
+  account or key), read by heading code of the Belgian standard format (full, abbreviated and
+  micro models), to the cent: income statement from turnover or gross margin to profit for the
+  period, balance sheet from fixed assets to equity, provisions and amounts payable. Filings in
+  the structured format from 2022; years filed as PDF only are listed by `check()`. Group
+  accounts are PDF only. Enterprise numbers are checked with their modulus-97 digits. A charge
+  filed with the wrong sign is left empty and reported by `check()`. Source: National Bank of
+  Belgium.
 - Norwegian companies: `NorwegianCompany("923609016")`, `eurofin show NO:923609016` (or
   `--country NO`), `eurofin search NAME --source no`, MCP source `no`, `find_company`: the last
   three years of every company's annual accounts published by the Brønnøysund Register of

@@ -36,6 +36,7 @@ eurofin show EE:10238429 --consolidated     # an Estonian group by registry code
 eurofin show GB:02897158                    # a UK company by company number (CH_API_KEY needed)
 eurofin show RO:160796                      # a Romanian company by fiscal code (CUI)
 eurofin show NO:923609016 --consolidated    # a Norwegian group by organisation number
+eurofin show BE:0403170701                  # a Belgian company by enterprise number
 ```
 
 `--full` shows the statement the way the company published it (its lines, order and signs)

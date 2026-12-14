@@ -37,7 +37,7 @@ What this means in practice:
 | Italy | Registro Imprese (InfoCamere) | No (paid channels) | XBRL is mandatory for filed accounts | Accounts sold per document (registroimprese.it) or via paid InfoCamere services | Codice fiscale / partita IVA: 11 digits; REA: province + number (`MI-1234567`) |
 | Spain | Registro Mercantil (Colegio de Registradores) | No (paid) | Filed in the official digital format (XBRL-based PGC models) | Paid per document; no open accounts data found | NIF: letter + 8 characters (`A28015865`) |
 | Netherlands | KVK | Yes: "Open Dataset Jaarrekeningen" (HVD) | Structured figures from SBR (XBRL) filings; bulk XML | Free, CC BY 4.0, no key; API limited to 1 request/minute per IP **and 150 per 5 minutes for all users together**: every probe (December 2026, over several minutes) got HTTP 429. Bulk files (~1.5 GB) are **anonymised** (no KVK number, no name), and values carry no currency or precision; other KVK APIs are paid (€6.40/month + €0.02/call) | KVK number: 8 digits |
-| Belgium | NBB Central Balance Sheet Office | Yes, "CBSO Web Services – Authentic Data" | XBRL for ~99% of standard filings, PDF, CSV | Free consultation on the website; API needs a developer-portal account and approval by the NBB; pricing not confirmed | Enterprise number: 10 digits (`0403.170.701`) |
+| Belgium (implemented, see [Belgian companies](belgian-companies.md)) | NBB Central Balance Sheet Office | Yes: the public consultation service `consult.cbso.nbb.be` (JSON lists, CSV of every structured filing, **verified**, no key); "CBSO Web Services – Authentic Data" needs an approved developer-portal account | XBRL for ~99% of standard filings, PDF, CSV (structured filings on the current platform, from 2022) | No account for consultation; free reuse citing the NBB as source; group accounts PDF only | Enterprise number: 10 digits (`0403.170.701`), modulus-97 check (`BE:` prefix) |
 | Denmark | Erhvervsstyrelsen (CVR / offentliggørelser) | Yes: `distribution.virk.dk/offentliggoerelser` (Elasticsearch) | XBRL XML and iXBRL (`application/xml`, `application/xhtml+xml`) for recent years, ESEF for listed companies, TIFF/PDF for old filings | **Verified: no account, no key** for filed reports; the CVR company register (names) needs a free registration (**verified**: HTTP 401 without credentials); public data free to re-use | CVR: 8 digits, modulus-11 check |
 | Norway (implemented, see [Norwegian companies](norwegian-companies.md)) | Brønnøysundregistrene (Regnskapsregisteret) | Yes: `data.brreg.no/regnskapsregisteret` (JSON, **verified**, no key) | JSON key figures (income statement and balance sheet), company and group, **last three years filed** | No account; NLOD licence; returns an error for banks and insurers. Enhetsregisteret (names) is open (**verified**) | Organisasjonsnummer: **9 digits**, modulus-11 check (clashes with SIREN: `NO:` prefix) |
 | Sweden | Bolagsverket | Yes: "Värdefulla datamängder" API (HVD) | iXBRL for digitally filed annual reports (since ~2020); paper filings as images | Free, but needs an OAuth2 client registered on Bolagsverket's API portal; per-document fees still apply on other channels | Organisationsnummer: 10 digits (`556012-5790`) |
@@ -79,10 +79,11 @@ Ranked by value for eurofin users divided by effort and legal friction:
 8. **Estonia** (implemented, see [Estonian companies](estonian-companies.md)): about 15 key
    figures of every company's report since 2019, company and group, from bulk files cached
    locally; full reports need a contract.
-9. **Norway**: open and simple, but only the latest year's key figures: not enough for
-   multi-year statements.
-10. **Belgium**: rich XBRL data, but the API requires an approved developer-portal
-   subscription.
+9. **Norway** (implemented, see [Norwegian companies](norwegian-companies.md)): open and simple,
+   key figures of the last three years filed, company and group.
+10. **Belgium** (implemented, see [Belgian companies](belgian-companies.md)): the authentic-data
+   API needs an approved subscription, but the free consultation site serves every structured
+   filing as CSV by heading code; company accounts only (group accounts are PDF).
 11. **Lithuania**: only three income statement lines and a few totals, through an API too slow
    for interactive use (about a minute a query). Not implemented.
 

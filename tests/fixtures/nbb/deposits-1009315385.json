@@ -1,0 +1,34 @@
+{
+ "content": [
+  {
+   "id": "2acaa46b-ad23-11f1-bbf3-ef2a1c97e477",
+   "reference": "2026-00510144",
+   "modelId": "m81-f",
+   "modelName": "Modèle abrégé société sans capital",
+   "periodStartDate": "2025-01-01T00:00:00Z",
+   "periodEndDate": "2025-12-31T00:00:00Z",
+   "depositDate": "2026-09-10T14:24:35.413Z",
+   "type": "Initial",
+   "importFileType": "ZIP",
+   "migration": false,
+   "status": "PUBLISHED",
+   "language": "FR"
+  },
+  {
+   "id": "b51c9a53-9d45-11f0-9d88-5b9168c9ff13",
+   "reference": "2025-00518402",
+   "modelId": "m87-f",
+   "modelName": "Modèle micro société sans capital",
+   "periodStartDate": "2024-01-01T00:00:00Z",
+   "periodEndDate": "2024-12-31T00:00:00Z",
+   "depositDate": "2025-09-29T15:07:00.260Z",
+   "type": "Initial",
+   "importFileType": "ZIP",
+   "migration": false,
+   "status": "PUBLISHED",
+   "language": "FR"
+  }
+ ],
+ "last": true,
+ "totalElements": 2
+}

@@ -12,6 +12,7 @@ import pandas as pd
 
 from eurofin._display import statement_html, statement_view
 from eurofin.concepts import (
+    BE_LINE_ITEMS,
     DK_LINE_ITEMS,
     EE_LINE_ITEMS,
     FI_LINE_ITEMS,
@@ -281,6 +282,7 @@ class Statement:
             UK_LINE_ITEMS,
             RO_LINE_ITEMS,
             NO_LINE_ITEMS,
+            BE_LINE_ITEMS,
         ]
         primary = next(
             (
@@ -295,6 +297,7 @@ class Statement:
                     ("uk:", UK_LINE_ITEMS),
                     ("ro:", RO_LINE_ITEMS),
                     ("no:", NO_LINE_ITEMS),
+                    ("be:", BE_LINE_ITEMS),
                 )
                 if concepts.str.startswith(prefix).any()
             ),

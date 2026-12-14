@@ -936,6 +936,81 @@ NO_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
 )
 
 
+def _be(
+    name: str, label: str, statement: StatementKind, code: str, *, sign: Literal[1, -1] = 1
+) -> FrenchLineItem:
+    """A Belgian line: one heading of the standard format, by its official code."""
+    return FrenchLineItem(
+        name, label, statement, statement == "balance", {"be": (CerfaLine(0, code, "N"),)}, sign
+    )
+
+
+# Belgian annual accounts filed with the National Bank of Belgium's Central Balance Sheet Office,
+# by heading code of the standard format (full, abbreviated and micro models share the codes; a
+# heading a model has not, or a company left empty, is missing). Charges are filed positive:
+# operating profit (9901) + financial income (75/76B) - financial charges (65/66B) = profit before
+# tax (9903), and 9903 - taxes (67/77) = profit for the year (9904), checked by hand on full,
+# abbreviated and micro filings. Small companies may file the gross operating margin (9900)
+# instead of their turnover (70).
+BE_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
+    _be("revenue", "Turnover (70)", "income", "70"),
+    _be("operating_revenue", "Operating income (70/76A)", "income", "70/76A"),
+    _be("gross_margin", "Gross operating margin (9900, abbreviated and micro models)", "income", "9900"),
+    _be(
+        "raw_materials_and_goods",
+        "Raw materials, consumables and goods for resale (60)",
+        "income",
+        "60",
+        sign=-1,
+    ),
+    _be("services_and_other_goods", "Services and other goods (61)", "income", "61", sign=-1),
+    _be(
+        "employee_expenses", "Remuneration, social security costs and pensions (62)", "income", "62", sign=-1
+    ),
+    _be(
+        "depreciation_amortisation",
+        "Depreciation and amounts written off fixed assets (630)",
+        "income",
+        "630",
+        sign=-1,
+    ),
+    _be("operating_expenses", "Operating charges (60/66A)", "income", "60/66A", sign=-1),
+    _be("operating_income", "Operating profit or loss (9901)", "income", "9901"),
+    _be("finance_income", "Financial income (75/76B)", "income", "75/76B"),
+    _be("finance_costs", "Financial charges (65/66B)", "income", "65/66B", sign=-1),
+    _be("profit_before_tax", "Profit or loss for the period before taxes (9903)", "income", "9903"),
+    _be("income_tax", "Income taxes (67/77)", "income", "67/77", sign=-1),
+    _be("net_income", "Profit or loss for the period (9904)", "income", "9904"),
+    _be("intangible_assets", "Intangible fixed assets (21)", "balance", "21"),
+    _be("property_plant_equipment", "Tangible fixed assets (22/27)", "balance", "22/27"),
+    _be("financial_fixed_assets", "Financial fixed assets (28)", "balance", "28"),
+    _be("non_current_assets", "Fixed assets (21/28)", "balance", "21/28"),
+    _be("inventories", "Stocks and contracts in progress (3)", "balance", "3"),
+    _be("receivables", "Amounts receivable within one year (40/41)", "balance", "40/41"),
+    _be("current_investments", "Current investments (50/53)", "balance", "50/53"),
+    _be("cash", "Cash at bank and in hand (54/58)", "balance", "54/58"),
+    _be("current_assets", "Current assets (29/58)", "balance", "29/58"),
+    _be("total_assets", "Total assets (20/58)", "balance", "20/58"),
+    _be("share_capital", "Contribution / capital (10/11)", "balance", "10/11"),
+    _be("total_equity", "Equity (10/15)", "balance", "10/15"),
+    _be("provisions", "Provisions and deferred taxes (16)", "balance", "16"),
+    _be("non_current_liabilities", "Amounts payable after more than one year (17)", "balance", "17"),
+    _be("current_liabilities", "Amounts payable within one year (42/48)", "balance", "42/48"),
+    _be("total_liabilities", "Amounts payable (17/49)", "balance", "17/49"),
+    _be("total_equity_and_liabilities", "Total liabilities (10/49)", "balance", "10/49"),
+)
+
+
+def belgian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
+    """Belgian line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in belgian_items_for("income")][:2]
+        ['revenue', 'operating_revenue']
+    """
+    return tuple(item for item in BE_LINE_ITEMS if item.statement == statement)
+
+
 def norwegian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     """Norwegian line items of one statement, in display order.
 
@@ -1296,5 +1371,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for no in NO_LINE_ITEMS:
         if no.name == name:
             return no.name, no.label, no.statement, False
+    for be in BE_LINE_ITEMS:
+        if be.name == name:
+            return be.name, be.label, be.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover

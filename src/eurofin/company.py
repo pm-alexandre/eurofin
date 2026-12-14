@@ -26,6 +26,7 @@ from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_nam
 from eurofin.statements import Statement, build_statement
 
 if TYPE_CHECKING:
+    from eurofin.belgian import BelgianCompany
     from eurofin.danish import DanishCompany
     from eurofin.estonian import EstonianCompany
     from eurofin.finnish import FinnishCompany
@@ -765,6 +766,7 @@ AnyCompany = Union[
     "UKCompany",
     "RomanianCompany",
     "NorwegianCompany",
+    "BelgianCompany",
 ]
 
 
@@ -787,13 +789,16 @@ def load_financials(
     Example:
         >>> load_financials(FrenchCompany("855200887"), consolidated=True)  # doctest: +SKIP
     """
+    from eurofin.belgian import BelgianCompany
     from eurofin.estonian import EstonianCompany
     from eurofin.french import FrenchCompany  # french.py builds on this module
     from eurofin.latvian import LatvianCompany
     from eurofin.norwegian import NorwegianCompany
     from eurofin.uk import UKCompany
 
-    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany, UKCompany, NorwegianCompany)):
+    if isinstance(
+        company, (FrenchCompany, LatvianCompany, EstonianCompany, UKCompany, NorwegianCompany, BelgianCompany)
+    ):
         return company.financials(years, start=start, end=end, consolidated=consolidated)
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
@@ -845,13 +850,16 @@ def load_facts(
     Example:
         >>> load_facts(FrenchCompany("855200887"), "revenue", consolidated=True)  # doctest: +SKIP
     """
+    from eurofin.belgian import BelgianCompany
     from eurofin.estonian import EstonianCompany
     from eurofin.french import FrenchCompany  # french.py builds on this module
     from eurofin.latvian import LatvianCompany
     from eurofin.norwegian import NorwegianCompany
     from eurofin.uk import UKCompany
 
-    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany, UKCompany, NorwegianCompany)):
+    if isinstance(
+        company, (FrenchCompany, LatvianCompany, EstonianCompany, UKCompany, NorwegianCompany, BelgianCompany)
+    ):
         return company.facts(metric, start=start, end=end, consolidated=consolidated)
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
@@ -878,13 +886,14 @@ def compare(
         | UKCompany
         | RomanianCompany
         | NorwegianCompany
+        | BelgianCompany
     ],
     metric: str,
     *,
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be"] = "auto",
     client: XbrlFilingsClient | None = None,
     consolidated: bool = False,
 ) -> pd.DataFrame:
@@ -945,6 +954,8 @@ def compare(
                 | UKCompany
                 | RomanianCompany
                 | NorwegianCompany
+                | BelgianCompany
+                | BelgianCompany
             ) = open_company(entry, source=source, esef_client=client)
         else:
             company = entry
