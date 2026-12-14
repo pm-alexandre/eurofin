@@ -98,6 +98,8 @@ class Company:
         self._tickers = tickers
         self.lei, self.name = self._resolve(query.strip(), country)
         self._filings: list[Filing] | None = None
+        self._versions: dict[date, list[Filing]] = {}  # every filing of a closing date, newest first
+        self._foreign: dict[str, Issue] = {}  # reports of another company filed under this LEI
 
     def _resolve(self, query: str, country: str | None) -> tuple[str, str]:
         if _LEI_RE.match(query.upper()):
@@ -179,17 +181,39 @@ class Company:
             [2025, 2024, 2023, 2022]
         """
         if self._filings is None:
-            by_period: dict[str, Filing] = {}
+            by_period: dict[date, list[Filing]] = {}
             for attrs in self._client.list_filings(self.lei):
-                if not attrs.get("json_url"):
-                    continue
-                filing = Filing.from_api(self.lei, attrs, self._client)
-                key = filing.period_end.isoformat()
-                current = by_period.get(key)
-                if current is None or (filing.date_added or "") > (current.date_added or ""):
-                    by_period[key] = filing
-            self._filings = sorted(by_period.values(), key=lambda f: f.period_end, reverse=True)
+                if attrs.get("json_url"):
+                    filing = Filing.from_api(self.lei, attrs, self._client)
+                    by_period.setdefault(filing.period_end, []).append(filing)
+            for versions in by_period.values():  # most recently added first (stable on ties)
+                versions.sort(key=lambda f: f.date_added or "", reverse=True)
+            self._versions = by_period
+            self._filings = sorted(
+                (v[0] for v in by_period.values()), key=lambda f: f.period_end, reverse=True
+            )
         return list(self._filings)
+
+    def _own_version(self, filing: Filing) -> Filing | None:
+        """``filing``, or another version filed for the same date if it is another company's report."""
+        candidates = self._versions.get(filing.period_end, [filing])
+        for candidate in candidates:
+            reporter = candidate._entity_name()
+            if reporter == candidate.lei or same_company(self.name, reporter):
+                if candidate is not filing:
+                    logger.info("%s: using filing %s for %s", self.name, candidate.id, filing.period_end)
+                return candidate
+        reporter = filing._entity_name()
+        issue = Issue(
+            filing.fiscal_year,
+            "other company",
+            f"the report filed under this LEI for {filing.period_end} (filing {filing.id}) is "
+            f"{reporter!r}'s, not {self.name!r}'s: left out",
+        )
+        if filing.id not in self._foreign:
+            logger.warning("%s: %s", self.name, issue.message)
+        self._foreign[filing.id] = issue
+        return None
 
     def annual_filings(
         self, count: int | None = None, *, start: int | None = None, end: int | None = None
@@ -225,6 +249,14 @@ class Company:
             if closing is None:
                 logger.info("%s: skipping interim report closing on %s", self.name, filing.period_end)
                 continue
+            own = self._own_version(filing)
+            if own is None:
+                continue
+            if own is not filing:
+                closing = own.annual_period_end()
+                if closing is None:
+                    continue
+                filing = own
             anchor = anchor or filing  # API dates, so the drift check compares like with like
             if closing != filing.period_end:
                 logger.info(
@@ -286,7 +318,15 @@ class Company:
             expected = range(start, last + 1)
         elif years is not None and len(filings) < years:
             logger.info("%s: only %d filing(s) available out of %d requested", self.name, len(filings), years)
-        return Financials(self.name, filings, expected_years=expected)
+        return Financials(self.name, filings, expected_years=expected, notes=self._notes_for(filings))
+
+    def _notes_for(self, filings: list[Filing]) -> list[Issue]:
+        """Reports left out because they are another company's, in the years of ``filings``."""
+        years = {f.fiscal_year for f in filings}
+        low, high = min(years), max(years)
+        return [
+            i for i in self._foreign.values() if i.fiscal_year is not None and low <= i.fiscal_year <= high
+        ]
 
     def facts(self, metric: str, *, start: int | None = None, end: int | None = None) -> pd.DataFrame:
         """Return the long history of one line item, across every annual report available.
@@ -322,7 +362,7 @@ class Company:
             raise self._no_filings(_describe_span(None, start, end))
         years = [f.fiscal_year for f in filings]
         expected = _history_years(years, start, end)
-        return Financials(self.name, filings, expected).history(metric)
+        return Financials(self.name, filings, expected, notes=self._notes_for(filings)).history(metric)
 
     def annual_report(self, year: int | None = None) -> Filing:
         """The annual report of fiscal ``year`` (the latest by default).
@@ -592,6 +632,101 @@ class Financials:
         parts += [s._repr_html_() for s in (self.income_statement(), self.balance_sheet(), self.cash_flow())]
         parts.append(issues_html(self.check()))
         return "".join(parts)
+
+
+# Words that say nothing about which company a name is: legal forms and generic words.
+_GENERIC_WORDS = frozenset(
+    [
+        "sa",
+        "nv",
+        "bv",
+        "ag",
+        "se",
+        "ab",
+        "as",
+        "asa",
+        "oyj",
+        "oy",
+        "plc",
+        "spa",
+        "srl",
+        "sas",
+        "sca",
+        "kgaa",
+        "gmbh",
+        "ltd",
+        "inc",
+        "corp",
+        "co",
+        "the",
+        "and",
+        "of",
+        "de",
+        "des",
+        "du",
+        "la",
+        "le",
+        "et",
+        "der",
+        "und",
+        "group",
+        "groupe",
+        "grupp",
+        "gruppe",
+        "grupa",
+        "grupo",
+        "holding",
+        "holdings",
+        "company",
+        "societe",
+        "societa",
+        "sociedad",
+        "sociedade",
+        "spolka",
+        "public",
+        "limited",
+        "anonyme",
+        "anonima",
+        "naamloze",
+        "vennootschap",
+        "aktiengesellschaft",
+        "aktieselskab",
+        "aktiebolag",
+        "publ",
+        "nationala",
+        "national",
+        "international",
+    ]
+)
+
+
+def same_company(registered: str, reported: str) -> bool:
+    """Whether the name a report gives its company can be the company registered under the LEI.
+
+    filings.xbrl.org occasionally lists another company's report under a LEI (Romgaz's 2021
+    entry is PREFAB SA's report). Names differ legitimately (abbreviations, legal forms, "Renault"
+    and "Renault Group"), so only names sharing no distinctive word at all count as different.
+
+    Example:
+        >>> same_company('SOCIETATEA NATIONALA DE GAZE NATURALE "ROMGAZ" SA', "S.N.G.N. ROMGAZ S.A.")
+        True
+        >>> same_company('SOCIETATEA NATIONALA DE GAZE NATURALE "ROMGAZ" SA', "PREFAB SA")
+        False
+    """
+
+    def words(name: str) -> set[str]:
+        found = re.findall(r"[a-z0-9]+", ascii_name(name).lower())
+        return {w for w in found if len(w) >= 3 and w not in _GENERIC_WORDS}
+
+    mine, theirs = words(registered), words(reported)
+    if not mine or not theirs:  # nothing distinctive to compare (or no name in the report)
+        return True
+    if mine & theirs:
+        return True
+    squeezed = (re.sub(r"[^a-z0-9]", "", ascii_name(n).lower()) for n in (registered, reported))
+    whole_registered, whole_reported = squeezed
+    # "LVMH" vs "LVMH Moet Hennessy", "S.N.G.N." vs "Societatea Nationala de Gaze Naturale" initials
+    return any(w in whole_reported for w in mine) or any(w in whole_registered for w in theirs)
 
 
 AnyCompany = Union[
