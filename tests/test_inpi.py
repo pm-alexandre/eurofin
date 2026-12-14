@@ -308,7 +308,7 @@ def test_cli_items_lists_cerfa_lines() -> None:
 
     from eurofin.cli import app
 
-    result = CliRunner().invoke(app, ["items", "--source", "inpi", "-s", "income"])
+    result = CliRunner().invoke(app, ["items", "--source", "inpi", "-s", "income"], env={"COLUMNS": "200"})
     assert result.exit_code == 0, result.output
     assert "FY + FZ" in result.output and "250 + 252" in result.output
 

@@ -19,14 +19,14 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from eurofin import __version__
-from eurofin.company import Company, Financials, _check_history_args, compare
+from eurofin.company import Company, Financials, _check_history_args, compare, load_facts, load_financials
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     FI_LINE_ITEMS,
-    FR_LINE_ITEMS,
     LINE_ITEMS,
     SK_LINE_ITEMS,
     cerfa_formula,
+    french_items_all,
     metric_info,
 )
 from eurofin.danish import DanishCompany
@@ -178,12 +178,14 @@ def get_statement(
     start_year: int | None = None,
     end_year: int | None = None,
     source: Literal["auto", "esef", "inpi", "dk", "fi", "sk"] = "auto",
+    consolidated: bool = False,
     full: bool = False,
 ) -> dict[str, Any]:
     """Get a normalised financial statement of a company over several fiscal years.
 
     Two sources: "esef" (EU-listed groups, consolidated IFRS accounts) and "inpi" (any French
-    company, statutory French GAAP accounts of the legal entity, no cash flow statement).
+    company, statutory French GAAP accounts of the legal entity, or with consolidated=True the
+    group's consolidated accounts; no cash flow statement).
 
     Args:
         company: Company name (e.g. "Vinci"), stock ticker (e.g. "MC.PA"), 20-character LEI,
@@ -197,13 +199,22 @@ def get_statement(
         end_year: Last fiscal year wanted; defaults to the latest available.
         source: "auto" (a SIREN uses INPI, "DK:<CVR>" / "FI:<Business ID>" / "SK:<IČO>" the national
             registry, anything else EU-listed companies), "esef", "inpi", "dk", "fi" or "sk".
+        consolidated: French companies (SIREN): the group's consolidated accounts filed with INPI
+            instead of the parent company's own statutory accounts. Fewer line items. Listed
+            companies are always consolidated; Danish and Finnish registries have no group accounts.
         full: Every line as the company presents it (its labels, order, subtotals and signs:
             expenses usually negative), each with its depth and XBRL concept, instead of the
             normalised items. Listed companies only; slower the first time (reads the report layout).
     """
     with _tool_errors():
         target = open_company(company, source=source)
-        fin = target.financials(_span(years, start_year, end_year), start=start_year, end=end_year)
+        fin = load_financials(
+            target,
+            _span(years, start_year, end_year),
+            start=start_year,
+            end=end_year,
+            consolidated=consolidated,
+        )
         stmt: Statement = getattr(fin, _STATEMENT_METHODS[statement])(full=full)
         issues = fin.check()
     return {
@@ -245,6 +256,7 @@ def compare_companies(
     start_year: int | None = None,
     end_year: int | None = None,
     source: Literal["auto", "esef", "inpi", "dk", "fi", "sk"] = "auto",
+    consolidated: bool = False,
 ) -> dict[str, Any]:
     """Compare one financial metric across several companies.
 
@@ -256,6 +268,8 @@ def compare_companies(
         start_year: First fiscal year wanted, e.g. 2021.
         end_year: Last fiscal year wanted; defaults to the latest available.
         source: "auto" (SIRENs use INPI), "esef" (listed companies) or "inpi" (French companies).
+        consolidated: Use the group's consolidated accounts for French companies too (INPI), so
+            that unlisted French groups compare with listed ones.
     """
     with _tool_errors():
         ratio = next((r for r in RATIOS if r.name == metric), None)
@@ -264,7 +278,15 @@ def compare_companies(
         else:
             name, label, _, per_share = metric_info(metric)
         span = _span(years, start_year, end_year)
-        table = compare(companies, name, years=span, start=start_year, end=end_year, source=source)
+        table = compare(
+            companies,
+            name,
+            years=span,
+            start=start_year,
+            end=end_year,
+            source=source,
+            consolidated=consolidated,
+        )
     return {
         "metric": name,
         "label": label,
@@ -287,6 +309,7 @@ def get_ratios(
     start_year: int | None = None,
     end_year: int | None = None,
     source: Literal["auto", "esef", "inpi", "dk", "fi", "sk"] = "auto",
+    consolidated: bool = False,
 ) -> dict[str, Any]:
     """Get financial ratios of a company (margins, returns, financial structure, cash flow).
 
@@ -302,10 +325,19 @@ def get_ratios(
         end_year: Last fiscal year wanted; defaults to the latest available.
         source: "auto" (a SIREN uses INPI, "DK:<CVR>" / "FI:<Business ID>" / "SK:<IČO>" the national
             registry, anything else EU-listed companies), "esef", "inpi", "dk", "fi" or "sk".
+        consolidated: French companies (SIREN): the group's consolidated accounts filed with INPI
+            instead of the parent company's own statutory accounts. Fewer line items. Listed
+            companies are always consolidated; Danish and Finnish registries have no group accounts.
     """
     with _tool_errors():
         target = open_company(company, source=source)
-        fin = target.financials(_span(years, start_year, end_year), start=start_year, end=end_year)
+        fin = load_financials(
+            target,
+            _span(years, start_year, end_year),
+            start=start_year,
+            end=end_year,
+            consolidated=consolidated,
+        )
         result = fin.ratios()
     table = result.to_df()
     info = result.formulas.to_dict("records")
@@ -334,6 +366,7 @@ def get_history(
     start_year: int | None = None,
     end_year: int | None = None,
     source: Literal["auto", "esef", "inpi", "dk", "fi", "sk"] = "auto",
+    consolidated: bool = False,
 ) -> dict[str, Any]:
     """Get the long history of one line item, over every annual report available.
 
@@ -350,12 +383,15 @@ def get_history(
         end_year: Last fiscal year wanted; defaults to the latest report.
         source: "auto" (a SIREN uses INPI, "DK:<CVR>" / "FI:<Business ID>" / "SK:<IČO>" the national
             registry, anything else EU-listed companies), "esef", "inpi", "dk", "fi" or "sk".
+        consolidated: French companies (SIREN): the group's consolidated accounts filed with INPI
+            instead of the parent company's own statutory accounts. Fewer line items. Listed
+            companies are always consolidated; Danish and Finnish registries have no group accounts.
     """
     with _tool_errors():
         _check_history_args(metric, start_year, end_year)
         name, label, _, per_share = metric_info(metric)
         target = open_company(company, source=source)
-        frame = target.facts(name, start=start_year, end=end_year)
+        frame = load_facts(target, name, start=start_year, end=end_year, consolidated=consolidated)
     return {
         "company": target.name,
         "metric": name,
@@ -435,9 +471,10 @@ def list_line_items(source: Literal["esef", "inpi", "dk", "fi", "sk"] = "esef") 
                 "item": i.name,
                 "label": i.label,
                 "statement": i.statement,
+                # C complete, S simplified, K consolidated (consolidated=True)
                 "cerfa_lines": {kind: cerfa_formula(lines, prefix="") for kind, lines in i.layouts.items()},
             }
-            for i in FR_LINE_ITEMS
+            for i in french_items_all()
         ]
         french += [
             {"item": r.name, "label": r.label, "statement": "ratio", "formula": r.formula, "unit": r.unit}

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- French consolidated accounts (INPI type "K"): `FrenchCompany.financials(consolidated=True)`,
+  `facts(..., consolidated=True)`, `compare(..., consolidated=True)`, `--consolidated` in the CLI
+  and `consolidated` in the MCP tools. This gives the group figures of unlisted French groups.
+  Items: revenue, operating income, financial items, net income with its group and minority
+  shares, goodwill, balance sheet totals. Equity and income tax are left out because INPI keys
+  them in two incompatible ways. `check()` flags years whose figures differ from the prior-year
+  comparative of the next accounts (restatements or keying errors), or repeat the previous
+  year's figures exactly.
 - Slovak companies: `SlovakCompany("00681300")`, `eurofin show SK:00681300` (or `--country SK`),
   from the Register of Financial Statements' open API (CC0, no account): the statutory Slovak
   GAAP accounts every company files, from 2014 (standard and micro-entity forms), with the form

@@ -14,11 +14,11 @@ from eurofin._display import statement_html, statement_view
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     FI_LINE_ITEMS,
-    FR_LINE_ITEMS,
     LINE_ITEMS,
     SK_LINE_ITEMS,
     LineItem,
     StatementKind,
+    french_items_all,
     items_for,
 )
 from eurofin.filing import Filing
@@ -267,7 +267,7 @@ class Statement:
         concepts = self.details["concept"].astype(str)
         sources: list[Sequence[Any]] = [
             LINE_ITEMS,
-            FR_LINE_ITEMS,
+            french_items_all(),
             DK_LINE_ITEMS,
             FI_LINE_ITEMS,
             SK_LINE_ITEMS,
@@ -276,7 +276,7 @@ class Statement:
             (
                 items
                 for prefix, items in (
-                    ("cerfa:", FR_LINE_ITEMS),
+                    ("cerfa:", french_items_all()),
                     ("fsa:", DK_LINE_ITEMS),
                     ("fi_MC:", FI_LINE_ITEMS),
                     ("ruz:", SK_LINE_ITEMS),
