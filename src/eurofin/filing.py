@@ -6,11 +6,14 @@ import logging
 import math
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 
 from eurofin.sources.xbrl_filings import BASE_URL, XbrlFilingsClient
+
+if TYPE_CHECKING:
+    from eurofin.notes import Notes
 
 logger = logging.getLogger(__name__)
 
@@ -232,6 +235,60 @@ class Filing(BaseModel):
             if skipped:
                 logger.debug("Filing %s: skipped %d facts without period", self.id, skipped)
         return self._facts
+
+    @property
+    def package_link(self) -> str | None:
+        """Absolute link to the report package (ZIP with the XHTML report), to download it.
+
+        Example:
+            >>> Company("Vinci").filings()[0].package_link  # doctest: +SKIP
+            'https://filings.xbrl.org/213800WFQ334R8UXUG83/2025-12-31/ESEF/FR/0/VINCI-2025-12-31-1-fr.zip'
+        """
+        return _absolute(self.package_url)
+
+    def open(self) -> str | None:
+        """Open the annual report in the web browser (filings.xbrl.org's viewer); returns the link.
+
+        Example:
+            >>> Company("Vinci").filings()[0].open()  # doctest: +SKIP
+        """
+        import webbrowser
+
+        link = self.viewer_url or self.package_link
+        if link:
+            webbrowser.open(link)
+        return link
+
+    def notes(self) -> Notes:
+        """The notes and policies of the report, as text (ESEF tags them since 2022).
+
+        Example:
+            >>> notes = Company("Vinci").filings()[0].notes()  # doctest: +SKIP
+            >>> print(notes["income tax"].text[:300])  # doctest: +SKIP
+        """
+        from eurofin.notes import notes_from_report
+
+        return notes_from_report(self.report(), company=self._entity_name(), fiscal_year=self.fiscal_year)
+
+    def entity_info(self) -> dict[str, str]:
+        """What the report says about the company: name, legal form, registered office, activities...
+
+        Example:
+            >>> Company("Vinci").filings()[0].entity_info()["legal_form"]  # doctest: +SKIP
+            'société anonyme à conseil d’administration'
+        """
+        from eurofin.notes import entity_info_from_report
+
+        return entity_info_from_report(self.report())
+
+    def _entity_name(self) -> str:
+        from eurofin.notes import ENTITY_CONCEPTS, html_to_text
+
+        concept = ENTITY_CONCEPTS["name"]
+        for raw in self.report().get("facts", {}).values():
+            if raw.get("dimensions", {}).get("concept") == concept and isinstance(raw.get("value"), str):
+                return html_to_text(raw["value"])
+        return self.lei
 
     def report(self) -> dict[str, Any]:
         """The raw xBRL-JSON document (cached), e.g. for its ``documentInfo``."""

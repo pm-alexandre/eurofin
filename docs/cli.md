@@ -79,6 +79,21 @@ eurofin ratios 552081317                    # a French company (statutory accoun
 
 "—" means an input of the ratio is not reported for that year; see [Ratios](python-api.md#ratios).
 
+## Annual report text
+
+Listed companies only (ESEF reports): the notes to the accounts, the company's details and
+its reports.
+
+```bash
+eurofin notes vinci                  # list the notes of the latest annual report
+eurofin notes vinci "income tax"     # print one note as text
+eurofin notes vinci goodwill -y 2024 -o goodwill.txt
+eurofin notes asml "Cymer" --in-text # notes whose text mentions a word
+eurofin info asml                    # legal form, registered office, activities, parent
+eurofin filings vinci                # every report on filings.xbrl.org, with a link
+eurofin open vinci --year 2024       # open the annual report in the browser
+```
+
 ## Other commands
 
 ```bash

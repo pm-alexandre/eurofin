@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import io
 import locale
 import logging
 import math
+import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from enum import Enum
@@ -22,7 +24,7 @@ from rich.text import Text
 from eurofin import __version__
 from eurofin._display import pick_scale
 from eurofin.checks import Issue
-from eurofin.company import _check_history_args, compare, load_facts, load_financials
+from eurofin.company import Company, _check_history_args, compare, load_facts, load_financials
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     FI_LINE_ITEMS,
@@ -79,6 +81,10 @@ def main(
     ] = False,
 ) -> None:
     """European company financial statements from official ESEF (XBRL) annual reports."""
+    for stream in (sys.stdout, sys.stderr):
+        # A console or pipe in a legacy code page must not crash on a character it lacks.
+        if isinstance(stream, io.TextIOWrapper) and (stream.encoding or "").lower() not in ("utf-8", "utf8"):
+            stream.reconfigure(errors="replace")
     logging.basicConfig(
         level=logging.WARNING,
         format="%(message)s",
@@ -782,6 +788,133 @@ def _ratio_list() -> Table:
     for ratio in RATIOS:
         table.add_row(ratio.name, ratio.label, ratio.formula, ", ".join(ratio.accounts))
     return table
+
+
+CompanyArg = Annotated[
+    str, typer.Argument(help="Name, ticker or LEI of a listed company, e.g. vinci or MC.PA.")
+]
+CountryOpt = Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")]
+
+
+def _listed(company: str, country: str | None) -> Company:
+    """A listed company: annual report text exists only in ESEF reports."""
+    target = open_company(company, source="auto", country=country)
+    if not isinstance(target, Company):
+        raise ValueError(
+            f"{target.name}: annual report text, links and details come from ESEF reports, which "
+            "only listed companies publish. National registries give the figures only; for a "
+            "listed company, give its name, ticker or LEI."
+        )
+    return target
+
+
+@app.command()
+def filings(company: CompanyArg, country: CountryOpt = None) -> None:
+    """List a listed company's reports on filings.xbrl.org, with a link to read each one.
+
+    Example: `eurofin filings vinci`.
+    """
+    with _friendly_errors():
+        with err.status(f"Listing the reports of {company}…"):
+            target = _listed(company, country)
+            reports = target.filings()
+        table = Table(title=f"{target.name} — reports (LEI {target.lei})", title_justify="left")
+        for column in ("closing date", "fiscal year", "added", "errors", "viewer"):
+            table.add_column(column, overflow="fold", no_wrap=column != "viewer")
+        for filing in reports:
+            table.add_row(
+                filing.period_end.isoformat(),
+                str(filing.fiscal_year),
+                (filing.date_added or "")[:10],
+                "" if filing.error_count is None else str(filing.error_count),
+                filing.viewer_url or filing.package_link or "",
+            )
+        out.print(table)
+        err.print("Interim reports are listed too; `eurofin open` opens the latest annual one.")
+
+
+@app.command("open")
+def open_report(
+    company: CompanyArg,
+    year: Annotated[int | None, typer.Option("--year", "-y", help="Fiscal year (default: latest).")] = None,
+    country: CountryOpt = None,
+) -> None:
+    """Open a listed company's annual report in the web browser.
+
+    Example: `eurofin open vinci --year 2024`.
+    """
+    with _friendly_errors():
+        with err.status(f"Finding the annual report of {company}…"):
+            filing = _listed(company, country).annual_report(year)
+        link = filing.open()
+        out.print(link or "This report has no link.")
+
+
+@app.command()
+def info(company: CompanyArg, country: CountryOpt = None) -> None:
+    """What a listed company's latest annual report says about it: legal form, address, activities.
+
+    Example: `eurofin info asml`.
+    """
+    with _friendly_errors():
+        with err.status(f"Reading the annual report of {company}…"):
+            details = _listed(company, country).info()
+        table = Table(show_header=False, box=None)
+        table.add_column(style="bold", no_wrap=True)
+        table.add_column(overflow="fold")
+        for key, value in details.items():
+            table.add_row(key.replace("_", " "), value)
+        out.print(table)
+
+
+@app.command()
+def notes(
+    company: CompanyArg,
+    topic: Annotated[
+        str | None,
+        typer.Argument(help="Note to print, e.g. 'income tax' or 'goodwill'. Omit to list the notes."),
+    ] = None,
+    year: Annotated[int | None, typer.Option("--year", "-y", help="Fiscal year (default: latest).")] = None,
+    in_text: Annotated[
+        bool, typer.Option("--in-text", help="With a topic: list the notes whose text mentions it.")
+    ] = False,
+    country: CountryOpt = None,
+    output: Annotated[Path | None, typer.Option("--output", "-o", help="Save the text to a file.")] = None,
+) -> None:
+    """Read the notes to the accounts of a listed company's annual report.
+
+    Example: `eurofin notes vinci` lists them, `eurofin notes vinci "income tax"` prints one.
+    """
+    with _friendly_errors():
+        with err.status(f"Reading the annual report of {company}…"):
+            found = _listed(company, country).notes(year)
+        if not len(found):
+            raise ValueError(
+                f"The {found.fiscal_year} report of {found.company} tags no note as text "
+                "(ESEF requires it from fiscal year 2022). Try `eurofin open` to read the report."
+            )
+        if topic is None or in_text:
+            listed = found.search(topic, in_text=True) if topic else found
+            table = Table(title=f"{found.company} {found.fiscal_year} — notes", title_justify="left")
+            for column in ("title", "concept", "characters"):
+                table.add_column(
+                    column, overflow="fold", justify="right" if column == "characters" else "left"
+                )
+            for note in listed:
+                table.add_row(note.title, note.concept, f"{len(note.text):,}")
+            out.print(table)
+            return
+        try:
+            note = found[topic]
+        except KeyError as exc:
+            raise ValueError(f"{exc.args[0]} Use --in-text to search the text.") from exc
+        text = str(note)
+        if output is not None:
+            output.write_text(text, encoding="utf-8")
+            err.print(f"Saved to {output}")
+        else:
+            out.print(f"[bold]{note.title}[/bold] [dim]({note.concept})[/dim]\n", highlight=False)
+            out.print(note.text, highlight=False, markup=False)
 
 
 @app.command()

@@ -39,6 +39,8 @@ def test_tools_are_listed() -> None:
         "get_ratios",
         "get_history",
         "list_line_items",
+        "get_report_notes",
+        "get_company_info",
     }
 
 

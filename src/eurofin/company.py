@@ -19,6 +19,7 @@ from eurofin.concepts import StatementKind, metric_info
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, EurofinError, NoFilingsFound
 from eurofin.filing import Filing
 from eurofin.full_statements import build_full_statement
+from eurofin.notes import Notes
 from eurofin.ratios import AccountsKind, Ratios, compute_ratios, get_ratio, is_ratio
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_name
@@ -320,6 +321,55 @@ class Company:
         years = [f.fiscal_year for f in filings]
         expected = _history_years(years, start, end)
         return Financials(self.name, filings, expected).history(metric)
+
+    def annual_report(self, year: int | None = None) -> Filing:
+        """The annual report of fiscal ``year`` (the latest by default).
+
+        Raises:
+            NoFilingsFound: No annual report for that year.
+
+        Example:
+            >>> Company("Vinci").annual_report(2024).viewer_url  # doctest: +SKIP
+        """
+        found = self.annual_filings(1, start=year, end=year)
+        if not found:
+            raise self._no_filings(_describe_span(None, year, year))
+        return found[0]
+
+    def notes(self, year: int | None = None) -> Notes:
+        """The notes to the accounts of one annual report, as text (latest year by default).
+
+        ESEF reports tag each note as a block of text since fiscal year 2022 (2023 for some
+        countries); older reports give few or no notes.
+
+        Example:
+            >>> notes = Company("Vinci").notes()  # doctest: +SKIP
+            >>> notes.search("goodwill").to_df()  # doctest: +SKIP
+            >>> print(notes["income tax"])  # doctest: +SKIP
+        """
+        return self.annual_report(year).notes()
+
+    def info(self) -> dict[str, str]:
+        """What the latest annual report says about the company, with its LEI and country.
+
+        Keys (when reported): ``name``, ``legal_form``, ``registered_office``, ``domicile``,
+        ``country_of_incorporation``, ``principal_place_of_business``, ``activities``,
+        ``parent``, ``ultimate_parent``; plus ``lei``, ``country`` and ``report``.
+
+        Example:
+            >>> Company("Vinci").info()["registered_office"]  # doctest: +SKIP
+            '1973, boulevard de La Défense, 92000 Nanterre, France'
+        """
+        info: dict[str, str] = {"name": self.name, "lei": self.lei}
+        try:
+            filing = self.annual_report()
+        except NoFilingsFound:
+            return info
+        info.update(filing.entity_info())
+        if filing.country:
+            info["country"] = filing.country
+        info["report"] = filing.viewer_url or filing.package_link or ""
+        return info
 
     def _no_filings(self, span: str) -> NoFilingsFound:
         return NoFilingsFound(

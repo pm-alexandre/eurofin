@@ -101,6 +101,20 @@ compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # rows = companies, column
 compare(["Vinci", "Bouygues", "Eiffage"], "operating_margin")  # ratios too
 ```
 
+Read the annual report itself: the notes to the accounts as text, what the company says about
+itself, and a link to the report.
+
+```python
+notes = vinci.notes()  # notes of the latest annual report (or vinci.notes(2024))
+notes.search("goodwill")  # notes whose title matches
+print(notes["income tax"].text)  # plain text, tables flattened to lines
+vinci.info()  # legal form, registered office, activities, parent, link to the report
+vinci.annual_report(2024).open()  # open the report in the browser
+```
+
+`eurofin notes vinci "income tax"`, `eurofin info vinci` and `eurofin open vinci` do the same
+from the command line ([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/report-text.md)).
+
 ## French companies, listed or not
 
 With a free INPI account, eurofin also reads the statutory accounts of any French company,
