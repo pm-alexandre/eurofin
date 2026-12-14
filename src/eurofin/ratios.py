@@ -20,6 +20,7 @@ from typing import Literal
 
 import pandas as pd
 
+from eurofin._display import ratios_html
 from eurofin.statements import Statement
 
 AccountsKind = Literal["consolidated", "statutory"]
@@ -280,6 +281,15 @@ class Ratios:
         for name, row in self._table.iterrows():
             view.loc[name] = [format_ratio(float(v), units[str(name)]) for v in row]
         return f"<Ratios {self.company}>\n{view.to_string()}"
+
+    def _repr_html_(self) -> str:
+        units = dict(zip(self.formulas["ratio"], self.formulas["unit"], strict=True))
+        view = self._table.astype(object)
+        for name, row in self._table.iterrows():
+            view.loc[name] = [format_ratio(float(v), units[str(name)]) for v in row]
+        labels = dict(zip(self.formulas["ratio"], self.formulas["label"], strict=True))
+        formulas = dict(zip(self.formulas["ratio"], self.formulas["formula"], strict=True))
+        return ratios_html(self.company, self._table, labels, view, formulas)
 
 
 def format_ratio(value: float, unit: str, divisor: float = 1e6) -> str:

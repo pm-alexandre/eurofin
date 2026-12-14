@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 import math
 import sys
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any, Literal
 
@@ -25,8 +25,6 @@ from eurofin.concepts import (
     FI_LINE_ITEMS,
     FR_LINE_ITEMS,
     LINE_ITEMS,
-    FrenchLineItem,
-    LineItem,
     cerfa_formula,
     metric_info,
 )
@@ -100,18 +98,7 @@ def _full_payload(stmt: Statement) -> list[dict[str, Any]]:
 def _statement_payload(stmt: Statement) -> list[dict[str, Any]]:
     if stmt.outline is not None:
         return _full_payload(stmt)
-    concept_names = stmt.details["concept"].astype(str)
-    if concept_names.str.startswith("cerfa:").any():
-        primary: Sequence[FrenchLineItem | LineItem] = FR_LINE_ITEMS
-    elif concept_names.str.startswith("fsa:").any():
-        primary = DK_LINE_ITEMS
-    elif concept_names.str.startswith("fi_MC:").any():
-        primary = FI_LINE_ITEMS
-    else:
-        primary = LINE_ITEMS
-    every: list[FrenchLineItem | LineItem] = [*LINE_ITEMS, *FR_LINE_ITEMS, *DK_LINE_ITEMS, *FI_LINE_ITEMS]
-    labels = {i.name: i.label for i in every}
-    labels.update({i.name: i.label for i in primary})
+    labels = stmt.labels()
     concepts = stmt.details.groupby("item")["concept"].agg(lambda s: sorted(set(s)))
     return [
         {
