@@ -42,6 +42,7 @@ What this means in practice:
 | Norway | Brønnøysundregistrene (Regnskapsregisteret) | Yes: `data.brreg.no/regnskapsregisteret` (JSON) | JSON key figures (income statement and balance sheet) | No account; NLOD licence; "preview" service without guarantees, **latest fiscal year only**; returned HTTP 503 on 13 Dec 2026. Enhetsregisteret (names) is open (**verified**) | Organisasjonsnummer: **9 digits**, modulus-11 check (clashes with SIREN) |
 | Sweden | Bolagsverket | Yes: "Värdefulla datamängder" API (HVD) | iXBRL for digitally filed annual reports (since ~2020); paper filings as images | Free, but needs an OAuth2 client registered on Bolagsverket's API portal; per-document fees still apply on other channels | Organisationsnummer: 10 digits (`556012-5790`) |
 | Finland | PRH (Patent and Registration Office) | Yes: `avoindata.prh.fi` open data, including an XBRL financials API | XBRL instances built from the filed iXBRL statements (one accounting code per line), listed in JSON; only digitally filed statements (PDF filings are not covered) | **Verified: no account**; CC BY 4.0; updated daily | Business ID (Y-tunnus): 7 digits + hyphen + check digit (`0112038-9`) |
+| Slovakia | Register účtovných závierok (RÚZ, Ministry of Finance) | Yes: `registeruz.sk/cruz-public/api` (JSON) | Cells of the Slovak GAAP forms (standard and micro-entity, from 2014) as data; IFRS statements as PDF only | **Verified: no account, no key**; CC0; no stated rate limit; no name search in the API | IČO: 8 digits (`00681300`) |
 | Poland | KRS (Ministry of Justice) + RDF | Partly: `api-krs.ms.gov.pl` (register extract, **verified** open) | Financial statements in the Ministry of Finance XML schema (ESEF iXBRL for IFRS filers), downloadable from the RDF portal | KRS extract API open, no key; no documented public API for financial statements (RDF portal only) | KRS: 10 digits (`0000019193`); NIP 10 digits; REGON 9 or 14 digits (clashes with SIREN / SIRET) |
 
 ## Recommended order of implementation
@@ -66,9 +67,12 @@ Ranked by value for eurofin users divided by effort and legal friction:
    or precision. Revisit if KVK lifts the limit or publishes identified data.
 5. **Sweden**: free HVD API with iXBRL annual reports, but needs an OAuth client
    registration.
-6. **Norway**: open and simple, but only the latest year's key figures: not enough for
+6. **Slovakia** (implemented, see [Slovak companies](slovak-companies.md)): every
+   company's statutory accounts as form cells, open (CC0), no account; companies reporting under
+   IFRS (most large ones) file PDFs only.
+7. **Norway**: open and simple, but only the latest year's key figures: not enough for
    multi-year statements.
-7. **Belgium**: rich XBRL data, but the API requires an approved developer-portal
+8. **Belgium**: rich XBRL data, but the API requires an approved developer-portal
    subscription.
 
 Not feasible today with free official data: **Germany, Italy, Spain** (no open accounts API),
@@ -86,7 +90,7 @@ working unchanged. National numbers overlap badly:
 
 | Length | Formats |
 |---|---|
-| 8 digits | UK (`01234567`), Netherlands (KVK), Denmark (CVR) |
+| 8 digits | UK (`01234567`), Netherlands (KVK), Denmark (CVR), Slovakia (IČO) |
 | 9 digits | **France (SIREN)**, Norway (orgnr), Poland (REGON) |
 | 10 digits | Sweden, Belgium, Poland (KRS, NIP) |
 | 14 digits | **France (SIRET)**, Poland (long REGON) |

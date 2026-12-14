@@ -361,6 +361,96 @@ FR_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
 )
 
 
+def _sk(
+    name: str,
+    label: str,
+    statement: StatementKind,
+    pod: list[tuple[int, int]],
+    muj: list[tuple[int, int]],
+    sign: Literal[1, -1] = 1,
+) -> FrenchLineItem:
+    """A Slovak line: ``(table, row)`` cells of template 699 (Úč POD) and 687 (Úč MUJ), summed."""
+    layouts = {
+        "699": tuple(CerfaLine(t, str(r), "N") for t, r in pod),
+        "687": tuple(CerfaLine(t, str(r), "N") for t, r in muj),
+    }
+    return FrenchLineItem(name, label, statement, statement == "balance", layouts, sign)
+
+
+# Slovak statutory accounts (Slovak GAAP), from the forms filed with the Register of Financial
+# Statements: template 699 "Úč POD" (standard) and 687 "Úč MUJ" (micro entities). Tables: 1
+# assets (net amounts), 2 equity and liabilities, 3 income statement. Expenses are reported as
+# positive costs on the forms, hence ``sign=-1``. Row numbers are those printed on the forms.
+SK_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
+    # Micro entities have no net turnover line: their revenue is the sales of goods (02) and of
+    # own products and services (03).
+    _sk("revenue", "Net turnover (čistý obrat)", "income", [(3, 1)], [(3, 2), (3, 3)]),
+    _sk(
+        "operating_revenue",
+        "Total operating income (výnosy z hospodárskej činnosti)",
+        "income",
+        [(3, 2)],
+        [(3, 1)],
+    ),
+    _sk("employee_expenses", "Personnel expenses (osobné náklady)", "income", [(3, 15)], [(3, 12)], sign=-1),
+    _sk(
+        "depreciation_amortisation",
+        "Depreciation, amortisation and impairment of fixed assets",
+        "income",
+        [(3, 21)],
+        [(3, 14)],
+        sign=-1,
+    ),
+    _sk(
+        "operating_income",
+        "Operating result (výsledok z hospodárskej činnosti)",
+        "income",
+        [(3, 27)],
+        [(3, 18)],
+    ),
+    _sk("finance_income", "Income from financial activities", "income", [(3, 29)], [(3, 20)]),
+    _sk("finance_costs", "Expenses of financial activities", "income", [(3, 45)], [(3, 27)], sign=-1),
+    _sk(
+        "financial_result", "Financial result (výsledok z finančnej činnosti)", "income", [(3, 55)], [(3, 34)]
+    ),
+    _sk("profit_before_tax", "Profit before tax", "income", [(3, 56)], [(3, 35)]),
+    _sk("income_tax", "Income tax", "income", [(3, 57)], [(3, 36)], sign=-1),
+    _sk("net_income", "Net profit or loss after tax", "income", [(3, 61)], [(3, 38)]),
+    _sk("intangible_assets", "Intangible fixed assets", "balance", [(1, 3)], [(1, 3)]),
+    _sk("property_plant_equipment", "Tangible fixed assets", "balance", [(1, 11)], [(1, 4)]),
+    _sk("non_current_assets", "Non-current assets (neobežný majetok)", "balance", [(1, 2)], [(1, 2)]),
+    _sk("inventories", "Inventories", "balance", [(1, 34)], [(1, 15)]),
+    _sk("trade_receivables", "Current trade receivables", "balance", [(1, 54)], [(1, 18)]),
+    _sk("current_assets", "Current assets (obežný majetok)", "balance", [(1, 33)], [(1, 14)]),
+    _sk("cash", "Cash and bank accounts", "balance", [(1, 71)], [(1, 22)]),
+    _sk("total_assets", "Total assets", "balance", [(1, 1)], [(1, 1)]),
+    _sk("share_capital", "Share capital", "balance", [(2, 81)], [(2, 26)]),
+    _sk("total_equity", "Equity (vlastné imanie)", "balance", [(2, 80)], [(2, 25)]),
+    _sk("provisions", "Provisions, long and short term", "balance", [(2, 118), (2, 136)], [(2, 36), (2, 43)]),
+    _sk("bank_loans", "Bank loans, long and short term", "balance", [(2, 121), (2, 139)], [(2, 37), (2, 44)]),
+    _sk("trade_payables", "Current trade payables", "balance", [(2, 123)], [(2, 39)]),
+    # Accruals and deferred income (C.) are outside liabilities (B.) on Slovak forms.
+    _sk(
+        "total_liabilities",
+        "Liabilities incl. provisions and bank loans (záväzky)",
+        "balance",
+        [(2, 101)],
+        [(2, 34)],
+    ),
+    _sk("total_equity_and_liabilities", "Total equity and liabilities", "balance", [(2, 79)], [(2, 24)]),
+)
+
+
+def slovak_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
+    """Slovak line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in slovak_items_for("income")][:2]
+        ['revenue', 'operating_revenue']
+    """
+    return tuple(item for item in SK_LINE_ITEMS if item.statement == statement)
+
+
 def french_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     """Return the French statutory-accounts line items of one statement, in display order.
 
@@ -636,5 +726,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for fi in FI_LINE_ITEMS:
         if fi.name == name:
             return fi.name, fi.label, fi.statement, False
+    for sk in SK_LINE_ITEMS:
+        if sk.name == name:
+            return sk.name, sk.label, sk.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover

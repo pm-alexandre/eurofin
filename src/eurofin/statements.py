@@ -16,6 +16,7 @@ from eurofin.concepts import (
     FI_LINE_ITEMS,
     FR_LINE_ITEMS,
     LINE_ITEMS,
+    SK_LINE_ITEMS,
     LineItem,
     StatementKind,
     items_for,
@@ -255,7 +256,7 @@ class Statement:
         return text
 
     def labels(self) -> dict[str, str]:
-        """Readable label of each line item (from the source's own items: IFRS, French, Danish, Finnish).
+        """Readable label of each line item (from the source's own items, IFRS or national).
 
         Example:
             >>> stmt.labels()["revenue"]  # doctest: +SKIP
@@ -264,7 +265,13 @@ class Statement:
         if self.outline is not None:
             return {str(i): str(i) for i in self._table.index}
         concepts = self.details["concept"].astype(str)
-        sources: list[Sequence[Any]] = [LINE_ITEMS, FR_LINE_ITEMS, DK_LINE_ITEMS, FI_LINE_ITEMS]
+        sources: list[Sequence[Any]] = [
+            LINE_ITEMS,
+            FR_LINE_ITEMS,
+            DK_LINE_ITEMS,
+            FI_LINE_ITEMS,
+            SK_LINE_ITEMS,
+        ]
         primary = next(
             (
                 items
@@ -272,6 +279,7 @@ class Statement:
                     ("cerfa:", FR_LINE_ITEMS),
                     ("fsa:", DK_LINE_ITEMS),
                     ("fi_MC:", FI_LINE_ITEMS),
+                    ("ruz:", SK_LINE_ITEMS),
                 )
                 if concepts.str.startswith(prefix).any()
             ),
