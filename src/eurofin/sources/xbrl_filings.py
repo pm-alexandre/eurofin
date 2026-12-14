@@ -205,6 +205,62 @@ class XbrlFilingsClient:
         )
         return [{"id": f["id"], **f["attributes"]} for f in resp.json()["data"]]
 
+    def recent_filings(
+        self,
+        *,
+        country: str | None = None,
+        period_from: str | None = None,
+        period_to: str | None = None,
+        limit: int = 50,
+    ) -> list[dict[str, Any]]:
+        """Filings of every company, most recently added first, with the company's name and LEI.
+
+        Args:
+            country: ISO country code of the filing (``"FR"``).
+            period_from: Earliest closing date (``"2025-03-01"``), inclusive.
+            period_to: Latest closing date, inclusive.
+            limit: Maximum number of filings (pages of 200 are read until it is reached).
+
+        Example:
+            >>> client.recent_filings(country="FR", limit=1)[0]["entity_name"]  # doctest: +SKIP
+            'OVH GROUPE'
+        """
+        filters = [
+            {"name": "period_end", "op": op, "val": val}
+            for op, val in (("ge", period_from), ("le", period_to))
+            if val is not None
+        ]
+        params: dict[str, Any] = {"sort": "-date_added", "include": "entity", "page[size]": min(limit, 200)}
+        if country:
+            params["filter[country]"] = country.upper()
+        if filters:
+            params["filter"] = json.dumps(filters)
+        found: list[dict[str, Any]] = []
+        page = 1
+        while len(found) < limit:
+            resp = self._get("/api/filings", params={**params, "page[number]": page})
+            body = resp.json()
+            entities = {
+                item["id"]: item["attributes"]
+                for item in body.get("included", [])
+                if item["type"] == "entity"
+            }
+            for item in body["data"]:
+                entity_id = ((item.get("relationships") or {}).get("entity") or {}).get("data") or {}
+                entity = entities.get(entity_id.get("id"), {})
+                found.append(
+                    {
+                        "id": item["id"],
+                        **item["attributes"],
+                        "entity_name": entity.get("name"),
+                        "lei": entity.get("identifier"),
+                    }
+                )
+            if not body["data"] or "next" not in body.get("links", {}):
+                break
+            page += 1
+        return found[:limit]
+
     def read_range(self, path: str, start: int, end: int) -> tuple[bytes, int]:
         """Read bytes ``start`` to ``end`` (inclusive) of a file; also return the file's size.
 

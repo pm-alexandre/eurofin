@@ -101,6 +101,15 @@ compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # rows = companies, column
 compare(["Vinci", "Bouygues", "Eiffage"], "operating_margin")  # ratios too
 ```
 
+The latest reports filed across Europe, newest first (annual and interim):
+
+```python
+from eurofin import latest_filings
+
+latest_filings("FR", limit=20)  # company, LEI, closing date, date added, link
+latest_filings("DK", year=2025, limit=500)  # every Danish report of fiscal 2025
+```
+
 Read the annual report itself: the notes to the accounts as text, what the company says about
 itself, and a link to the report.
 

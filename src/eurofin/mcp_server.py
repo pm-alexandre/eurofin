@@ -34,6 +34,7 @@ from eurofin.danish import DanishCompany
 from eurofin.exceptions import EurofinError
 from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
+from eurofin.latest import latest_filings as _latest_filings
 from eurofin.latvian import LatvianCompany
 from eurofin.ratios import RATIOS
 from eurofin.slovak import SlovakCompany
@@ -511,6 +512,31 @@ def get_company_info(company: str) -> dict[str, str]:
     """
     with _tool_errors():
         return _listed(company).info()
+
+
+@server.tool()
+def latest_filings(
+    country: str | None = None, year: int | None = None, limit: int = 30
+) -> list[dict[str, Any]]:
+    """The reports most recently added to filings.xbrl.org (EU-listed companies), newest first.
+
+    Annual and interim reports alike. Use a result's "lei" as the company of get_statement.
+
+    Args:
+        country: ISO country code, e.g. "FR"; every country by default.
+        year: Fiscal year of the reports.
+        limit: Maximum number of reports (at most 500).
+    """
+    with _tool_errors():
+        frame = _latest_filings(country, year=year, limit=min(limit, 500))
+    return [
+        {
+            **{str(k): v for k, v in row.items() if k not in ("period_end", "added")},
+            "period_end": row["period_end"].isoformat(),
+            "added": row["added"].isoformat() if row["added"] else None,
+        }
+        for row in frame.to_dict(orient="records")
+    ]
 
 
 @server.tool()

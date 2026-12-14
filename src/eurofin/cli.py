@@ -39,6 +39,7 @@ from eurofin.danish import DanishCompany
 from eurofin.exceptions import EurofinError
 from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
+from eurofin.latest import latest_filings
 from eurofin.latvian import LatvianCompany
 from eurofin.ratios import RATIOS, Ratios, format_ratio
 from eurofin.slovak import SlovakCompany
@@ -915,6 +916,45 @@ def notes(
         else:
             out.print(f"[bold]{note.title}[/bold] [dim]({note.concept})[/dim]\n", highlight=False)
             out.print(note.text, highlight=False, markup=False)
+
+
+@app.command()
+def latest(
+    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code, e.g. FR.")] = None,
+    year: Annotated[int | None, typer.Option("--year", "-y", help="Fiscal year of the reports.")] = None,
+    limit: Annotated[int, typer.Option("--limit", "-n", help="Number of reports.")] = 30,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx or .json.")
+    ] = None,
+) -> None:
+    """The reports most recently filed by listed companies, newest first.
+
+    Example: `eurofin latest --country FR`, `eurofin latest -c DK -y 2025 -n 200 -o dk.xlsx`.
+    """
+    with _friendly_errors():
+        with err.status("Reading the latest reports on filings.xbrl.org…"):
+            frame = latest_filings(country, year=year, limit=limit)
+        where = f" — {country.upper()}" if country else ""
+        table = Table(title=f"Latest reports{where}", title_justify="left", header_style="bold")
+        for column in ("added", "company", "country", "closing date", "LEI"):
+            table.add_column(column, overflow="fold", no_wrap=column in ("added", "closing date", "LEI"))
+        for row in frame.itertuples():
+            table.add_row(
+                str(row.added), str(row.company), str(row.country), str(row.period_end), str(row.lei)
+            )
+        out.print(table)
+        if output is not None:
+            suffix = output.suffix.lower()
+            if suffix == ".csv":
+                frame.to_csv(output, index=False)
+            elif suffix == ".xlsx":
+                frame.to_excel(output, index=False)
+            elif suffix == ".json":
+                frame.to_json(output, orient="records", indent=2, date_format="iso")
+            else:
+                raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
+            err.print(f"Saved to {output}")
+        err.print("Read one with `eurofin show <LEI>`; interim reports are included.")
 
 
 @app.command()

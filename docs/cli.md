@@ -79,6 +79,12 @@ eurofin ratios 552081317                    # a French company (statutory accoun
 
 "—" means an input of the ratio is not reported for that year; see [Ratios](python-api.md#ratios).
 
+## Latest reports
+
+```bash
+eurofin latest                        # the 30 reports most recently added, every country
+eurofin latest --country FR -n 100    # French ones
+eurofin latest -c DK -y 2025 -n 500 -o dk-2025.xlsx   # every Danish report of fiscal 2025
 ## Annual report text
 
 Listed companies only (ESEF reports): the notes to the accounts, the company's details and

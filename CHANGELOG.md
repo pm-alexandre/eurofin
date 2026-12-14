@@ -6,7 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+
 ### Added
+- `latest_filings(country, year=, limit=)`: the reports most recently added to filings.xbrl.org
+  (company, LEI, closing date, date added, validation errors, link), newest first, by country
+  and fiscal year. CLI: `eurofin latest -c FR -y 2025 -n 100 -o file.xlsx`. MCP:
+  `latest_filings`.
 - Annual report text for listed companies: `Company.notes(year)` gives the notes to the
   accounts as tagged in the ESEF report (`Notes`: search by title or text, `notes["income
   tax"].text`, `.to_df()`); `Company.info()` the legal form, registered office, activities and
@@ -15,12 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `eurofin info`, `eurofin filings`, `eurofin open`. MCP: `get_report_notes`,
   `get_company_info`.
 - The CLI no longer crashes on a character the console's code page cannot show.
-
-### Fixed
-- `check()` no longer reports a nil revenue or total (a dormant company) as a sign error; only
-  a negative one.
-
-### Added
 - Latvian companies: `LatvianCompany("40003032949")`, `eurofin show LV:40003032949` (or
   `--country LV`), `eurofin search NAME --source lv`, from the annual reports the Register of
   Enterprises publishes as open data (CC0, no account): balance sheet, income statement and
@@ -72,6 +71,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `search_company(source="fi")` find Business IDs by name (YTJ, no account).
 
 ### Fixed
+- `check()` no longer reports a nil revenue or total (a dormant company) as a sign error; only
+  a negative one.
 - `eurofin history` no longer fails when the output is not UTF-8 (redirected on Windows).
 
 ## [0.5.0] - 2026-12-13

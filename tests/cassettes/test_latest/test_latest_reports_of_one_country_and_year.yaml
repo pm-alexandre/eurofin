@@ -1,0 +1,120 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - filings.xbrl.org
+      user-agent:
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
+    method: GET
+    uri: https://filings.xbrl.org/api/filings?sort=-date_added&include=entity&page%5Bsize%5D=5&filter%5Bcountry%5D=FR&filter=%5B%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22ge%22%2C+%22val%22%3A+%222025-03-01%22%7D%2C+%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22le%22%2C+%22val%22%3A+%222026-02-28%22%7D%5D&page%5Bnumber%5D=1
+  response:
+    body:
+      string: '{"data": [{"type": "filing", "id": "26089", "attributes": {"period_end":
+        "2025-12-31", "country": "FR", "fxo_id": "969500M5EQJVDASURW53-2025-12-31-ESEF-FR-0",
+        "date_added": "2026-09-08 12:46:03.257806", "processed": "2026-09-08 13:36:43.144278",
+        "published": "2026-09-07 17:14:52", "sha256": "fbc95bd6a8c27ac26a49a807005d2af4c5a4ad78ef1a7c41107cff7b4513548b",
+        "viewer_url": "/969500M5EQJVDASURW53/2025-12-31/ESEF/FR/0/vrankenpommery-2025-12-31-1-fr/reports/ixbrlviewer.html",
+        "package_url": "/969500M5EQJVDASURW53/2025-12-31/ESEF/FR/0/969500M5EQJVDASURW53-2025-12-31.zip",
+        "report_url": "/969500M5EQJVDASURW53/2025-12-31/ESEF/FR/0/vrankenpommery-2025-12-31-1-fr/reports/vrankenpommery-2025-12-31-1-fr.xhtml",
+        "json_url": "/969500M5EQJVDASURW53/2025-12-31/ESEF/FR/0/vrankenpommery-2025-12-31-1-fr.json",
+        "error_count": 3, "warning_count": 0, "inconsistency_count": 0}, "relationships":
+        {"entity": {"links": {"related": "/api/entities/969500M5EQJVDASURW53"}, "data":
+        {"type": "entity", "id": "1807"}}, "validation_messages": {"links": {"related":
+        "/api/filings/26089/validation_messages"}}}, "links": {"self": "/api/filings/26089"}},
+        {"type": "filing", "id": "25242", "attributes": {"period_end": "2025-12-31",
+        "country": "FR", "fxo_id": "9695009DV2698O4ZBU71-2025-12-31-ESEF-FR-0", "date_added":
+        "2026-07-07 20:14:56.325008", "processed": "2026-07-08 12:03:59.161645", "published":
+        "2026-07-02 13:25:48", "sha256": "549d4894284d8a68acd7fc94b814d42d7c814437b1cfef607843326f53345c4c",
+        "viewer_url": "/9695009DV2698O4ZBU71/2025-12-31/ESEF/FR/0/maisonsdumonde-2025-12-31-1-fr/reports/ixbrlviewer.html",
+        "package_url": "/9695009DV2698O4ZBU71/2025-12-31/ESEF/FR/0/9695009DV2698O4ZBU71-2025-12-31.zip",
+        "report_url": "/9695009DV2698O4ZBU71/2025-12-31/ESEF/FR/0/maisonsdumonde-2025-12-31-1-fr/reports/maisonsdumonde-2025-12-31-1-fr.html",
+        "json_url": "/9695009DV2698O4ZBU71/2025-12-31/ESEF/FR/0/maisonsdumonde-2025-12-31-1-fr.json",
+        "error_count": 0, "warning_count": 0, "inconsistency_count": 0}, "relationships":
+        {"entity": {"links": {"related": "/api/entities/9695009DV2698O4ZBU71"}, "data":
+        {"type": "entity", "id": "1228"}}, "validation_messages": {"links": {"related":
+        "/api/filings/25242/validation_messages"}}}, "links": {"self": "/api/filings/25242"}},
+        {"type": "filing", "id": "25131", "attributes": {"period_end": "2025-12-31",
+        "country": "FR", "fxo_id": "969500HIUWVGY6NZSM05-2025-12-31-ESEF-FR-0", "date_added":
+        "2026-06-11 16:32:51.445098", "processed": "2026-06-11 17:26:23.506474", "published":
+        "2026-06-04 20:48:12", "sha256": "c3319d5cbc22860b9c74b96078dd0595bb3c6b2b4d1fdefd8c66e2974902c4d9",
+        "viewer_url": "/969500HIUWVGY6NZSM05/2025-12-31/ESEF/FR/0/ose-2025-12-31-1-en/reports/ixbrlviewer.html",
+        "package_url": "/969500HIUWVGY6NZSM05/2025-12-31/ESEF/FR/0/ose-2025-12-31-1-en.zip",
+        "report_url": "/969500HIUWVGY6NZSM05/2025-12-31/ESEF/FR/0/ose-2025-12-31-1-en/reports/ose-2025-12-31-en.xhtml",
+        "json_url": "/969500HIUWVGY6NZSM05/2025-12-31/ESEF/FR/0/ose-2025-12-31-en.json",
+        "error_count": 3, "warning_count": 6, "inconsistency_count": 0}, "relationships":
+        {"entity": {"links": {"related": "/api/entities/969500HIUWVGY6NZSM05"}, "data":
+        {"type": "entity", "id": "2791"}}, "validation_messages": {"links": {"related":
+        "/api/filings/25131/validation_messages"}}}, "links": {"self": "/api/filings/25131"}},
+        {"type": "filing", "id": "24956", "attributes": {"period_end": "2025-12-31",
+        "country": "FR", "fxo_id": "969500YP0AETQIK48R39-2025-12-31-ESEF-FR-0", "date_added":
+        "2026-05-12 10:43:21.170265", "processed": "2026-05-12 12:21:29.260818", "published":
+        "2026-04-29 06:54:48", "sha256": "ecef499bfd196414357a03564c9720ce4ac724a3a155b7cb3366d50bad8dded4",
+        "viewer_url": "/969500YP0AETQIK48R39/2025-12-31/ESEF/FR/0/969500YP0AETQIK48R39-2024-12-31AR/reports/ixbrlviewer.html",
+        "package_url": "/969500YP0AETQIK48R39/2025-12-31/ESEF/FR/0/969500YP0AETQIK48R39-2024-12-31AR.zip",
+        "report_url": "/969500YP0AETQIK48R39/2025-12-31/ESEF/FR/0/969500YP0AETQIK48R39-2024-12-31AR/reports/969500YP0AETQIK48R39-2024-12-31AR.xhtml",
+        "json_url": "/969500YP0AETQIK48R39/2025-12-31/ESEF/FR/0/969500YP0AETQIK48R39-2024-12-31AR.json",
+        "error_count": 0, "warning_count": 2, "inconsistency_count": 0}, "relationships":
+        {"entity": {"links": {"related": "/api/entities/969500YP0AETQIK48R39"}, "data":
+        {"type": "entity", "id": "2118"}}, "validation_messages": {"links": {"related":
+        "/api/filings/24956/validation_messages"}}}, "links": {"self": "/api/filings/24956"}},
+        {"type": "filing", "id": "24955", "attributes": {"period_end": "2025-12-31",
+        "country": "FR", "fxo_id": "4N6SD705LP5XZKA2A097-2025-12-31-ESEF-FR-0", "date_added":
+        "2026-05-12 10:43:18.650749", "processed": "2026-05-12 12:21:02.726618", "published":
+        "2026-04-29 07:51:52", "sha256": "12094330fd0c317e6b3eaf29ad3ea07b369309c247f49cf818b8efbe402a1018",
+        "viewer_url": "/4N6SD705LP5XZKA2A097/2025-12-31/ESEF/FR/0/4N6SD705LP5XZKA2A097-2025-12-31-1-fr/reports/ixbrlviewer.html",
+        "package_url": "/4N6SD705LP5XZKA2A097/2025-12-31/ESEF/FR/0/4N6SD705LP5XZKA2A097-2025-12-31.zip",
+        "report_url": "/4N6SD705LP5XZKA2A097/2025-12-31/ESEF/FR/0/4N6SD705LP5XZKA2A097-2025-12-31-1-fr/reports/4N6SD705LP5XZKA2A097-2025-12-31-1-fr.xhtml",
+        "json_url": "/4N6SD705LP5XZKA2A097/2025-12-31/ESEF/FR/0/4N6SD705LP5XZKA2A097-2025-12-31-1-fr.json",
+        "error_count": 0, "warning_count": 1, "inconsistency_count": 0}, "relationships":
+        {"entity": {"links": {"related": "/api/entities/4N6SD705LP5XZKA2A097"}, "data":
+        {"type": "entity", "id": "2603"}}, "validation_messages": {"links": {"related":
+        "/api/filings/24955/validation_messages"}}}, "links": {"self": "/api/filings/24955"}}],
+        "links": {"self": "https://filings.xbrl.org/api/filings?sort=-date_added&include=entity&page%5Bsize%5D=5&filter%5Bcountry%5D=FR&filter=%5B%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22ge%22%2C+%22val%22%3A+%222025-03-01%22%7D%2C+%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22le%22%2C+%22val%22%3A+%222026-02-28%22%7D%5D&page%5Bnumber%5D=1",
+        "first": "https://filings.xbrl.org/api/filings?sort=-date_added&include=entity&page%5Bsize%5D=5&filter%5Bcountry%5D=FR&filter=%5B%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22ge%22%2C+%22val%22%3A+%222025-03-01%22%7D%2C+%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22le%22%2C+%22val%22%3A+%222026-02-28%22%7D%5D",
+        "last": "https://filings.xbrl.org/api/filings?sort=-date_added&include=entity&page%5Bsize%5D=5&filter%5Bcountry%5D=FR&filter=%5B%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22ge%22%2C+%22val%22%3A+%222025-03-01%22%7D%2C+%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22le%22%2C+%22val%22%3A+%222026-02-28%22%7D%5D&page%5Bnumber%5D=37",
+        "next": "https://filings.xbrl.org/api/filings?sort=-date_added&include=entity&page%5Bsize%5D=5&filter%5Bcountry%5D=FR&filter=%5B%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22ge%22%2C+%22val%22%3A+%222025-03-01%22%7D%2C+%7B%22name%22%3A+%22period_end%22%2C+%22op%22%3A+%22le%22%2C+%22val%22%3A+%222026-02-28%22%7D%5D&page%5Bnumber%5D=2"},
+        "meta": {"count": 184}, "included": [{"type": "entity", "id": "1807", "attributes":
+        {"identifier": "969500M5EQJVDASURW53", "name": "MAISON POMMERY & ASSOCIES"},
+        "relationships": {"filings": {"links": {"related": "/api/entities/969500M5EQJVDASURW53/filings"}}},
+        "links": {"self": "/api/entities/969500M5EQJVDASURW53"}}, {"type": "entity",
+        "id": "1228", "attributes": {"identifier": "9695009DV2698O4ZBU71", "name":
+        "MAISONS DU MONDE"}, "relationships": {"filings": {"links": {"related": "/api/entities/9695009DV2698O4ZBU71/filings"}}},
+        "links": {"self": "/api/entities/9695009DV2698O4ZBU71"}}, {"type": "entity",
+        "id": "2791", "attributes": {"identifier": "969500HIUWVGY6NZSM05", "name":
+        "OSE IMMUNOTHERAPEUTICS"}, "relationships": {"filings": {"links": {"related":
+        "/api/entities/969500HIUWVGY6NZSM05/filings"}}}, "links": {"self": "/api/entities/969500HIUWVGY6NZSM05"}},
+        {"type": "entity", "id": "2118", "attributes": {"identifier": "969500YP0AETQIK48R39",
+        "name": "VETOQUINOL S.A"}, "relationships": {"filings": {"links": {"related":
+        "/api/entities/969500YP0AETQIK48R39/filings"}}}, "links": {"self": "/api/entities/969500YP0AETQIK48R39"}},
+        {"type": "entity", "id": "2603", "attributes": {"identifier": "4N6SD705LP5XZKA2A097",
+        "name": "Vantiva"}, "relationships": {"filings": {"links": {"related": "/api/entities/4N6SD705LP5XZKA2A097/filings"}}},
+        "links": {"self": "/api/entities/4N6SD705LP5XZKA2A097"}}], "jsonapi": {"version":
+        "1.0"}}'
+    headers:
+      connection:
+      - Keep-Alive
+      content-length:
+      - '8401'
+      content-type:
+      - application/vnd.api+json
+      date:
+      - Mon, 14 Dec 2026 05:07:18 GMT
+      keep-alive:
+      - timeout=5, max=100
+      server:
+      - Apache/2.4.72 (Debian)
+      transfer-encoding:
+      - chunked
+      vary:
+      - User-Agent,Accept-Encoding
+    status:
+      code: 200
+      message: OK
+version: 1
