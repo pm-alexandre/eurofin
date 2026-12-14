@@ -1181,6 +1181,10 @@ def screen_command(
         float | None,
         typer.Option("--min-revenue", help="Only companies with at least this revenue (e.g. 10e6)."),
     ] = None,
+    sector: Annotated[
+        str | None,
+        typer.Option("--sector", help="Activity code prefix (NACE / CAEN), e.g. 29 car makers; RO only."),
+    ] = None,
     output: Annotated[
         Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx or .json.")
     ] = None,
@@ -1189,10 +1193,12 @@ def screen_command(
 
     Example: `eurofin screen EE`, `eurofin screen LV -m net_income -y 2024 --ascending`,
     `eurofin screen EE -m net_margin --min-revenue 10e6`,
-    `eurofin screen EE -m total_assets --consolidated -n 100 -o ee.xlsx`.
+    `eurofin screen EE -m total_assets --consolidated -n 100 -o ee.xlsx`, `eurofin screen RO --sector 29`.
     """
     with _friendly_errors():
-        label = {"EE": "the Estonian", "LV": "the Latvian"}.get(country.upper(), "the national")
+        label = {"EE": "the Estonian", "LV": "the Latvian", "RO": "the Romanian"}.get(
+            country.upper(), "the national"
+        )
         with err.status(f"Ranking the companies in {label} registry's open data…"):
             frame = screen(
                 country,
@@ -1202,12 +1208,15 @@ def screen_command(
                 consolidated=consolidated,
                 ascending=ascending,
                 min_revenue=min_revenue,
+                sector=sector,
             )
         if frame.empty:
             err.print("No company reports this figure for that year (yet).")
             raise typer.Exit(1)
         kind = "groups" if consolidated else "companies"
         unit = next((r.unit for r in RATIOS if r.name == metric), None)
+        if sector is not None:
+            kind += f" in activity {sector}*"
         if min_revenue is not None:
             kind += f" with revenue of at least {min_revenue:,.0f}"
         first = frame.iloc[0]

@@ -33,7 +33,28 @@ eps_diluted                          8.18    8.43    8.65
 
 Printing shows millions for readability; `.to_df()` and exports always use full units.
 
-> Status: early development (v0.1). Feedback and issues welcome.
+## Coverage
+
+Listed groups across the EU, and the accounts of unlisted companies from the national registries
+that publish them as data. Every source is free; one needs a free account.
+
+| Companies | Look up by | Accounts | Years | Account needed |
+|---|---|---|---|---|
+| EU-listed groups (ESEF) | name, ticker, LEI | consolidated IFRS, full statements | 2020 onwards | no |
+| France, every company | SIREN or name | statutory (French GAAP); group accounts when filed | 2017 onwards | free INPI account |
+| Denmark, every company | `DK:` CVR (name with free CVR access) | statutory or group (Danish GAAP or IFRS) | about 2013 onwards | no |
+| Finland | `FI:` Business ID or name | statutory, statements filed digitally | 2021 onwards | no |
+| Slovakia, every company | `SK:` IČO | statutory (Slovak GAAP forms) | 2014 onwards | no |
+| Latvia, every company | `LV:` registration number or name | statutory or group | 2006 onwards | no |
+| Estonia, every company | `EE:` registry code or name | key figures, company or group | 2019 onwards | no |
+| United Kingdom, every company | `GB:` company number or name | UK GAAP accounts filed as iXBRL, company or group | 2010s onwards | free Companies House key |
+| Romania, every company | `RO:` fiscal code (CUI) | key figures of the company's accounts | 2019 onwards | no |
+
+`find_company("name")` searches every source at once; `screen("EE" / "LV" / "RO", "revenue")`
+ranks every company of a country. How each registry was chosen, and why some countries are not
+covered yet: [other registries](https://github.com/pm-alexandre/eurofin/blob/main/docs/registries.md).
+
+> Status: beta (v0.5). Feedback and issues welcome.
 
 ## Installation
 
@@ -82,7 +103,8 @@ order, subtotals and signs (expenses shown negative when the report puts them in
 with each line's XBRL concept in `.outline` and `.details`.
 
 Find a company by name, stock ticker or LEI: `Company("Vinci")`, `Company("DG.PA")`,
-`Company("MC")`. `Company("Total")` matches several companies: the error lists them with
+`Company("MC")`, or its usual name: `Company("Inditex")` finds "INDUSTRIA DE DISEÑO TEXTIL".
+`Company("Total")` matches several companies: the error lists them with
 their LEI. Narrow a search with `Company("Eiffage", country="FR")`. US companies are not
 covered: use [EdgarTools](https://github.com/dgunning/edgartools) for them.
 

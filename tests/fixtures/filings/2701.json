@@ -1,0 +1,109 @@
+{
+ "documentInfo": {
+  "documentType": "https://xbrl.org/2021/xbrl-json",
+  "features": {
+   "xbrl:canonicalValues": true
+  },
+  "namespaces": {
+   "ifrs-full": "http://xbrl.ifrs.org/taxonomy/2020-03-16/ifrs-full",
+   "iso4217": "http://www.xbrl.org/2003/iso4217",
+   "prefab": "http://www.prefab.ro/xbrl/2021",
+   "scheme": "http://standards.iso.org/iso/17442",
+   "xbrl": "https://xbrl.org/2021"
+  },
+  "taxonomy": [
+   "http://www.prefab.ro/xbrl/2021/prefab-2021-12-31.xsd"
+  ]
+ },
+ "facts": {
+  "f35": {
+   "value": "266734736",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:Assets",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f36": {
+   "value": "271278942",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:Assets",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f143": {
+   "value": "6341294",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2020-01-01T00:00:00/2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f144": {
+   "value": "11660073",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00/2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f177": {
+   "value": "194548338",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2020-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f258": {
+   "value": "213977115",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f267": {
+   "value": "213977115",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f348": {
+   "value": "221279292",
+   "decimals": 0,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f421": {
+   "value": "PREFAB SA",
+   "dimensions": {
+    "concept": "ifrs-full:NameOfReportingEntityOrOtherMeansOfIdentification",
+    "language": "en",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00/2022-01-01T00:00:00"
+   }
+  }
+ }
+}

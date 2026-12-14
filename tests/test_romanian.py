@@ -214,3 +214,12 @@ def test_screen_every_company(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="consolidated"):
         screen("RO", "revenue", year=2024, consolidated=True, ro_client=client)
+    cars = screen("RO", "revenue", year=2024, top=5, sector="29", ro_client=client)
+    assert cars["id"].tolist() == ["RO:160796", "RO:6488696"]  # Dacia, Ford: CAEN 2910
+    oil = screen("RO", "revenue", year=2024, sector="06", ro_client=client)  # "610" in the file is 0610
+    assert oil["id"].tolist() == ["RO:1590082"]
+    assert screen("RO", "revenue", year=2024, sector="61", ro_client=client)["id"].tolist() == ["RO:9010105"]
+    with pytest.raises(ValueError, match="only the Romanian"):
+        screen("EE", "revenue", sector="29")
+    with pytest.raises(ValueError, match="1 to 4 digits"):
+        screen("RO", "revenue", sector="car", ro_client=client)
