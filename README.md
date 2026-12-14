@@ -73,6 +73,9 @@ fin.income_statement(full=True).to_df()  # every line, as the company presents i
 fin.ratios().to_df()  # margins, returns, structure, cash flow (formulas in .formulas)
 ```
 
+In a Jupyter notebook, `fin`, a statement or `fin.ratios()` displays as a readable table;
+hover a value to see its XBRL concept, period and unit.
+
 The standard statements give the same ~30 items for every company, ready to compare.
 `full=True` gives every line of the published statement instead: the company's own lines,
 order, subtotals and signs (expenses shown negative when the report puts them in brackets),
