@@ -3,6 +3,18 @@
 After `uv sync`, the `eurofin` command is available through `uv run eurofin` (or directly
 once the virtual environment is activated).
 
+## Find a company
+
+```bash
+eurofin find tallink                   # listed companies and every national registry at once
+eurofin find nokia --in listed --in FI # only some sources: listed, FR, DK, FI, LV, EE
+```
+
+Each match comes with the id to pass to `eurofin show`: an LEI, a SIREN, or a national number
+with its prefix (`FI:0114296-7`, `LV:40003032949`, `EE:10238429`). Denmark is searched when CVR
+credentials are set, Estonia once its register has been downloaded (after a first Estonian
+search or lookup). Sole traders are never listed.
+
 ## Show a company
 
 ```bash

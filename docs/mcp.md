@@ -7,6 +7,7 @@ Claude Desktop can look up company financials and cite their XBRL source.
 
 | Tool | What it does |
 |------|--------------|
+| `find_company(name, sources?, limit)` | Search every source at once (listed companies, France, Finland, Latvia, Estonia, Denmark with credentials): each match with the id to pass to the other tools |
 | `search_company(name, country?, source)` | Find companies: LEI (`esef`), SIREN (`inpi`), Danish CVR (`dk`, needs CVR register credentials), Finnish Business ID (`fi`), Latvian registration number (`lv`) or Estonian registry code (`ee`) |
 | `get_statement(company, statement, years, start_year, end_year, full)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line; `full=true` returns every line as published (label, depth, headings) |
 | `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
