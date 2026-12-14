@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `latest_filings(country, year=, limit=)`: the reports most recently added to filings.xbrl.org
+  (company, LEI, closing date, date added, validation errors, link), newest first, by country
+  and fiscal year. CLI: `eurofin latest -c FR -y 2025 -n 100 -o file.xlsx`. MCP:
+  `latest_filings`.
+
 ### Fixed
 - `check()` no longer reports a nil revenue or total (a dormant company) as a sign error; only
   a negative one.

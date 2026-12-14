@@ -19,6 +19,7 @@ from eurofin.exceptions import (  # noqa: E402
 from eurofin.filing import Fact, Filing  # noqa: E402
 from eurofin.finnish import FinnishCompany  # noqa: E402
 from eurofin.french import FrenchCompany  # noqa: E402
+from eurofin.latest import latest_filings  # noqa: E402
 from eurofin.latvian import LatvianCompany  # noqa: E402
 from eurofin.slovak import SlovakCompany  # noqa: E402
 from eurofin.statements import Statement  # noqa: E402
@@ -41,4 +42,5 @@ __all__ = [
     "Statement",
     "__version__",
     "compare",
+    "latest_filings",
 ]

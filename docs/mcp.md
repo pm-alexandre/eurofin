@@ -12,6 +12,7 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
 | `get_ratios(company, years, start_year, end_year)` | Margins, returns, financial structure and cash flow ratios, each with its formula |
 | `get_history(company, metric, start_year, end_year)` | One line item over every annual report available, with the filing, concept and period of each value |
+| `latest_filings(country?, year?, limit)` | The reports most recently added to filings.xbrl.org, with each company's LEI |
 | `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) Finnish accounting codes (`fi`), Slovak form rows (`sk`) or Latvian data columns (`lv`) |
 
 A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"`,
