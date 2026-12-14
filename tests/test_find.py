@@ -66,12 +66,13 @@ def test_a_failing_source_does_not_hide_the_others(sources: dict[str, Any]) -> N
 
 def test_default_sources(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("CVR_USERNAME", raising=False)
+    monkeypatch.delenv("CH_API_KEY", raising=False)
     monkeypatch.setattr(eurofin.find.AriregisterClient, "has_register", lambda self: False)
-    assert eurofin.find._default_sources() == ["listed", "FR", "FI", "LV"]
+    assert eurofin.find._default_sources() == ["listed", "FR", "FI", "LV", "NO"]
     monkeypatch.setenv("CVR_USERNAME", "user")
     monkeypatch.setenv("CVR_PASSWORD", "secret")
     monkeypatch.setattr(eurofin.find.AriregisterClient, "has_register", lambda self: True)
-    assert eurofin.find._default_sources() == ["listed", "FR", "DK", "FI", "LV", "EE"]
+    assert eurofin.find._default_sources() == ["listed", "FR", "DK", "FI", "LV", "NO", "EE"]
 
 
 def test_errors_and_matching() -> None:

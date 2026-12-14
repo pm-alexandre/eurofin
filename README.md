@@ -49,6 +49,7 @@ that publish them as data. Every source is free; one needs a free account.
 | Estonia, every company | `EE:` registry code or name | key figures, company or group | 2019 onwards | no |
 | United Kingdom, every company | `GB:` company number or name | UK GAAP accounts filed as iXBRL, company or group | 2010s onwards | free Companies House key |
 | Romania, every company | `RO:` fiscal code (CUI) | key figures of the company's accounts | 2019 onwards | no |
+| Norway, every company | `NO:` organisation number or name | company or group, income statement and balance sheet | last 3 years filed | no |
 
 `find_company("name")` searches every source at once; `screen("EE" / "LV" / "RO", "revenue")`
 ranks every company of a country. How each registry was chosen, and why some countries are not
@@ -286,6 +287,18 @@ equity, headcount) that the tax administration ANAF publishes, from 2019
 ```powershell
 eurofin show RO:160796 -s all   # Automobile Dacia
 eurofin screen RO -n 20         # the 20 largest Romanian companies by turnover
+```
+
+## Norwegian companies
+
+Every Norwegian company by organisation number or name, with no account needed: the last three
+years of its annual accounts (income statement and balance sheet), its own or its group's, from
+the Brønnøysund Register of Company Accounts
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/norwegian-companies.md)).
+
+```powershell
+eurofin search "kiwi norge" --source no
+eurofin show NO:923609016 --consolidated   # Equinor's group accounts, in dollars
 ```
 
 ## Into a spreadsheet

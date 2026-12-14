@@ -1,0 +1,15 @@
+{
+ "organisasjonsnummer": "992249986",
+ "navn": "B2 IMPACT ASA",
+ "registreringsdatoEnhetsregisteret": "2008-01-29",
+ "konkurs": false,
+ "underAvvikling": false,
+ "harRegistrertAntallAnsatte": true,
+ "antallAnsatte": 22,
+ "organisasjonsform": {
+  "kode": "ASA"
+ },
+ "naeringskode1": {
+  "kode": "64.220"
+ }
+}

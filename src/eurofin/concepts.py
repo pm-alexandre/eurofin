@@ -801,6 +801,151 @@ RO_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
 )
 
 
+def _no(
+    name: str, label: str, statement: StatementKind, path: str, *, sign: Literal[1, -1] = 1
+) -> FrenchLineItem:
+    """A Norwegian line: one figure of the published accounts, by its path in the document."""
+    return FrenchLineItem(
+        name, label, statement, statement == "balance", {"no": (CerfaLine(0, path, "N"),)}, sign
+    )
+
+
+_NO_PL = "resultatregnskapResultat."
+_NO_OP = _NO_PL + "driftsresultat."
+_NO_FIN = _NO_PL + "finansresultat."
+_NO_EQ = "egenkapitalGjeld."
+
+# Norwegian annual accounts, from the key figures the Register of Company Accounts publishes for
+# the last three years filed (Accounting Act or IFRS). Expenses and the tax charge are published
+# positive (operating income = operating revenue - operating expenses, profit = profit before tax
+# - tax in every one of 600 accounts checked) and shown negative; a negative tax charge is a tax
+# income. A few companies file their financial or operating expenses negative: the identity then
+# shows it and the value is left empty (see ``NorwegianCompany``). Total assets equal equity plus
+# debt (provisions are within debt).
+NO_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
+    _no("revenue", "Sales revenue (salgsinntekter)", "income", _NO_OP + "driftsinntekter.salgsinntekter"),
+    _no(
+        "operating_revenue",
+        "Total operating revenue (sum driftsinntekter)",
+        "income",
+        _NO_OP + "driftsinntekter.sumDriftsinntekter",
+    ),
+    _no(
+        "employee_expenses",
+        "Payroll expenses (lønnskostnad)",
+        "income",
+        _NO_OP + "driftskostnad.loennskostnad",
+        sign=-1,
+    ),
+    _no(
+        "operating_expenses",
+        "Total operating expenses (sum driftskostnader)",
+        "income",
+        _NO_OP + "driftskostnad.sumDriftskostnad",
+        sign=-1,
+    ),
+    _no("operating_income", "Operating profit (driftsresultat)", "income", _NO_OP + "driftsresultat"),
+    _no(
+        "finance_income",
+        "Financial income (sum finansinntekter)",
+        "income",
+        _NO_FIN + "finansinntekt.sumFinansinntekter",
+    ),
+    _no(
+        "finance_costs",
+        "Financial expenses (sum finanskostnader)",
+        "income",
+        _NO_FIN + "finanskostnad.sumFinanskostnad",
+        sign=-1,
+    ),
+    _no("financial_result", "Net financial items (netto finans)", "income", _NO_FIN + "nettoFinans"),
+    _no(
+        "profit_before_tax",
+        "Profit before tax (ordinært resultat før skattekostnad)",
+        "income",
+        _NO_PL + "ordinaertResultatFoerSkattekostnad",
+    ),
+    _no(
+        "income_tax",
+        "Tax on ordinary profit (skattekostnad)",
+        "income",
+        _NO_PL + "ordinaertResultatSkattekostnad",
+        sign=-1,
+    ),
+    _no("net_income", "Profit for the year (årsresultat)", "income", _NO_PL + "aarsresultat"),
+    _no("goodwill", "Goodwill", "balance", "eiendeler.goodwill"),
+    _no(
+        "non_current_assets",
+        "Fixed assets (sum anleggsmidler)",
+        "balance",
+        "eiendeler.anleggsmidler.sumAnleggsmidler",
+    ),
+    _no("inventories", "Inventories (sum varer)", "balance", "eiendeler.sumVarer"),
+    _no("receivables", "Receivables (sum fordringer)", "balance", "eiendeler.sumFordringer"),
+    _no(
+        "current_investments",
+        "Current investments (sum investeringer)",
+        "balance",
+        "eiendeler.sumInvesteringer",
+    ),
+    _no(
+        "cash",
+        "Bank deposits and cash (bankinnskudd og kontanter)",
+        "balance",
+        "eiendeler.sumBankinnskuddOgKontanter",
+    ),
+    _no(
+        "current_assets",
+        "Current assets (sum omløpsmidler)",
+        "balance",
+        "eiendeler.omloepsmidler.sumOmloepsmidler",
+    ),
+    _no("total_assets", "Total assets (sum eiendeler)", "balance", "eiendeler.sumEiendeler"),
+    _no(
+        "paid_in_equity",
+        "Paid-in equity (innskutt egenkapital)",
+        "balance",
+        _NO_EQ + "egenkapital.innskuttEgenkapital.sumInnskuttEgenkaptial",
+    ),
+    _no(
+        "retained_earnings",
+        "Retained earnings (opptjent egenkapital)",
+        "balance",
+        _NO_EQ + "egenkapital.opptjentEgenkapital.sumOpptjentEgenkapital",
+    ),
+    _no("total_equity", "Equity (sum egenkapital)", "balance", _NO_EQ + "egenkapital.sumEgenkapital"),
+    _no(
+        "non_current_liabilities",
+        "Long-term liabilities (sum langsiktig gjeld)",
+        "balance",
+        _NO_EQ + "gjeldOversikt.langsiktigGjeld.sumLangsiktigGjeld",
+    ),
+    _no(
+        "current_liabilities",
+        "Short-term liabilities (sum kortsiktig gjeld)",
+        "balance",
+        _NO_EQ + "gjeldOversikt.kortsiktigGjeld.sumKortsiktigGjeld",
+    ),
+    _no("total_liabilities", "Total debt (sum gjeld)", "balance", _NO_EQ + "gjeldOversikt.sumGjeld"),
+    _no(
+        "total_equity_and_liabilities",
+        "Total equity and debt (sum egenkapital og gjeld)",
+        "balance",
+        _NO_EQ + "sumEgenkapitalGjeld",
+    ),
+)
+
+
+def norwegian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
+    """Norwegian line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in norwegian_items_for("income")][:2]
+        ['revenue', 'operating_revenue']
+    """
+    return tuple(item for item in NO_LINE_ITEMS if item.statement == statement)
+
+
 def romanian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     """Romanian line items of one statement, in display order.
 
@@ -1148,5 +1293,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for ro in RO_LINE_ITEMS:
         if ro.name == name:
             return ro.name, ro.label, ro.statement, False
+    for no in NO_LINE_ITEMS:
+        if no.name == name:
+            return no.name, no.label, no.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover
