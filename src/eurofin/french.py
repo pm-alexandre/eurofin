@@ -42,6 +42,7 @@ from eurofin.sources.inpi import (
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch, match_tier
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import _DETAIL_COLUMNS, Statement
+from eurofin.uk import UKCompany
 
 logger = logging.getLogger(__name__)
 
@@ -446,7 +447,7 @@ def build_french_statement(
     return Statement(kind, company, table, pd.DataFrame(records, columns=_DETAIL_COLUMNS))
 
 
-Source = Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee"]
+Source = Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb"]
 
 
 def open_company(
@@ -463,6 +464,7 @@ def open_company(
     | SlovakCompany
     | LatvianCompany
     | EstonianCompany
+    | UKCompany
 ):
     """Open a company from the right source.
 
@@ -470,7 +472,7 @@ def open_company(
     ``"inpi"``: French company (statutory accounts, INPI), by SIREN or name.
     ``"auto"``: INPI for a SIREN/SIRET, the national registry for a number with an explicit
     country (``"DK:38635212"``, ``"FI:0681365-1"``, ``"SK:00681300"``, ``"LV:40003032949"``,
-    ``"EE:10238429"`` or ``country="DK"``), ESEF otherwise.
+    ``"EE:10238429"``, ``"GB:00445790"`` or ``country="DK"``), ESEF otherwise.
 
     Example:
         >>> open_company("855200887")  # a SIREN: INPI  # doctest: +SKIP
@@ -491,6 +493,8 @@ def open_company(
             return LatvianCompany(number)
         if code == "EE":
             return EstonianCompany(number)
+        if code == "GB":
+            return UKCompany(number)
         return FrenchCompany(number)
     if source == "dk":
         return DanishCompany(query)
@@ -502,6 +506,8 @@ def open_company(
         return LatvianCompany(query)
     if source == "ee":
         return EstonianCompany(query)
+    if source == "gb":
+        return UKCompany(query)
     if source == "inpi" or (source == "auto" and is_siren(query)):
         return FrenchCompany(query)
     return Company(query, country=country, client=esef_client)

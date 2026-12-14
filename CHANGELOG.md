@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- UK companies: `UKCompany("02897158")`, `eurofin show GB:02897158` (or `--country GB`),
+  `eurofin search NAME --source gb`, from the accounts filed with Companies House as iXBRL (free
+  API key in `CH_API_KEY`): the UK balance sheet (fixed and current assets, creditors within and
+  after one year, net current assets, net assets, equity) for nearly every company, and the
+  income statement (turnover to profit for the year) when the company filed one. Amounts in the
+  accounts' own currency; `check()` flags PDF-only years, accounts without an income statement,
+  and tagged figures that contradict each other (a missing minus sign). `find_company` searches
+  Companies House when the key is set.
+- An iXBRL reader (`eurofin.sources.ixbrl`), validated on a day of UK filings (12,300 accounts).
 - `find_company(name)`, `eurofin find NAME` and the MCP tool `find_company`: one search across
   listed companies and the national registries (France, Finland, Latvia; Denmark with CVR
   credentials; Estonia once its register is cached), each match with the id to open it. A

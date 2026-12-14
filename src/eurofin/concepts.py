@@ -647,6 +647,118 @@ EE_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
 )
 
 
+def _uk(
+    name: str, label: str, statement: StatementKind, *concepts: str, instant: bool, sign: Literal[1, -1] = 1
+) -> LineItem:
+    return LineItem(name, label, statement, tuple(f"uk:{c}" for c in concepts), instant, sign)
+
+
+# UK accounts filed with Companies House (FRS 102 / FRS 105, "core" taxonomy of the Financial
+# Reporting Council). Expenses and the tax charge are tagged positive (checked on every filing
+# of a daily bulk file with an income statement: gross profit = turnover - cost of sales and
+# profit = profit before tax - tax in all of them), hence ``sign=-1``. The UK balance sheet
+# format gives no total assets: it runs from fixed and current assets through creditors due
+# within one year to net assets, and that is what is shown; total assets is never computed.
+# Creditors are one concept split by a maturity dimension: ``uk:Creditors[WithinOneYear]`` and
+# ``uk:Creditors[AfterOneYear]`` name the dimensional facts read for current and non-current
+# liabilities. Small companies may file without an income statement ("filleted" accounts).
+UK_LINE_ITEMS: tuple[LineItem, ...] = (
+    _uk("revenue", "Turnover", "income", "TurnoverRevenue", instant=False),
+    _uk("cost_of_sales", "Cost of sales", "income", "CostSales", instant=False, sign=-1),
+    _uk("gross_profit", "Gross profit", "income", "GrossProfitLoss", instant=False),
+    _uk("distribution_costs", "Distribution costs", "income", "DistributionCosts", instant=False, sign=-1),
+    _uk(
+        "administrative_expenses",
+        "Administrative expenses",
+        "income",
+        "AdministrativeExpenses",
+        instant=False,
+        sign=-1,
+    ),
+    _uk("operating_income", "Operating profit", "income", "OperatingProfitLoss", instant=False),
+    _uk(
+        "profit_before_tax",
+        "Profit before tax",
+        "income",
+        "ProfitLossOnOrdinaryActivitiesBeforeTax",
+        instant=False,
+    ),
+    _uk(
+        "income_tax",
+        "Tax on profit",
+        "income",
+        "TaxTaxCreditOnProfitOrLossOnOrdinaryActivities",
+        instant=False,
+        sign=-1,
+    ),
+    _uk("net_income", "Profit for the year", "income", "ProfitLoss", instant=False),
+    _uk(
+        "employee_expenses",
+        "Staff costs",
+        "income",
+        "StaffCostsEmployeeBenefitsExpense",
+        instant=False,
+        sign=-1,
+    ),
+    _uk("intangible_assets", "Intangible assets", "balance", "IntangibleAssets", instant=True),
+    _uk(
+        "property_plant_equipment", "Tangible fixed assets", "balance", "PropertyPlantEquipment", instant=True
+    ),
+    _uk("non_current_assets", "Fixed assets", "balance", "FixedAssets", instant=True),
+    _uk("inventories", "Stocks", "balance", "TotalInventories", instant=True),
+    _uk("trade_receivables", "Debtors", "balance", "Debtors", instant=True),
+    _uk("cash", "Cash at bank and in hand", "balance", "CashBankOnHand", instant=True),
+    _uk("current_assets", "Current assets", "balance", "CurrentAssets", instant=True),
+    _uk(
+        "current_liabilities",
+        "Creditors: amounts falling due within one year",
+        "balance",
+        "Creditors[WithinOneYear]",
+        instant=True,
+    ),
+    _uk(
+        "net_current_assets",
+        "Net current assets (liabilities)",
+        "balance",
+        "NetCurrentAssetsLiabilities",
+        instant=True,
+    ),
+    _uk(
+        "total_assets_less_current_liabilities",
+        "Total assets less current liabilities",
+        "balance",
+        "TotalAssetsLessCurrentLiabilities",
+        instant=True,
+    ),
+    _uk(
+        "non_current_liabilities",
+        "Creditors: amounts falling due after more than one year",
+        "balance",
+        "Creditors[AfterOneYear]",
+        instant=True,
+    ),
+    _uk(
+        "provisions",
+        "Provisions for liabilities",
+        "balance",
+        "ProvisionsForLiabilitiesBalanceSheetSubtotal",
+        instant=True,
+    ),
+    _uk("net_assets", "Net assets (liabilities)", "balance", "NetAssetsLiabilities", instant=True),
+    _uk("total_equity", "Capital and reserves", "balance", "Equity", instant=True),
+)
+
+
+def uk_items_for(statement: StatementKind) -> tuple[LineItem, ...]:
+    """UK line items of one statement.
+
+    Example:
+        >>> [i.name for i in uk_items_for("income")][:3]
+        ['revenue', 'cost_of_sales', 'gross_profit']
+    """
+    return tuple(item for item in UK_LINE_ITEMS if item.statement == statement)
+
+
 def estonian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     """Estonian line items of one statement, in display order.
 
@@ -972,6 +1084,9 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for sk in SK_LINE_ITEMS:
         if sk.name == name:
             return sk.name, sk.label, sk.statement, False
+    for uk in UK_LINE_ITEMS:
+        if uk.name == name:
+            return uk.name, uk.label, uk.statement, False
     for lv in LV_LINE_ITEMS:
         if lv.name == name:
             return lv.name, lv.label, lv.statement, False

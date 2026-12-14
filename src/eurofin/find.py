@@ -18,6 +18,7 @@ from typing import Any
 import pandas as pd
 
 from eurofin.sources.ariregister import AriregisterClient
+from eurofin.sources.companies_house import CompaniesHouseClient
 from eurofin.sources.cvr_search import DanishCompanySearch
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
@@ -27,10 +28,11 @@ from eurofin.sources.xbrl_filings import XbrlFilingsClient
 logger = logging.getLogger(__name__)
 
 FIND_COLUMNS = ["company", "id", "country", "source", "details"]
-FIND_SOURCES = ("listed", "FR", "DK", "FI", "LV", "EE")
+FIND_SOURCES = ("listed", "FR", "GB", "DK", "FI", "LV", "EE")
 _SOURCE_NAMES = {
     "listed": "listed (ESEF, filings.xbrl.org)",
     "FR": "French registry (SIREN; accounts need an INPI account)",
+    "GB": "Companies House (UK)",
     "DK": "Danish CVR register",
     "FI": "Finnish trade register (PRH)",
     "LV": "Latvian Register of Enterprises",
@@ -62,6 +64,18 @@ def _french(name: str, limit: int) -> list[Row]:
             }
         )
     return rows
+
+
+def _british(name: str, limit: int) -> list[Row]:
+    return [
+        {
+            "company": r["name"],
+            "id": f"GB:{r['number']}",
+            "country": "GB",
+            "details": ", ".join(r[k] for k in ("type", "status") if r.get(k)),
+        }
+        for r in CompaniesHouseClient().search(name, limit=limit)
+    ]
 
 
 def _danish(name: str, limit: int) -> list[Row]:
@@ -137,6 +151,7 @@ def _matches(query: str, name: str, *, whole_words: bool = False) -> bool:
 _SEARCHES: dict[str, Callable[[str, int], list[Row]]] = {
     "listed": _listed,
     "FR": _french,
+    "GB": _british,
     "DK": _danish,
     "FI": _finnish,
     "LV": _latvian,
@@ -149,6 +164,8 @@ def _default_sources() -> list[str]:
     sources = ["listed", "FR", "FI", "LV"]
     if os.environ.get("CVR_USERNAME") and os.environ.get("CVR_PASSWORD"):
         sources.insert(2, "DK")
+    if os.environ.get("CH_API_KEY"):
+        sources.insert(2, "GB")
     if AriregisterClient().has_register():
         sources.append("EE")
     return sources

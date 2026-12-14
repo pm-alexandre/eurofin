@@ -27,6 +27,7 @@ from eurofin.notes import Note, Notes  # noqa: E402
 from eurofin.screener import screen, screen_metrics  # noqa: E402
 from eurofin.slovak import SlovakCompany  # noqa: E402
 from eurofin.statements import Statement  # noqa: E402
+from eurofin.uk import UKCompany  # noqa: E402
 
 __all__ = [
     "AmbiguousCompany",
@@ -35,6 +36,7 @@ __all__ = [
     "DanishCompany",
     "FinnishCompany",
     "EstonianCompany",
+    "UKCompany",
     "EurofinError",
     "Fact",
     "Filing",

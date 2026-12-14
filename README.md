@@ -194,6 +194,18 @@ eurofin search sykli --source fi     # find the Business ID
 eurofin show FI:0681365-1 -s all
 ```
 
+## UK companies
+
+Every UK company by company number or name, from the accounts it files with Companies House
+(iXBRL): the balance sheet for nearly every company, the income statement for those that file
+one (medium and large companies). Needs a free Companies House API key in `CH_API_KEY`
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/uk-companies.md)).
+
+```powershell
+eurofin search "pendle print" --source gb   # find the company number
+eurofin show GB:02897158 -s all
+```
+
 ## Slovak companies
 
 Slovak companies by IČO, with no account needed: the statutory accounts every company files
