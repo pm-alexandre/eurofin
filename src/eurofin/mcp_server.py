@@ -52,25 +52,28 @@ server = MCPServer(
         "Financial statements of EU-listed companies from their official ESEF (XBRL) annual reports "
         "(source 'esef', consolidated IFRS), and of any French company from the annual accounts filed "
         "with the commercial courts (source 'inpi', statutory French GAAP accounts of the legal entity, "
-        "by SIREN; consolidated group figures are not included), and of Danish companies from the reports "
-        "filed with the Danish Business Authority (source 'dk', by CVR number written 'DK:54562519'; name "
-        "search needs CVR register credentials): consolidated IFRS accounts of groups, listed or not, else "
-        "Danish GAAP group or company accounts; the 'accounts' field of results says which. Finnish "
-        "companies come from the statements filed digitally with the Finnish Trade Register (source 'fi', "
-        "by Business ID written 'FI:0681365-1', found by name with search_company source 'fi'): statutory "
-        "accounts of the company itself, mostly small and medium-sized companies, from 2021. Slovak "
-        "companies come from the Register of Financial Statements (source 'sk', by IČO written "
-        "'SK:00681300'; no name search): statutory Slovak GAAP accounts from 2014; companies reporting "
-        "under IFRS file PDFs only, so their years have no figures. Latvian companies come from the "
-        "annual reports the Register of Enterprises publishes as open data (source 'lv', by registration "
-        "number written 'LV:40003032949', found by name with search_company source 'lv'): the company's "
-        "own accounts, or with consolidated=true a group's consolidated accounts, from 2006. "
-        "Amounts are in full currency units (not millions) unless the item is per share. "
-        "Expenses and cash outflows are negative. A null or missing value means the company does not report "
-        "that IFRS item for that year: never guess it. Use list_line_items to know which metrics exist. "
-        "When get_statement returns warnings, mention them: the published data itself is inconsistent. "
-        "Use get_ratios for margins and returns rather than computing them yourself; quote its formula "
-        "when you report a ratio."
+        "by SIREN; a group's consolidated accounts with consolidated=true), and of Danish companies from "
+        "the reports filed with the Danish Business Authority (source 'dk', by CVR number written "
+        "'DK:54562519'; name search needs CVR register credentials): consolidated IFRS accounts of "
+        "groups, listed or not, else Danish GAAP group or company accounts; the 'accounts' field of "
+        "results says which. Finnish companies come from the statements filed digitally with the Finnish "
+        "Trade Register (source 'fi', by Business ID written 'FI:0681365-1', found by name with "
+        "search_company source 'fi'): statutory accounts of the company itself, mostly small and "
+        "medium-sized companies, from 2021. Slovak companies come from the Register of Financial "
+        "Statements (source 'sk', by IČO written 'SK:00681300'; no name search): statutory Slovak GAAP "
+        "accounts from 2014; companies reporting under IFRS file PDFs only, so their years have no "
+        "figures. Latvian companies come from the annual reports the Register of Enterprises publishes as"
+        " open data (source 'lv', by registration number written 'LV:40003032949', found by name with "
+        "search_company source 'lv'): the company's own accounts, or with consolidated=true a group's "
+        "consolidated accounts, from 2006. Amounts are in full currency units (not millions) unless the "
+        "item is per share. Expenses and cash outflows are negative. A null or missing value means the "
+        "company does not report that IFRS item for that year: never guess it. Use list_line_items to "
+        "know which metrics exist. When get_statement returns warnings, mention them: the published data "
+        "itself is inconsistent. Use get_ratios for margins and returns rather than computing them "
+        "yourself; quote its formula when you report a ratio. For listed companies, get_report_notes "
+        "reads the notes to the accounts (income tax, segments, goodwill, risks, accounting policies...) "
+        "as tagged in the annual report, and get_company_info gives the legal form, address and "
+        "activities: quote them rather than relying on memory."
     ),
 )
 
@@ -428,6 +431,87 @@ def get_history(
             for year, row in frame.iterrows()
         ],
     }
+
+
+def _listed(company: str) -> Company:
+    target = open_company(company, source="auto")
+    if not isinstance(target, Company):
+        raise ValueError(
+            f"{target.name}: report text and company details come from ESEF annual reports, which only "
+            "listed companies publish; for a listed company give its name, ticker or LEI."
+        )
+    return target
+
+
+@server.tool()
+def get_report_notes(
+    company: str,
+    topic: str | None = None,
+    year: int | None = None,
+    search_text: bool = False,
+    max_chars: int = 20_000,
+) -> dict[str, Any]:
+    """Read the notes to the accounts of a listed company's annual report (ESEF), as plain text.
+
+    Without topic: the list of notes (title, concept, length). With a topic such as "income tax",
+    "goodwill", "segments", "leases" or "risk": the text of the best-matching note, and the
+    titles of the other matches. Tables are flattened to lines with cells separated by "|".
+    The text is in the report's language (often not English).
+
+    Args:
+        company: Company name, ticker or LEI of a listed company, e.g. "Vinci" or "ASML".
+        topic: Words of the note's title; omit to list the notes.
+        year: Fiscal year; defaults to the latest annual report. ESEF tags notes since 2022.
+        search_text: Match the topic against the notes' text instead of their titles; returns
+            the matching titles only.
+        max_chars: Longest text returned; longer notes are cut and flagged "truncated".
+    """
+    with _tool_errors():
+        notes = _listed(company).notes(year)
+        result: dict[str, Any] = {
+            "company": notes.company,
+            "fiscal_year": notes.fiscal_year,
+            "language": next((n.language for n in notes if n.language), None),
+        }
+        if topic is None or search_text:
+            listed = notes.search(topic, in_text=True) if topic else notes
+            result["notes"] = [
+                {"title": n.title, "concept": n.concept, "characters": len(n.text)} for n in listed
+            ]
+            return result
+        matches = notes.search(topic)
+        if not len(matches):
+            raise ValueError(
+                f"No note title matches {topic!r}; call without topic to list them, or set search_text=true."
+            )
+        note = matches[0]
+        text = note.text
+        result.update(
+            {
+                "title": note.title,
+                "concept": note.concept,
+                "text": text[:max_chars],
+                "truncated": len(text) > max_chars,
+                "characters": len(text),
+                "other_matches": [n.title for n in list(matches)[1:10]],
+            }
+        )
+        return result
+
+
+@server.tool()
+def get_company_info(company: str) -> dict[str, str]:
+    """What a listed company's latest annual report says about it.
+
+    Returns name, LEI, country and, when the report tags them: legal_form, registered_office,
+    domicile, country_of_incorporation, principal_place_of_business, activities, parent,
+    ultimate_parent, and the link to read the report.
+
+    Args:
+        company: Company name, ticker or LEI of a listed company.
+    """
+    with _tool_errors():
+        return _listed(company).info()
 
 
 @server.tool()

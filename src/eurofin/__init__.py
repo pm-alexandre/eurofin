@@ -21,6 +21,7 @@ from eurofin.finnish import FinnishCompany  # noqa: E402
 from eurofin.french import FrenchCompany  # noqa: E402
 from eurofin.latest import latest_filings  # noqa: E402
 from eurofin.latvian import LatvianCompany  # noqa: E402
+from eurofin.notes import Note, Notes  # noqa: E402
 from eurofin.slovak import SlovakCompany  # noqa: E402
 from eurofin.statements import Statement  # noqa: E402
 
@@ -37,6 +38,8 @@ __all__ = [
     "FrenchCompany",
     "Issue",
     "LatvianCompany",
+    "Note",
+    "Notes",
     "SlovakCompany",
     "NoFilingsFound",
     "Statement",

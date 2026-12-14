@@ -40,6 +40,8 @@ def test_tools_are_listed() -> None:
         "get_history",
         "list_line_items",
         "latest_filings",
+        "get_report_notes",
+        "get_company_info",
     }
 
 

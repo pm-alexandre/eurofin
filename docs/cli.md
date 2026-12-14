@@ -85,6 +85,19 @@ eurofin ratios 552081317                    # a French company (statutory accoun
 eurofin latest                        # the 30 reports most recently added, every country
 eurofin latest --country FR -n 100    # French ones
 eurofin latest -c DK -y 2025 -n 500 -o dk-2025.xlsx   # every Danish report of fiscal 2025
+## Annual report text
+
+Listed companies only (ESEF reports): the notes to the accounts, the company's details and
+its reports.
+
+```bash
+eurofin notes vinci                  # list the notes of the latest annual report
+eurofin notes vinci "income tax"     # print one note as text
+eurofin notes vinci goodwill -y 2024 -o goodwill.txt
+eurofin notes asml "Cymer" --in-text # notes whose text mentions a word
+eurofin info asml                    # legal form, registered office, activities, parent
+eurofin filings vinci                # every report on filings.xbrl.org, with a link
+eurofin open vinci --year 2024       # open the annual report in the browser
 ```
 
 ## Other commands
