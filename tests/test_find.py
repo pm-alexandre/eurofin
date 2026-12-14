@@ -68,11 +68,11 @@ def test_default_sources(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("CVR_USERNAME", raising=False)
     monkeypatch.delenv("CH_API_KEY", raising=False)
     monkeypatch.setattr(eurofin.find.AriregisterClient, "has_register", lambda self: False)
-    assert eurofin.find._default_sources() == ["listed", "FR", "FI", "LV", "NO"]
+    assert eurofin.find._default_sources() == ["listed", "FR", "FI", "LV", "NO", "BE"]
     monkeypatch.setenv("CVR_USERNAME", "user")
     monkeypatch.setenv("CVR_PASSWORD", "secret")
     monkeypatch.setattr(eurofin.find.AriregisterClient, "has_register", lambda self: True)
-    assert eurofin.find._default_sources() == ["listed", "FR", "DK", "FI", "LV", "NO", "EE"]
+    assert eurofin.find._default_sources() == ["listed", "FR", "DK", "FI", "LV", "NO", "BE", "EE"]
 
 
 def test_errors_and_matching() -> None:

@@ -21,6 +21,7 @@ from eurofin.sources.ariregister import AriregisterClient
 from eurofin.sources.brreg import BrregClient
 from eurofin.sources.companies_house import CompaniesHouseClient
 from eurofin.sources.cvr_search import DanishCompanySearch
+from eurofin.sources.nbb import NbbClient
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.ur import UrClient
@@ -29,7 +30,7 @@ from eurofin.sources.xbrl_filings import XbrlFilingsClient
 logger = logging.getLogger(__name__)
 
 FIND_COLUMNS = ["company", "id", "country", "source", "details"]
-FIND_SOURCES = ("listed", "FR", "GB", "DK", "FI", "LV", "EE", "NO")
+FIND_SOURCES = ("listed", "FR", "GB", "DK", "FI", "LV", "EE", "NO", "BE")
 _SOURCE_NAMES = {
     "listed": "listed (ESEF, filings.xbrl.org)",
     "FR": "French registry (SIREN; accounts need an INPI account)",
@@ -39,6 +40,7 @@ _SOURCE_NAMES = {
     "LV": "Latvian Register of Enterprises",
     "EE": "Estonian e-Business Register",
     "NO": "Norwegian register of legal entities (Brønnøysund)",
+    "BE": "National Bank of Belgium (Central Balance Sheet Office)",
 }
 
 Row = dict[str, str]
@@ -143,6 +145,18 @@ def _norwegian(name: str, limit: int) -> list[Row]:
     ]
 
 
+def _belgian(name: str, limit: int) -> list[Row]:
+    return [
+        {
+            "company": r["name"],
+            "id": f"BE:{r['number']}",
+            "country": "BE",
+            "details": ", ".join(r[k] for k in ("form", "status", "town") if r.get(k)),
+        }
+        for r in NbbClient().search(name, limit=limit)
+    ]
+
+
 def _fold(text: str) -> str:
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().casefold()
 
@@ -171,12 +185,13 @@ _SEARCHES: dict[str, Callable[[str, int], list[Row]]] = {
     "LV": _latvian,
     "EE": _estonian,
     "NO": _norwegian,
+    "BE": _belgian,
 }
 
 
 def _default_sources() -> list[str]:
     """Sources searched when none is named: those that need no download or account."""
-    sources = ["listed", "FR", "FI", "LV", "NO"]
+    sources = ["listed", "FR", "FI", "LV", "NO", "BE"]
     if os.environ.get("CVR_USERNAME") and os.environ.get("CVR_PASSWORD"):
         sources.insert(2, "DK")
     if os.environ.get("CH_API_KEY"):
@@ -192,8 +207,8 @@ def find_company(name: str, *, sources: Sequence[str] | None = None, limit: int 
     Args:
         name: Part of the company name, case-insensitive (``"tallink"``).
         sources: Where to search, among ``"listed"`` (EU-listed companies), ``"FR"``, ``"GB"``,
-            ``"DK"``, ``"FI"``, ``"LV"``, ``"EE"`` and ``"NO"``. By default every source that needs
-            no account or download: listed, France, Finland, Latvia, Norway; the UK when
+            ``"DK"``, ``"FI"``, ``"LV"``, ``"EE"``, ``"NO"`` and ``"BE"``. By default every source
+            that needs no account or download: listed, France, Finland, Latvia, Norway, Belgium; the UK when
             ``CH_API_KEY`` is set; Denmark when CVR credentials are set;
             Estonia once its register is cached (after a first Estonian search or lookup).
         limit: Matches per source.

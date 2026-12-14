@@ -19,6 +19,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from eurofin import __version__
+from eurofin.belgian import BelgianCompany
 from eurofin.company import (
     Company,
     Financials,
@@ -29,6 +30,7 @@ from eurofin.company import (
     load_report,
 )
 from eurofin.concepts import (
+    BE_LINE_ITEMS,
     DK_LINE_ITEMS,
     EE_LINE_ITEMS,
     FI_LINE_ITEMS,
@@ -59,6 +61,7 @@ from eurofin.sources.ariregister import AriregisterClient
 from eurofin.sources.brreg import BrregClient
 from eurofin.sources.companies_house import CompaniesHouseClient
 from eurofin.sources.cvr_search import DanishCompanySearch
+from eurofin.sources.nbb import NbbClient
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
 from eurofin.sources.ur import UrClient
@@ -102,7 +105,11 @@ server = MCPServer(
         "2019, in lei. Norwegian companies come from the Register of Company Accounts (source 'no', by "
         "organisation number written 'NO:923609016', found by name with search_company source 'no'): "
         "the last three years filed, the company's own accounts or with consolidated=true a parent "
-        "company's group accounts, in the accounts' currency (NOK, sometimes USD or EUR). "
+        "company's group accounts, in the accounts' currency (NOK, sometimes USD or EUR). Belgian "
+        "companies come from the annual accounts filed with the National Bank of Belgium (source 'be', "
+        "by enterprise number written 'BE:0403170701', found by name with search_company source 'be'): "
+        "income statement and balance sheet of the company itself, to the cent, for accounts filed in "
+        "the structured format since 2022 (group accounts are PDF only). "
         "Amounts are in full currency units (not millions) unless the "
         "item is per share. Expenses and cash outflows are negative. A null or missing value means the "
         "company does not report that IFRS item for that year: never guess it. Use list_line_items to "
@@ -168,7 +175,7 @@ def _statement_payload(stmt: Statement) -> list[dict[str, Any]]:
 def search_company(
     name: str,
     country: str | None = None,
-    source: Literal["esef", "inpi", "dk", "fi", "lv", "ee", "gb", "no"] = "esef",
+    source: Literal["esef", "inpi", "dk", "fi", "lv", "ee", "gb", "no", "be"] = "esef",
 ) -> list[dict[str, Any]]:
     """Search companies by (part of) their name.
 
@@ -188,9 +195,13 @@ def search_company(
             name, company number as "GB:<number>", status, type, incorporation date, address;
             needs a Companies House API key on the server); "no" for Norwegian companies (returns
             name, organisation number as "NO:<number>", legal form, status, registration date,
-            NACE activity code, headcount; no account needed).
+            NACE activity code, headcount; no account needed); "be" for Belgian companies (returns
+            name, enterprise number as "BE:<number>", legal form, status, postcode, town; no account
+            needed).
     """
     with _tool_errors():
+        if source == "be":
+            return [{**r, "number": f"BE:{r['number']}"} for r in NbbClient().search(name, limit=20)]
         if source == "no":
             return [{**r, "number": f"NO:{r['number']}"} for r in BrregClient().search(name, limit=20)]
         if source == "gb":
@@ -222,7 +233,8 @@ def _identity(
     | EstonianCompany
     | UKCompany
     | RomanianCompany
-    | NorwegianCompany,
+    | NorwegianCompany
+    | BelgianCompany,
     fin: Financials,
 ) -> dict[str, str]:
     """Identifier and kind of accounts of a company, for tool results."""
@@ -244,6 +256,8 @@ def _identity(
         return {"cui": target.cui, "accounts": fin.basis or fin.accounts}
     if isinstance(target, NorwegianCompany):
         return {"organisation_number": target.orgnr, "accounts": fin.basis or fin.accounts}
+    if isinstance(target, BelgianCompany):
+        return {"enterprise_number": target.number, "accounts": fin.basis or fin.accounts}
     return {"siren": target.siren, "accounts": "French GAAP statutory accounts"}
 
 
@@ -264,7 +278,7 @@ def get_statement(
     years: int = 3,
     start_year: int | None = None,
     end_year: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be"] = "auto",
     consolidated: bool = False,
     full: bool = False,
 ) -> dict[str, Any]:
@@ -285,8 +299,8 @@ def get_statement(
         start_year: First fiscal year wanted, e.g. 2021 (reports exist from fiscal 2020 at best).
         end_year: Last fiscal year wanted; defaults to the latest available.
         source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" / "GB:" / "RO:" /
-            "NO:" and a number the national registry, anything else EU-listed companies), "esef",
-            "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro" or "no".
+            "NO:" / "BE:" and a number the national registry, anything else EU-listed companies),
+            "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no" or "be".
         consolidated: the group's consolidated accounts instead of the company's own: French
             companies (SIREN, filed with INPI), Latvian, Estonian and UK ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
@@ -339,6 +353,8 @@ def get_statement(
             if isinstance(target, RomanianCompany) and statement == "cash_flow" and stmt.to_df().empty
             else {"note": "the Norwegian register publishes no cash flow figures"}
             if isinstance(target, NorwegianCompany) and statement == "cash_flow" and stmt.to_df().empty
+            else {"note": "Belgian annual accounts have no cash flow statement"}
+            if isinstance(target, BelgianCompany) and statement == "cash_flow" and stmt.to_df().empty
             else {}
         ),
         # Inconsistencies in the published data (values are returned as published, never corrected).
@@ -353,7 +369,7 @@ def compare_companies(
     years: int = 3,
     start_year: int | None = None,
     end_year: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be"] = "auto",
     consolidated: bool = False,
 ) -> dict[str, Any]:
     """Compare one financial metric across several companies.
@@ -406,7 +422,7 @@ def get_ratios(
     years: int = 3,
     start_year: int | None = None,
     end_year: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be"] = "auto",
     consolidated: bool = False,
 ) -> dict[str, Any]:
     """Get financial ratios of a company (margins, returns, financial structure, cash flow).
@@ -422,8 +438,8 @@ def get_ratios(
         start_year: First fiscal year wanted, e.g. 2021.
         end_year: Last fiscal year wanted; defaults to the latest available.
         source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" / "GB:" / "RO:" /
-            "NO:" and a number the national registry, anything else EU-listed companies), "esef",
-            "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro" or "no".
+            "NO:" / "BE:" and a number the national registry, anything else EU-listed companies),
+            "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no" or "be".
         consolidated: the group's consolidated accounts instead of the company's own: French
             companies (SIREN, filed with INPI), Latvian, Estonian and UK ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
@@ -464,7 +480,7 @@ def get_history(
     metric: str = "revenue",
     start_year: int | None = None,
     end_year: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be"] = "auto",
     consolidated: bool = False,
 ) -> dict[str, Any]:
     """Get the long history of one line item, over every annual report available.
@@ -481,8 +497,8 @@ def get_history(
             from fiscal 2020 at best, INPI accounts from 2017).
         end_year: Last fiscal year wanted; defaults to the latest report.
         source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" / "GB:" / "RO:" /
-            "NO:" and a number the national registry, anything else EU-listed companies), "esef",
-            "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro" or "no".
+            "NO:" / "BE:" and a number the national registry, anything else EU-listed companies),
+            "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no" or "be".
         consolidated: the group's consolidated accounts instead of the company's own: French
             companies (SIREN, filed with INPI), Latvian, Estonian and UK ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
@@ -744,7 +760,7 @@ def screen_companies(
 
 @server.tool()
 def list_line_items(
-    source: Literal["esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no"] = "esef",
+    source: Literal["esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be"] = "esef",
 ) -> list[dict[str, Any]]:
     """List every available metric (line item or ratio) with its statement and where it comes from.
 
@@ -755,8 +771,14 @@ def list_line_items(
             accounts) or "sk" (rows of the Slovak statutory forms) or "lv" (columns of the
             Latvian annual report open data) or "ee" (elements of the Estonian open data) or
             "gb" (FRS 102 concepts of UK accounts) or "ro" (ANAF indicators of Romanian accounts)
-            or "no" (figures of the Norwegian Register of Company Accounts).
+            or "no" (figures of the Norwegian Register of Company Accounts) or "be" (heading codes
+            of the Belgian standard format).
     """
+    if source == "be":
+        return [
+            {"item": i.name, "label": i.label, "statement": i.statement, "code": i.layouts["be"][0].code}
+            for i in BE_LINE_ITEMS
+        ]
     if source == "no":
         return [
             {"item": i.name, "label": i.label, "statement": i.statement, "path": i.layouts["no"][0].code}

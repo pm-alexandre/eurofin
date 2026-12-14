@@ -50,6 +50,7 @@ that publish them as data. Every source is free; one needs a free account.
 | United Kingdom, every company | `GB:` company number or name | UK GAAP accounts filed as iXBRL, company or group | 2010s onwards | free Companies House key |
 | Romania, every company | `RO:` fiscal code (CUI) | key figures of the company's accounts | 2019 onwards | no |
 | Norway, every company | `NO:` organisation number or name | company or group, income statement and balance sheet | last 3 years filed | no |
+| Belgium, every company | `BE:` enterprise number or name | statutory (Belgian GAAP), income statement and balance sheet | filed from 2022 | no |
 
 `find_company("name")` searches every source at once; `screen("EE" / "LV" / "RO", "revenue")`
 ranks every company of a country. How each registry was chosen, and why some countries are not
@@ -299,6 +300,19 @@ the Brønnøysund Register of Company Accounts
 ```powershell
 eurofin search "kiwi norge" --source no
 eurofin show NO:923609016 --consolidated   # Equinor's group accounts, in dollars
+```
+
+## Belgian companies
+
+Every Belgian company by enterprise number or name, with no account needed: its annual accounts
+filed with the National Bank of Belgium's Central Balance Sheet Office (income statement and
+balance sheet, to the cent), for accounts filed in the structured format since 2022
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/belgian-companies.md)).
+Source: National Bank of Belgium.
+
+```powershell
+eurofin search colruyt --source be
+eurofin show BE:0403170701 -s all          # Electrabel
 ```
 
 ## Into a spreadsheet

@@ -15,6 +15,7 @@ from typing import Any, Literal
 
 import pandas as pd
 
+from eurofin.belgian import BelgianCompany
 from eurofin.checks import Issue
 from eurofin.company import Company, Financials, _check_history_args, _describe_span, _history_years
 from eurofin.concepts import (
@@ -449,7 +450,7 @@ def build_french_statement(
     return Statement(kind, company, table, pd.DataFrame(records, columns=_DETAIL_COLUMNS))
 
 
-Source = Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no"]
+Source = Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be"]
 
 
 def open_company(
@@ -469,6 +470,7 @@ def open_company(
     | UKCompany
     | RomanianCompany
     | NorwegianCompany
+    | BelgianCompany
 ):
     """Open a company from the right source.
 
@@ -476,7 +478,8 @@ def open_company(
     ``"inpi"``: French company (statutory accounts, INPI), by SIREN or name.
     ``"auto"``: INPI for a SIREN/SIRET, the national registry for a number with an explicit
     country (``"DK:38635212"``, ``"FI:0681365-1"``, ``"SK:00681300"``, ``"LV:40003032949"``,
-    ``"EE:10238429"``, ``"GB:00445790"``, ``"RO:160796"``, ``"NO:923609016"`` or ``country="DK"``),
+    ``"EE:10238429"``, ``"GB:00445790"``, ``"RO:160796"``, ``"NO:923609016"``, ``"BE:0403170701"``
+    or ``country="DK"``),
     ESEF otherwise.
 
     Example:
@@ -504,6 +507,8 @@ def open_company(
             return RomanianCompany(number)
         if code == "NO":
             return NorwegianCompany(number)
+        if code == "BE":
+            return BelgianCompany(number)
         return FrenchCompany(number)
     if source == "dk":
         return DanishCompany(query)
@@ -521,6 +526,8 @@ def open_company(
         return RomanianCompany(query)
     if source == "no":
         return NorwegianCompany(query)
+    if source == "be":
+        return BelgianCompany(query)
     if source == "inpi" or (source == "auto" and is_siren(query)):
         return FrenchCompany(query)
     return Company(query, country=country, client=esef_client)
