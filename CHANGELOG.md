@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `consolidated=True` / `--consolidated`. `find_company` searches Companies House when the key
   is set.
 - An iXBRL reader (`eurofin.sources.ixbrl`), validated on a day of UK filings (12,300 accounts).
+- `check()` compares a listed company's basic EPS with its net income (group share) divided by
+  the weighted average number of shares, and reports a mismatch of a factor of 2 or more: one of
+  the three published figures is mis-scaled (Renault Group's 2021 report tags an EPS of 326 for
+  3.26 euros; several reports tag the share count in thousands).
 - Listed companies by their usual name: `Company("Inditex")` finds "INDUSTRIA DE DISEÑO TEXTIL,
   S.A." When no registered name on filings.xbrl.org matches, the companies Wikidata knows
   under that name (or an alias) are tried by their LEI.
