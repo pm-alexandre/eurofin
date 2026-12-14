@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Annual report text for listed companies: `Company.notes(year)` gives the notes to the
+  accounts as tagged in the ESEF report (`Notes`: search by title or text, `notes["income
+  tax"].text`, `.to_df()`); `Company.info()` the legal form, registered office, activities and
+  parent the report states; `Company.annual_report(year)` the report, with `Filing.open()`,
+  `Filing.notes()`, `Filing.entity_info()` and `Filing.package_link`. CLI: `eurofin notes`,
+  `eurofin info`, `eurofin filings`, `eurofin open`. MCP: `get_report_notes`,
+  `get_company_info`.
+- The CLI no longer crashes on a character the console's code page cannot show.
+
 ### Fixed
 - `check()` no longer reports a nil revenue or total (a dormant company) as a sign error; only
   a negative one.
