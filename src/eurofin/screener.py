@@ -11,6 +11,7 @@ element or column is read, with the same sign.
 from __future__ import annotations
 
 import logging
+import math
 from datetime import date
 from typing import Any
 
@@ -18,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from eurofin.concepts import EE_LINE_ITEMS, LV_LINE_ITEMS, FrenchLineItem
+from eurofin.ratios import AccountsKind, Ratio, get_ratio, is_ratio, ratios_for
 from eurofin.sources.ariregister import AriregisterClient
 from eurofin.sources.ur import REPORTS, SCALES, TABLES, UrClient
 
@@ -51,18 +53,24 @@ def default_year(today: date | None = None) -> int:
     return today.year - 1 if today.month >= 7 else today.year - 2
 
 
-def screen_metrics(country: str) -> list[str]:
-    """Metrics a country can be screened on.
+def screen_metrics(country: str, *, consolidated: bool = False) -> list[str]:
+    """Metrics a country can be screened on: line items, then ratios.
 
     Example:
-        >>> "revenue" in screen_metrics("EE")
-        True
+        >>> "revenue" in screen_metrics("EE"), "net_margin" in screen_metrics("LV")
+        (True, True)
     """
+    items = [i.name for i in _line_items(country)]
+    kind: AccountsKind = "consolidated" if consolidated else "statutory"
+    return items + [r.name for r in ratios_for(kind) if set(r.inputs) <= set(items)]
+
+
+def _line_items(country: str) -> list[FrenchLineItem]:
     country = country.upper()
     if country == "EE":
-        return [i.name for i in EE_LINE_ITEMS]
+        return list(EE_LINE_ITEMS)
     if country == "LV":
-        return [i.name for i in LV_LINE_ITEMS if len(i.layouts["lv"]) == 1]
+        return [i for i in LV_LINE_ITEMS if len(i.layouts["lv"]) == 1]
     raise ValueError(
         f"Screening covers {', '.join(SCREEN_COUNTRIES)} (every company of the country, from the "
         f"national registry's open data), not {country!r}."
@@ -70,13 +78,25 @@ def screen_metrics(country: str) -> list[str]:
 
 
 def _item(country: str, metric: str) -> FrenchLineItem:
-    if metric not in screen_metrics(country):
+    for item in _line_items(country):
+        if item.name == metric:
+            return item
+    raise ValueError(
+        f"Cannot screen {country} companies on {metric!r}: choose one of "
+        f"{', '.join(screen_metrics(country))}."
+    )
+
+
+def _ratio(country: str, metric: str, consolidated: bool) -> Ratio | None:
+    if metric in {i.name for i in _line_items(country)} or not is_ratio(metric):
+        return None
+    if metric not in screen_metrics(country, consolidated=consolidated):
+        kind = "groups" if consolidated else "companies"
         raise ValueError(
-            f"Cannot screen {country} companies on {metric!r}: choose one of "
-            f"{', '.join(screen_metrics(country))}."
+            f"Cannot screen {country} {kind} on {metric!r}: its inputs are not in the national open data. "
+            f"Choose one of {', '.join(screen_metrics(country, consolidated=consolidated))}."
         )
-    items = EE_LINE_ITEMS if country == "EE" else LV_LINE_ITEMS
-    return next(i for i in items if i.name == metric)
+    return get_ratio(metric, "consolidated" if consolidated else "statutory")
 
 
 def screen(
@@ -87,43 +107,83 @@ def screen(
     top: int = 50,
     consolidated: bool = False,
     ascending: bool = False,
+    min_revenue: float | None = None,
     ee_client: AriregisterClient | None = None,
     lv_client: UrClient | None = None,
 ) -> pd.DataFrame:
-    """Rank every company of a country by one figure of one fiscal year.
+    """Rank every company of a country by one figure or ratio of one fiscal year.
 
     Args:
         country: ``"EE"`` (Estonia) or ``"LV"`` (Latvia): every company files its accounts as open
             data there, listed or not.
-        metric: A line item (``revenue``, ``net_income``, ``total_assets``...); see
-            :func:`screen_metrics`.
+        metric: A line item (``revenue``, ``net_income``, ``total_assets``...) or a ratio
+            (``net_margin``, ``return_on_equity``, ``equity_ratio``...); see :func:`screen_metrics`.
         year: Fiscal year (by default the latest one most companies have filed for).
         top: Number of companies returned.
         consolidated: Rank groups by their consolidated figures instead of companies by their own.
         ascending: Smallest values first (largest losses for ``net_income``).
+        min_revenue: Only companies whose revenue for the year is at least this amount (in the
+            report's currency); companies that report no revenue are then left out. Useful with
+            ratios, which tiny companies dominate otherwise.
 
     Returns:
         A DataFrame with one row per company: ``rank``, ``company``, ``id`` (``EE:<code>`` or
         ``LV:<number>``, to pass to ``open_company``), ``fiscal_year``, ``period_end``, ``value``
-        (full currency units, signed as in the statements), ``currency``, ``concept`` (the element
-        or column read) and ``accounts`` (``company``, ``group`` or ``non-profit``).
+        (full currency units, signed as in the statements; a fraction for a percentage ratio),
+        ``currency``, ``concept`` (the element or column read, or the ratio's formula) and
+        ``accounts`` (``company``, ``group`` or ``non-profit``).
 
     Example:
         >>> screen("EE", "revenue", year=2024, top=10)  # doctest: +SKIP
+        >>> screen("LV", "net_margin", min_revenue=10_000_000)  # doctest: +SKIP
     """
     country = country.upper().strip()
-    item = _item(country, metric)
+    ratio = _ratio(country, metric, consolidated)
+    items = [_item(country, n) for n in (ratio.inputs if ratio else (metric,))]
     if top < 1:
         raise ValueError("top must be at least 1.")
     year = year if year is not None else default_year()
-    if country == "EE":
-        frame = _screen_ee(item, year, consolidated, ee_client or AriregisterClient())
+    if min_revenue is not None and "revenue" not in {i.name for i in items}:
+        items.append(_item(country, "revenue"))
+    if country == "LV" and ratio is None and min_revenue is None:
+        frame = _screen_lv(items[0], year, top, consolidated, ascending, lv_client or UrClient())
     else:
-        frame = _screen_lv(item, year, top, consolidated, ascending, lv_client or UrClient())
+        if country == "EE":
+            table = _ee_table(items, year, consolidated, ee_client or AriregisterClient())
+        else:
+            table = _lv_table(items, year, consolidated, lv_client or UrClient(), min_revenue)
+        frame = _rank_values(table, metric, ratio, min_revenue)
     frame = frame.sort_values(["value", "id"], ascending=[ascending, True], kind="stable").head(top)
     frame = frame.reset_index(drop=True)
+    if country == "LV" and "company" not in frame:
+        frame.insert(0, "company", _lv_names(frame["id"], lv_client or UrClient()))
     frame.insert(0, "rank", range(1, len(frame) + 1))
     return frame[SCREEN_COLUMNS]
+
+
+def _rank_values(
+    table: pd.DataFrame, metric: str, ratio: Ratio | None, min_revenue: float | None
+) -> pd.DataFrame:
+    """The value ranked, from a table with one ``v:<item>`` and ``c:<item>`` column per item."""
+    if min_revenue is not None:
+        table = table[table["v:revenue"] >= min_revenue]
+    if ratio is None:
+        value, concept = table[f"v:{metric}"], table[f"c:{metric}"]
+    else:
+        columns = [f"v:{n}" for n in ratio.inputs]
+        value = pd.Series(
+            [
+                ratio.compute(dict(zip(ratio.inputs, row, strict=True)))
+                for row in table[columns].itertuples(index=False)
+            ],
+            index=table.index,
+            dtype=float,
+        )
+        concept = pd.Series(ratio.formula, index=table.index)
+    frame = table.drop(columns=[c for c in table.columns if str(c).startswith(("v:", "c:"))])
+    frame = frame.assign(value=value, concept=concept)
+    frame = frame[np.isfinite(frame["value"].to_numpy(dtype=float))]
+    return frame
 
 
 # -- Estonia: the cached open data arrays ------------------------------------------------------------
@@ -206,29 +266,38 @@ def _ee_values(
     )
 
 
-def _screen_ee(
-    item: FrenchLineItem, year: int, consolidated: bool, client: AriregisterClient
+def _ee_table(
+    items: list[FrenchLineItem], year: int, consolidated: bool, client: AriregisterClient
 ) -> pd.DataFrame:
+    """One row per company reporting at least one of the items, ``v:``/``c:`` columns per item."""
     reports = _ee_reports(client, year, consolidated)
-    values = _ee_values(client, reports, item, consolidated).merge(reports, on="code")
-    if values.empty:
-        return pd.DataFrame(columns=SCREEN_COLUMNS[1:])
+    table: pd.DataFrame | None = None
+    for item in items:
+        values = _ee_values(client, reports, item, consolidated)
+        values = values.rename(columns={"value": f"v:{item.name}", "concept": f"c:{item.name}"})
+        table = values if table is None else table.merge(values, on="code", how="outer")
+    assert table is not None
+    columns = [c for c in table if c != "code"]
+    if table.empty:
+        return pd.DataFrame(
+            columns=["company", "id", "fiscal_year", "period_end", "currency", "accounts", *columns]
+        )
+    table = table.merge(reports, on="code")
     register = client._register()[["code", "name"]]
     register = register.assign(code=pd.to_numeric(register["code"], errors="coerce"))
-    values = values.merge(register, on="code", how="left")
-    code = values["code"].astype(np.int64).map(lambda c: f"{c:08d}")
+    table = table.merge(register, on="code", how="left")
+    code = table["code"].astype(np.int64).map(lambda c: f"{c:08d}")
     return pd.DataFrame(
         {
-            "company": values["name"].fillna("registry code " + code).to_numpy(),
+            "company": table["name"].fillna("registry code " + code).to_numpy(),
             "id": ("EE:" + code).to_numpy(),
             "fiscal_year": year,
-            "period_end": values["end"].dt.date.to_numpy(),
-            "value": values["value"].to_numpy(dtype=float),
+            "period_end": table["end"].dt.date.to_numpy(),
             "currency": "EUR",
-            "concept": values["concept"].to_numpy(),
             "accounts": np.where(
-                consolidated, "group", np.where(values["form"].isin(_EE_NON_PROFIT), "non-profit", "company")
+                consolidated, "group", np.where(table["form"].isin(_EE_NON_PROFIT), "non-profit", "company")
             ),
+            **{c: table[c].to_numpy() for c in columns},
         }
     )
 
@@ -242,32 +311,83 @@ _LV_KIND = (
 )
 
 
-def latvian_sql(item: FrenchLineItem, year: int, top: int, consolidated: bool, ascending: bool) -> str:
-    """The SQL query ranking Latvian reports: one report per company, the latest filed for the year.
+_LV_PAGE = 32_000  # the portal returns at most 32,000 rows per query
+
+
+def _lv_latest(year: int, consolidated: bool) -> str:
+    """Subquery: one report per company, the latest filed for the fiscal year.
 
     Mirrors ``LatvianCompany.annual_accounts``: reports that cannot be dated or scaled are left
     out, the fiscal year is the closing date's year (January and February closings: the year
     before), and the latest report (closing date, then date added, then id) wins.
     """
-    (line,) = item.layouts["lv"]
-    column = line.code
-    if not column.isidentifier():
-        raise ValueError(f"Unexpected Latvian column {column!r}")
-    table = TABLES[item.statement]
     kinds = "('UKGP')" if consolidated else "('UGP', 'BNAGP')"
     scales = ", ".join(f"'{s}'" for s in SCALES)
-    multiplier = " ".join(f"WHEN '{s}' THEN {m}" for s, (m, _) in SCALES.items())
-    value = f"t.{column} * CASE l.rounded_to_nearest {multiplier} END * {item.sign}"
     return (
-        f"SELECT l.id, l.regcode, l.year_ended_on, l.currency, l.kind, {value} AS value "
-        "FROM (SELECT DISTINCT ON (regcode) * FROM ("
+        "(SELECT DISTINCT ON (regcode) * FROM ("
         "SELECT id, legal_entity_registration_number AS regcode, year_ended_on, created_at, currency, "
         f'rounded_to_nearest, {_LV_KIND} AS kind FROM "{REPORTS}" '
         f"WHERE year_ended_on >= '{year}-03-01' AND year_ended_on < '{year + 1}-03-01' "
         f"AND rounded_to_nearest IN ({scales}) AND currency IS NOT NULL AND currency <> ''"
-        f") r WHERE kind IN {kinds} ORDER BY regcode, year_ended_on DESC, created_at DESC, id DESC) l "
-        f'JOIN "{table}" t ON t.statement_id = l.id WHERE t.{column} IS NOT NULL '
+        f") r WHERE kind IN {kinds} ORDER BY regcode, year_ended_on DESC, created_at DESC, id DESC) l"
+    )
+
+
+def _lv_column(item: FrenchLineItem) -> str:
+    (line,) = item.layouts["lv"]
+    if not line.code.isidentifier():
+        raise ValueError(f"Unexpected Latvian column {line.code!r}")
+    return line.code
+
+
+def _lv_scaled(item: FrenchLineItem, alias: str) -> str:
+    multiplier = " ".join(f"WHEN '{s}' THEN {m}" for s, (m, _) in SCALES.items())
+    return f"{alias}.{_lv_column(item)} * CASE l.rounded_to_nearest {multiplier} END * {item.sign}"
+
+
+def latvian_sql(item: FrenchLineItem, year: int, top: int, consolidated: bool, ascending: bool) -> str:
+    """The SQL query ranking Latvian companies on one item (the database sorts and cuts)."""
+    column = _lv_column(item)
+    return (
+        f"SELECT l.id, l.regcode, l.year_ended_on, l.currency, l.kind, {_lv_scaled(item, 't')} AS value "
+        f'FROM {_lv_latest(year, consolidated)} JOIN "{TABLES[item.statement]}" t ON t.statement_id = l.id '
+        f"WHERE t.{column} IS NOT NULL "
         f"ORDER BY value {'ASC' if ascending else 'DESC'}, l.regcode LIMIT {int(top)}"
+    )
+
+
+def latvian_table_sql(
+    items: list[FrenchLineItem], year: int, consolidated: bool, offset: int, min_revenue: float | None = None
+) -> str:
+    """The SQL query reading several items of every Latvian company, one page at a time."""
+    aliases = {kind: f"t{i}" for i, kind in enumerate(dict.fromkeys(i.statement for i in items))}
+    values = ", ".join(f'{_lv_scaled(i, aliases[i.statement])} AS "{i.name}"' for i in items)
+    joins = " ".join(f'JOIN "{TABLES[kind]}" {a} ON {a}.statement_id = l.id' for kind, a in aliases.items())
+    where = ""
+    if min_revenue is not None:
+        revenue = next(i for i in items if i.name == "revenue")
+        where = f"WHERE {_lv_scaled(revenue, aliases[revenue.statement])} >= {float(min_revenue)!r} "
+    return (
+        f"SELECT l.id, l.regcode, l.year_ended_on, l.currency, l.kind, {values} "
+        f"FROM {_lv_latest(year, consolidated)} {joins} {where}"
+        f"ORDER BY l.id LIMIT {_LV_PAGE} OFFSET {int(offset)}"
+    )
+
+
+_LV_ACCOUNTS = {"UKGP": "group", "BNAGP": "non-profit", "UGP": "company"}
+
+
+def _lv_frame(rows: list[dict[str, Any]], year: int) -> pd.DataFrame:
+    regcodes = [str(r["regcode"]).zfill(11) for r in rows]
+    return pd.DataFrame(
+        {
+            "id": [f"LV:{c}" for c in regcodes],
+            "fiscal_year": year,
+            "period_end": [date.fromisoformat(str(r["year_ended_on"])[:10]) for r in rows],
+            "currency": [str(r["currency"]) for r in rows],
+            "accounts": [_LV_ACCOUNTS.get(str(r["kind"]), "company") for r in rows],
+        },
+        columns=["id", "fiscal_year", "period_end", "currency", "accounts"],
     )
 
 
@@ -275,20 +395,32 @@ def _screen_lv(
     item: FrenchLineItem, year: int, top: int, consolidated: bool, ascending: bool, client: UrClient
 ) -> pd.DataFrame:
     rows: list[dict[str, Any]] = client.sql(latvian_sql(item, year, top, consolidated, ascending))
-    regcodes = [str(r["regcode"]).zfill(11) for r in rows]
+    frame = _lv_frame(rows, year)
+    frame["value"] = [float(r["value"]) + 0.0 for r in rows]
+    frame["concept"] = f"lv:{_lv_column(item)}"
+    return frame
+
+
+def _lv_table(
+    items: list[FrenchLineItem], year: int, consolidated: bool, client: UrClient, min_revenue: float | None
+) -> pd.DataFrame:
+    rows: list[dict[str, Any]] = []
+    while True:
+        logger.info("Reading Latvian annual reports of %s (%s read)…", year, len(rows))
+        page = client.sql(latvian_table_sql(items, year, consolidated, len(rows), min_revenue))
+        rows.extend(page)
+        if len(page) < _LV_PAGE:
+            break
+    frame = _lv_frame(rows, year)
+    for item in items:
+        frame[f"v:{item.name}"] = [
+            math.nan if r[item.name] is None else float(r[item.name]) + 0.0 for r in rows
+        ]
+        frame[f"c:{item.name}"] = f"lv:{_lv_column(item)}"
+    return frame
+
+
+def _lv_names(ids: pd.Series, client: UrClient) -> list[str]:
+    regcodes = [str(i).split(":", 1)[1] for i in ids]
     names = client.names(regcodes) if regcodes else {}
-    accounts = {"UKGP": "group", "BNAGP": "non-profit", "UGP": "company"}
-    (line,) = item.layouts["lv"]
-    return pd.DataFrame(
-        {
-            "company": [names.get(c) or f"registration number {c}" for c in regcodes],
-            "id": [f"LV:{c}" for c in regcodes],
-            "fiscal_year": year,
-            "period_end": [date.fromisoformat(str(r["year_ended_on"])[:10]) for r in rows],
-            "value": [float(r["value"]) + 0.0 for r in rows],
-            "currency": [str(r["currency"]) for r in rows],
-            "concept": f"lv:{line.code}",
-            "accounts": [accounts.get(str(r["kind"]), "company") for r in rows],
-        },
-        columns=SCREEN_COLUMNS[1:],
-    )
+    return [names.get(c) or f"registration number {c}" for c in regcodes]

@@ -38,5 +38,34 @@
    "regcode": 40003520643,
    "name": "\"MAXIMA Latvija\" SIA"
   }
+ ],
+ "net_margin_records": [
+  {
+   "id": 1992002,
+   "regcode": 40003520643,
+   "year_ended_on": "2024-12-31T00:00:00",
+   "currency": "EUR",
+   "kind": "UGP",
+   "net_income": 50774566,
+   "revenue": 1101650345
+  },
+  {
+   "id": 2016409,
+   "regcode": 40003053029,
+   "year_ended_on": "2024-12-31T00:00:00",
+   "currency": "EUR",
+   "kind": "UGP",
+   "net_income": 38115412,
+   "revenue": 1125625901
+  },
+  {
+   "id": 2055514,
+   "regcode": 40003032949,
+   "year_ended_on": "2024-12-31T00:00:00",
+   "currency": "EUR",
+   "kind": "UGP",
+   "net_income": 265575000,
+   "revenue": 1057016000
+  }
  ]
 }

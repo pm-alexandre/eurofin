@@ -569,8 +569,9 @@ def screen_companies(
     top: int = 25,
     consolidated: bool = False,
     ascending: bool = False,
+    min_revenue: float | None = None,
 ) -> list[dict[str, Any]]:
-    """Rank every company of a country, listed or not, by one figure of one fiscal year.
+    """Rank every company of a country, listed or not, by one figure or ratio of one fiscal year.
 
     For "the largest companies in Estonia by revenue", "the biggest loss makers in Latvia in
     2024" and the like. Every company files its accounts as open data in these countries. Use a
@@ -578,16 +579,25 @@ def screen_companies(
 
     Args:
         country: "EE" (Estonia) or "LV" (Latvia).
-        metric: A line item, e.g. "revenue", "net_income", "total_assets", "total_equity"
-            (list_line_items with source "ee" or "lv" lists them).
+        metric: A line item, e.g. "revenue", "net_income", "total_assets", "total_equity", or a
+            ratio, e.g. "net_margin", "return_on_equity", "equity_ratio" (list_line_items with
+            source "ee" or "lv" lists them). Percentage ratios are fractions (0.12 = 12%).
         year: Fiscal year; by default the latest one most companies have filed for.
         top: Number of companies (at most 500).
         consolidated: Rank groups by their consolidated figures instead of companies.
         ascending: Smallest values first (largest losses for net_income).
+        min_revenue: Only companies with at least this revenue (in euros); use it with ratios,
+            which tiny companies dominate otherwise (e.g. 10000000).
     """
     with _tool_errors():
         frame = _screen(
-            country, metric, year=year, top=min(top, 500), consolidated=consolidated, ascending=ascending
+            country,
+            metric,
+            year=year,
+            top=min(top, 500),
+            consolidated=consolidated,
+            ascending=ascending,
+            min_revenue=min_revenue,
         )
     return [
         {

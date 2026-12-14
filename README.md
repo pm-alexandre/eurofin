@@ -118,6 +118,7 @@ from eurofin import screen
 
 screen("EE", "revenue", year=2024, top=20)  # the 20 largest Estonian companies by revenue
 screen("LV", "net_income", ascending=True)  # the largest losses in Latvia, latest year
+screen("EE", "net_margin", min_revenue=10e6)  # the most profitable, among companies above EUR 10m
 ```
 
 Read the annual report itself: the notes to the accounts as text, what the company says about
