@@ -9,10 +9,14 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 import pandas as pd
 
 from eurofin.statements import Statement
+
+if TYPE_CHECKING:
+    from eurofin.filing import Filing
 
 # (description, left items, right items): sum(left) must equal sum(right) within rounding.
 IDENTITIES: tuple[tuple[str, tuple[str, ...], tuple[str, ...]], ...] = (
@@ -150,4 +154,45 @@ def check_statements(
             # A nil amount (a dormant company's revenue) is not a sign error; a negative one is.
             if item in col.index and not math.isnan(col[item]) and col[item] < 0:
                 issues.append(Issue(year, "sign", f"{item} is negative ({col[item]:,.0f})"))
+    return issues
+
+
+# Earnings per share against group net income / weighted average shares: only gross errors (a
+# factor of 2 or more), since hybrid coupons and other adjustments legitimately move EPS a little.
+_PER_SHARE_TOLERANCE = 2.0
+
+
+def check_per_share(filings: Sequence[Filing]) -> list[Issue]:
+    """Compare each report's basic EPS with its net income (group share) / weighted average shares.
+
+    A mismatch means one of the three published figures is mis-scaled: Renault Group's 2021
+    report gives a basic EPS of 326 (3.26 euros), Renault's later reports a share count in
+    thousands tagged as units. eurofin cannot tell which one is wrong, so the issue quotes all three.
+
+    Example:
+        >>> [str(i) for i in check_per_share(Company("Renault").financials().filings)]  # doctest: +SKIP
+        ['2024 per share: basic EPS 2.76 vs net income attributable to owners / weighted ...']
+    """
+    issues = []
+    for filing in filings:
+        eps = filing.fact("ifrs-full:BasicEarningsLossPerShare", instant=False)
+        income = filing.fact("ifrs-full:ProfitLossAttributableToOwnersOfParent", instant=False)
+        shares = filing.fact("ifrs-full:WeightedAverageShares", instant=False)
+        values = [f.value if f is not None else None for f in (eps, income, shares)]
+        if not all(isinstance(v, float) and v for v in values):  # missing or nil: nothing to compare
+            continue
+        per_share, net, count = (float(v) for v in values)  # type: ignore[arg-type]
+        implied = net / count
+        ratio = per_share / implied
+        if 1 / _PER_SHARE_TOLERANCE < ratio < _PER_SHARE_TOLERANCE:
+            continue
+        issues.append(
+            Issue(
+                filing.fiscal_year,
+                "per share",
+                f"basic EPS {per_share:,.4g} vs net income attributable to owners / weighted average "
+                f"shares = {net:,.0f} / {count:,.0f} = {implied:,.4g}: one of these "
+                "published figures is mis-scaled",
+            )
+        )
     return issues
