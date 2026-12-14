@@ -8,6 +8,10 @@ pandas tables, with the source XBRL concept kept next to every number.
 
 ![eurofin in a terminal: an income statement, a comparison of three companies and a data check](assets/demo.gif)
 
+Unlisted companies too, from national registries:
+
+![eurofin in a terminal: LEGO's accounts from the Danish registry, the largest Estonian companies, and Electrabel's accounts from the National Bank of Belgium](assets/registries.gif)
+
 ```python
 from eurofin import Company
 

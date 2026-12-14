@@ -1,14 +1,22 @@
 # eurofin
 
 [![CI](https://github.com/pm-alexandre/eurofin/actions/workflows/ci.yml/badge.svg)](https://github.com/pm-alexandre/eurofin/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/eurofin)](https://pypi.org/project/eurofin/)
+[![Python](https://img.shields.io/pypi/pyversions/eurofin)](https://pypi.org/project/eurofin/)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-**European company financial statements in two lines of Python.**
+**Financial statements of European companies, listed or not, in two lines of Python.**
 
-`eurofin` reads the official ESEF (XBRL) annual reports published on
-[filings.xbrl.org](https://filings.xbrl.org) and turns them into clean pandas tables:
-income statement, balance sheet and cash flow, with the source XBRL concept kept next to every number.
+Income statement, balance sheet and cash flow as clean pandas tables, straight from official
+sources: the ESEF annual reports of every EU-listed group, and the national registries of 11
+countries for unlisted companies. Every number keeps its source next to it; nothing is ever
+estimated.
 
 ![eurofin in a terminal: an income statement, a comparison of three companies and a data check](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/demo.gif)
+
+```powershell
+pip install eurofin
+```
 
 ```python
 from eurofin import Company
@@ -33,29 +41,55 @@ eps_diluted                          8.18    8.43    8.65
 
 Printing shows millions for readability; `.to_df()` and exports always use full units.
 
-## Coverage
+## Why eurofin
 
-Listed groups across the EU, and the accounts of unlisted companies from the national registries
-that publish them as data. Every source is free; one needs a free account.
+- **Listed and unlisted.** Every EU-listed group that publishes an ESEF report, by name, ticker
+  or LEI, and millions of unlisted companies from the registries of France, the UK, Denmark,
+  Norway, Belgium, Luxembourg, Finland, Estonia, Latvia, Slovakia and Romania.
+- **Numbers you can trust.** Every value keeps its XBRL concept, unit, period and filing. A
+  missing figure is empty, never guessed. `check()` reports what does not add up in the
+  published data instead of hiding it.
+- **Comparable.** The same ~30 standard items for every company (`revenue`, `net_income`,
+  `total_assets`...), plus ratios, comparisons and country-wide rankings.
+- **Where you work.** pandas, Excel (or the clipboard), Jupyter, a command line, and an MCP
+  server so Claude can answer questions with real figures.
+- **Free and official.** Public sources only; one needs a free account (INPI for France), one a
+  free key (Companies House for the UK).
 
-| Companies | Look up by | Accounts | Years | Account needed |
-|---|---|---|---|---|
-| EU-listed groups (ESEF) | name, ticker, LEI | consolidated IFRS, full statements | 2020 onwards | no |
-| France, every company | SIREN or name | statutory (French GAAP); group accounts when filed | 2017 onwards | free INPI account |
-| Denmark, every company | `DK:` CVR (name with free CVR access) | statutory or group (Danish GAAP or IFRS) | about 2013 onwards | no |
-| Finland | `FI:` Business ID or name | statutory, statements filed digitally | 2021 onwards | no |
-| Slovakia, every company | `SK:` IČO | statutory (Slovak GAAP forms) | 2014 onwards | no |
-| Latvia, every company | `LV:` registration number or name | statutory or group | 2006 onwards | no |
-| Estonia, every company | `EE:` registry code or name | key figures, company or group | 2019 onwards | no |
-| United Kingdom, every company | `GB:` company number or name | UK GAAP accounts filed as iXBRL, company or group | 2010s onwards | free Companies House key |
-| Romania, every company | `RO:` fiscal code (CUI) | key figures of the company's accounts | 2019 onwards | no |
-| Norway, every company | `NO:` organisation number or name | company or group, income statement and balance sheet | last 3 years filed | no |
-| Belgium, every company | `BE:` enterprise number or name | statutory (Belgian GAAP), income statement and balance sheet | filed from 2022 | no |
-| Luxembourg, every company | `LU:` RCS number or name | statutory (Luxembourg GAAP), income statement and balance sheet | 2012 onwards | no (yearly files of ~250 MB, downloaded once) |
+## Unlisted companies too
 
-`find_company("name")` searches every source at once; `screen("EE" / "LV" / "RO", "revenue")`
-ranks every company of a country. How each registry was chosen, and why some countries are not
-covered yet: [other registries](https://github.com/pm-alexandre/eurofin/blob/main/docs/registries.md).
+![eurofin in a terminal: LEGO's accounts from the Danish registry, the largest Estonian companies, and Electrabel's accounts from the National Bank of Belgium](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/registries.gif)
+
+Write the country before the registry number (`DK:54562519`), or search by name with
+`eurofin find NAME`: it looks in every source at once.
+
+| Companies | Look up by | Accounts | Years | Try it | Details |
+|---|---|---|---|---|---|
+| EU-listed groups (ESEF) | name, ticker, LEI | consolidated IFRS, full statements | 2020 onwards | `eurofin show inditex` | [usage](#usage) |
+| France, every company | SIREN or name | statutory (French GAAP); group accounts when filed | 2017 onwards | `eurofin show 552081317` | [setup (free INPI account)](https://github.com/pm-alexandre/eurofin/blob/main/docs/french-companies.md) |
+| United Kingdom, every company | `GB:` company number or name | UK GAAP accounts filed as iXBRL, company or group | 2010s onwards | `eurofin show GB:02897158 -s all` | [setup (free API key)](https://github.com/pm-alexandre/eurofin/blob/main/docs/uk-companies.md) |
+| Denmark, every company | `DK:` CVR | company or group (Danish GAAP or IFRS) | about 2013 onwards | `eurofin show DK:54562519` (LEGO) | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/danish-companies.md) |
+| Norway, every company | `NO:` organisation number or name | company or group | last 3 years filed | `eurofin show NO:923609016 --consolidated` (Equinor) | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/norwegian-companies.md) |
+| Belgium, every company | `BE:` enterprise number or name | statutory (Belgian GAAP) | filed from 2022 | `eurofin show BE:0403170701` (Electrabel) | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/belgian-companies.md) |
+| Luxembourg, every company | `LU:` RCS number or name | statutory (Luxembourg GAAP) | 2012 onwards | `eurofin show LU:B10807` (RTL Group) | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/luxembourg-companies.md) |
+| Finland | `FI:` Business ID or name | statutory, statements filed digitally | 2021 onwards | `eurofin show FI:0681365-1` | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/finnish-companies.md) |
+| Estonia, every company | `EE:` registry code or name | key figures, company or group | 2019 onwards | `eurofin screen EE -n 20` | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/estonian-companies.md) |
+| Latvia, every company | `LV:` registration number or name | company or group | 2006 onwards | `eurofin show LV:40003032949` (Latvenergo) | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/latvian-companies.md) |
+| Slovakia, every company | `SK:` IČO | statutory (Slovak GAAP forms) | 2014 onwards | `eurofin show SK:00681300` | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/slovak-companies.md) |
+| Romania, every company | `RO:` fiscal code (CUI) | key figures of the company's accounts | 2019 onwards | `eurofin show RO:160796` (Dacia) | [details](https://github.com/pm-alexandre/eurofin/blob/main/docs/romanian-companies.md) |
+
+> **Group or company?** A name or ticker gives a listed group's **consolidated** accounts
+> (IFRS); a registry number gives the accounts of **one legal entity** (local GAAP), unless
+> you ask for the group's with `--consolidated` where the registry has them. For a listed group
+> they differ: in 2024 Michelin's parent company (SIREN 855200887) made €1.2bn net income, the
+> group €1.9bn. `eurofin compare michelin 855200887 -m net_income` shows both rows and warns
+> that they are not like for like.
+
+Luxembourg's first look-up downloads the yearly open-data files it needs once (about 250 MB
+each, kept as 20 MB). Why each registry was chosen, and why Spain, Italy, Germany and others
+are covered for their listed groups only: [other registries](https://github.com/pm-alexandre/eurofin/blob/main/docs/registries.md).
+Sources include the National Bank of Belgium and STATEC – Centrale des bilans (CC BY 4.0); each
+country's page gives its source and licence.
 
 > Status: beta (v0.5). Feedback and issues welcome.
 
@@ -181,153 +215,6 @@ report.query(dimensional=True)  # breakdowns: segments, equity components...
 
 `eurofin facts vinci revenue` does the same from the command line, for listed, Danish and
 Finnish companies.
-
-## French companies, listed or not
-
-With a free INPI account, eurofin also reads the statutory accounts of any French company,
-by SIREN or name ([setup](https://github.com/pm-alexandre/eurofin/blob/main/docs/french-companies.md)):
-
-```python
-from eurofin import FrenchCompany
-
-FrenchCompany("552081317").financials(start=2021).income_statement()
-```
-
-```powershell
-eurofin show 552081317 --copy
-eurofin search "boulangerie de la fontaine" --source inpi   # find a SIREN, largest companies first
-```
-
-> **Group or company?** A name or ticker gives a listed group's **consolidated** accounts
-> (IFRS); a SIREN gives the **statutory** accounts of one French legal entity (French GAAP).
-> For a listed group they differ: in 2024 Michelin's parent company (SIREN 855200887) made
-> €1.2bn net income, the group €1.9bn. `eurofin compare michelin 855200887 -m net_income`
-> shows both rows and warns that they are not like for like.
-> Small companies are shown in thousands or euros, large ones in millions.
-
-The group accounts that the parent company of an unlisted French group files are available
-too: `FrenchCompany("855200887").financials(consolidated=True)` or `eurofin show 855200887
---consolidated` (fewer items; [caveats](https://github.com/pm-alexandre/eurofin/blob/main/docs/french-companies.md#consolidated-accounts-of-a-group)).
-
-## Danish companies
-
-Danish companies, listed or not, by CVR number, with no account needed: consolidated IFRS
-accounts of unlisted groups such as LEGO, Danish GAAP group or company accounts otherwise
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/danish-companies.md)).
-Write `DK:` before the number: 8 digits alone are never guessed to be Danish.
-
-```powershell
-eurofin show DK:54562519 -s all      # LEGO A/S
-eurofin history DK:38635212 revenue
-```
-
-## Finnish companies
-
-Finnish companies by Business ID, with no account needed: the statutory accounts that
-companies file digitally with the Finnish Trade Register, mostly small and medium-sized
-companies, from 2021
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/finnish-companies.md)).
-
-```powershell
-eurofin search sykli --source fi     # find the Business ID
-eurofin show FI:0681365-1 -s all
-```
-
-## UK companies
-
-Every UK company by company number or name, from the accounts it files with Companies House
-(iXBRL): the balance sheet for nearly every company, the income statement for those that file
-one (medium and large companies). Needs a free Companies House API key in `CH_API_KEY`
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/uk-companies.md)).
-
-```powershell
-eurofin search "pendle print" --source gb   # find the company number
-eurofin show GB:02897158 -s all
-```
-
-## Slovak companies
-
-Slovak companies by IČO, with no account needed: the statutory accounts every company files
-with the Register of Financial Statements, from 2014 (companies reporting under IFRS file PDFs
-and have no figures)
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/slovak-companies.md)).
-
-```powershell
-eurofin show SK:00681300 -s all
-```
-
-## Latvian companies
-
-Latvian companies by registration number or name, with no account needed: the annual reports
-the Register of Enterprises publishes as open data, from 2006, company or group accounts
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/latvian-companies.md)).
-
-```powershell
-eurofin search latvenergo --source lv   # find the registration number
-eurofin show LV:40003032949 -s all
-```
-
-## Estonian companies
-
-Every Estonian company by registry code or name, with no account needed: about 15 key figures
-(revenue, staff costs, operating and net profit, assets, equity, liabilities) of each annual
-report since 2019, company or group, from the e-Business Register's open data
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/estonian-companies.md)).
-
-```powershell
-eurofin search "tallink grupp" --source ee   # find the registry code
-eurofin show EE:10238429 --consolidated
-```
-
-## Romanian companies
-
-Every Romanian company by fiscal code (CUI), with no account needed: the key figures of its
-annual accounts (turnover, total income and expenses, gross and net profit, assets, debts,
-equity, headcount) that the tax administration ANAF publishes, from 2019
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/romanian-companies.md)).
-
-```powershell
-eurofin show RO:160796 -s all   # Automobile Dacia
-eurofin screen RO -n 20         # the 20 largest Romanian companies by turnover
-```
-
-## Norwegian companies
-
-Every Norwegian company by organisation number or name, with no account needed: the last three
-years of its annual accounts (income statement and balance sheet), its own or its group's, from
-the Brønnøysund Register of Company Accounts
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/norwegian-companies.md)).
-
-```powershell
-eurofin search "kiwi norge" --source no
-eurofin show NO:923609016 --consolidated   # Equinor's group accounts, in dollars
-```
-
-## Belgian companies
-
-Every Belgian company by enterprise number or name, with no account needed: its annual accounts
-filed with the National Bank of Belgium's Central Balance Sheet Office (income statement and
-balance sheet, to the cent), for accounts filed in the structured format since 2022
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/belgian-companies.md)).
-Source: National Bank of Belgium.
-
-```powershell
-eurofin search colruyt --source be
-eurofin show BE:0403170701 -s all          # Electrabel
-```
-
-## Luxembourg companies
-
-Every Luxembourg company by RCS number or name, with no account needed: the balance sheet and
-income statement it filed through eCDF, to the cent, from STATEC's open data (CC BY 4.0). The
-first look-up downloads the yearly files it needs once (about 250 MB each, kept as 20 MB)
-([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/luxembourg-companies.md)).
-Source: STATEC – Centrale des bilans.
-
-```powershell
-eurofin search "rtl group" --source lu
-eurofin show LU:B10807 -s all              # RTL Group S.A., its own accounts
-```
 
 ## Into a spreadsheet
 

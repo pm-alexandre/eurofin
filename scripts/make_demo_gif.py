@@ -3,7 +3,8 @@
 Each scene types a command, then shows what ``eurofin`` actually prints for it (colours
 included), captured in-process. Run it again whenever the CLI output changes:
 
-    uv run python scripts/make_demo_gif.py            # writes docs/assets/demo.gif
+    uv run python scripts/make_demo_gif.py                    # writes docs/assets/demo.gif
+    uv run python scripts/make_demo_gif.py --set registries   # docs/assets/registries.gif
 
 Needs network access (or a warm cache) and a monospace font with box-drawing characters
 (DejaVu Sans Mono by default, ``--font`` to change it).
@@ -14,6 +15,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import io
+import shlex
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -26,11 +28,20 @@ from rich.text import Text
 
 import eurofin.cli as cli
 
-SCENES = [
-    "eurofin show vinci",
-    "eurofin compare vinci airbus michelin --metric revenue",
-    "eurofin check lvmh",
-]
+SETS = {
+    # listed groups: one statement, a comparison across countries, the data check
+    "demo": [
+        "eurofin show inditex",
+        "eurofin compare vinci inditex stellantis --metric net_margin",
+        "eurofin check lvmh",
+    ],
+    # unlisted companies from the national registries
+    "registries": [
+        "eurofin show DK:54562519",
+        "eurofin screen EE -n 8",
+        "eurofin show BE:0403170701",
+    ],
+}
 COLUMNS, ROWS = 84, 22
 FONT_SIZE, PAD, BAR = 16, 18, 34
 BACKGROUND, FOREGROUND, PROMPT = (30, 30, 46), (220, 220, 220), (137, 180, 250)
@@ -51,7 +62,7 @@ def capture(command: str) -> Text:
     console.status = lambda *a, **k: contextlib.nullcontext()  # type: ignore[method-assign]
     cli.out = cli.err = console
     with contextlib.suppress(SystemExit):
-        cli.app(command.split()[1:], standalone_mode=False)
+        cli.app(shlex.split(command)[1:], standalone_mode=False)
     return Text.from_ansi(buffer.getvalue().rstrip("\n"))
 
 
@@ -90,8 +101,8 @@ class Renderer:
         return (self.bold if style and style.bold else self.font), colour
 
 
-def frames(renderer: Renderer) -> Iterator[tuple[Image.Image, int]]:
-    for command in SCENES:
+def frames(renderer: Renderer, scenes: list[str]) -> Iterator[tuple[Image.Image, int]]:
+    for command in scenes:
         output = capture(command).split("\n", allow_blank=True)
         prompt = Text("$ ", style=Style(color="rgb({},{},{})".format(*PROMPT), bold=True))
         for n in range(0, len(command) + 1, 2):
@@ -104,16 +115,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--font", type=Path, default=FONT_DIR / "DejaVuSansMono.ttf")
     parser.add_argument("--bold-font", type=Path, default=FONT_DIR / "DejaVuSansMono-Bold.ttf")
-    parser.add_argument("--out", type=Path, default=ROOT / "docs" / "assets" / "demo.gif")
+    parser.add_argument("--set", choices=sorted(SETS), default="demo", help="which scenes to record")
+    parser.add_argument("--out", type=Path, help="default: docs/assets/<set>.gif")
     args = parser.parse_args()
+    out = args.out or ROOT / "docs" / "assets" / f"{args.set}.gif"
 
-    images, durations = zip(*frames(Renderer(args.font, args.bold_font)), strict=True)
-    palette = [image.quantize(colors=64, method=Image.Quantize.MEDIANCUT) for image in images]
-    args.out.parent.mkdir(parents=True, exist_ok=True)
+    images, durations = zip(*frames(Renderer(args.font, args.bold_font), SETS[args.set]), strict=True)
+    # one palette for every frame, taken from the full-output frames, so colours never flicker
+    held = [image for image, ms in zip(images, durations, strict=True) if ms == HOLD_MS]
+    sheet = Image.new("RGB", (held[0].width, held[0].height * len(held)))
+    for i, image in enumerate(held):
+        sheet.paste(image, (0, i * image.height))
+    reference = sheet.quantize(colors=64, method=Image.Quantize.MEDIANCUT)
+    palette = [image.quantize(palette=reference, dither=Image.Dither.NONE) for image in images]
+    out.parent.mkdir(parents=True, exist_ok=True)
     palette[0].save(
-        args.out, save_all=True, append_images=palette[1:], duration=list(durations), loop=0, optimize=True
+        out, save_all=True, append_images=palette[1:], duration=list(durations), loop=0, optimize=True
     )
-    print(f"{args.out} ({args.out.stat().st_size / 1024:.0f} KB, {len(images)} frames)")
+    print(f"{out} ({out.stat().st_size / 1024:.0f} KB, {len(images)} frames)")
 
 
 if __name__ == "__main__":

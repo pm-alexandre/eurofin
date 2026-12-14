@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- README: a shorter storefront (why eurofin, one table of every country with a command to try)
+  and a second demo GIF for unlisted companies (`docs/assets/registries.gif`);
+  `scripts/make_demo_gif.py --set registries` re-records it from the real CLI output.
 - Luxembourg companies: `LuxembourgCompany("B10807")`, `eurofin show LU:B10807` (or
   `--country LU`), `eurofin search NAME --source lu`, MCP source `lu`, `find_company` (once a
   yearly file is cached): the balance sheet and income statement every company files through

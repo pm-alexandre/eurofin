@@ -21,7 +21,8 @@ uv run mkdocs serve                  # this documentation, live
 The GIF in the README is rendered from the real CLI output; regenerate it when the output changes:
 
 ```powershell
-uv run python scripts/make_demo_gif.py
+uv run python scripts/make_demo_gif.py                    # docs/assets/demo.gif
+uv run python scripts/make_demo_gif.py --set registries   # docs/assets/registries.gif
 ```
 
 ## Releasing to PyPI
