@@ -1011,6 +1011,97 @@ def belgian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     return tuple(item for item in BE_LINE_ITEMS if item.statement == statement)
 
 
+def _lu(name: str, label: str, statement: StatementKind, line: str) -> FrenchLineItem:
+    """A Luxembourg line: one line of the eCDF forms, by STATEC's identifier."""
+    return FrenchLineItem(
+        name, label, statement, statement == "balance", {"lu": (CerfaLine(0, line, "N"),)}, 1
+    )
+
+
+# Luxembourg annual accounts filed through eCDF, from STATEC's open data, by STATEC's line
+# identifier. The profit and loss account is filed as a signed sum: charges are negative and the
+# lines add up to the result (checked on every one of 29,000 accounts of fiscal 2024), so values
+# are kept as filed (a positive charge, such as a tax refund, is a genuine reversal). There is no
+# operating profit or profit before tax line. Abbreviated accounts give the gross result
+# (turnover + other operating income - raw materials and external charges) instead of turnover,
+# and their creditors split by maturity; full accounts split them by kind.
+LU_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
+    _lu("revenue", "Net turnover (chiffre d'affaires net)", "income", "7_Chida_2010"),
+    _lu("gross_margin", "Gross result (résultat brut, abbreviated accounts)", "income", "8_ResultBrut_2016"),
+    _lu("other_operating_income", "Other operating income", "income", "7_AutExpl_2020"),
+    _lu(
+        "raw_materials_and_external_charges",
+        "Raw materials and consumables and other external charges",
+        "income",
+        "6_MatPremAutExt_2016",
+    ),
+    _lu("employee_expenses", "Staff costs (frais de personnel)", "income", "6_Perso_2010"),
+    _lu(
+        "depreciation_amortisation",
+        "Value adjustments on formation expenses, tangible and intangible fixed assets",
+        "income",
+        "8_CorrValFraisEtabIICII_2016",
+    ),
+    _lu("other_operating_expenses", "Other operating charges", "income", "6_AutExpl_2020"),
+    _lu("income_from_participations", "Income from participating interests", "income", "7_ProdPart_2016"),
+    _lu("interest_income", "Other interest receivable and similar income", "income", "7_AutIntProdFin_2016"),
+    _lu(
+        "financial_value_adjustments",
+        "Value adjustments on financial assets and current investments",
+        "income",
+        "8_CorrValIFValMobAC_2016",
+    ),
+    _lu("finance_costs", "Interest payable and similar charges", "income", "6_IntCharFin_2016"),
+    _lu("income_tax", "Tax on profit or loss", "income", "6_ImpResult_2010"),
+    _lu("profit_after_tax", "Profit or loss after taxation", "income", "8_ResultAprImp_2016"),
+    _lu("other_taxes", "Other taxes not shown above", "income", "6_AutImp_2010"),
+    _lu("net_income", "Profit or loss for the financial year", "income", "8_ResultEx_2020"),
+    _lu("formation_expenses", "Formation expenses", "balance", "2_FraisEtab_2010"),
+    _lu("intangible_assets", "Intangible assets", "balance", "2_ImmoIncorp_2010"),
+    _lu("property_plant_equipment", "Tangible assets", "balance", "2_ImmoCorp_2010"),
+    _lu("financial_fixed_assets", "Financial assets", "balance", "2_ImmoFin_2020"),
+    _lu("non_current_assets", "Fixed assets (actif immobilisé)", "balance", "2_AI_2010"),
+    _lu("inventories", "Stocks", "balance", "3_Stocks_2010"),
+    _lu("receivables", "Debtors (créances)", "balance", "4_Crea_2010"),
+    _lu("current_investments", "Investments (valeurs mobilières)", "balance", "5_FinValMob_2020"),
+    _lu("cash", "Cash at bank and in hand", "balance", "5_FinAvoir_2010"),
+    _lu("current_assets", "Current assets (actif circulant)", "balance", "2_AC_2010"),
+    _lu("total_assets", "Total assets", "balance", "0_Actif_2010"),
+    _lu("share_capital", "Subscribed capital", "balance", "1_CapSous_2010"),
+    _lu("share_premium", "Share premium account", "balance", "1_Primes_2010"),
+    _lu("reserves", "Reserves", "balance", "1_Res_2016"),
+    _lu("retained_earnings", "Profit or loss brought forward", "balance", "1_ResultRep_2010"),
+    _lu("total_equity", "Capital and reserves (capitaux propres)", "balance", "1_CapProp_2010"),
+    _lu("provisions", "Provisions", "balance", "1_Provis_2010"),
+    _lu("total_liabilities", "Creditors (dettes)", "balance", "1_Dett_2016"),
+    _lu(
+        "current_liabilities",
+        "Creditors due within one year (abbreviated accounts)",
+        "balance",
+        "1_DettMoins_2016",
+    ),
+    _lu(
+        "non_current_liabilities",
+        "Creditors due after more than one year (abbreviated accounts)",
+        "balance",
+        "1_DettPlus_2016",
+    ),
+    _lu(
+        "total_equity_and_liabilities", "Total capital, reserves and liabilities", "balance", "0_Passif_2010"
+    ),
+)
+
+
+def luxembourg_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
+    """Luxembourg line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in luxembourg_items_for("income")][:2]
+        ['revenue', 'gross_margin']
+    """
+    return tuple(item for item in LU_LINE_ITEMS if item.statement == statement)
+
+
 def norwegian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     """Norwegian line items of one statement, in display order.
 
@@ -1374,5 +1465,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for be in BE_LINE_ITEMS:
         if be.name == name:
             return be.name, be.label, be.statement, False
+    for lu in LU_LINE_ITEMS:
+        if lu.name == name:
+            return lu.name, lu.label, lu.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover

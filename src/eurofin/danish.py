@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 
 # "DK:38635212", "FR:552081317": an explicit country before a national company number.
 _PREFIX = re.compile(r"^\s*([A-Za-z]{2})\s*:\s*(.+)$")
-SUPPORTED_COUNTRIES = ("FR", "DK", "FI", "SK", "LV", "EE", "GB", "RO", "NO", "BE")
+SUPPORTED_COUNTRIES = ("FR", "DK", "FI", "SK", "LV", "EE", "GB", "RO", "NO", "BE", "LU")
 
 Basis = Literal["ifrs", "group", "solo"]
 DanishAccounts = Literal["auto", "consolidated", "statutory"]
@@ -72,6 +72,8 @@ def parse_national_id(query: str, country: str | None = None) -> tuple[str, str]
         (('NO', '923609016'), ('NO', '923609016'))
         >>> parse_national_id("BE:0403.170.701"), parse_national_id("BE0403170701", "be")
         (('BE', '0403170701'), ('BE', '0403170701'))
+        >>> parse_national_id("LU:B 10.807"), parse_national_id("B10807", "lu")
+        (('LU', 'B10807'), ('LU', 'B10807'))
         >>> parse_national_id("Vinci", "FR") is None
         True
     """
@@ -83,10 +85,11 @@ def parse_national_id(query: str, country: str | None = None) -> tuple[str, str]
         return prefix, _normalise(prefix, number)
     if (
         country is not None
-        and country.upper() in ("DK", "FI", "SK", "LV", "EE", "GB", "RO", "NO", "BE")
+        and country.upper() in ("DK", "FI", "SK", "LV", "EE", "GB", "RO", "NO", "BE", "LU")
         and (
             re.fullmatch(r"[\d\s.\-]{6,11}", query.strip())
             or (country.upper() == "GB" and re.fullmatch(r"[A-Za-z]{2}\d{6}", query.strip()))
+            or (country.upper() == "LU" and re.fullmatch(r"[A-Za-z]\s?[\d\s.]{1,9}", query.strip()))
         )
     ):
         return country.upper(), _normalise(country.upper(), query)
@@ -128,6 +131,10 @@ def _normalise(country: str, number: str) -> str:
         from eurofin.sources.nbb import normalise_enterprise_number
 
         return normalise_enterprise_number(number)
+    if country == "LU":
+        from eurofin.sources.statec import normalise_rcs
+
+        return normalise_rcs(number)
     from eurofin.sources.inpi import normalise_siren
 
     return normalise_siren(number)

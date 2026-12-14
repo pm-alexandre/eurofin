@@ -51,6 +51,7 @@ that publish them as data. Every source is free; one needs a free account.
 | Romania, every company | `RO:` fiscal code (CUI) | key figures of the company's accounts | 2019 onwards | no |
 | Norway, every company | `NO:` organisation number or name | company or group, income statement and balance sheet | last 3 years filed | no |
 | Belgium, every company | `BE:` enterprise number or name | statutory (Belgian GAAP), income statement and balance sheet | filed from 2022 | no |
+| Luxembourg, every company | `LU:` RCS number or name | statutory (Luxembourg GAAP), income statement and balance sheet | 2012 onwards | no (yearly files of ~250 MB, downloaded once) |
 
 `find_company("name")` searches every source at once; `screen("EE" / "LV" / "RO", "revenue")`
 ranks every company of a country. How each registry was chosen, and why some countries are not
@@ -313,6 +314,19 @@ Source: National Bank of Belgium.
 ```powershell
 eurofin search colruyt --source be
 eurofin show BE:0403170701 -s all          # Electrabel
+```
+
+## Luxembourg companies
+
+Every Luxembourg company by RCS number or name, with no account needed: the balance sheet and
+income statement it filed through eCDF, to the cent, from STATEC's open data (CC BY 4.0). The
+first look-up downloads the yearly files it needs once (about 250 MB each, kept as 20 MB)
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/luxembourg-companies.md)).
+Source: STATEC – Centrale des bilans.
+
+```powershell
+eurofin search "rtl group" --source lu
+eurofin show LU:B10807 -s all              # RTL Group S.A., its own accounts
 ```
 
 ## Into a spreadsheet

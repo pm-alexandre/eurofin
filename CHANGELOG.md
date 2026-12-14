@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Luxembourg companies: `LuxembourgCompany("B10807")`, `eurofin show LU:B10807` (or
+  `--country LU`), `eurofin search NAME --source lu`, MCP source `lu`, `find_company` (once a
+  yearly file is cached): the balance sheet and income statement every company files through
+  eCDF, from STATEC's open data (CC BY 4.0, no account), line by line of the eCDF forms, to the
+  cent, charges negative as filed. The yearly files (about 250 MB) are downloaded once and kept
+  as about 20 MB of figures. Filings cancelled by a correction are dropped; a year whose own
+  accounts were not read is filled from the next accounts' previous-year column, as `check()`
+  says. Sole traders (RCS numbers starting with A) are refused. Source: STATEC – Centrale des
+  bilans.
 - Belgian companies: `BelgianCompany("0403170701")`, `eurofin show BE:0403170701` (or
   `--country BE`), `eurofin search NAME --source be`, MCP source `be`, `find_company`: the
   annual accounts filed with the National Bank of Belgium's Central Balance Sheet Office (no

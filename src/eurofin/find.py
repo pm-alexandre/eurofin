@@ -24,13 +24,14 @@ from eurofin.sources.cvr_search import DanishCompanySearch
 from eurofin.sources.nbb import NbbClient
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
+from eurofin.sources.statec import StatecClient
 from eurofin.sources.ur import UrClient
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 
 logger = logging.getLogger(__name__)
 
 FIND_COLUMNS = ["company", "id", "country", "source", "details"]
-FIND_SOURCES = ("listed", "FR", "GB", "DK", "FI", "LV", "EE", "NO", "BE")
+FIND_SOURCES = ("listed", "FR", "GB", "DK", "FI", "LV", "EE", "NO", "BE", "LU")
 _SOURCE_NAMES = {
     "listed": "listed (ESEF, filings.xbrl.org)",
     "FR": "French registry (SIREN; accounts need an INPI account)",
@@ -41,6 +42,7 @@ _SOURCE_NAMES = {
     "EE": "Estonian e-Business Register",
     "NO": "Norwegian register of legal entities (Brønnøysund)",
     "BE": "National Bank of Belgium (Central Balance Sheet Office)",
+    "LU": "STATEC Centrale des bilans (Luxembourg open data)",
 }
 
 Row = dict[str, str]
@@ -157,6 +159,13 @@ def _belgian(name: str, limit: int) -> list[Row]:
     ]
 
 
+def _luxembourg(name: str, limit: int) -> list[Row]:
+    return [
+        {"company": r["name"], "id": f"LU:{r['number']}", "country": "LU", "details": ""}
+        for r in StatecClient().search(name, limit=limit)
+    ]
+
+
 def _fold(text: str) -> str:
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().casefold()
 
@@ -186,6 +195,7 @@ _SEARCHES: dict[str, Callable[[str, int], list[Row]]] = {
     "EE": _estonian,
     "NO": _norwegian,
     "BE": _belgian,
+    "LU": _luxembourg,
 }
 
 
@@ -198,6 +208,8 @@ def _default_sources() -> list[str]:
         sources.insert(2, "GB")
     if AriregisterClient().has_register():
         sources.append("EE")
+    if StatecClient().has_data():
+        sources.append("LU")
     return sources
 
 
@@ -207,10 +219,11 @@ def find_company(name: str, *, sources: Sequence[str] | None = None, limit: int 
     Args:
         name: Part of the company name, case-insensitive (``"tallink"``).
         sources: Where to search, among ``"listed"`` (EU-listed companies), ``"FR"``, ``"GB"``,
-            ``"DK"``, ``"FI"``, ``"LV"``, ``"EE"``, ``"NO"`` and ``"BE"``. By default every source
-            that needs no account or download: listed, France, Finland, Latvia, Norway, Belgium; the UK when
-            ``CH_API_KEY`` is set; Denmark when CVR credentials are set;
-            Estonia once its register is cached (after a first Estonian search or lookup).
+            ``"DK"``, ``"FI"``, ``"LV"``, ``"EE"``, ``"NO"``, ``"BE"`` and ``"LU"``. By default
+            every source that needs no account or download: listed, France, Finland, Latvia, Norway,
+            Belgium; the UK when ``CH_API_KEY`` is set; Denmark when CVR credentials are set;
+            Estonia once its register is cached (after a first Estonian search or lookup);
+            Luxembourg once a yearly file is cached.
         limit: Matches per source.
 
     Returns:

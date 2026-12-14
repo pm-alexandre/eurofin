@@ -32,6 +32,7 @@ from eurofin.concepts import (
     EE_LINE_ITEMS,
     FI_LINE_ITEMS,
     LINE_ITEMS,
+    LU_LINE_ITEMS,
     LV_LINE_ITEMS,
     NO_LINE_ITEMS,
     RO_LINE_ITEMS,
@@ -49,6 +50,7 @@ from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings
 from eurofin.latvian import LatvianCompany
+from eurofin.luxembourg import LuxembourgCompany
 from eurofin.norwegian import NorwegianCompany
 from eurofin.ratios import RATIOS, Ratios, format_ratio
 from eurofin.romanian import RomanianCompany
@@ -61,6 +63,7 @@ from eurofin.sources.cvr_search import ACCESS_HELP, DanishCompanySearch
 from eurofin.sources.nbb import NbbClient
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
+from eurofin.sources.statec import StatecClient
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.ur import UrClient
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
@@ -191,6 +194,7 @@ class SourceChoice(str, Enum):
     ro = "ro"
     no = "no"
     be = "be"
+    lu = "lu"
 
 
 SourceOpt = Annotated[
@@ -205,9 +209,11 @@ SourceOpt = Annotated[
         "registry code or name); gb: UK companies (Companies House accounts, by company number or name; "
         "needs CH_API_KEY); ro: Romanian companies (ANAF key figures, by CUI); no: Norwegian companies "
         "(company or group accounts, by organisation number or name); be: Belgian companies (National "
-        "Bank of Belgium, by enterprise number or name); auto: inpi for a SIREN, dk for DK:<CVR>, fi for "
+        "Bank of Belgium, by enterprise number or name); lu: Luxembourg companies (STATEC open data, by "
+        "RCS number or name; downloads yearly files once); auto: inpi for a SIREN, dk for DK:<CVR>, fi for "
         "FI:<Business ID>, sk for SK:<IČO>, lv for LV:<registration number>, ee for EE:<registry code>, "
-        "gb for GB:<company number>, ro for RO:<CUI>, no for NO:<org. number>, be for BE:<number>.",
+        "gb for GB:<company number>, ro for RO:<CUI>, no for NO:<org. number>, be for BE:<number>, lu for "
+        "LU:<RCS number>.",
     ),
 ]
 
@@ -335,6 +341,18 @@ def search(
             table.add_column(column)
         for r in british:
             table.add_row(r["name"], f"GB:{r['number']}", r["status"], r["type"], r["created"])
+        out.print(table)
+        return
+    if source is SourceChoice.lu:
+        with _friendly_errors(), err.status("Searching STATEC's open data (first time: a 250 MB download)…"):
+            found_lu = StatecClient().search(name, limit=20)
+        if not found_lu:
+            err.print(f"No Luxembourg company matches {name!r}.")
+            raise typer.Exit(1)
+        for column in ("Company", "RCS number"):
+            table.add_column(column)
+        for r in found_lu:
+            table.add_row(r["name"], f"LU:{r['number']}")
         out.print(table)
         return
     if source is SourceChoice.be:
@@ -476,7 +494,7 @@ def search(
 def show(
     company: Annotated[
         str,
-        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:...)."),
+        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:, LU:...)."),
     ],
     statement: Annotated[
         StatementChoice, typer.Option("--statement", "-s", help="Which statement to show.")
@@ -548,6 +566,8 @@ def show(
                     if isinstance(target, NorwegianCompany)
                     else "Belgian annual accounts have no cash flow statement"
                     if isinstance(target, BelgianCompany)
+                    else "Luxembourg annual accounts have no cash flow statement"
+                    if isinstance(target, LuxembourgCompany)
                     else "no cash flow item reported for these years"
                 )
                 out.print(f"[italic]{stmt.company} — Cash flow: {why}.[/italic]")
@@ -608,7 +628,7 @@ def check(
 def ratios(
     company: Annotated[
         str,
-        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:...)."),
+        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:, LU:...)."),
     ],
     years: YearsOpt = None,
     from_year: FromOpt = None,
@@ -655,7 +675,7 @@ def ratios(
 def history(
     company: Annotated[
         str,
-        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:...)."),
+        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:, LU:...)."),
     ],
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
     from_year: FromOpt = None,
@@ -903,6 +923,13 @@ def items(
         for uk in UK_LINE_ITEMS:
             if kind is None or uk.statement == kind:
                 table.add_row(uk.name, uk.statement, uk.label, "\n".join(uk.concepts))
+    if source is SourceChoice.lu:
+        table.add_column("STATEC line (lu:)", overflow="fold")
+        for lu in LU_LINE_ITEMS:
+            if kind is None or lu.statement == kind:
+                table.add_row(lu.name, lu.statement, lu.label, lu.layouts["lu"][0].code)
+        out.print(table)
+        return
     if source is SourceChoice.be:
         table.add_column("Heading code (be:)", overflow="fold")
         for be in BE_LINE_ITEMS:

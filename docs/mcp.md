@@ -18,14 +18,15 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | `get_report_notes(company, topic?, year?, search_text, max_chars)` | Listed companies: the notes to the accounts of an annual report as text (list them, or read the note on a topic such as `"income tax"`) |
 | `query_facts(company, search?, year?, breakdowns?, comparatives, limit)` | Every figure an XBRL report tags (listed, Danish, Finnish companies), filtered by concept name: extension concepts, segment and equity breakdowns, details of notes |
 | `get_company_info(company)` | Listed companies: legal form, registered office, activities, parent and a link to the latest annual report |
-| `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) Finnish accounting codes (`fi`), Slovak form rows (`sk`), Latvian data columns (`lv`), Estonian elements (`ee`) or Belgian heading codes (`be`) |
+| `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) Finnish accounting codes (`fi`), Slovak form rows (`sk`), Latvian data columns (`lv`), Estonian elements (`ee`), Belgian heading codes (`be`) or Luxembourg eCDF lines (`lu`) |
 
 A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"`,
 Finnish Business ID written `"FI:0681365-1"`, Slovak IČO written `"SK:00681300"`, Latvian
 registration number written `"LV:40003032949"`, Estonian registry code written `"EE:10238429"` or
 UK company number written `"GB:02897158"` (the server then needs `CH_API_KEY`).
 Romanian fiscal code written `"RO:160796"`, Norwegian organisation number written
-`"NO:923609016"` or Belgian enterprise number written `"BE:0403170701"`.
+`"NO:923609016"`, Belgian enterprise number written `"BE:0403170701"` or Luxembourg RCS number
+written `"LU:B10807"`.
 Amounts are returned in full currency units. A missing or `null` value means the company
 does not report that item: the server tells the assistant never to guess it.
 
