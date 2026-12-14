@@ -24,7 +24,7 @@ from rich.text import Text
 from eurofin import __version__
 from eurofin._display import pick_scale
 from eurofin.checks import Issue
-from eurofin.company import Company, _check_history_args, compare, load_facts, load_financials
+from eurofin.company import Company, _check_history_args, compare, load_facts, load_financials, load_report
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     EE_LINE_ITEMS,
@@ -636,6 +636,94 @@ def history(
                 table_to_csv(export, None, index_label="fiscal_year", decimal=mark, sep="\t") or ""
             )
             err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
+
+
+class FactsKind(str, Enum):
+    all = "all"
+    totals = "totals"
+    breakdowns = "breakdowns"
+
+
+@app.command()
+def facts(
+    company: Annotated[
+        str,
+        typer.Argument(help="Name, ticker or LEI of a listed company, or DK: / FI: and a company number."),
+    ],
+    search: Annotated[
+        str | None,
+        typer.Argument(
+            help="Words that must all appear in the concept name, e.g. revenue or 'lease liabilities'."
+        ),
+    ] = None,
+    year: Annotated[
+        int | None, typer.Option("--year", "-y", help="Fiscal year (the latest by default).")
+    ] = None,
+    kind: Annotated[
+        FactsKind,
+        typer.Option("--kind", "-k", help="totals (no dimension), breakdowns (segments...) or all."),
+    ] = FactsKind.all,
+    comparatives: Annotated[
+        bool, typer.Option("--comparatives", help="Also the earlier years the report restates.")
+    ] = False,
+    text: Annotated[
+        bool, typer.Option("--text", help="Include text facts (numeric only by default).")
+    ] = False,
+    limit: Annotated[
+        int, typer.Option("--limit", "-n", help="Rows shown (every row goes to --output).")
+    ] = 50,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Save to .csv, .xlsx or .json.")
+    ] = None,
+    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    source: SourceOpt = SourceChoice.auto,
+    consolidated: ConsolidatedOpt = False,
+) -> None:
+    """Every figure an XBRL report tags, filtered: extension concepts and segment breakdowns included.
+
+    The statements map ~40 standard items; this shows everything else, as reported.
+
+    Example: `eurofin facts vinci revenue --kind breakdowns`, `eurofin facts vinci -y 2024 -o vinci.xlsx`.
+    """
+    with _friendly_errors():
+        with err.status(f"Loading the report of {company}…"):
+            target = open_company(company, source=source.value, country=country)
+            report = load_report(target, year, consolidated=consolidated)
+            dimensional = {"all": None, "totals": False, "breakdowns": True}[kind.value]
+            frame = report.query(search, dimensional=dimensional, own_year=not comparatives, text=text)
+        title = f"{target.name} — report {report.id}, fiscal {report.fiscal_year}: {len(frame)} facts"
+        if frame.empty:
+            err.print(f"{title}. Try fewer words, --kind all or --comparatives.")
+            raise typer.Exit(1)
+        table = Table(title=title, title_justify="left", header_style="bold")
+        table.add_column("concept", overflow="fold")
+        table.add_column("value", justify="right")
+        table.add_column("unit", no_wrap=True)
+        table.add_column("period", no_wrap=True)
+        table.add_column("dimensions", overflow="fold")
+        for row in frame.head(limit).to_dict(orient="records"):
+            value = row["value"]
+            shown = f"{value + 0.0:,.0f}" if isinstance(value, float) and value == int(value) else str(value)
+            if isinstance(value, str) and len(value) > 80:
+                shown = value[:80] + "…"
+            start = row["period_start"]
+            period = f"{start} to {row['period_end']}" if start is not None else str(row["period_end"])
+            unit = str(row["unit"] or "").split(":", 1)[-1]
+            table.add_row(row["concept"], shown, unit, period, row["dimensions"])
+        out.print(table)
+        if len(frame) > limit:
+            err.print(f"{len(frame) - limit} more rows: raise --limit or save them with -o.")
+        if output is not None:
+            suffix = output.suffix.lower()
+            if suffix == ".csv":
+                frame.to_csv(output, index=False)
+            elif suffix == ".xlsx":
+                frame.to_excel(output, index=False)
+            elif suffix == ".json":
+                frame.to_json(output, orient="records", indent=2, date_format="iso")
+            else:
+                raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
+            err.print(f"Saved to {output}")
 
 
 def _history_table(frame: pd.DataFrame, per_share: bool) -> Table:

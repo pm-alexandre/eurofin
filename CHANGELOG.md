@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `Filing.query(search, dimensional=, own_year=, text=)`, `eurofin facts COMPANY [WORDS]` and the
+  MCP tool `query_facts`: every fact of an XBRL report (listed, Danish, Finnish companies) as a
+  table with concept, value, unit, decimals, period and dimensions, filtered by words of the
+  concept name, totals or breakdowns, own year or comparatives. Reaches what the statements
+  leave out: extension concepts, equity components, segment breakdowns.
 - `find_company(name)`, `eurofin find NAME` and the MCP tool `find_company`: one search across
   listed companies and the national registries (France, Finland, Latvia; Denmark with CVR
   credentials; Estonia once its register is cached), each match with the id to open it. A

@@ -19,7 +19,15 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from eurofin import __version__
-from eurofin.company import Company, Financials, _check_history_args, compare, load_facts, load_financials
+from eurofin.company import (
+    Company,
+    Financials,
+    _check_history_args,
+    compare,
+    load_facts,
+    load_financials,
+    load_report,
+)
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     EE_LINE_ITEMS,
@@ -520,6 +528,58 @@ def get_report_notes(
             }
         )
         return result
+
+
+@server.tool()
+def query_facts(
+    company: str,
+    search: str | None = None,
+    year: int | None = None,
+    breakdowns: bool | None = None,
+    comparatives: bool = False,
+    limit: int = 100,
+    source: Literal["auto", "esef", "dk", "fi"] = "auto",
+    consolidated: bool = False,
+) -> dict[str, Any]:
+    """Every figure an XBRL report tags, filtered by concept name: what the statements leave out.
+
+    Use this when a figure is not a standard line item (see list_line_items): company-specific
+    extension concepts, segment or geographic breakdowns, details of a note. Values are as
+    reported, in full units, with their concept, unit, period and dimensions. Works for listed
+    companies (ESEF), Danish (DK:) and Finnish (FI:) companies.
+
+    Args:
+        company: Company name, ticker, LEI, or DK: / FI: and a company number.
+        search: Words that must all appear in the concept name, e.g. "revenue", "lease
+            liabilities", "employees"; every fact when omitted.
+        year: Fiscal year of the report; the latest by default.
+        breakdowns: true for dimensional facts only (segments, equity components...), false for
+            totals only, null for both.
+        comparatives: also return the earlier years the report restates.
+        limit: Maximum number of facts returned (the total count is always given).
+        source: "auto", "esef", "dk" or "fi" (see get_statement).
+        consolidated: group accounts where the registry has them separately (listed companies are
+            always consolidated).
+    """
+    with _tool_errors():
+        target = open_company(company, source=source)
+        report = load_report(target, year, consolidated=consolidated)
+        frame = report.query(search, dimensional=breakdowns, own_year=not comparatives)
+    return {
+        "company": target.name,
+        "report": report.id,
+        "fiscal_year": report.fiscal_year,
+        "count": len(frame),
+        "facts": [
+            {
+                **row,
+                "value": _num(row["value"]) if isinstance(row["value"], float) else row["value"],
+                "period_start": row["period_start"].isoformat() if row["period_start"] is not None else None,
+                "period_end": row["period_end"].isoformat(),
+            }
+            for row in frame.head(max(limit, 0)).to_dict(orient="records")
+        ],
+    }
 
 
 @server.tool()

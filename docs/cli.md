@@ -126,6 +126,23 @@ eurofin filings vinci                # every report on filings.xbrl.org, with a 
 eurofin open vinci --year 2024       # open the annual report in the browser
 ```
 
+## Every figure of a report
+
+Every fact an XBRL report tags, beyond the ~40 standard items: the company's extension
+concepts, equity components, segment breakdowns where tagged. Listed companies (ESEF), Danish
+(`DK:`) and Finnish (`FI:`) companies.
+
+```bash
+eurofin facts vinci revenue             # facts whose concept contains every word, latest report
+eurofin facts vinci "lease liabilities" --kind totals
+eurofin facts vinci --kind breakdowns   # dimensional facts only (segments, equity components...)
+eurofin facts vinci revenue -y 2024 --comparatives   # with the earlier years the report restates
+eurofin facts vinci -o vinci-facts.xlsx # every numeric fact of the report into a spreadsheet
+```
+
+Values are as reported, in full units. A figure tagged twice with the same value (statement and
+note) is shown once; `--text` adds text facts.
+
 ## Other commands
 
 ```bash
