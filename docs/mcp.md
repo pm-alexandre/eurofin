@@ -12,10 +12,10 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
 | `get_ratios(company, years, start_year, end_year)` | Margins, returns, financial structure and cash flow ratios, each with its formula |
 | `get_history(company, metric, start_year, end_year)` | One line item over every annual report available, with the filing, concept and period of each value |
-| `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) or Finnish accounting codes (`fi`) |
+| `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) Finnish accounting codes (`fi`) or Slovak form rows (`sk`) |
 
-A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"` or
-Finnish Business ID written `"FI:0681365-1"`.
+A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"`,
+Finnish Business ID written `"FI:0681365-1"` or Slovak IČO written `"SK:00681300"`.
 Amounts are returned in full currency units. A missing or `null` value means the company
 does not report that item: the server tells the assistant never to guess it.
 

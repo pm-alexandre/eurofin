@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Slovak companies: `SlovakCompany("00681300")`, `eurofin show SK:00681300` (or `--country SK`),
+  from the Register of Financial Statements' open API (CC0, no account): the statutory Slovak
+  GAAP accounts every company files, from 2014 (standard and micro-entity forms), with the form
+  rows behind each value. Companies reporting under IFRS file PDFs only: `check()` says so.
 - Long history of one line item: `Company.facts(metric)` and `FrenchCompany.facts(metric)`
   read every annual report available (not only the last 3 years) and return a DataFrame
   indexed by fiscal year with the value and its provenance (unit, concept, period, filing id).

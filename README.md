@@ -145,6 +145,17 @@ eurofin search sykli --source fi     # find the Business ID
 eurofin show FI:0681365-1 -s all
 ```
 
+## Slovak companies
+
+Slovak companies by IČO, with no account needed: the statutory accounts every company files
+with the Register of Financial Statements, from 2014 (companies reporting under IFRS file PDFs
+and have no figures)
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/slovak-companies.md)).
+
+```powershell
+eurofin show SK:00681300 -s all
+```
+
 ## Into a spreadsheet
 
 - `--copy` puts the table on the clipboard: paste it into Excel, LibreOffice or Google Sheets
