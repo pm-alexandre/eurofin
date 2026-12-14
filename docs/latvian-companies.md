@@ -30,13 +30,15 @@ latvenergo.financials(consolidated=True).balance_sheet()  # the group
 latvenergo.facts("revenue")  # every year since 2006
 ```
 
-`compare(["LV:40003032949", "LV:40103023035"], "net_margin")` works too.
+`compare(["LV:40003032949", "LV:40103023035"], "net_margin")` works too, and
+`compare(..., consolidated=True)` compares Latvian groups with listed ones.
 
 ## Command line
 
 ```powershell
 eurofin search "rīgas ūdens" --source lv   # find the registration number
 eurofin show LV:40003032949 -s all
+eurofin show LV:40003032949 --consolidated   # the group's accounts
 eurofin history LV:40003032949 net_income
 eurofin items --source lv                  # the data column behind each line item
 ```

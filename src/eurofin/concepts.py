@@ -270,7 +270,8 @@ class FrenchLineItem:
         label: Human-readable English label.
         statement: Which statement the line belongs to.
         instant: ``True`` for balance-sheet items.
-        layouts: Cerfa lines per accounts type (``"C"`` complete, ``"S"`` simplified). The value
+        layouts: Cerfa lines per accounts type (``"C"`` complete, ``"S"`` simplified, ``"K"``
+            consolidated). The value
             is the sum of the lines filled in (a blank box is nil); ``NaN`` if none is.
         sign: Multiplier to the published sign: expenses are keyed in positive and shown negative.
     """
@@ -358,6 +359,56 @@ FR_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
     _fb(
         "total_equity_and_liabilities", "Total equity and liabilities", [(2, "EE", "m1")], [(1, "180", "m3")]
     ),
+)
+
+
+def _fk(
+    name: str, label: str, statement: StatementKind, *lines: tuple[Any, ...], sign: Literal[1, -1] = 1
+) -> FrenchLineItem:
+    return FrenchLineItem(
+        name, label, statement, statement == "balance", {"K": tuple(CerfaLine(*x) for x in lines)}, sign
+    )
+
+
+# Consolidated accounts (INPI type "K"), keyed in on the consolidated form described in INPI's
+# API documentation ("Postes associés aux comptes consolidés", v4, May 2024): page 1 assets
+# (m3 = net N), page 2 equity and liabilities (m1 = N), page 3 income statement (m3 = total N),
+# page 4 income statement continued (m1 = N). Item names follow the IFRS items so that groups
+# compare with listed ones. Left out on purpose, after comparing 19 listed groups' INPI figures
+# with their ESEF reports: income tax (HK), keyed in with either sign (expense positive for about
+# a third of the accounts, negative for the others); and equity (DL), the group share on the form
+# but the total equity, minorities included, in about half of the accounts, with nothing to tell
+# which (e.g. Vinci: total in 2024, group share in 2025).
+FR_CONSOLIDATED_ITEMS: tuple[FrenchLineItem, ...] = (
+    _fk("revenue", "Revenue (chiffre d'affaires net)", "income", (3, "FJ", "m3")),
+    _fk("operating_revenue", "Total operating revenue", "income", (3, "FR", "m3")),
+    _fk("operating_income", "Operating income (résultat d'exploitation)", "income", (3, "GG", "m3")),
+    _fk("finance_income", "Financial income", "income", (3, "GP", "m3")),
+    _fk("finance_costs", "Financial expenses", "income", (3, "GU", "m3"), sign=-1),
+    _fk("financial_result", "Financial result (résultat financier)", "income", (3, "GV", "m3")),
+    _fk("exceptional_result", "Exceptional result (résultat exceptionnel)", "income", (4, "HI", "m1")),
+    _fk(
+        "net_income",
+        "Consolidated net income (résultat net de l'ensemble consolidé)",
+        "income",
+        (4, "R6", "m1"),
+    ),
+    _fk("net_income_attributable_to_parent", "Net income, group share", "income", (4, "R8", "m1")),
+    _fk("net_income_attributable_to_nci", "Net income, minority interests", "income", (4, "R7", "m1")),
+    # A1 "écarts d'acquisition" and A2 "survaleurs - goodwill" are two names for one line:
+    # groups fill in one or the other (never both in the 187 accounts checked).
+    _fk("goodwill", "Goodwill (écarts d'acquisition)", "balance", (1, "A1", "m3"), (1, "A2", "m3")),
+    _fk("non_current_assets", "Fixed assets, net (actif immobilisé)", "balance", (1, "BJ", "m3")),
+    _fk("current_assets", "Current assets incl. prepaid expenses", "balance", (1, "CJ", "m3")),
+    _fk("cash", "Cash at bank and in hand (disponibilités)", "balance", (1, "CF", "m3")),
+    _fk("total_assets", "Total assets", "balance", (1, "CO", "m3")),
+    _fk("share_capital", "Share capital", "balance", (2, "DA", "m1")),
+    _fk(
+        "non_controlling_interests", "Minority interests (intérêts minoritaires)", "balance", (2, "P7", "m1")
+    ),
+    _fk("provisions", "Provisions for risks and charges", "balance", (2, "DR", "m1")),
+    _fk("total_debts", "Total debts (dettes)", "balance", (2, "EC", "m1")),
+    _fk("total_equity_and_liabilities", "Total equity and liabilities", "balance", (2, "EE", "m1")),
 )
 
 
@@ -555,14 +606,41 @@ def slovak_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     return tuple(item for item in SK_LINE_ITEMS if item.statement == statement)
 
 
-def french_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
-    """Return the French statutory-accounts line items of one statement, in display order.
+def french_items_for(statement: StatementKind, *, consolidated: bool = False) -> tuple[FrenchLineItem, ...]:
+    """Return the French line items of one statement, in display order.
+
+    Statutory accounts by default; ``consolidated=True`` gives the consolidated accounts' items.
 
     Example:
         >>> [i.name for i in french_items_for("income")][:2]
         ['revenue', 'operating_revenue']
     """
-    return tuple(item for item in FR_LINE_ITEMS if item.statement == statement)
+    items = FR_CONSOLIDATED_ITEMS if consolidated else FR_LINE_ITEMS
+    return tuple(item for item in items if item.statement == statement)
+
+
+def french_items_all() -> list[FrenchLineItem]:
+    """Every French line item, statutory and consolidated, with all its layouts merged.
+
+    Example:
+        >>> sorted(next(i for i in french_items_all() if i.name == "revenue").layouts)
+        ['C', 'K', 'S']
+    """
+    merged: dict[str, FrenchLineItem] = {}
+    for item in (*FR_LINE_ITEMS, *FR_CONSOLIDATED_ITEMS):
+        known = merged.get(item.name)
+        if known is None:
+            merged[item.name] = item
+        else:
+            merged[item.name] = FrenchLineItem(
+                known.name,
+                known.label,
+                known.statement,
+                known.instant,
+                {**known.layouts, **item.layouts},
+                known.sign,
+            )
+    return list(merged.values())
 
 
 def _dk(

@@ -17,7 +17,14 @@ import pandas as pd
 
 from eurofin.checks import Issue
 from eurofin.company import Company, Financials, _check_history_args, _describe_span, _history_years
-from eurofin.concepts import FrenchLineItem, StatementKind, cerfa_formula, french_items_for
+from eurofin.concepts import (
+    FR_CONSOLIDATED_ITEMS,
+    CerfaLine,
+    FrenchLineItem,
+    StatementKind,
+    cerfa_formula,
+    french_items_for,
+)
 from eurofin.danish import DanishCompany, parse_national_id
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.finnish import FinnishCompany
@@ -38,6 +45,11 @@ from eurofin.statements import _DETAIL_COLUMNS, Statement
 logger = logging.getLogger(__name__)
 
 SUPPORTED_KINDS = {"C": "complete", "S": "simplified"}
+CONSOLIDATED_KIND = "K"
+CONSOLIDATED_BASIS = (
+    "consolidated group accounts filed with the commercial court (IFRS for listed groups, French "
+    "GAAP otherwise), as keyed in by INPI on the French consolidated form"
+)
 _CONFIDENTIAL_INCOME = {"2", "4"}  # income statement not published
 
 
@@ -118,22 +130,29 @@ class FrenchCompany:
         return list(self._accounts)
 
     def annual_accounts(
-        self, count: int | None = None, *, start: int | None = None, end: int | None = None
+        self,
+        count: int | None = None,
+        *,
+        start: int | None = None,
+        end: int | None = None,
+        consolidated: bool = False,
     ) -> list[InpiAccounts]:
-        """Statutory accounts (complete or simplified), one per fiscal year, newest first.
+        """Annual accounts of one type, one per fiscal year, newest first.
 
-        Consolidated, bank and insurance accounts are not supported yet and are left out.
-        When a year was filed several times, keyed-in figures win, then the latest filing.
+        Statutory accounts (complete or simplified) by default; with ``consolidated=True``, the
+        group's consolidated accounts. Bank and insurance accounts are not supported and are left
+        out. When a year was filed several times, keyed-in figures win, then the latest filing.
 
         Example:
             >>> michelin = FrenchCompany("855200887")
             >>> [a.fiscal_year for a in michelin.annual_accounts(start=2022)]  # doctest: +SKIP
         """
+        kinds = {CONSOLIDATED_KIND} if consolidated else set(SUPPORTED_KINDS)
         by_year: dict[int, InpiAccounts] = {}
         for acc in self.accounts():
-            if acc.kind not in SUPPORTED_KINDS:
+            if acc.kind not in kinds:
                 logger.info(
-                    "%s: skipping %s accounts of %s (type not supported)",
+                    "%s: skipping %s accounts of %s (other type)",
                     self.siren,
                     acc.kind,
                     acc.period_end,
@@ -148,20 +167,28 @@ class FrenchCompany:
         return selected[:count] if count is not None else selected
 
     def financials(
-        self, years: int | None = None, *, start: int | None = None, end: int | None = None
+        self,
+        years: int | None = None,
+        *,
+        start: int | None = None,
+        end: int | None = None,
+        consolidated: bool = False,
     ) -> Financials:
-        """Return the statutory statements of several fiscal years.
+        """Return the statements of several fiscal years.
 
         Args:
             years: Number of most recent fiscal years (default 3 when no ``start``).
             start: First fiscal year (inclusive).
             end: Last fiscal year (inclusive).
+            consolidated: The group's consolidated accounts instead of the company's own
+                statutory accounts. Fewer line items: only those INPI keys in consistently.
 
         Raises:
-            NoFilingsFound: INPI has no complete or simplified accounts for the request.
+            NoFilingsFound: INPI has no accounts of that type for the request.
 
         Example:
             >>> FrenchCompany("855200887").financials(years=2).balance_sheet()  # doctest: +SKIP
+            >>> FrenchCompany("855200887").financials(consolidated=True).income_statement()  # doctest: +SKIP
         """
         if years is not None and years < 1:
             raise ValueError("years must be at least 1")
@@ -169,26 +196,43 @@ class FrenchCompany:
             raise ValueError(f"start ({start}) is after end ({end})")
         if years is None and start is None:
             years = 3
-        accounts = self.annual_accounts(years, start=start, end=end)
+        accounts = self.annual_accounts(years, start=start, end=end, consolidated=consolidated)
         if not accounts:
-            raise NoFilingsFound(
-                f"INPI has no complete or simplified annual accounts for {self.name} (SIREN {self.siren})"
-                f"{_describe_span(years, start, end)}. INPI has accounts filed since 1 January 2017; "
-                "some companies file late or only consolidated accounts."
-            )
+            raise NoFilingsFound(self._none_found(_describe_span(years, start, end), consolidated))
         expected = None
         if start is not None:
             expected = range(start, (end if end is not None else max(a.fiscal_year for a in accounts)) + 1)
+        return self._financials(accounts, expected, consolidated)
+
+    def _financials(
+        self, accounts: list[InpiAccounts], expected: Sequence[int] | None, consolidated: bool
+    ) -> Financials:
         return Financials(
             self.name,
             accounts,
             expected,
             builder=build_french_statement,
-            notes=accounts_notes(accounts),
-            accounts="statutory",
+            notes=accounts_notes(accounts)
+            + (prior_year_notes(accounts, self.annual_accounts(consolidated=True)) if consolidated else []),
+            accounts="consolidated" if consolidated else "statutory",
+            basis=CONSOLIDATED_BASIS if consolidated else None,
         )
 
-    def facts(self, metric: str, *, start: int | None = None, end: int | None = None) -> pd.DataFrame:
+    def _none_found(self, span: str, consolidated: bool) -> str:
+        if consolidated:
+            return (
+                f"INPI has no consolidated accounts for {self.name} (SIREN {self.siren}){span}. Only "
+                "the parent company of a group files them; INPI has accounts filed since 1 January 2017."
+            )
+        return (
+            f"INPI has no complete or simplified annual accounts for {self.name} (SIREN {self.siren})"
+            f"{span}. INPI has accounts filed since 1 January 2017; some companies file late or only "
+            "consolidated accounts (consolidated=True)."
+        )
+
+    def facts(
+        self, metric: str, *, start: int | None = None, end: int | None = None, consolidated: bool = False
+    ) -> pd.DataFrame:
         """Return the long history of one line item, across every set of accounts INPI holds.
 
         INPI has accounts filed since 2017. Each year's value comes from that year's accounts;
@@ -198,6 +242,7 @@ class FrenchCompany:
             metric: French line item name, e.g. ``"revenue"`` (see ``eurofin items --source inpi``).
             start: First fiscal year (inclusive); defaults to the oldest accounts.
             end: Last fiscal year (inclusive); defaults to the latest accounts.
+            consolidated: The group's consolidated accounts instead of the statutory ones.
 
         Returns:
             DataFrame indexed by ``fiscal_year`` (see :meth:`eurofin.Company.facts`); ``concept``
@@ -211,22 +256,11 @@ class FrenchCompany:
             >>> FrenchCompany("855200887").facts("revenue")["value"]  # doctest: +SKIP
         """
         _check_history_args(metric, start, end)
-        accounts = self.annual_accounts(start=start, end=end)
+        accounts = self.annual_accounts(start=start, end=end, consolidated=consolidated)
         if not accounts:
-            raise NoFilingsFound(
-                f"INPI has no complete or simplified annual accounts for {self.name} (SIREN {self.siren})"
-                f"{_describe_span(None, start, end)}. INPI has accounts filed since 1 January 2017."
-            )
+            raise NoFilingsFound(self._none_found(_describe_span(None, start, end), consolidated))
         expected = _history_years([a.fiscal_year for a in accounts], start, end)
-        fin = Financials(
-            self.name,
-            accounts,
-            expected,
-            builder=build_french_statement,
-            notes=accounts_notes(accounts),
-            accounts="statutory",
-        )
-        return fin.history(metric)
+        return self._financials(accounts, expected, consolidated).history(metric)
 
     def __repr__(self) -> str:
         return f"FrenchCompany(name={self._name or '?'!r}, siren={self.siren!r})"
@@ -274,6 +308,75 @@ def accounts_notes(accounts: Sequence[InpiAccounts]) -> list[Issue]:
         if acc.months is not None and acc.months != 12:
             notes.append(Issue(year, "duration", f"the fiscal year lasts {acc.months} months, not 12"))
     return notes
+
+
+_PRIOR_COLUMN = {"m1": "m2", "m3": "m4"}  # column of the prior-year comparative, page by page
+_CROSS_CHECKED = ("revenue", "net_income", "net_income_attributable_to_parent", "total_assets")
+
+
+def prior_year_notes(accounts: Sequence[InpiAccounts], pool: Sequence[InpiAccounts]) -> list[Issue]:
+    """Flag consolidated figures that differ from the comparative of the next year's accounts.
+
+    Consolidated accounts give each line for the year and the year before. When a year's figure
+    differs from the one the next accounts give for it, the group restated it, or INPI keyed in
+    one of the two documents differently (for instance the parent company's own balance sheet).
+
+    Args:
+        accounts: The accounts shown.
+        pool: Every consolidated accounts of the company, to find each year's next accounts.
+
+    Example:
+        >>> [str(i) for i in prior_year_notes(accounts, accounts)][:1]  # doctest: +SKIP
+        ['2023: total assets: 13,958,000,000 in the 2023 accounts, 35,195,000,000 ...']
+    """
+    by_year = {a.fiscal_year: a for a in pool if a.kind == CONSOLIDATED_KIND and a.keyed_in}
+    notes = []
+    for acc in sorted(accounts, key=lambda a: a.fiscal_year):
+        if acc.kind != CONSOLIDATED_KIND or not acc.keyed_in:
+            continue
+        nxt, prev = by_year.get(acc.fiscal_year + 1), by_year.get(acc.fiscal_year - 1)
+        for item in FR_CONSOLIDATED_ITEMS:
+            if item.name not in _CROSS_CHECKED:
+                continue
+            lines = item.layouts[CONSOLIDATED_KIND]
+            name = item.label.split(" (")[0].lower()
+            own = _sum_lines(acc, lines)
+            later = _sum_lines(nxt, lines, prior=True) if nxt else None
+            # A prior-year column keyed in as 0 means left blank (seen at Air Liquide): no comparison.
+            if own is not None and later and abs(own - later) > 0.005 * max(abs(own), abs(later)):
+                notes.append(
+                    Issue(
+                        acc.fiscal_year,
+                        "prior year",
+                        f"{name}: {own:,.0f} in the {acc.fiscal_year} accounts, {later:,.0f} as prior-year "
+                        f"figure in the {acc.fiscal_year + 1} accounts (restated, or keyed in differently "
+                        "by INPI)",
+                    )
+                )
+            # An unchanged figure to the euro is no coincidence: the document of the year before
+            # was keyed in again (seen at Air Liquide and Danone).
+            before = _sum_lines(prev, lines) if prev else None
+            if own and own == before:
+                notes.append(
+                    Issue(
+                        acc.fiscal_year,
+                        "repeated",
+                        f"{name}: {own:,.0f}, exactly as in the {acc.fiscal_year - 1} accounts (probably "
+                        "the previous year's figures keyed in again)",
+                    )
+                )
+    return notes
+
+
+def _sum_lines(acc: InpiAccounts, lines: Sequence[CerfaLine], *, prior: bool = False) -> float | None:
+    """Sum of the lines filled in (year N, or the prior-year column), ``None`` if none is."""
+    values = [
+        acc.amount(line.page, line.code, _PRIOR_COLUMN[line.column] if prior else line.column)
+        for line in lines
+    ]
+    if all(v is None for v in values):
+        return None
+    return math.fsum(v or 0.0 for v in values)
 
 
 def _period_start(acc: InpiAccounts) -> date | None:
@@ -329,7 +432,7 @@ def build_french_statement(
         >>> build_french_statement("income", "MICHELIN", accounts)  # doctest: +SKIP
     """
     accounts: list[InpiAccounts] = sorted(filings, key=lambda a: a.fiscal_year)
-    items = french_items_for(kind)
+    items = french_items_for(kind, consolidated=any(a.kind == CONSOLIDATED_KIND for a in accounts))
     years = [a.fiscal_year for a in accounts]
     records = [rec for item in items for acc in accounts if (rec := _value(item, acc, kind)) is not None]
     table = pd.DataFrame(index=[i.name for i in items], columns=years, dtype=float)

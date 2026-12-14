@@ -170,6 +170,30 @@ def test_cli_and_mcp(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     assert rows["revenue"]["label"] == "Net turnover (neto apgrozījums)"
     error, hits = call("search_company", {"name": "latvenergo", "source": "lv"})
     assert not error and hits[0]["regcode"] == "LV:40003032949"
+    group = CliRunner().invoke(
+        app,
+        ["show", "LV:40003032949", "--from", "2023", "--to", "2023", "--consolidated"],
+        env={"COLUMNS": "200"},
+    )
+    assert group.exit_code == 0, group.output
+    assert "consolidated" in group.output and "2 034" in group.output.replace(",", " ")
+    error, payload = call(
+        "get_statement",
+        {"company": "LV:40003032949", "statement": "income", "years": 3, "consolidated": True},
+    )
+    assert not error, payload
+    rows = {r["item"]: r for r in payload["items"]}
+    assert rows["revenue"]["values"]["2023"] == 2_034_425_000  # the group's ESEF report
+
+
+def test_consolidated_option_reaches_latvian_accounts(latvenergo: LatvianCompany) -> None:
+    from eurofin.company import load_facts, load_financials
+
+    fin = load_financials(latvenergo, start=2023, end=2023, consolidated=True)
+    assert fin.accounts == "consolidated"
+    assert fin.income_statement().to_df().loc["revenue", 2023] == 2_034_425_000
+    history = load_facts(latvenergo, "revenue", start=2023, end=2023, consolidated=True)
+    assert history["value"].tolist() == [2_034_425_000]
 
 
 def test_cash_flows_that_do_not_add_up_are_left_out() -> None:
