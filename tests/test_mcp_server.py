@@ -43,6 +43,7 @@ def test_tools_are_listed() -> None:
         "get_report_notes",
         "get_company_info",
         "screen_companies",
+        "find_company",
     }
 
 

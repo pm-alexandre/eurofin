@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `find_company(name)`, `eurofin find NAME` and the MCP tool `find_company`: one search across
+  listed companies and the national registries (France, Finland, Latvia; Denmark with CVR
+  credentials; Estonia once its register is cached), each match with the id to open it. A
+  registry that is down is reported without hiding the others' matches.
+
 - `screen()` ranks on ratios too (`net_margin`, `return_on_equity`, `equity_ratio`...), with the
   formulas of `fin.ratios()`, and keeps only companies above a revenue with `min_revenue=`
   (`eurofin screen EE -m net_margin --min-revenue 10e6`; MCP `screen_companies`).
@@ -83,6 +88,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Each statement's sign convention (expenses negative or positive) is read from its own
   subtotals; expenses are always shown negative. `eurofin search NAME --source fi` and MCP
   `search_company(source="fi")` find Business IDs by name (YTJ, no account).
+
+### Changed
+- Latvian name search leaves out sole traders (individual merchants and individual
+  enterprises), like the Estonian one.
 
 ### Fixed
 - `compare()` warns about mixed group and single-company accounts without calling every

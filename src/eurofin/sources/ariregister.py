@@ -263,6 +263,10 @@ class AriregisterClient:
         self._loaded[name] = arrays
         return arrays
 
+    def has_register(self) -> bool:
+        """Whether the register (names, for search) is cached and fresh: searching needs no download."""
+        return (self.directory / "register.csv.gz").exists() and self._fresh("register")
+
     def _register(self) -> pd.DataFrame:
         if "register" in self._loaded:
             frame: pd.DataFrame = self._loaded["register"]

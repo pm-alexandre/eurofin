@@ -39,6 +39,7 @@ from eurofin.concepts import (
 from eurofin.danish import DanishCompany
 from eurofin.estonian import EstonianCompany
 from eurofin.exceptions import EurofinError
+from eurofin.find import find_company
 from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings
@@ -983,6 +984,45 @@ def latest(
                 raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
             err.print(f"Saved to {output}")
         err.print("Read one with `eurofin show <LEI>`; interim reports are included.")
+
+
+@app.command()
+def find(
+    name: Annotated[str, typer.Argument(help="Part of the company name, e.g. tallink.")],
+    sources: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--in",
+            help="Where to search: listed, FR, DK, FI, LV, EE (repeat the option). Default: listed, FR, "
+            "FI, LV; DK with CVR credentials; EE once its register is cached.",
+        ),
+    ] = None,
+    limit: Annotated[int, typer.Option("--limit", "-n", help="Matches per source.")] = 5,
+) -> None:
+    """Find a company everywhere at once: listed companies and national registries.
+
+    Example: `eurofin find tallink`, `eurofin find nokia --in listed --in FI`.
+    """
+    with _friendly_errors():
+        with err.status(f"Searching {name!r} in every source…"):
+            frame = find_company(name, sources=sources, limit=limit)
+        for source, message in frame.attrs.get("errors", {}).items():
+            err.print(f"[yellow]{source}: search failed ({message})[/yellow]")
+        if frame.empty:
+            err.print(f"No company matches {name!r}.")
+            raise typer.Exit(1)
+        table = Table(header_style="bold", show_lines=False)
+        for column in ("company", "id (for eurofin show)", "country", "details"):
+            table.add_column(column, overflow="fold", no_wrap=column.startswith("id"))
+        previous = None
+        for row in frame.to_dict(orient="records"):
+            if row["source"] != previous:
+                table.add_section()
+                table.add_row(f"[bold]{row['source']}[/bold]", "", "", "")
+                previous = row["source"]
+            table.add_row(str(row["company"]), str(row["id"]), str(row["country"]), str(row["details"]))
+        out.print(table)
+        err.print("Show one with `eurofin show <id>`.")
 
 
 @app.command("screen")

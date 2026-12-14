@@ -34,6 +34,7 @@ from eurofin.concepts import (
 from eurofin.danish import DanishCompany
 from eurofin.estonian import EstonianCompany
 from eurofin.exceptions import EurofinError
+from eurofin.find import find_company as _find_company
 from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings as _latest_filings
@@ -559,6 +560,24 @@ def latest_filings(
         }
         for row in frame.to_dict(orient="records")
     ]
+
+
+@server.tool()
+def find_company(name: str, sources: list[str] | None = None, limit: int = 5) -> dict[str, Any]:
+    """Find a company by name in every source at once: listed companies and national registries.
+
+    Use it first when you do not know where a company is listed or registered. Each match has
+    the "id" to pass to the other tools: an LEI (listed), a SIREN (France), or a national number
+    with its prefix ("FI:0114296-7", "LV:40003032949", "EE:10238429", "DK:...").
+
+    Args:
+        name: Part of the company name (e.g. "tallink").
+        sources: Optional subset of "listed", "FR", "DK", "FI", "LV", "EE".
+        limit: Matches per source (at most 20).
+    """
+    with _tool_errors():
+        frame = _find_company(name, sources=sources, limit=min(limit, 20))
+    return {"matches": frame.to_dict(orient="records"), "failed_sources": frame.attrs.get("errors", {})}
 
 
 @server.tool()

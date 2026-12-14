@@ -57,6 +57,8 @@ _LEGACY_SCHEMAS = {
     "DokBNAGPv3": "BNAGP",
     "DokBNAGPv4": "BNAGP",
 }
+# Natural persons trading under their own name: left out of name search (personal data).
+_PERSON_TYPES = {"IK", "IND"}  # individuālais komersants, individuālais uzņēmums
 SCALES = {"ONES": (1, 0), "THOUSANDS": (1000, -3)}  # rounding -> (multiplier, XBRL decimals)
 
 
@@ -204,6 +206,7 @@ class UrClient:
             '40103023035'
         """
         rows = self._search(REGISTER, q=name, limit=100)
+        rows = [r for r in rows if r.get("type") not in _PERSON_TYPES]
         results = [
             {
                 "regcode": str(r["regcode"]).zfill(11),

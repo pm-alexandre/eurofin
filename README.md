@@ -110,6 +110,14 @@ latest_filings("FR", limit=20)  # company, LEI, closing date, date added, link
 latest_filings("DK", year=2025, limit=500)  # every Danish report of fiscal 2025
 ```
 
+Not sure where a company is listed or registered? Search everywhere at once:
+
+```python
+from eurofin import find_company
+
+find_company("tallink")  # listed (LEI) and national registries (SIREN, FI:, LV:, EE:...), with ids
+```
+
 Rank every company of a country, listed or not, by one figure (Estonia and Latvia, where every
 company's accounts are open data):
 
@@ -232,6 +240,7 @@ eurofin show EE:10238429 --consolidated
 ## Command line
 
 ```powershell
+uv run eurofin find tallink                                  # listed and national registries at once
 uv run eurofin show vinci                                    # income statement, last 3 years
 uv run eurofin show vinci --statement all -o vinci.xlsx      # all statements to Excel
 uv run eurofin show vinci --from 2021 --to 2024 --copy       # copy, then Ctrl+V in a spreadsheet

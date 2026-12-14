@@ -18,6 +18,7 @@ from eurofin.exceptions import (  # noqa: E402
     NoFilingsFound,
 )
 from eurofin.filing import Fact, Filing  # noqa: E402
+from eurofin.find import find_company  # noqa: E402
 from eurofin.finnish import FinnishCompany  # noqa: E402
 from eurofin.french import FrenchCompany  # noqa: E402
 from eurofin.latest import latest_filings  # noqa: E402
@@ -49,6 +50,7 @@ __all__ = [
     "__version__",
     "compare",
     "latest_filings",
+    "find_company",
     "screen",
     "screen_metrics",
 ]
