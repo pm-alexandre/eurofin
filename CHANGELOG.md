@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Romanian companies: `RomanianCompany("160796")`, `eurofin show RO:160796` (or `--country
+  RO`), MCP source `ro`: the key figures of every Romanian company's annual accounts published
+  by the tax administration ANAF (no account or key), fiscal years from 2019, in lei: net
+  turnover, total income and expenses, gross and net profit or loss; fixed and current assets,
+  stocks, receivables, cash, prepaid expenses, total assets, debts, deferred income, provisions,
+  subscribed capital and equity; `employees()` gives the average headcount. Fiscal codes are
+  checked with their check digit. `screen("RO", ...)` / `eurofin screen RO` ranks every Romanian
+  company (about 970,000 a year) from ANAF's yearly files on data.gov.ro.
 - `Filing.query(search, dimensional=, own_year=, text=)`, `eurofin facts COMPANY [WORDS]` and the
   MCP tool `query_facts`: every fact of an XBRL report (listed, Danish, Finnish companies) as a
   table with concept, value, unit, decimals, period and dimensions, filtered by words of the

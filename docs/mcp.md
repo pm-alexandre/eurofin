@@ -13,7 +13,7 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
 | `get_ratios(company, years, start_year, end_year)` | Margins, returns, financial structure and cash flow ratios, each with its formula |
 | `get_history(company, metric, start_year, end_year)` | One line item over every annual report available, with the filing, concept and period of each value |
-| `screen_companies(country, metric, year?, top, consolidated, ascending)` | Every Estonian or Latvian company, listed or not, ranked by one figure ("the largest companies in Estonia") |
+| `screen_companies(country, metric, year?, top, consolidated, ascending)` | Every Estonian, Latvian or Romanian company, listed or not, ranked by one figure ("the largest companies in Estonia") |
 | `latest_filings(country?, year?, limit)` | The reports most recently added to filings.xbrl.org, with each company's LEI |
 | `get_report_notes(company, topic?, year?, search_text, max_chars)` | Listed companies: the notes to the accounts of an annual report as text (list them, or read the note on a topic such as `"income tax"`) |
 | `query_facts(company, search?, year?, breakdowns?, comparatives, limit)` | Every figure an XBRL report tags (listed, Danish, Finnish companies), filtered by concept name: extension concepts, segment and equity breakdowns, details of notes |
@@ -22,7 +22,8 @@ Claude Desktop can look up company financials and cite their XBRL source.
 
 A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"`,
 Finnish Business ID written `"FI:0681365-1"`, Slovak IČO written `"SK:00681300"`, Latvian
-registration number written `"LV:40003032949"` or Estonian registry code written `"EE:10238429"`.
+registration number written `"LV:40003032949"`, Estonian registry code written `"EE:10238429"` or
+Romanian fiscal code written `"RO:160796"`.
 Amounts are returned in full currency units. A missing or `null` value means the company
 does not report that item: the server tells the assistant never to guess it.
 

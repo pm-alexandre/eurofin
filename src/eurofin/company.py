@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     from eurofin.finnish import FinnishCompany
     from eurofin.french import FrenchCompany
     from eurofin.latvian import LatvianCompany
+    from eurofin.romanian import RomanianCompany
     from eurofin.slovak import SlovakCompany
 
 logger = logging.getLogger(__name__)
@@ -601,6 +602,7 @@ AnyCompany = Union[
     "SlovakCompany",
     "LatvianCompany",
     "EstonianCompany",
+    "RomanianCompany",
 ]
 
 
@@ -707,13 +709,14 @@ def compare(
         | SlovakCompany
         | LatvianCompany
         | EstonianCompany
+        | RomanianCompany
     ],
     metric: str,
     *,
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "ro"] = "auto",
     client: XbrlFilingsClient | None = None,
     consolidated: bool = False,
 ) -> pd.DataFrame:
@@ -771,6 +774,7 @@ def compare(
                 | SlovakCompany
                 | LatvianCompany
                 | EstonianCompany
+                | RomanianCompany
             ) = open_company(entry, source=source, esef_client=client)
         else:
             company = entry
