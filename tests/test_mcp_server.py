@@ -44,6 +44,7 @@ def test_tools_are_listed() -> None:
         "get_company_info",
         "screen_companies",
         "find_company",
+        "query_facts",
     }
 
 
