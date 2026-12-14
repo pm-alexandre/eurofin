@@ -11,7 +11,7 @@ interactions:
       host:
       - filings.xbrl.org
       user-agent:
-      - eurofin/0.1.0 (+https://github.com/pm-alexandre/eurofin)
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
     method: GET
     uri: https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25zzzznotacompany%25%22%7D%5D&page%5Bsize%5D=100
   response:
@@ -26,7 +26,7 @@ interactions:
       content-type:
       - application/vnd.api+json
       date:
-      - Sat, 12 Dec 2026 20:02:58 GMT
+      - Mon, 14 Dec 2026 08:20:58 GMT
       keep-alive:
       - timeout=5, max=100
       server:
@@ -50,7 +50,7 @@ interactions:
       host:
       - filings.xbrl.org
       user-agent:
-      - eurofin/0.1.0 (+https://github.com/pm-alexandre/eurofin)
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
     method: GET
     uri: https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25zzzz__t___mp___%25%22%7D%5D&page%5Bsize%5D=100
   response:
@@ -65,7 +65,7 @@ interactions:
       content-type:
       - application/vnd.api+json
       date:
-      - Sat, 12 Dec 2026 20:03:22 GMT
+      - Mon, 14 Dec 2026 08:21:13 GMT
       keep-alive:
       - timeout=5, max=99
       server:
@@ -87,9 +87,77 @@ interactions:
       connection:
       - keep-alive
       host:
+      - query.wikidata.org
+      user-agent:
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
+    method: GET
+    uri: https://query.wikidata.org/sparql?query=%0ASELECT+%3Fitem+%3FitemLabel+%3Flei+WHERE+%7B%0A++SERVICE+wikibase%3Amwapi+%7B%0A++++bd%3AserviceParam+wikibase%3Aendpoint+%22www.wikidata.org%22+%3B+wikibase%3Aapi+%22EntitySearch%22+%3B%0A++++++mwapi%3Asearch+%22zzzznotacompany%22+%3B+mwapi%3Alanguage+%22en%22+%3B+mwapi%3Alimit+%2210%22+.%0A++++%3Fitem+wikibase%3AapiOutputItem+mwapi%3Aitem+.%0A++%7D%0A++%3Fitem+wdt%3AP1278+%3Flei+.%0A++SERVICE+wikibase%3Alabel+%7B+bd%3AserviceParam+wikibase%3Alanguage+%22en%22.+%7D%0A%7D%0A&format=json
+  response:
+    body:
+      string: "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"itemLabel\", \"lei\"
+        ]\n  },\n  \"results\" : {\n    \"bindings\" : [ ]\n  }\n}"
+    headers:
+      access-control-allow-headers:
+      - accept, content-type, content-length, user-agent, api-user-agent
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '5'
+      cache-control:
+      - public, max-age=300
+      content-length:
+      - '106'
+      content-type:
+      - application/sparql-results+json;charset=utf-8
+      date:
+      - Mon, 14 Dec 2026 08:21:18 GMT
+      nel:
+      - '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05, "success_fraction":
+        0.0}'
+      report-to:
+      - '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
+        }] }'
+      server:
+      - nginx/1.22.1
+      server-timing:
+      - cache;desc="pass", host;desc="cp6003",co_id;desc="24866FEB82C94DAC138E644B49D5A31AE2821249"
+      set-cookie:
+      - WMF-Uniq=3tbBdndcV8RMoX5GaekxPAQ2AAAAAFvdYGl3KnZKTwxB5EEul5G0AGe5NZEP5XTk;Domain=.wikidata.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Tue,
+        14 Dec 2027 00:00:00 GMT
+      strict-transport-security:
+      - max-age=106384710; includeSubDomains; preload
+      vary:
+      - Accept, Accept-Encoding
+      x-analytics:
+      - ''
+      x-cache:
+      - cp6013 miss, cp6003 pass
+      x-cache-status:
+      - pass
+      x-client-ip:
+      - 2a01:cb00:841b:1a00:680a:84a3:fd86:aed4
+      x-first-solution-millis:
+      - '19'
+      x-request-id:
+      - 2b299790-de9b-4645-bb7f-278c6e466043
+      x-served-by:
+      - wdqs1020
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
       - filings.xbrl.org
       user-agent:
-      - eurofin/0.1.0 (+https://github.com/pm-alexandre/eurofin)
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
     method: GET
     uri: https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25zzzz%25%22%7D%5D&page%5Bsize%5D=100
   response:
@@ -104,9 +172,9 @@ interactions:
       content-type:
       - application/vnd.api+json
       date:
-      - Sat, 12 Dec 2026 20:03:35 GMT
+      - Mon, 14 Dec 2026 08:21:45 GMT
       keep-alive:
-      - timeout=5, max=98
+      - timeout=5, max=100
       server:
       - Apache/2.4.72 (Debian)
       transfer-encoding:

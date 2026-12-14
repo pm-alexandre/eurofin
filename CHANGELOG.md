@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Listed companies by their usual name: `Company("Inditex")` finds "INDUSTRIA DE DISEÑO TEXTIL,
+  S.A." When no registered name on filings.xbrl.org matches, the companies Wikidata knows
+  under that name (or an alias) are tried by their LEI.
 - `screen("RO", ..., sector="29")`, `eurofin screen RO --sector 29`, MCP `screen_companies`
   `sector`: rank Romanian companies of one activity (CAEN / NACE code prefix, as filed with each
   year's accounts).
