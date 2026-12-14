@@ -68,6 +68,7 @@ from eurofin import screen
 
 screen("RO", "revenue", year=2024, top=20)  # the 20 largest Romanian companies
 screen("RO", "net_margin", min_revenue=1e9)  # the most profitable above 1 billion lei
+screen("RO", "revenue", sector="29")  # by activity code (CAEN / NACE): car makers and parts
 ```
 
 `eurofin screen RO -m net_income --ascending` from the command line. Rankings read ANAF's yearly

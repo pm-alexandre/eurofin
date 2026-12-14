@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `screen("RO", ..., sector="29")`, `eurofin screen RO --sector 29`, MCP `screen_companies`
+  `sector`: rank Romanian companies of one activity (CAEN / NACE code prefix, as filed with each
+  year's accounts).
 - Romanian companies: `RomanianCompany("160796")`, `eurofin show RO:160796` (or `--country
   RO`), MCP source `ro`: the key figures of every Romanian company's annual accounts published
   by the tax administration ANAF (no account or key), fiscal years from 2019, in lei: net

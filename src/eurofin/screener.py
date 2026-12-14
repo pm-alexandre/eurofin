@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import math
+import re
 from datetime import date
 from typing import Any
 
@@ -114,6 +115,7 @@ def screen(
     ee_client: AriregisterClient | None = None,
     lv_client: UrClient | None = None,
     ro_client: AnafClient | None = None,
+    sector: str | None = None,
 ) -> pd.DataFrame:
     """Rank every company of a country by one figure or ratio of one fiscal year.
 
@@ -130,6 +132,9 @@ def screen(
         min_revenue: Only companies whose revenue for the year is at least this amount (in the
             report's currency); companies that report no revenue are then left out. Useful with
             ratios, which tiny companies dominate otherwise.
+        sector: Only companies whose activity code starts with these digits (NACE / CAEN:
+            ``"29"`` motor vehicles, ``"47"`` retail, ``"6201"`` software); Romania only, whose
+            data gives the code filed with each year's accounts.
 
     Returns:
         A DataFrame with one row per company: ``rank``, ``company``, ``id`` (``EE:<code>`` or
@@ -143,6 +148,16 @@ def screen(
         >>> screen("LV", "net_margin", min_revenue=10_000_000)  # doctest: +SKIP
     """
     country = country.upper().strip()
+    if sector is not None:
+        sector = sector.replace(".", "").strip()
+        if not re.fullmatch(r"\d{1,4}", sector):
+            raise ValueError(
+                f"sector must be 1 to 4 digits of an activity code (NACE / CAEN), e.g. 29, not {sector!r}."
+            )
+        if country != "RO":
+            raise ValueError(
+                "Filtering by sector needs activity codes, which only the Romanian data (RO) carries."
+            )
     ratio = _ratio(country, metric, consolidated)
     items = [_item(country, n) for n in (ratio.inputs if ratio else (metric,))]
     if top < 1:
@@ -158,7 +173,7 @@ def screen(
         if country == "EE":
             table = _ee_table(items, year, consolidated, ee_client or AriregisterClient())
         elif country == "RO":
-            table = _ro_table(items, year, ro_client or AnafClient())
+            table = _ro_table(items, year, ro_client or AnafClient(), sector)
         else:
             table = _lv_table(items, year, consolidated, lv_client or UrClient(), min_revenue)
         frame = _rank_values(table, metric, ratio, min_revenue)
@@ -442,13 +457,17 @@ def _lv_names(ids: pd.Series, client: UrClient) -> list[str]:
 # -- Romania: ANAF's yearly bulk files --------------------------------------------------------------
 
 
-def _ro_table(items: list[FrenchLineItem], year: int, client: AnafClient) -> pd.DataFrame:
+def _ro_table(
+    items: list[FrenchLineItem], year: int, client: AnafClient, sector: str | None = None
+) -> pd.DataFrame:
     """One row per company reporting at least one of the items, ``v:``/``c:`` columns per item.
 
     An item made of several indicators (profit minus loss) adds those reported, as for a single
     company (:mod:`eurofin.romanian`).
     """
     data = client.bulk(year)
+    if sector is not None:  # codes lose their leading zero in the files: 610 is 0610
+        data = data[data["CAEN"].astype("string").str.zfill(4).str.startswith(sector).fillna(False)]
     present = pd.Series(False, index=data.index)
     columns: dict[str, Any] = {}
     for item in items:

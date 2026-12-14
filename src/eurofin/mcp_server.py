@@ -662,6 +662,7 @@ def screen_companies(
     consolidated: bool = False,
     ascending: bool = False,
     min_revenue: float | None = None,
+    sector: str | None = None,
 ) -> list[dict[str, Any]]:
     """Rank every company of a country, listed or not, by one figure or ratio of one fiscal year.
 
@@ -679,8 +680,10 @@ def screen_companies(
         top: Number of companies (at most 500).
         consolidated: Rank groups by their consolidated figures instead of companies.
         ascending: Smallest values first (largest losses for net_income).
-        min_revenue: Only companies with at least this revenue (in euros); use it with ratios,
-            which tiny companies dominate otherwise (e.g. 10000000).
+        min_revenue: Only companies with at least this revenue (in the country's currency: euros,
+            lei for RO); use it with ratios, which tiny companies dominate otherwise (e.g. 10000000).
+        sector: Romania only: activity code prefix (NACE / CAEN digits), e.g. "29" motor
+            vehicles, "47" retail trade, "6201" software development.
     """
     with _tool_errors():
         frame = _screen(
@@ -691,6 +694,7 @@ def screen_companies(
             consolidated=consolidated,
             ascending=ascending,
             min_revenue=min_revenue,
+            sector=sector,
         )
     return [
         {
