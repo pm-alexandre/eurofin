@@ -14,6 +14,7 @@ the last a check digit, sometimes written with the VAT prefix ``RO``.
 
 from __future__ import annotations
 
+import io
 import logging
 import re
 import time
@@ -22,6 +23,7 @@ from datetime import date
 from typing import Any
 
 import httpx
+import pandas as pd
 
 from eurofin import __version__
 from eurofin.cache import DiskCache
@@ -30,6 +32,8 @@ from eurofin.exceptions import EurofinError
 logger = logging.getLogger(__name__)
 
 API = "https://webservicesp.anaf.ro/bilant"
+NAMES_API = "https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva"
+PORTAL_API = "https://data.gov.ro/api/3/action/package_search"
 SOURCE = "https://data.gov.ro/dataset?q=situatii+financiare"
 USER_AGENT = f"eurofin/{__version__} (+https://github.com/pm-alexandre/eurofin)"
 FIRST_YEAR = 2019  # the web service serves fiscal years 2019 onwards
@@ -37,6 +41,12 @@ _MIN_INTERVAL = 1.05  # ANAF asks for at most one request per second
 _WEIGHTS = (7, 5, 3, 2, 1, 7, 5, 3, 2)
 _REFRESH_DAYS = 30  # recent years may be refiled or corrected
 _EMPTY_REFRESH_DAYS = 7  # a year not published yet may be soon
+# Yearly bulk files on data.gov.ro, one per kind of filer, with the same columns (CUI, CAEN,
+# I1..I20): UU most companies, BL_BS_SL the larger ones, IR those reporting under IFRS. Banks,
+# insurers, funds and non-profits file other forms (other files) and are not read.
+_BULK = re.compile(r"^web_(uu|bl_bs_sl|ir)_an(\d{4})\.txt$", re.IGNORECASE)
+_BULK_COLUMNS = ["CUI", "CAEN", *(f"I{n}" for n in range(1, 21))]
+_NAMES_BATCH = 100  # CUIs per request to ANAF's identification service
 
 
 def normalise_cui(value: str) -> str:
@@ -152,3 +162,99 @@ class AnafClient:
         """The most recent fiscal year that can have been filed (accounts are due by May-June)."""
         today = date.today()
         return today.year - 1 if today.month >= 5 else today.year - 2
+
+    # -- Bulk files (every company of a year) ----------------------------------------------------
+
+    def _bulk_urls(self, year: int) -> list[str]:
+        """Download links of the year's bulk files (UU, BL_BS_SL, IR) on data.gov.ro."""
+        try:
+            resp = self._http.get(PORTAL_API, params={"q": f"situatii financiare {year}", "rows": 50})
+            resp.raise_for_status()
+            packages = resp.json()["result"]["results"]
+        except (httpx.HTTPError, ValueError, KeyError) as exc:
+            raise EurofinError(f"data.gov.ro, where ANAF publishes its bulk files, failed: {exc}") from exc
+        found: dict[str, tuple[str, str]] = {}  # kind -> (modified, url): the latest publication wins
+        for package in packages:
+            for resource in package.get("resources") or []:
+                match = _BULK.match(str(resource.get("name") or "").strip())
+                if match is None or int(match.group(2)) != year:
+                    continue
+                kind, modified = (
+                    match.group(1).lower(),
+                    str(resource.get("last_modified") or resource.get("created") or ""),
+                )
+                if kind not in found or modified > found[kind][0]:
+                    found[kind] = (modified, str(resource["url"]))
+        if "uu" not in found or "bl_bs_sl" not in found:
+            raise EurofinError(
+                f"ANAF's bulk files for fiscal {year} are not on data.gov.ro (yet): they are usually "
+                "published in the summer following the year."
+            )
+        return [url for _, url in found.values()]
+
+    def bulk(self, year: int) -> pd.DataFrame:
+        """Every company's indicators for fiscal ``year``: columns ``CUI``, ``CAEN``, ``I1``..``I20``.
+
+        The year's files (about 90 MB) are downloaded once and cached compressed (about 25 MB);
+        recent years are downloaded again after a month.
+
+        Raises:
+            EurofinError: The files cannot be downloaded or do not have the expected columns.
+        """
+        directory = self.cache.directory / "ro"
+        path = directory / f"accounts-{year}.csv.gz"
+        if path.exists():
+            age = (date.today() - date.fromtimestamp(path.stat().st_mtime)).days
+            if year < date.today().year - 2 or age <= _REFRESH_DAYS:
+                return pd.read_csv(path, dtype={"CUI": "int64", "CAEN": "string"})
+        frames = []
+        for url in self._bulk_urls(year):
+            logger.info("Downloading %s", url)
+            try:
+                with self._http.stream("GET", url, timeout=600) as resp:
+                    resp.raise_for_status()
+                    raw = b"".join(resp.iter_bytes())
+            except httpx.HTTPError as exc:
+                raise EurofinError(f"Downloading ANAF's bulk file {url} failed: {exc}") from exc
+            frame = pd.read_csv(io.BytesIO(raw), dtype={"CAEN": "string"}, encoding="latin-1")
+            frame.columns = [str(c).strip().upper() for c in frame.columns]
+            if list(frame.columns) != _BULK_COLUMNS:
+                raise EurofinError(f"ANAF's bulk file {url} has unexpected columns: {list(frame.columns)}")
+            frames.append(frame)
+        table = pd.concat(frames, ignore_index=True)
+        table["CUI"] = pd.to_numeric(table["CUI"], errors="coerce")
+        table = table.dropna(subset=["CUI"]).astype({"CUI": "int64"})
+        table = table.drop_duplicates(subset="CUI", keep="last")
+        directory.mkdir(parents=True, exist_ok=True)
+        tmp = directory / f"accounts-{year}.tmp.gz"
+        table.to_csv(tmp, index=False, compression="gzip")
+        tmp.replace(path)
+        return table
+
+    def names(self, cuis: list[str]) -> dict[str, str]:
+        """Registered names of companies, from ANAF's identification service (100 per request).
+
+        Codes ANAF does not know, and natural persons (sole traders), are left out.
+        """
+        names: dict[str, str] = {}
+        today = date.today().isoformat()
+        for i in range(0, len(cuis), _NAMES_BATCH):
+            batch = cuis[i : i + _NAMES_BATCH]
+            wait = _MIN_INTERVAL - (time.monotonic() - self._last_call)
+            if wait > 0:
+                time.sleep(wait)
+            self._last_call = time.monotonic()
+            try:
+                resp = self._http.post(NAMES_API, json=[{"cui": int(c), "data": today} for c in batch])
+                resp.raise_for_status()
+                found = resp.json().get("found") or []
+            except (httpx.HTTPError, ValueError) as exc:
+                logger.warning("ANAF's identification service failed (%s): companies shown by CUI", exc)
+                continue
+            for entry in found:
+                general = entry.get("date_generale") or {}
+                if "FIZIC" in str(general.get("forma_organizare") or "").upper():
+                    continue  # a natural person (sole trader): never shown by name
+                if general.get("cui") and general.get("denumire"):
+                    names[str(general["cui"])] = str(general["denumire"]).strip()
+        return names

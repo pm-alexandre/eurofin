@@ -61,6 +61,20 @@ eurofin items --source ro
 ANAF has no name search. A company's fiscal code is on its invoices and website, and in the
 trade register.
 
+## Ranking every company
+
+```python
+from eurofin import screen
+
+screen("RO", "revenue", year=2024, top=20)  # the 20 largest Romanian companies
+screen("RO", "net_margin", min_revenue=1e9)  # the most profitable above 1 billion lei
+```
+
+`eurofin screen RO -m net_income --ascending` from the command line. Rankings read ANAF's yearly
+files on data.gov.ro, every company of the year (about 970,000), downloaded once per year (about
+90 MB, a minute or so) and cached. Names come from ANAF's identification service for the companies
+shown; a natural person is shown by CUI only. See [Ranking companies](screening.md).
+
 ## Speed and limits
 
 Each fiscal year is one request to ANAF, at most one per second as ANAF asks. The first look at

@@ -1137,7 +1137,7 @@ def find(
 
 @app.command("screen")
 def screen_command(
-    country: Annotated[str, typer.Argument(help="EE (Estonia) or LV (Latvia).")],
+    country: Annotated[str, typer.Argument(help="EE (Estonia), LV (Latvia) or RO (Romania).")],
     metric: Annotated[
         str, typer.Option("--metric", "-m", help="Line item or ratio to rank by (e.g. net_margin).")
     ] = "revenue",

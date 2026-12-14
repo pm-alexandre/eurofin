@@ -655,7 +655,7 @@ def find_company(name: str, sources: list[str] | None = None, limit: int = 5) ->
 
 @server.tool()
 def screen_companies(
-    country: Literal["EE", "LV"],
+    country: Literal["EE", "LV", "RO"],
     metric: str = "revenue",
     year: int | None = None,
     top: int = 25,
@@ -670,10 +670,11 @@ def screen_companies(
     result's "id" (e.g. "EE:10238429") as the company of get_statement.
 
     Args:
-        country: "EE" (Estonia) or "LV" (Latvia).
+        country: "EE" (Estonia), "LV" (Latvia) or "RO" (Romania: company accounts only; the first
+            ranking of a year downloads about 90 MB, about a minute).
         metric: A line item, e.g. "revenue", "net_income", "total_assets", "total_equity", or a
             ratio, e.g. "net_margin", "return_on_equity", "equity_ratio" (list_line_items with
-            source "ee" or "lv" lists them). Percentage ratios are fractions (0.12 = 12%).
+            source "ee", "lv" or "ro" lists them). Percentage ratios are fractions (0.12 = 12%).
         year: Fiscal year; by default the latest one most companies have filed for.
         top: Number of companies (at most 500).
         consolidated: Rank groups by their consolidated figures instead of companies.

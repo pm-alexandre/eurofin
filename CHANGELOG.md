@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   turnover, total income and expenses, gross and net profit or loss; fixed and current assets,
   stocks, receivables, cash, prepaid expenses, total assets, debts, deferred income, provisions,
   subscribed capital and equity; `employees()` gives the average headcount. Fiscal codes are
-  checked with their check digit.
+  checked with their check digit. `screen("RO", ...)` / `eurofin screen RO` ranks every Romanian
+  company (about 970,000 a year) from ANAF's yearly files on data.gov.ro.
 - `Filing.query(search, dimensional=, own_year=, text=)`, `eurofin facts COMPANY [WORDS]` and the
   MCP tool `query_facts`: every fact of an XBRL report (listed, Danish, Finnish companies) as a
   table with concept, value, unit, decimals, period and dimensions, filtered by words of the

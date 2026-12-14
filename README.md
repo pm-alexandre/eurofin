@@ -251,6 +251,7 @@ equity, headcount) that the tax administration ANAF publishes, from 2019
 
 ```powershell
 eurofin show RO:160796 -s all   # Automobile Dacia
+eurofin screen RO -n 20         # the 20 largest Romanian companies by turnover
 ```
 
 ## Into a spreadsheet

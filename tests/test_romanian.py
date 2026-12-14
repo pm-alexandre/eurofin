@@ -158,3 +158,59 @@ def test_cli_and_mcp(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     assert payload["cui"] == CUI
     rows = {r["item"]: r for r in payload["items"]}
     assert rows["net_income"]["values"]["2022"] == 2_764_423_452
+
+
+def test_screen_every_company(tmp_path: Path) -> None:
+    """Ranking from ANAF's bulk file: a sample of 21 real rows of fiscal 2024 (Dacia, OMV Petrom...)."""
+    import pandas as pd
+
+    from eurofin import screen
+
+    sample = pd.read_csv(FIXTURES / "bulk-2024.csv", dtype={"CAEN": "string"})
+    (tmp_path / "ro").mkdir()
+    sample.to_csv(tmp_path / "ro" / "accounts-2024.csv.gz", index=False, compression="gzip")
+    posted: list[list[dict[str, object]]] = []
+
+    def names(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == anaf.NAMES_API and request.method == "POST"
+        batch = json.loads(request.content)
+        posted.append(batch)
+        known = {
+            1590082: ("OMV PETROM SA", "PERSOANA JURIDICA"),
+            160796: ("AUTOMOBILE-DACIA SA", "PERSOANA JURIDICA"),
+            11201891: ("A SOLE TRADER PLACEHOLDER", "PERSOANA FIZICA AUTORIZATA"),
+        }
+        found = [
+            {
+                "date_generale": {
+                    "cui": e["cui"],
+                    "denumire": known[e["cui"]][0],
+                    "forma_organizare": known[e["cui"]][1],
+                }
+            }
+            for e in batch
+            if e["cui"] in known
+        ]
+        return httpx.Response(200, json={"found": found, "notFound": []})
+
+    client = AnafClient(cache=DiskCache(tmp_path), http=httpx.Client(transport=httpx.MockTransport(names)))
+    top = screen("RO", "revenue", year=2024, top=3, ro_client=client)
+    assert top["company"].tolist() == [
+        "OMV PETROM SA",
+        "AUTOMOBILE-DACIA SA",
+        "CUI 11201891",
+    ]  # no person's name
+    assert top["value"].tolist() == [29_692_697_896.0, 27_814_242_258.0, 24_494_231_229.0]
+    assert top["id"].tolist() == ["RO:1590082", "RO:160796", "RO:11201891"]
+    assert set(top["currency"]) == {"RON"} and set(top["concept"]) == {"ro:I13"}
+    assert len(posted) == 1 and len(posted[0]) == 3
+
+    losses = screen("RO", "net_income", year=2024, top=2, ascending=True, ro_client=client)
+    assert losses["value"].tolist() == [-1_825_805_226.0, -1_615_521_090.0]
+    assert set(losses["concept"]) == {"ro:I18-ro:I19"}  # profit 0, loss filled in
+    margin = screen("RO", "net_margin", year=2024, top=1, min_revenue=1e9, ro_client=client)
+    assert margin["id"].tolist() == ["RO:10874881"] and margin["value"].iloc[0] == pytest.approx(
+        1_708_188_496 / 4_680_533_991
+    )
+    with pytest.raises(ValueError, match="consolidated"):
+        screen("RO", "revenue", year=2024, consolidated=True, ro_client=client)
