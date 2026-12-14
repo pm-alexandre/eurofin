@@ -1,0 +1,2193 @@
+<html xmlns:frs-accrep="http://xbrl.frc.org.uk/reports/2025-01-01/accrep" xmlns:frs-aurep="http://xbrl.frc.org.uk/reports/2025-01-01/aurep" xmlns:frs-bus="http://xbrl.frc.org.uk/cd/2025-01-01/business" xmlns:frs-common="http://xbrl.frc.org.uk/general/2025-01-01/common" xmlns:frs-core="http://xbrl.frc.org.uk/fr/2025-01-01/core" xmlns:frs-countries="http://xbrl.frc.org.uk/cd/2025-01-01/countries" xmlns:frs-direp="http://xbrl.frc.org.uk/reports/2025-01-01/direp" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" xmlns:ixt="http://www.xbrl.org/inlineXBRL/transformation/2010-04-20" xmlns:ixt2="http://www.xbrl.org/inlineXBRL/transformation/2011-07-31" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:pag="http://taxcalc.com/application/pagination" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink"><body><div style="display:none">
+<xbrli:unit id="GBP">
+<xbrli:measure>iso4217:GBP</xbrli:measure>
+</xbrli:unit>
+<xbrli:unit id="EUR">
+<xbrli:measure>iso4217:EUR</xbrli:measure>
+</xbrli:unit>
+<xbrli:unit id="USD">
+<xbrli:measure>iso4217:USD</xbrli:measure>
+</xbrli:unit>
+<xbrli:unit id="Shares">
+<xbrli:measure>xbrli:shares</xbrli:measure>
+</xbrli:unit>
+<xbrli:unit id="Pure">
+<xbrli:measure>xbrli:pure</xbrli:measure>
+</xbrli:unit>
+<xbrli:unit id="Number">
+<xbrli:measure>xbrli:pure</xbrli:measure>
+</xbrli:unit>
+<xbrli:context id="CURRENT_FY_START">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_Current">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:CurrentFinancialInstruments</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_NonCurrent">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:Non-currentFinancialInstruments</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_BetweenOneFiveYears">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:MaturitiesOrExpirationPeriodsDimension">frs-core:BetweenOneFiveYears</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_FurnitureFittings">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:FurnitureFittings</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_FurnitureFittings">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:FurnitureFittings</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_START_FurnitureFittings">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:FurnitureFittings</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_LandBuildings_Freehold">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:LandBuildings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:PPEOwnershipDimension">frs-core:OwnedOrFreeholdAssets</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_LandBuildings_Freehold">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:LandBuildings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:PPEOwnershipDimension">frs-core:OwnedOrFreeholdAssets</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_START_LandBuildings_Freehold">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:LandBuildings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:PPEOwnershipDimension">frs-core:OwnedOrFreeholdAssets</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_PlantMachinery">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:PlantMachinery</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_WithinOneYear">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:MaturitiesOrExpirationPeriodsDimension">frs-core:WithinOneYear</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_CapitalRedemptionReserve">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:CapitalRedemptionReserve</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_ShareCapital">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:ShareCapital</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_ConsolidatedGroupCompanyAccounts">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:ScopeAccountsDimension">frs-bus:ConsolidatedGroupCompanyAccounts</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_DeferredTaxation">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProvisionsClassesDimension">frs-core:DeferredTaxation</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_START_DeferredTaxation">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProvisionsClassesDimension">frs-core:DeferredTaxation</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_DeferredTaxation">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProvisionsClassesDimension">frs-core:DeferredTaxation</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_START_CostValuation">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:InvestmentsMovementsDimension">frs-core:CostValuation</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_CostValuation">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:InvestmentsMovementsDimension">frs-core:CostValuation</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_START_ProvisionsForImpairmentInvestments">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:InvestmentsMovementsDimension">frs-core:ProvisionsForImpairmentInvestments</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_ProvisionsForImpairmentInvestments">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:InvestmentsMovementsDimension">frs-core:ProvisionsForImpairmentInvestments</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_Director1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director1</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_Analysis1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>1</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_END_Current_Analysis1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:CurrentFinancialInstruments</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>1</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="CURRENT_FY_PERIOD_Analysis2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>2</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_Current">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:CurrentFinancialInstruments</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_NonCurrent">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:Non-currentFinancialInstruments</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_BetweenOneFiveYears">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:MaturitiesOrExpirationPeriodsDimension">frs-core:BetweenOneFiveYears</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_FurnitureFittings">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:FurnitureFittings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_FurnitureFittings">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:FurnitureFittings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_FurnitureFittings">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:FurnitureFittings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_LandBuildings_Freehold">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:LandBuildings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:PPEOwnershipDimension">frs-core:OwnedOrFreeholdAssets</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_LandBuildings_Freehold">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:LandBuildings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:PPEOwnershipDimension">frs-core:OwnedOrFreeholdAssets</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_LandBuildings_Freehold">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:LandBuildings</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:PPEOwnershipDimension">frs-core:OwnedOrFreeholdAssets</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_PlantMachinery">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:PlantMachinery</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_PlantMachinery">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:PlantMachinery</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_PlantMachinery">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:PlantMachinery</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_WithinOneYear">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:MaturitiesOrExpirationPeriodsDimension">frs-core:WithinOneYear</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_CapitalRedemptionReserve">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:CapitalRedemptionReserve</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_CapitalRedemptionReserve">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:CapitalRedemptionReserve</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_ShareCapital">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:ShareCapital</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:RestatementsFirstTimeAdoptionDimension">frs-core:PreviouslyStatedAmount</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_UnitedKingdom">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:GeographicSegmentsDimension">frs-countries:UnitedKingdom</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_HighestPaidDirector">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:HighestPaidDirector</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_LegalFormPrivateLimitedCompanyLtd">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:LegalFormEntityDimension">frs-bus:PrivateLimitedCompanyLtd</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_AccountsTypeFull">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:AccountsTypeDimension">frs-bus:FullAccounts</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_AccountingStandardFRS102">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:AccountingStandardsDimension">frs-bus:FRS102</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_AccountsStatusAudited">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:AccountsStatusDimension">frs-bus:Audited</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_ApplicableLegislationFRS102Large">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:ApplicableLegislationDimension">frs-bus:LargeCompaniesRegimeForAccounts</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_ApplicableLegislationForDirectorsFRS102Large">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:ApplicableLegislationDimension">frs-bus:LargeCompaniesRegimeForDirectorsReport</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_ParentControllingGrouping1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-core:X-ParentEntityOrControllingPartyUltimateControllingPartyGroupingDimension">
+<frs-core:ParentEntityOrControllingPartyAndUltimateControllingPartyGroupingDimension.domain>1</frs-core:ParentEntityOrControllingPartyAndUltimateControllingPartyGroupingDimension.domain>
+</xbrldi:typedMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_HirePurchase">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:OwnershipAssetsDimension">frs-core:LeasedAssets</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Owned">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:OwnershipAssetsDimension">frs-core:OwnedAssets</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_DeferredTaxation">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProvisionsClassesDimension">frs-core:DeferredTaxation</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_DeferredTaxation">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProvisionsClassesDimension">frs-core:DeferredTaxation</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_DeferredTaxation">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProvisionsClassesDimension">frs-core:DeferredTaxation</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_FairValueReservesSubtotal">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:FurtherSpecificReserve1ComponentTotalEquity</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_FairValueReservesSubtotal">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:FurtherSpecificReserve1ComponentTotalEquity</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Director1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director1</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_Director1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director1</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_Director1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director1</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Director2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director2</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Director3">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director3</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_Director3">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director3</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_Director3">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director3</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Director4">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director4</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_START_Director4">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director4</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_Director4">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director4</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Director5">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director5</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Director6">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director6</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Director7">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:Director7</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_CompanySecretary1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:CompanySecretary1</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Analysis1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>1</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_Current_Analysis1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:CurrentFinancialInstruments</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>1</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_Analysis2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>2</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_COUNTRYINCORPORATION">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-countries:CountriesRegionsDimension">frs-countries:EnglandWales</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_InvestSubs1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:SubsidiariesDimension">frs-core:Subsidiary1</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_END_InvestSubs1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:SubsidiariesDimension">frs-core:Subsidiary1</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2026-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_InvestSubs_Details1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:SubsidiariesDimension">frs-core:Subsidiary1</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="frs-core:X-DetailsSharesHeldInSubsidiaryGroupingDimension">
+<frs-core:DetailsOfSharesHeldInSubsidiaryGroupingDimension.domain>1</frs-core:DetailsOfSharesHeldInSubsidiaryGroupingDimension.domain>
+</xbrldi:typedMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_ProductService1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProductsServicesDimension">frs-core:ProductService1</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_CURRENT_FY_PERIOD_ProductService2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProductsServicesDimension">frs-core:ProductService2</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2025-04-01</xbrli:startDate>
+<xbrli:endDate>2026-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_START">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_PERIOD">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END_Current">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:CurrentFinancialInstruments</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END_NonCurrent">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:Non-currentFinancialInstruments</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END_BetweenOneFiveYears">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:MaturitiesOrExpirationPeriodsDimension">frs-core:BetweenOneFiveYears</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_PERIOD_PlantMachinery">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:PlantMachinery</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END_WithinOneYear">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:MaturitiesOrExpirationPeriodsDimension">frs-core:WithinOneYear</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_START_CapitalRedemptionReserve">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:CapitalRedemptionReserve</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END_CapitalRedemptionReserve">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:CapitalRedemptionReserve</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_START_ShareCapital">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:ShareCapital</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END_ShareCapital">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:ShareCapital</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_PERIOD_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_START_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:RestatementsFirstTimeAdoptionDimension">frs-core:PreviouslyStatedAmount</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_PERIOD_Analysis1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>1</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_END_Current_Analysis1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:CurrentFinancialInstruments</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>1</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="PREVIOUS_FY_PERIOD_Analysis2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>2</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_START">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_Current">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:CurrentFinancialInstruments</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_NonCurrent">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:Non-currentFinancialInstruments</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_BetweenOneFiveYears">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:MaturitiesOrExpirationPeriodsDimension">frs-core:BetweenOneFiveYears</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_PlantMachinery">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:PropertyPlantEquipmentClassesDimension">frs-core:PlantMachinery</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_WithinOneYear">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:MaturitiesOrExpirationPeriodsDimension">frs-core:WithinOneYear</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_CapitalRedemptionReserve">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:CapitalRedemptionReserve</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_START_CapitalRedemptionReserve">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:CapitalRedemptionReserve</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_CapitalRedemptionReserve">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:CapitalRedemptionReserve</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_START_ShareCapital">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:ShareCapital</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_ShareCapital">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:ShareCapital</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_START_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-core:RestatementsFirstTimeAdoptionDimension">frs-core:PreviouslyStatedAmount</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_RetainedEarningsAccumulatedLosses">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:RetainedEarningsAccumulatedLosses</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_UnitedKingdom">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:GeographicSegmentsDimension">frs-countries:UnitedKingdom</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_HighestPaidDirector">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-bus:EntityOfficersDimension">frs-bus:HighestPaidDirector</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_HirePurchase">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:OwnershipAssetsDimension">frs-core:LeasedAssets</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_Owned">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:OwnershipAssetsDimension">frs-core:OwnedAssets</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_FairValueReservesSubtotal">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:FurtherSpecificReserve1ComponentTotalEquity</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_START_FairValueReservesSubtotal">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:FurtherSpecificReserve1ComponentTotalEquity</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2024-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_FairValueReservesSubtotal">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:EquityClassesDimension">frs-core:FurtherSpecificReserve1ComponentTotalEquity</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_Analysis1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>1</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_END_Current_Analysis1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:FinancialInstrumentCurrentNon-currentDimension">frs-core:CurrentFinancialInstruments</xbrldi:explicitMember>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>1</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:instant>2025-03-31</xbrli:instant>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_Analysis2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:typedMember dimension="frs-common:X-AnalysisDimension">
+<frs-common:AnalysisDimension.domain>2</frs-common:AnalysisDimension.domain>
+</xbrldi:typedMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_ProductService1">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProductsServicesDimension">frs-core:ProductService1</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<xbrli:context id="GROUP_PREVIOUS_FY_PERIOD_ProductService2">
+<xbrli:entity>
+<xbrli:identifier scheme="http://www.companieshouse.gov.uk/">01074356</xbrli:identifier>
+<xbrli:segment>
+<xbrldi:explicitMember dimension="frs-core:ProductsServicesDimension">frs-core:ProductService2</xbrldi:explicitMember>
+<xbrldi:explicitMember dimension="frs-bus:GroupCompanyDataDimension">frs-bus:Consolidated</xbrldi:explicitMember>
+</xbrli:segment>
+</xbrli:entity>
+<xbrli:period>
+<xbrli:startDate>2024-04-01</xbrli:startDate>
+<xbrli:endDate>2025-03-31</xbrli:endDate>
+</xbrli:period>
+</xbrli:context>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TurnoverRevenue" unitRef="GBP">63,948,200</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TurnoverRevenue" unitRef="GBP">58,528,676</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:CostSales" unitRef="GBP">35,985,917</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:CostSales" unitRef="GBP">34,679,781</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GrossProfitLoss" unitRef="GBP">27,962,283</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GrossProfitLoss" unitRef="GBP">23,848,895</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:AdministrativeExpenses" unitRef="GBP">19,060,421</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:AdministrativeExpenses" unitRef="GBP">17,434,325</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:OperatingProfitLoss" unitRef="GBP">8,901,862</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:OperatingProfitLoss" unitRef="GBP">6,414,570</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossFromFairValueAdjustmentInvestmentPropertyRecognisedInProfitOrLoss" sign="-" unitRef="GBP">10,000</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossFromFairValueAdjustmentInvestmentPropertyRecognisedInProfitOrLoss" sign="-" unitRef="GBP">64,610</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:OtherInterestReceivableSimilarIncomeFinanceIncome" unitRef="GBP">123,664</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:OtherInterestReceivableSimilarIncomeFinanceIncome" unitRef="GBP">65,467</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestPayableSimilarChargesFinanceCosts" unitRef="GBP">4,859</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestPayableSimilarChargesFinanceCosts" unitRef="GBP">47,724</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLossOnOrdinaryActivitiesBeforeTax" unitRef="GBP">9,030,667</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLossOnOrdinaryActivitiesBeforeTax" unitRef="GBP">6,496,923</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxTaxCreditOnProfitOrLossOnOrdinaryActivities" unitRef="GBP">2,167,614</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxTaxCreditOnProfitOrLossOnOrdinaryActivities" unitRef="GBP">1,558,268</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">6,863,053</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">4,938,655</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">6,863,053</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">4,938,655</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">5,455,334</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">3,726,723</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentProperty" unitRef="GBP">3,236,000</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentProperty" unitRef="GBP">3,226,000</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FixedAssets" unitRef="GBP">8,691,334</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FixedAssets" unitRef="GBP">6,952,723</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalInventories" unitRef="GBP">2,722,364</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalInventories" unitRef="GBP">2,033,385</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Debtors" unitRef="GBP">12,905,000</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Debtors" unitRef="GBP">9,193,962</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">10,690,373</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">10,314,309</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CurrentAssets" unitRef="GBP">26,317,737</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CurrentAssets" unitRef="GBP">21,541,656</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">9,474,391</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">8,177,025</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:NetCurrentAssetsLiabilities" unitRef="GBP">16,843,346</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:NetCurrentAssetsLiabilities" unitRef="GBP">13,364,631</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAssetsLessCurrentLiabilities" unitRef="GBP">25,534,680</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAssetsLessCurrentLiabilities" unitRef="GBP">20,317,354</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_NonCurrent" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">2,584</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_NonCurrent" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TaxationIncludingDeferredTaxationBalanceSheetSubtotal" unitRef="GBP">256,504</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TaxationIncludingDeferredTaxationBalanceSheetSubtotal" unitRef="GBP">238,336</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:NetAssetsLiabilities" unitRef="GBP">25,275,592</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:NetAssetsLiabilities" unitRef="GBP">20,065,399</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,014</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,014</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_FairValueReservesSubtotal" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">936,776</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_FairValueReservesSubtotal" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">929,276</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">24,278,796</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">19,076,103</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">1,842,055</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">85,613</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentsFixedAssets" unitRef="GBP">682,641</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentsFixedAssets" unitRef="GBP">682,641</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FixedAssets" unitRef="GBP">2,524,696</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FixedAssets" unitRef="GBP">768,254</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalInventories" unitRef="GBP">2,722,364</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalInventories" unitRef="GBP">2,033,385</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Debtors" unitRef="GBP">16,554,472</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Debtors" unitRef="GBP">12,837,002</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">9,858,002</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">9,685,268</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CurrentAssets" unitRef="GBP">29,134,838</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CurrentAssets" unitRef="GBP">24,555,655</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">9,368,598</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">8,086,638</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:NetCurrentAssetsLiabilities" unitRef="GBP">19,766,240</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:NetCurrentAssetsLiabilities" unitRef="GBP">16,469,017</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAssetsLessCurrentLiabilities" unitRef="GBP">22,290,936</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAssetsLessCurrentLiabilities" unitRef="GBP">17,237,271</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_NonCurrent" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">2,584</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_NonCurrent" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TaxationIncludingDeferredTaxationBalanceSheetSubtotal" unitRef="GBP">24,400</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TaxationIncludingDeferredTaxationBalanceSheetSubtotal" unitRef="GBP">16,807</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:NetAssetsLiabilities" unitRef="GBP">22,263,952</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:NetAssetsLiabilities" unitRef="GBP">17,206,845</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,014</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,014</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">22,203,932</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">17,146,825</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">6,709,967</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">4,802,853</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_START_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,012</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_START_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_START_FairValueReservesSubtotal" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">2,291,568</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_START_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">14,219,583</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:ComprehensiveIncomeExpense" unitRef="GBP">4,938,655</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IssueOrdinaryShares" unitRef="GBP">2</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_CapitalRedemptionReserve" decimals="0" format="ixt:numdash" name="frs-core:TransfersToFromRetainedEarningsIncreaseDecreaseInEquity" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_FairValueReservesSubtotal" decimals="0" format="ixt:numcommadot" name="frs-core:TransfersToFromRetainedEarningsIncreaseDecreaseInEquity" sign="-" unitRef="GBP">1,362,292</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,014</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_FairValueReservesSubtotal" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">929,276</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">19,076,103</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:ComprehensiveIncomeExpense" unitRef="GBP">6,863,053</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,014</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_FairValueReservesSubtotal" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">936,776</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">24,278,796</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_START_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,012</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_START_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_START_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">13,788,399</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:ComprehensiveIncomeExpense" unitRef="GBP">4,802,853</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IssueOrdinaryShares" unitRef="GBP">2</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,014</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">17,146,825</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:ComprehensiveIncomeExpense" unitRef="GBP">6,709,967</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_ShareCapital" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">50,014</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">22,203,932</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashGeneratedFromOperations" sign="-" unitRef="GBP">6,859,450</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashGeneratedFromOperations" sign="-" unitRef="GBP">7,250,888</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestPaidClassifiedAsOperatingActivities" sign="-" unitRef="GBP">4,859</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestPaidClassifiedAsOperatingActivities" sign="-" unitRef="GBP">47,724</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncomeTaxesPaidRefundClassifiedAsOperatingActivities" sign="-" unitRef="GBP">1,932,195</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncomeTaxesPaidRefundClassifiedAsOperatingActivities" sign="-" unitRef="GBP">1,596,027</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInOperatingActivities" sign="-" unitRef="GBP">4,922,396</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInOperatingActivities" sign="-" unitRef="GBP">5,607,137</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PurchasePropertyPlantEquipment" sign="-" unitRef="GBP">1,850,853</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PurchasePropertyPlantEquipment" sign="-" unitRef="GBP">58,240</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestReceivedClassifiedAsInvestingActivities" sign="-" unitRef="GBP">123,664</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestReceivedClassifiedAsInvestingActivities" sign="-" unitRef="GBP">65,467</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInInvestingActivities" unitRef="GBP">1,727,189</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInInvestingActivities" sign="-" unitRef="GBP">7,227</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numdash" name="frs-core:ProceedsFromIssuingShares" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProceedsFromIssuingShares" sign="-" unitRef="GBP">2</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:DividendsPaidClassifiedAsFinancingActivities" sign="-" unitRef="GBP">1,652,860</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:DividendsPaidClassifiedAsFinancingActivities" sign="-" unitRef="GBP">1,444,427</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numdash" name="frs-core:RepaymentsBorrowingsClassifiedAsFinancingActivities" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:RepaymentsBorrowingsClassifiedAsFinancingActivities" sign="-" unitRef="GBP">1,548,400</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PaymentsFinanceLeaseLiabilitiesClassifiedAsFinancingActivities" sign="-" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PaymentsFinanceLeaseLiabilitiesClassifiedAsFinancingActivities" sign="-" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInFinancingActivities" unitRef="GBP">2,819,143</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInFinancingActivities" unitRef="GBP">3,003,862</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseDecreaseInCashCashEquivalentsBeforeForeignExchangeDifferencesChangesInConsolidation" sign="-" unitRef="GBP">376,064</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseDecreaseInCashCashEquivalentsBeforeForeignExchangeDifferencesChangesInConsolidation" sign="-" unitRef="GBP">2,610,502</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:CashCashEquivalentsCashFlowValue" unitRef="GBP">10,314,309</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:CashCashEquivalentsCashFlowValue" unitRef="GBP">7,703,807</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashCashEquivalentsCashFlowValue" unitRef="GBP">10,690,373</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashCashEquivalentsCashFlowValue" unitRef="GBP">10,314,309</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">6,863,053</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">4,938,655</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxTaxCreditOnProfitOrLossOnOrdinaryActivities" unitRef="GBP">2,167,614</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxTaxCreditOnProfitOrLossOnOrdinaryActivities" unitRef="GBP">1,558,268</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestExpense" unitRef="GBP">4,859</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestExpense" unitRef="GBP">47,724</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestIncome" unitRef="GBP">123,664</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestIncome" unitRef="GBP">65,467</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:DepreciationExpensePropertyPlantEquipment" unitRef="GBP">122,242</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:DepreciationExpensePropertyPlantEquipment" unitRef="GBP">100,857</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInInventories" sign="-" unitRef="GBP">688,979</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInInventories" sign="-" unitRef="GBP">419,668</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInDebtorsTradeOtherReceivables" sign="-" unitRef="GBP">2,555,790</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInDebtorsTradeOtherReceivables" unitRef="GBP">774,845</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInCreditorsTradeOtherPayables" unitRef="GBP">1,080,115</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInCreditorsTradeOtherPayables" unitRef="GBP">380,284</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashGeneratedFromOperations" sign="-" unitRef="GBP">6,859,450</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashGeneratedFromOperations" sign="-" unitRef="GBP">7,250,888</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">10,690,373</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">10,314,309</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">10,314,309</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">10,690,373</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashGeneratedFromOperations" sign="-" unitRef="GBP">6,582,962</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashGeneratedFromOperations" sign="-" unitRef="GBP">5,529,646</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestPaidClassifiedAsOperatingActivities" sign="-" unitRef="GBP">2,464</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestPaidClassifiedAsOperatingActivities" sign="-" unitRef="GBP">2,512</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncomeTaxesPaidRefundClassifiedAsOperatingActivities" sign="-" unitRef="GBP">1,890,273</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncomeTaxesPaidRefundClassifiedAsOperatingActivities" sign="-" unitRef="GBP">1,596,027</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInOperatingActivities" sign="-" unitRef="GBP">4,690,225</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInOperatingActivities" sign="-" unitRef="GBP">3,931,107</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PurchasePropertyPlantEquipment" sign="-" unitRef="GBP">1,815,015</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PurchasePropertyPlantEquipment" sign="-" unitRef="GBP">26,563</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestReceivedClassifiedAsInvestingActivities" sign="-" unitRef="GBP">116,667</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestReceivedClassifiedAsInvestingActivities" sign="-" unitRef="GBP">59,398</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInInvestingActivities" unitRef="GBP">1,698,348</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInInvestingActivities" sign="-" unitRef="GBP">32,835</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numdash" name="frs-core:ProceedsFromIssuingShares" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProceedsFromIssuingShares" sign="-" unitRef="GBP">2</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:DividendsPaidClassifiedAsFinancingActivities" sign="-" unitRef="GBP">1,652,860</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:DividendsPaidClassifiedAsFinancingActivities" sign="-" unitRef="GBP">1,444,427</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PaymentsFinanceLeaseLiabilitiesClassifiedAsFinancingActivities" sign="-" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PaymentsFinanceLeaseLiabilitiesClassifiedAsFinancingActivities" sign="-" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInFinancingActivities" unitRef="GBP">2,819,143</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashFlowsFromUsedInFinancingActivities" unitRef="GBP">1,455,462</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseDecreaseInCashCashEquivalentsBeforeForeignExchangeDifferencesChangesInConsolidation" sign="-" unitRef="GBP">172,734</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseDecreaseInCashCashEquivalentsBeforeForeignExchangeDifferencesChangesInConsolidation" sign="-" unitRef="GBP">2,508,480</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:CashCashEquivalentsCashFlowValue" unitRef="GBP">9,685,268</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:CashCashEquivalentsCashFlowValue" unitRef="GBP">7,176,788</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashCashEquivalentsCashFlowValue" unitRef="GBP">9,858,002</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashCashEquivalentsCashFlowValue" unitRef="GBP">9,685,268</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">6,709,967</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLoss" unitRef="GBP">4,802,853</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxTaxCreditOnProfitOrLossOnOrdinaryActivities" unitRef="GBP">2,097,407</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxTaxCreditOnProfitOrLossOnOrdinaryActivities" unitRef="GBP">1,454,731</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestExpense" unitRef="GBP">2,464</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestExpense" unitRef="GBP">2,512</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestIncome" unitRef="GBP">116,667</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestIncome" unitRef="GBP">59,398</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:DepreciationExpensePropertyPlantEquipment" unitRef="GBP">58,573</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:DepreciationExpensePropertyPlantEquipment" unitRef="GBP">41,506</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInInventories" sign="-" unitRef="GBP">688,979</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInInventories" sign="-" unitRef="GBP">419,668</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInDebtorsTradeOtherReceivables" sign="-" unitRef="GBP">2,562,222</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInDebtorsTradeOtherReceivables" sign="-" unitRef="GBP">620,090</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInCreditorsTradeOtherPayables" unitRef="GBP">1,082,419</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:GainLossInCashFlowsFromChangeInCreditorsTradeOtherPayables" unitRef="GBP">327,200</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashGeneratedFromOperations" sign="-" unitRef="GBP">6,582,962</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:NetCashGeneratedFromOperations" sign="-" unitRef="GBP">5,529,646</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">9,858,002</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">9,685,268</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">9,685,268</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:CashBankOnHand" unitRef="GBP">9,858,002</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_ProductService1" decimals="0" format="ixt:numcommadot" name="frs-core:RevenueRecognisedFromContractsWithCustomers" unitRef="GBP">129,874</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_ProductService1" decimals="0" format="ixt:numcommadot" name="frs-core:RevenueRecognisedFromContractsWithCustomers" unitRef="GBP">79,652</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_ProductService2" decimals="0" format="ixt:numcommadot" name="frs-core:RevenueRecognisedFromContractsWithCustomers" unitRef="GBP">63,818,326</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_ProductService2" decimals="0" format="ixt:numcommadot" name="frs-core:RevenueRecognisedFromContractsWithCustomers" unitRef="GBP">58,449,024</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_UnitedKingdom" decimals="0" format="ixt:numcommadot" name="frs-core:TurnoverRevenue" unitRef="GBP">63,948,200</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_UnitedKingdom" decimals="0" format="ixt:numcommadot" name="frs-core:TurnoverRevenue" unitRef="GBP">58,528,676</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Owned" decimals="0" format="ixt:numcommadot" name="frs-core:DepreciationExpensePropertyPlantEquipment" unitRef="GBP">108,536</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_Owned" decimals="0" format="ixt:numcommadot" name="frs-core:DepreciationExpensePropertyPlantEquipment" unitRef="GBP">87,151</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_HirePurchase" decimals="0" format="ixt:numcommadot" name="frs-core:DepreciationExpensePropertyPlantEquipment" unitRef="GBP">13,706</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_HirePurchase" decimals="0" format="ixt:numcommadot" name="frs-core:DepreciationExpensePropertyPlantEquipment" unitRef="GBP">13,706</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-aurep:AuditFeesExpenses" unitRef="GBP">23,500</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-aurep:AuditFeesExpenses" unitRef="GBP">26,000</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-aurep:OtherNon-auditServicesFees" unitRef="GBP">6,500</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-aurep:OtherNon-auditServicesFees" unitRef="GBP">6,500</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:WagesSalaries" unitRef="GBP">22,315,008</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:WagesSalaries" unitRef="GBP">21,799,256</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:WagesSalaries" unitRef="GBP">22,315,008</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:WagesSalaries" unitRef="GBP">21,799,256</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PensionOtherPost-employmentBenefitCostsOtherPensionCosts" unitRef="GBP">709,178</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PensionOtherPost-employmentBenefitCostsOtherPensionCosts" unitRef="GBP">568,855</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PensionOtherPost-employmentBenefitCostsOtherPensionCosts" unitRef="GBP">709,178</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:PensionOtherPost-employmentBenefitCostsOtherPensionCosts" unitRef="GBP">568,855</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:StaffCostsEmployeeBenefitsExpense" unitRef="GBP">23,024,186</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:StaffCostsEmployeeBenefitsExpense" unitRef="GBP">22,368,111</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:StaffCostsEmployeeBenefitsExpense" unitRef="GBP">23,024,186</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:StaffCostsEmployeeBenefitsExpense" unitRef="GBP">22,368,111</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Analysis1" decimals="0" name="frs-core:FurtherDepartmentItemAverageNumberEmployeesComponentAverageNumberList" unitRef="Number">7</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_Analysis1" decimals="0" name="frs-core:FurtherDepartmentItemAverageNumberEmployeesComponentAverageNumberList" unitRef="Number">7</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_Analysis1" decimals="0" name="frs-core:FurtherDepartmentItemAverageNumberEmployeesComponentAverageNumberList" unitRef="Number">7</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD_Analysis1" decimals="0" name="frs-core:FurtherDepartmentItemAverageNumberEmployeesComponentAverageNumberList" unitRef="Number">7</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Analysis2" decimals="0" name="frs-core:FurtherDepartmentItemAverageNumberEmployeesComponentAverageNumberList" unitRef="Number">438</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_Analysis2" decimals="0" name="frs-core:FurtherDepartmentItemAverageNumberEmployeesComponentAverageNumberList" unitRef="Number">431</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_Analysis2" decimals="0" name="frs-core:FurtherDepartmentItemAverageNumberEmployeesComponentAverageNumberList" unitRef="Number">438</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD_Analysis2" decimals="0" name="frs-core:FurtherDepartmentItemAverageNumberEmployeesComponentAverageNumberList" unitRef="Number">431</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" name="frs-core:AverageNumberEmployeesDuringPeriod" unitRef="Number">445</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" name="frs-core:AverageNumberEmployeesDuringPeriod" unitRef="Number">438</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" name="frs-core:AverageNumberEmployeesDuringPeriod" unitRef="Number">445</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" name="frs-core:AverageNumberEmployeesDuringPeriod" unitRef="Number">438</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-direp:SalariesFeesDirectors" unitRef="GBP">212,957</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-direp:SalariesFeesDirectors" unitRef="GBP">200,448</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-direp:CompanyContributionsToMoneyPurchasePlansDirectors" unitRef="GBP">172,454</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-direp:CompanyContributionsToMoneyPurchasePlansDirectors" unitRef="GBP">169,735</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-direp:DirectorRemunerationBenefitsIncludingPaymentsToThirdParties" unitRef="GBP">385,411</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-direp:DirectorRemunerationBenefitsIncludingPaymentsToThirdParties" unitRef="GBP">370,183</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" name="frs-direp:NumberDirectorsAccruingBenefitsUnderDefinedBenefitScheme" unitRef="Number">5</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" name="frs-direp:NumberDirectorsAccruingBenefitsUnderDefinedBenefitScheme" unitRef="Number">5</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_HighestPaidDirector" decimals="0" format="ixt:numcommadot" name="frs-direp:SalariesFeesDirectors" unitRef="GBP">100,788</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_HighestPaidDirector" decimals="0" format="ixt:numcommadot" name="frs-direp:SalariesFeesDirectors" unitRef="GBP">100,770</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_HighestPaidDirector" decimals="0" format="ixt:numcommadot" name="frs-direp:CompanyContributionsToMoneyPurchasePlansDirectors" unitRef="GBP">30,014</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_HighestPaidDirector" decimals="0" format="ixt:numcommadot" name="frs-direp:CompanyContributionsToMoneyPurchasePlansDirectors" unitRef="GBP">27,295</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_HighestPaidDirector" decimals="0" format="ixt:numcommadot" name="frs-direp:DirectorRemunerationBenefitsIncludingPaymentsToThirdParties" unitRef="GBP">130,802</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_HighestPaidDirector" decimals="0" format="ixt:numcommadot" name="frs-direp:DirectorRemunerationBenefitsIncludingPaymentsToThirdParties" unitRef="GBP">128,065</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestIncomeOnLong-termBankDeposits" sign="-" unitRef="GBP">123,664</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestIncomeOnLong-termBankDeposits" sign="-" unitRef="GBP">65,467</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:InterestExpenseOnBankOverdraftsBankLoansSimilarBorrowings" unitRef="GBP">45,212</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:CurrentTaxForPeriod" unitRef="GBP">2,149,446</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:CurrentTaxForPeriod" unitRef="GBP">1,502,906</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Analysis1" decimals="0" format="ixt:numcommadot" name="frs-core:FurtherItemDeferredExpenseCreditComponentTotalDeferredTaxExpense" unitRef="GBP">18,168</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_Analysis1" decimals="0" format="ixt:numcommadot" name="frs-core:FurtherItemDeferredExpenseCreditComponentTotalDeferredTaxExpense" unitRef="GBP">55,362</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxTaxCreditOnProfitOrLossOnOrdinaryActivities" unitRef="GBP">2,167,614</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxTaxCreditOnProfitOrLossOnOrdinaryActivities" unitRef="GBP">1,558,268</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxExpenseCreditApplicableTaxRate" unitRef="GBP">2,257,667</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxExpenseCreditApplicableTaxRate" unitRef="GBP">1,624,231</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromEffectNon-taxDeductibleAmortisationGoodwillImpairment" unitRef="GBP">30,560</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromEffectNon-taxDeductibleAmortisationGoodwillImpairment" unitRef="GBP">25,214</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromEffectExpensesNotDeductibleForTaxPurposesOtherThanGoodwillAmortisationImpairment" unitRef="GBP">16,454</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromEffectExpensesNotDeductibleForTaxPurposesOtherThanGoodwillAmortisationImpairment" unitRef="GBP">7,094</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numdash" name="frs-core:TaxDecreaseFromUtilisationTaxLosses" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxDecreaseFromUtilisationTaxLosses" sign="-" unitRef="GBP">1,177</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromEffectCapitalAllowancesDepreciation" sign="-" unitRef="GBP">31,569</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromEffectCapitalAllowancesDepreciation" sign="-" unitRef="GBP">16,025</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromOtherShort-termTimingDifferences" unitRef="GBP">18,168</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromOtherShort-termTimingDifferences" unitRef="GBP">55,362</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromEffectAdjustmentInResearchDevelopmentTaxCredit" sign="-" unitRef="GBP">123,666</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TaxIncreaseDecreaseFromEffectAdjustmentInResearchDevelopmentTaxCredit" sign="-" unitRef="GBP">136,431</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">4,131,944</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">417,642</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">593,420</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">5,143,006</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAdditionsIncludingFromBusinessCombinationsPropertyPlantEquipment" unitRef="GBP">1,729,381</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAdditionsIncludingFromBusinessCombinationsPropertyPlantEquipment" unitRef="GBP">35,838</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAdditionsIncludingFromBusinessCombinationsPropertyPlantEquipment" unitRef="GBP">85,634</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAdditionsIncludingFromBusinessCombinationsPropertyPlantEquipment" unitRef="GBP">1,850,853</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">5,861,325</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">453,480</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">679,054</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">6,993,859</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">521,799</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">386,677</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">507,807</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">1,416,283</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseFromDepreciationChargeForYearPropertyPlantEquipment" unitRef="GBP">58,639</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseFromDepreciationChargeForYearPropertyPlantEquipment" unitRef="GBP">5,029</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseFromDepreciationChargeForYearPropertyPlantEquipment" unitRef="GBP">58,574</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseFromDepreciationChargeForYearPropertyPlantEquipment" unitRef="GBP">122,242</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">580,438</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">391,706</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">566,381</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">1,538,525</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">5,280,887</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">61,774</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">112,673</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">5,455,334</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">3,610,145</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">30,965</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">85,613</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">3,726,723</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:CapitalisedBorrowingCostsRelatedToPropertyPlantEquipment" unitRef="GBP">4,510</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_PERIOD_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:CapitalisedBorrowingCostsRelatedToPropertyPlantEquipment" unitRef="GBP">18,217</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_LandBuildings_Freehold" decimals="0" format="ixt:numdash" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">593,421</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">593,421</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAdditionsIncludingFromBusinessCombinationsPropertyPlantEquipment" unitRef="GBP">1,729,381</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAdditionsIncludingFromBusinessCombinationsPropertyPlantEquipment" unitRef="GBP">85,634</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:TotalAdditionsIncludingFromBusinessCombinationsPropertyPlantEquipment" unitRef="GBP">1,815,015</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">1,729,381</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">679,055</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipmentGrossCost" unitRef="GBP">2,408,436</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_LandBuildings_Freehold" decimals="0" format="ixt:numdash" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">507,808</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">507,808</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_LandBuildings_Freehold" decimals="0" format="ixt:numdash" name="frs-core:IncreaseFromDepreciationChargeForYearPropertyPlantEquipment" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseFromDepreciationChargeForYearPropertyPlantEquipment" unitRef="GBP">58,573</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseFromDepreciationChargeForYearPropertyPlantEquipment" unitRef="GBP">58,573</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_LandBuildings_Freehold" decimals="0" format="ixt:numdash" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">566,381</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:AccumulatedDepreciationImpairmentPropertyPlantEquipment" unitRef="GBP">566,381</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_LandBuildings_Freehold" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">1,729,381</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">112,674</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">1,842,055</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_LandBuildings_Freehold" decimals="0" format="ixt:numdash" name="frs-core:PropertyPlantEquipment" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_FurnitureFittings" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">85,613</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:PropertyPlantEquipment" unitRef="GBP">85,613</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:CapitalisedBorrowingCostsRelatedToPropertyPlantEquipment" unitRef="GBP">4,510</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD_PlantMachinery" decimals="0" format="ixt:numcommadot" name="frs-core:CapitalisedBorrowingCostsRelatedToPropertyPlantEquipment" unitRef="GBP">18,217</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentPropertyFairValueModel" unitRef="GBP">3,226,000</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentPropertyFairValueModel" unitRef="GBP">3,236,000</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_CostValuation" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentsInSubsidiaries" unitRef="GBP">682,641</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_CostValuation" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentsInSubsidiaries" unitRef="GBP">682,641</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_ProvisionsForImpairmentInvestments" decimals="0" format="ixt:numdash" name="frs-core:InvestmentsInSubsidiaries" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_ProvisionsForImpairmentInvestments" decimals="0" format="ixt:numdash" name="frs-core:InvestmentsInSubsidiaries" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentsInSubsidiaries" unitRef="GBP">682,641</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START" decimals="0" format="ixt:numcommadot" name="frs-core:InvestmentsInSubsidiaries" unitRef="GBP">682,641</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_InvestSubs_Details1" decimals="2" name="frs-core:PercentageClassShareHeldInSubsidiary" scale="-2" unitRef="Pure">100.00</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_InvestSubs1" decimals="0" format="ixt:numcommadot" name="frs-core:NetAssetsLiabilitiesSubsidiaries" unitRef="GBP">3,741,876</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_InvestSubs1" decimals="0" format="ixt:numcommadot" name="frs-core:ProfitLossSubsidiaries" unitRef="GBP">190,120</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:RawMaterials" unitRef="GBP">723,057</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:RawMaterials" unitRef="GBP">716,561</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:RawMaterials" unitRef="GBP">723,057</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:RawMaterials" unitRef="GBP">716,561</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:WorkInProgress" unitRef="GBP">1,999,307</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:WorkInProgress" unitRef="GBP">1,316,824</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:WorkInProgress" unitRef="GBP">1,999,307</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:WorkInProgress" unitRef="GBP">1,316,824</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalInventories" unitRef="GBP">2,722,364</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalInventories" unitRef="GBP">2,033,385</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalInventories" unitRef="GBP">2,722,364</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:TotalInventories" unitRef="GBP">2,033,385</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:TradeDebtorsTradeReceivables" unitRef="GBP">11,496,228</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:TradeDebtorsTradeReceivables" unitRef="GBP">8,690,478</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:TradeDebtorsTradeReceivables" unitRef="GBP">11,493,828</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:TradeDebtorsTradeReceivables" unitRef="GBP">8,692,135</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:PrepaymentsAccruedIncome" unitRef="GBP">205,344</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:PrepaymentsAccruedIncome" unitRef="GBP">493,503</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:PrepaymentsAccruedIncome" unitRef="GBP">176,692</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:PrepaymentsAccruedIncome" unitRef="GBP">452,035</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherDebtors" sign="-" unitRef="GBP">150</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherDebtors" unitRef="GBP">804</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherDebtors" sign="-" unitRef="GBP">150</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherDebtors" unitRef="GBP">804</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current_Analysis1" decimals="0" format="ixt:numcommadot" name="frs-core:FurtherItemDebtorsComponentTotalDebtors" unitRef="GBP">39,405</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current_Analysis1" decimals="0" format="ixt:numcommadot" name="frs-core:FurtherItemDebtorsComponentTotalDebtors" unitRef="GBP">252</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current_Analysis1" decimals="0" format="ixt:numcommadot" name="frs-core:FurtherItemDebtorsComponentTotalDebtors" unitRef="GBP">39,405</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current_Analysis1" decimals="0" format="ixt:numcommadot" name="frs-core:FurtherItemDebtorsComponentTotalDebtors" unitRef="GBP">252</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AmountsOwedByDirectors" sign="-" unitRef="GBP">1,164,173</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AmountsOwedByDirectors" sign="-" unitRef="GBP">8,925</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AmountsOwedByDirectors" sign="-" unitRef="GBP">1,164,173</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AmountsOwedByDirectors" sign="-" unitRef="GBP">8,925</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AmountsOwedByGroupUndertakings" unitRef="GBP">3,680,524</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AmountsOwedByGroupUndertakings" unitRef="GBP">3,682,851</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Debtors" unitRef="GBP">12,905,000</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Debtors" unitRef="GBP">9,193,962</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Debtors" unitRef="GBP">16,554,472</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Debtors" unitRef="GBP">12,837,002</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:TradeCreditorsTradePayables" unitRef="GBP">4,678,422</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:TradeCreditorsTradePayables" unitRef="GBP">3,525,773</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:TradeCreditorsTradePayables" unitRef="GBP">4,672,670</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:TradeCreditorsTradePayables" unitRef="GBP">3,520,415</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:CorporationTaxPayable" unitRef="GBP">1,376,818</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:CorporationTaxPayable" unitRef="GBP">1,159,567</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:CorporationTaxPayable" unitRef="GBP">1,317,186</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:CorporationTaxPayable" unitRef="GBP">1,117,645</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherTaxationSocialSecurityPayable" unitRef="GBP">978,266</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherTaxationSocialSecurityPayable" unitRef="GBP">774,180</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherTaxationSocialSecurityPayable" unitRef="GBP">978,266</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherTaxationSocialSecurityPayable" unitRef="GBP">774,180</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:Value-addedTaxPayable" unitRef="GBP">1,076,728</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:Value-addedTaxPayable" unitRef="GBP">1,374,871</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:Value-addedTaxPayable" unitRef="GBP">1,068,287</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:Value-addedTaxPayable" unitRef="GBP">1,364,682</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherCreditors" unitRef="GBP">657,305</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherCreditors" unitRef="GBP">630,048</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherCreditors" unitRef="GBP">645,649</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:OtherCreditors" unitRef="GBP">618,392</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AccruedLiabilitiesDeferredIncome" unitRef="GBP">695,817</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AccruedLiabilitiesDeferredIncome" unitRef="GBP">701,551</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AccruedLiabilitiesDeferredIncome" unitRef="GBP">675,505</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_Current" decimals="0" format="ixt:numcommadot" name="frs-core:AccruedLiabilitiesDeferredIncome" unitRef="GBP">680,289</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">9,474,391</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">8,177,025</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">9,368,598</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:Creditors" unitRef="GBP">8,086,638</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_NonCurrent" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">2,584</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_NonCurrent" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_NonCurrent" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">2,584</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_NonCurrent" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_WithinOneYear" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_WithinOneYear" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_WithinOneYear" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_WithinOneYear" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">11,035</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_BetweenOneFiveYears" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">2,584</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_BetweenOneFiveYears" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_BetweenOneFiveYears" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">2,584</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_BetweenOneFiveYears" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">24,654</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeasePaymentsOwingMinimumGross" unitRef="GBP">24,654</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">24,654</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">13,619</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FinanceLeaseLiabilitiesPresentValueTotal" unitRef="GBP">24,654</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_DeferredTaxation" decimals="0" format="ixt:numcommadot" name="frs-core:Provisions" unitRef="GBP">238,336</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_DeferredTaxation" decimals="0" format="ixt:numcommadot" name="frs-core:AdditionalProvisionsIncreaseFromNewProvisionsRecognised" unitRef="GBP">18,168</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_DeferredTaxation" decimals="0" format="ixt:numcommadot" name="frs-core:Provisions" unitRef="GBP">256,504</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_START_DeferredTaxation" decimals="0" format="ixt:numcommadot" name="frs-core:Provisions" unitRef="GBP">16,807</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_DeferredTaxation" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseDecreaseInExistingProvisions" unitRef="GBP">7,593</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD_DeferredTaxation" decimals="0" format="ixt:numcommadot" name="frs-core:IncreaseDecreaseInExistingProvisions" unitRef="GBP">7,593</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_DeferredTaxation" decimals="0" format="ixt:numcommadot" name="frs-core:Provisions" unitRef="GBP">24,400</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_WithinOneYear" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">1,483,577</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_WithinOneYear" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">1,708,464</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_WithinOneYear" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">1,483,577</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_WithinOneYear" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">1,708,464</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_BetweenOneFiveYears" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">355,935</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END_BetweenOneFiveYears" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">748,426</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END_BetweenOneFiveYears" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">355,935</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END_BetweenOneFiveYears" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">748,426</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">1,839,512</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">2,456,890</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">1,839,512</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_END" decimals="0" format="ixt:numcommadot" name="frs-core:FutureMinimumLeasePaymentsUnderNon-cancellableOperatingLeases" unitRef="GBP">2,456,890</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_Director3" decimals="0" format="ixt:numcommadot" name="frs-direp:AdvancesCreditsDirectors" unitRef="GBP">8,795</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Director3" decimals="0" format="ixt:numdash" name="frs-direp:AdvancesCreditsMadeInPeriodDirectors" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Director3" decimals="0" format="ixt:numdash" name="frs-direp:AdvancesCreditsRepaidInPeriodDirectors" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Director3" decimals="0" format="ixt:numcommadot" name="frs-direp:AdvancesCreditsDirectors" unitRef="GBP">8,795</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_Director4" decimals="0" format="ixt:numcommadot" name="frs-direp:AdvancesCreditsDirectors" unitRef="GBP">130</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Director4" decimals="0" format="ixt:numdash" name="frs-direp:AdvancesCreditsMadeInPeriodDirectors" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Director4" decimals="0" format="ixt:numdash" name="frs-direp:AdvancesCreditsRepaidInPeriodDirectors" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Director4" decimals="0" format="ixt:numcommadot" name="frs-direp:AdvancesCreditsDirectors" unitRef="GBP">130</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_Director1" decimals="0" format="ixt:numdash" name="frs-direp:AdvancesCreditsDirectors" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Director1" decimals="0" format="ixt:numcommadot" name="frs-direp:AdvancesCreditsMadeInPeriodDirectors" unitRef="GBP">1,155,248</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_Director1" decimals="0" format="ixt:numdash" name="frs-direp:AdvancesCreditsRepaidInPeriodDirectors" unitRef="GBP">-</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_Director1" decimals="0" format="ixt:numcommadot" name="frs-direp:AdvancesCreditsDirectors" unitRef="GBP">1,155,248</ix:nonFraction>
+<ix:nonFraction contextRef="CURRENT_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:FinalDividendsPaid" unitRef="GBP">1,652,860</ix:nonFraction>
+<ix:nonFraction contextRef="PREVIOUS_FY_PERIOD" decimals="0" format="ixt:numcommadot" name="frs-core:FinalDividendsPaid" unitRef="GBP">1,444,427</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_FairValueReservesSubtotal" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">929,276</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_START_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">19,076,103</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_PERIOD_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:ComprehensiveIncomeExpense" unitRef="GBP">6,863,053</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_CapitalRedemptionReserve" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">10,006</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_FairValueReservesSubtotal" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">936,776</ix:nonFraction>
+<ix:nonFraction contextRef="GROUP_CURRENT_FY_END_RetainedEarningsAccumulatedLosses" decimals="0" format="ixt:numcommadot" name="frs-core:Equity" unitRef="GBP">24,278,796</ix:nonFraction>
+</div></body></html>

@@ -10,6 +10,15 @@ Fixtures come from Companies House's free daily bulk file of 4 December 2026 (se
 - Pendle Print Limited (02897158), year to 31 March 2026, in pounds, balance sheet only: current
   assets 176,377; creditors within one year (78,181); net current assets 98,196; net assets
   1,334,466. Its stocks (3,267) and provisions are shown but not tagged.
+- Smith and Byford Limited (01074356), group accounts to 31 March 2026, in pounds. Group:
+  turnover 63,948,200; cost of sales (35,985,917); gross profit 27,962,283; administrative
+  expenses (19,060,421); operating profit 8,901,862; profit before tax 9,030,667; tax
+  (2,167,614); profit 6,863,053; current assets 26,317,737; creditors within one year
+  (9,474,391); net current assets 16,843,346; creditors after one year (2,584); net assets
+  25,275,592. Company: current assets 29,134,838; creditors within one year (9,368,598); net
+  current assets 19,766,240; net assets 22,263,952; profit for the year 6,709,967 (no profit and
+  loss account of its own). Creditors are tagged without maturity: within one year with no
+  dimension, after one year on the current / non-current axis.
 """
 
 from __future__ import annotations
@@ -37,6 +46,7 @@ KEY = "test-key-not-a-secret"
 COMPANIES = {
     "06995397": ("BLACKBAUD GLOBAL LIMITED", "2025-12-31", "full"),
     "02897158": ("PENDLE PRINT LIMITED", "2026-03-31", "total-exemption-full"),
+    "01074356": ("SMITH AND BYFORD LIMITED", "2026-03-31", "group"),
 }
 
 
@@ -263,3 +273,53 @@ def test_cli_and_mcp(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     assert payload["company_number"] == "06995397"
     rows = {r["item"]: r for r in payload["items"]}
     assert rows["revenue"]["values"]["2025"] == 46_376_000 and rows["revenue"]["label"] == "Turnover"
+
+
+def test_group_accounts_and_creditors_without_maturity(tmp_path: Path) -> None:
+    company = UKCompany("01074356", client=client_for(tmp_path))
+    group = company.financials(years=1, consolidated=True)
+    assert group.accounts == "consolidated"
+    income = group.income_statement().to_df()[2026]
+    assert income["revenue"] == 63_948_200 and income["cost_of_sales"] == -35_985_917
+    assert income["gross_profit"] == 27_962_283 and income["administrative_expenses"] == -19_060_421
+    assert income["operating_income"] == 8_901_862 and income["profit_before_tax"] == 9_030_667
+    assert income["income_tax"] == -2_167_614 and income["net_income"] == 6_863_053
+    balance = group.balance_sheet().to_df()[2026]
+    assert balance["current_assets"] == 26_317_737
+    assert balance["current_liabilities"] == 9_474_391  # untagged maturity, confirmed by the totals
+    assert balance["net_current_assets"] == 16_843_346
+    assert balance["non_current_liabilities"] == 2_584  # tagged as non-current instruments
+    assert balance["net_assets"] == 25_275_592
+    assert group.check() == []
+
+    own = company.financials(years=1)
+    assert own.accounts == "statutory"
+    balance = own.balance_sheet().to_df()[2026]
+    assert balance["current_assets"] == 29_134_838 and balance["current_liabilities"] == 9_368_598
+    assert balance["net_current_assets"] == 19_766_240 and balance["net_assets"] == 22_263_952
+    assert own.income_statement().to_df()[2026]["net_income"] == 6_709_967
+    assert math.isnan(
+        own.income_statement().to_df()[2026].get("revenue", math.nan)
+    )  # group figure, not the company's
+
+    pendle = UKCompany("02897158", client=client_for(tmp_path)).financials(years=1, consolidated=True)
+    assert ("no group accounts" in {i.check for i in pendle.check()}) and pendle.balance_sheet().to_df().empty
+
+
+def test_bare_creditors_need_the_totals_to_agree() -> None:
+    from datetime import date
+
+    from eurofin.filing import Fact
+    from eurofin.uk import main_facts
+
+    def fact(concept: str, value: float) -> Fact:
+        return Fact(concept, float(value), "iso4217:GBP", 0, None, date(2026, 3, 31))
+
+    agreeing = main_facts(
+        [fact("uk:CurrentAssets", 100), fact("uk:Creditors", 30), fact("uk:NetCurrentAssetsLiabilities", 70)]
+    )
+    assert "uk:Creditors[WithinOneYear]" in {f.concept for f in agreeing}
+    total = main_facts(
+        [fact("uk:CurrentAssets", 100), fact("uk:Creditors", 50), fact("uk:NetCurrentAssetsLiabilities", 70)]
+    )
+    assert "uk:Creditors[WithinOneYear]" not in {f.concept for f in total}  # maybe all creditors: not read

@@ -13,8 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   after one year, net current assets, net assets, equity) for nearly every company, and the
   income statement (turnover to profit for the year) when the company filed one. Amounts in the
   accounts' own currency; `check()` flags PDF-only years, accounts without an income statement,
-  and tagged figures that contradict each other (a missing minus sign). `find_company` searches
-  Companies House when the key is set.
+  and tagged figures that contradict each other (a missing minus sign). Group accounts with
+  `consolidated=True` / `--consolidated`. `find_company` searches Companies House when the key
+  is set.
 - An iXBRL reader (`eurofin.sources.ixbrl`), validated on a day of UK filings (12,300 accounts).
 - `find_company(name)`, `eurofin find NAME` and the MCP tool `find_company`: one search across
   listed companies and the national registries (France, Finland, Latvia; Denmark with CVR

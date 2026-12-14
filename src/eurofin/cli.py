@@ -215,7 +215,7 @@ ConsolidatedOpt = Annotated[
     bool,
     typer.Option(
         "--consolidated",
-        help="French (INPI), Latvian and Estonian companies: the group's accounts, not the company's.",
+        help="French (INPI), Latvian, Estonian and UK companies: the group's accounts, not the company's.",
     ),
 ]
 CopyOpt = Annotated[

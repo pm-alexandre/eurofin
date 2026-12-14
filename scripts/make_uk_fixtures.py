@@ -25,6 +25,7 @@ OUT = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "companies_ho
 MEMBERS = {
     "06995397": "Prod223_4365_06995397_20251231.html",
     "02897158": "Prod223_4365_02897158_20260331.html",
+    "01074356": "Prod223_4365_01074356_20260331.html",
 }
 _KEEP = re.compile(
     r"<(?P<tag>[\w-]+:(?:context|unit))\b.*?</(?P=tag)>"

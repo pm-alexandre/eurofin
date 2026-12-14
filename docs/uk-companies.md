@@ -29,7 +29,9 @@ carry XBRL tags. eurofin reads those figures itself.
   balance sheet only: about 1 filing in 15 includes an income statement.
 - Amounts in the accounts' own currency (mostly GBP; some companies report in USD or EUR), in
   full units: `1,234` shown in thousands is `1234000`.
-- The company's own accounts. Group accounts filed by parent companies are not separated yet.
+- The company's own accounts by default; **the group's** with `consolidated=True` (or
+  `--consolidated`), from the group accounts a parent company files: the group's figures are
+  tagged apart (`uk-bus:Consolidated`), the parent's own figures without that tag.
 
 ## Python
 
@@ -40,6 +42,8 @@ pendle = UKCompany("02897158")
 pendle.financials().balance_sheet()
 pendle.financials(start=2020).check()  # PDF-only years, missing income statement...
 pendle.facts("net_assets")  # every year filed electronically
+
+UKCompany("01074356").financials(consolidated=True).income_statement()  # a group's accounts
 ```
 
 ## Command line
@@ -47,6 +51,7 @@ pendle.facts("net_assets")  # every year filed electronically
 ```powershell
 eurofin search "pendle print" --source gb
 eurofin show GB:02897158 -s all
+eurofin show GB:01074356 --consolidated    # group accounts
 eurofin items --source gb                  # items and the FRS 102 concepts behind them
 eurofin find "pendle print"                # with the key set, Companies House is searched too
 ```
@@ -58,8 +63,14 @@ eurofin find "pendle print"                # with the key set, Companies House i
   period or unit cannot be read is skipped, never guessed.
 - Concepts are named by taxonomy family, whatever prefix the filing software chose: every FRS
   102 core concept is `uk:<Name>` (`uk:Equity`, `uk:TurnoverRevenue`).
-- Creditors are one concept split by maturity: the statements read `uk:Creditors[WithinOneYear]`
-  and `uk:Creditors[AfterOneYear]`, the creditors facts with that maturity dimension.
+- Creditors are one concept split by a dimension: the statements read
+  `uk:Creditors[WithinOneYear]` and `uk:Creditors[AfterOneYear]`. Filers use the maturity axis
+  (within / after one year) or the current / non-current axis, which mean the same in the UK
+  formats (current creditors equal current assets less net current assets in 1,171 of 1,173
+  filings checked); the maturity axis wins when both are tagged. Creditors tagged with no
+  dimension may be those due within one year or all of them: they are read as due within one
+  year only when the filing's own totals agree (current assets less them equal net current
+  assets), and left empty otherwise.
 - Expenses and the tax charge are tagged positive in UK filings; they are shown negative, like
   every other source. On every filing with an income statement in a day's bulk file, gross
   profit equals turnover less cost of sales, and profit equals profit before tax less tax.
@@ -73,6 +84,7 @@ eurofin find "pendle print"                # with the key set, Companies House i
 
 - accounts filed as **PDF only** (no figures);
 - accounts **without an income statement**;
+- with `consolidated=True`, accounts that are **not group accounts**;
 - **capital and reserves different from net assets**, or **net current assets different from
   current assets less creditors due within one year**: usually a minus sign missing from the
   tags. In a day's filings this concerns about 1 filing in 40. Figures are shown as filed.

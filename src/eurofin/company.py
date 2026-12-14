@@ -628,8 +628,9 @@ def load_financials(
     from eurofin.estonian import EstonianCompany
     from eurofin.french import FrenchCompany  # french.py builds on this module
     from eurofin.latvian import LatvianCompany
+    from eurofin.uk import UKCompany
 
-    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany)):
+    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany, UKCompany)):
         return company.financials(years, start=start, end=end, consolidated=consolidated)
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
@@ -652,8 +653,9 @@ def load_facts(
     from eurofin.estonian import EstonianCompany
     from eurofin.french import FrenchCompany  # french.py builds on this module
     from eurofin.latvian import LatvianCompany
+    from eurofin.uk import UKCompany
 
-    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany)):
+    if isinstance(company, (FrenchCompany, LatvianCompany, EstonianCompany, UKCompany)):
         return company.facts(metric, start=start, end=end, consolidated=consolidated)
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
@@ -662,7 +664,7 @@ def load_facts(
 
 _NO_GROUP_ACCOUNTS = (
     "{name}: consolidated accounts are available for listed companies and for French (INPI), "
-    "Latvian and Estonian companies; this registry holds only the company's own accounts. Remove the "
+    "Latvian, Estonian and UK companies; this registry holds only the company's own accounts. Remove the "
     "consolidated option."
 )
 

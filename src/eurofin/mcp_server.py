@@ -257,7 +257,7 @@ def get_statement(
             number the national registry, anything else EU-listed companies), "esef", "inpi",
             "dk", "fi", "sk", "lv", "ee" or "gb".
         consolidated: the group's consolidated accounts instead of the company's own: French
-            companies (SIREN, filed with INPI), Latvian and Estonian ones. Listed companies are always
+            companies (SIREN, filed with INPI), Latvian, Estonian and UK ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
         full: Every line as the company presents it (its labels, order, subtotals and signs:
             expenses usually negative), each with its depth and XBRL concept, instead of the
@@ -390,7 +390,7 @@ def get_ratios(
             number the national registry, anything else EU-listed companies), "esef", "inpi",
             "dk", "fi", "sk", "lv", "ee" or "gb".
         consolidated: the group's consolidated accounts instead of the company's own: French
-            companies (SIREN, filed with INPI), Latvian and Estonian ones. Listed companies are always
+            companies (SIREN, filed with INPI), Latvian, Estonian and UK ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
     """
     with _tool_errors():
@@ -449,7 +449,7 @@ def get_history(
             number the national registry, anything else EU-listed companies), "esef", "inpi",
             "dk", "fi", "sk", "lv", "ee" or "gb".
         consolidated: the group's consolidated accounts instead of the company's own: French
-            companies (SIREN, filed with INPI), Latvian and Estonian ones. Listed companies are always
+            companies (SIREN, filed with INPI), Latvian, Estonian and UK ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
     """
     with _tool_errors():
