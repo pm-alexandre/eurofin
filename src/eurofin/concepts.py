@@ -647,6 +647,58 @@ EE_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
 )
 
 
+def _ro(
+    name: str, label: str, statement: StatementKind, *codes: str, sign: Literal[1, -1] = 1
+) -> FrenchLineItem:
+    """A Romanian line: ANAF indicators added up, ``-I17`` subtracts one (a loss)."""
+    lines = tuple(CerfaLine(0, c.lstrip("-"), "N", -1 if c.startswith("-") else 1) for c in codes)
+    return FrenchLineItem(name, label, statement, statement == "balance", {"ro": lines}, sign)
+
+
+# Romanian annual accounts, from the indicators ANAF publishes for every company (forms filed with
+# the tax administration, fiscal years from 2019 through the web service). Profit and loss are two
+# indicators each (one of them is nil): profit minus loss. Total expenses are published positive
+# and shown negative. Total assets are the form's "total activ": fixed assets + current assets +
+# prepaid expenses, which equals debts + deferred income + provisions + equity in every filing of
+# fiscal 2024 (968,704 companies checked).
+RO_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
+    _ro("revenue", "Net turnover (cifra de afaceri netă)", "income", "I13"),
+    _ro("total_income", "Total income (venituri totale)", "income", "I14"),
+    _ro("total_expenses", "Total expenses (cheltuieli totale)", "income", "I15", sign=-1),
+    _ro("profit_before_tax", "Gross profit or loss (profit brut - pierdere brută)", "income", "I16", "-I17"),
+    _ro("net_income", "Net profit or loss (profit net - pierdere netă)", "income", "I18", "-I19"),
+    _ro("non_current_assets", "Fixed assets (active imobilizate)", "balance", "I1"),
+    _ro("current_assets", "Current assets (active circulante)", "balance", "I2"),
+    _ro("inventories", "Stocks (stocuri)", "balance", "I3"),
+    _ro("receivables", "Receivables (creanțe)", "balance", "I4"),
+    _ro("cash", "Cash and bank accounts (casa și conturi la bănci)", "balance", "I5"),
+    _ro("prepaid_expenses", "Prepaid expenses (cheltuieli în avans)", "balance", "I6"),
+    _ro(
+        "total_assets",
+        "Total assets (fixed + current assets + prepaid expenses)",
+        "balance",
+        "I1",
+        "I2",
+        "I6",
+    ),
+    _ro("total_liabilities", "Debts (datorii)", "balance", "I7"),
+    _ro("deferred_income", "Deferred income (venituri în avans)", "balance", "I8"),
+    _ro("provisions", "Provisions (provizioane)", "balance", "I9"),
+    _ro("share_capital", "Subscribed paid-up capital (capital subscris vărsat)", "balance", "I11"),
+    _ro("total_equity", "Equity (capitaluri proprii)", "balance", "I10"),
+)
+
+
+def romanian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
+    """Romanian line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in romanian_items_for("income")][:2]
+        ['revenue', 'total_income']
+    """
+    return tuple(item for item in RO_LINE_ITEMS if item.statement == statement)
+
+
 def estonian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     """Estonian line items of one statement, in display order.
 
@@ -978,5 +1030,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for ee in EE_LINE_ITEMS:
         if ee.name == name:
             return ee.name, ee.label, ee.statement, False
+    for ro in RO_LINE_ITEMS:
+        if ro.name == name:
+            return ro.name, ro.label, ro.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover

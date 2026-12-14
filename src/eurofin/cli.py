@@ -31,6 +31,7 @@ from eurofin.concepts import (
     FI_LINE_ITEMS,
     LINE_ITEMS,
     LV_LINE_ITEMS,
+    RO_LINE_ITEMS,
     SK_LINE_ITEMS,
     cerfa_formula,
     french_items_all,
@@ -45,6 +46,7 @@ from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings
 from eurofin.latvian import LatvianCompany
 from eurofin.ratios import RATIOS, Ratios, format_ratio
+from eurofin.romanian import RomanianCompany
 from eurofin.screener import screen
 from eurofin.slovak import SlovakCompany
 from eurofin.sources.ariregister import AriregisterClient
@@ -176,6 +178,7 @@ class SourceChoice(str, Enum):
     sk = "sk"
     lv = "lv"
     ee = "ee"
+    ro = "ro"
 
 
 SourceOpt = Annotated[
@@ -187,8 +190,9 @@ SourceOpt = Annotated[
         "(by CVR number); fi: Finnish companies (statutory accounts, by Business ID); sk: Slovak "
         "companies (statutory accounts, by IČO); lv: Latvian companies (company or group accounts, "
         "by registration number or name); ee: Estonian companies (key figures, company or group, by "
-        "registry code or name); auto: inpi for a SIREN, dk for DK:<CVR>, fi for FI:<Business ID>, "
-        "sk for SK:<IČO>, lv for LV:<registration number>, ee for EE:<registry code>.",
+        "registry code or name); ro: Romanian companies (ANAF key figures, by CUI); auto: inpi for a "
+        "SIREN, dk for DK:<CVR>, fi for FI:<Business ID>, sk for SK:<IČO>, lv for LV:<registration "
+        "number>, ee for EE:<registry code>, ro for RO:<CUI>.",
     ),
 ]
 
@@ -306,6 +310,13 @@ def search(
 ) -> None:
     """Find companies by name or ticker: LEI, SIREN, CVR, Business ID, LV or EE number."""
     table = Table(header_style="bold")
+    if source is SourceChoice.ro:
+        err.print(
+            "ANAF has no name search: look up a Romanian company by its fiscal code (CUI), e.g. "
+            "`eurofin show RO:160796`. The CUI is on the company's invoices and website, or at "
+            "https://www.listafirme.ro and https://www.onrc.ro."
+        )
+        raise typer.Exit(1)
     if source is SourceChoice.ee:
         with _friendly_errors(), err.status("Searching the Estonian e-Business Register…"):
             estonian = AriregisterClient().search(name, limit=20)
@@ -415,7 +426,7 @@ def show(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:), e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, RO:), e.g. vinci."
         ),
     ],
     statement: Annotated[
@@ -480,6 +491,8 @@ def show(
                     if isinstance(target, LatvianCompany)
                     else "the Estonian open data holds no cash flow statement"
                     if isinstance(target, EstonianCompany)
+                    else "ANAF publishes no cash flow figures for Romanian companies"
+                    if isinstance(target, RomanianCompany)
                     else "no cash flow item reported for these years"
                 )
                 out.print(f"[italic]{stmt.company} — Cash flow: {why}.[/italic]")
@@ -510,7 +523,9 @@ def _print_issues(issues: list[Issue]) -> None:
 def check(
     company: Annotated[
         str,
-        typer.Argument(help="Company name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:)."),
+        typer.Argument(
+            help="Company name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, RO:)."
+        ),
     ],
     years: YearsOpt = None,
     from_year: FromOpt = None,
@@ -539,7 +554,7 @@ def ratios(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:), e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, RO:), e.g. vinci."
         ),
     ],
     years: YearsOpt = None,
@@ -588,7 +603,7 @@ def history(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:), e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, RO:), e.g. vinci."
         ),
     ],
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
@@ -830,6 +845,13 @@ def items(
     table.add_column("item", no_wrap=True)
     table.add_column("statement", no_wrap=True)
     table.add_column("label")
+    if source is SourceChoice.ro:
+        table.add_column("ANAF indicators (ro:)", overflow="fold")
+        for ro in RO_LINE_ITEMS:
+            if kind is None or ro.statement == kind:
+                table.add_row(ro.name, ro.statement, ro.label, cerfa_formula(ro.layouts["ro"], prefix=""))
+        out.print(table)
+        return
     if source is SourceChoice.ee:
         table.add_column("open data element (ee:)", overflow="fold")
         for ee in EE_LINE_ITEMS:

@@ -34,6 +34,7 @@ from eurofin.concepts import (
     FI_LINE_ITEMS,
     LINE_ITEMS,
     LV_LINE_ITEMS,
+    RO_LINE_ITEMS,
     SK_LINE_ITEMS,
     cerfa_formula,
     french_items_all,
@@ -48,6 +49,7 @@ from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings as _latest_filings
 from eurofin.latvian import LatvianCompany
 from eurofin.ratios import RATIOS
+from eurofin.romanian import RomanianCompany
 from eurofin.screener import screen as _screen
 from eurofin.slovak import SlovakCompany
 from eurofin.sources.ariregister import AriregisterClient
@@ -82,7 +84,10 @@ server = MCPServer(
         "reports the e-Business Register publishes as open data (source 'ee', by registry code written "
         "'EE:10238429', found by name with search_company source 'ee'): about 15 key figures of the "
         "company or, with consolidated=true, the group, from 2019; IFRS filers give only revenue and "
-        "total assets. Amounts are in full currency units (not millions) unless the "
+        "total assets. Romanian companies come from the key figures of the annual accounts ANAF "
+        "publishes (source 'ro', by fiscal code written 'RO:160796'; no name search): turnover, total "
+        "income and expenses, gross and net profit, fixed and current assets, debts, equity, from "
+        "2019, in lei. Amounts are in full currency units (not millions) unless the "
         "item is per share. Expenses and cash outflows are negative. A null or missing value means the "
         "company does not report that IFRS item for that year: never guess it. Use list_line_items to "
         "know which metrics exist. When get_statement returns warnings, mention them: the published data "
@@ -187,7 +192,8 @@ def _identity(
     | FinnishCompany
     | SlovakCompany
     | LatvianCompany
-    | EstonianCompany,
+    | EstonianCompany
+    | RomanianCompany,
     fin: Financials,
 ) -> dict[str, str]:
     """Identifier and kind of accounts of a company, for tool results."""
@@ -203,6 +209,8 @@ def _identity(
         return {"registration_number": target.regcode, "accounts": fin.basis or fin.accounts}
     if isinstance(target, EstonianCompany):
         return {"registry_code": target.code, "accounts": fin.basis or fin.accounts}
+    if isinstance(target, RomanianCompany):
+        return {"cui": target.cui, "accounts": fin.basis or fin.accounts}
     return {"siren": target.siren, "accounts": "French GAAP statutory accounts"}
 
 
@@ -223,7 +231,7 @@ def get_statement(
     years: int = 3,
     start_year: int | None = None,
     end_year: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "ro"] = "auto",
     consolidated: bool = False,
     full: bool = False,
 ) -> dict[str, Any]:
@@ -243,8 +251,9 @@ def get_statement(
         years: Number of most recent fiscal years (1 to 10); ignored when start_year is given.
         start_year: First fiscal year wanted, e.g. 2021 (reports exist from fiscal 2020 at best).
         end_year: Last fiscal year wanted; defaults to the latest available.
-        source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" and a number the national
-            registry, anything else EU-listed companies), "esef", "inpi", "dk", "fi", "sk", "lv" or "ee".
+        source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" / "RO:" and a
+            number the national registry, anything else EU-listed companies), "esef", "inpi",
+            "dk", "fi", "sk", "lv", "ee" or "ro".
         consolidated: the group's consolidated accounts instead of the company's own: French
             companies (SIREN, filed with INPI), Latvian and Estonian ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
@@ -291,6 +300,8 @@ def get_statement(
             if isinstance(target, LatvianCompany) and statement == "cash_flow" and stmt.to_df().empty
             else {"note": "the Estonian open data holds no cash flow statement"}
             if isinstance(target, EstonianCompany) and statement == "cash_flow" and stmt.to_df().empty
+            else {"note": "ANAF publishes no cash flow figures for Romanian companies"}
+            if isinstance(target, RomanianCompany) and statement == "cash_flow" and stmt.to_df().empty
             else {}
         ),
         # Inconsistencies in the published data (values are returned as published, never corrected).
@@ -305,7 +316,7 @@ def compare_companies(
     years: int = 3,
     start_year: int | None = None,
     end_year: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "ro"] = "auto",
     consolidated: bool = False,
 ) -> dict[str, Any]:
     """Compare one financial metric across several companies.
@@ -358,7 +369,7 @@ def get_ratios(
     years: int = 3,
     start_year: int | None = None,
     end_year: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "ro"] = "auto",
     consolidated: bool = False,
 ) -> dict[str, Any]:
     """Get financial ratios of a company (margins, returns, financial structure, cash flow).
@@ -373,8 +384,9 @@ def get_ratios(
         years: Number of most recent fiscal years (1 to 10); ignored when start_year is given.
         start_year: First fiscal year wanted, e.g. 2021.
         end_year: Last fiscal year wanted; defaults to the latest available.
-        source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" and a number the national
-            registry, anything else EU-listed companies), "esef", "inpi", "dk", "fi", "sk", "lv" or "ee".
+        source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" / "RO:" and a
+            number the national registry, anything else EU-listed companies), "esef", "inpi",
+            "dk", "fi", "sk", "lv", "ee" or "ro".
         consolidated: the group's consolidated accounts instead of the company's own: French
             companies (SIREN, filed with INPI), Latvian and Estonian ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
@@ -415,7 +427,7 @@ def get_history(
     metric: str = "revenue",
     start_year: int | None = None,
     end_year: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "ro"] = "auto",
     consolidated: bool = False,
 ) -> dict[str, Any]:
     """Get the long history of one line item, over every annual report available.
@@ -431,8 +443,9 @@ def get_history(
         start_year: First fiscal year wanted; defaults to the oldest report (ESEF reports exist
             from fiscal 2020 at best, INPI accounts from 2017).
         end_year: Last fiscal year wanted; defaults to the latest report.
-        source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" and a number the national
-            registry, anything else EU-listed companies), "esef", "inpi", "dk", "fi", "sk", "lv" or "ee".
+        source: "auto" (a SIREN uses INPI, "DK:" / "FI:" / "SK:" / "LV:" / "EE:" / "RO:" and a
+            number the national registry, anything else EU-listed companies), "esef", "inpi",
+            "dk", "fi", "sk", "lv", "ee" or "ro".
         consolidated: the group's consolidated accounts instead of the company's own: French
             companies (SIREN, filed with INPI), Latvian and Estonian ones. Listed companies are always
             consolidated; the Danish, Finnish and Slovak registries have no group accounts.
@@ -689,7 +702,7 @@ def screen_companies(
 
 @server.tool()
 def list_line_items(
-    source: Literal["esef", "inpi", "dk", "fi", "sk", "lv", "ee"] = "esef",
+    source: Literal["esef", "inpi", "dk", "fi", "sk", "lv", "ee", "ro"] = "esef",
 ) -> list[dict[str, Any]]:
     """List every available metric (line item or ratio) with its statement and where it comes from.
 
@@ -698,8 +711,23 @@ def list_line_items(
             statutory accounts, for complete "C" and simplified "S" accounts) or "dk" (Danish
             GAAP concepts of Danish statutory accounts) or "fi" (SBR codes of Finnish statutory
             accounts) or "sk" (rows of the Slovak statutory forms) or "lv" (columns of the
-            Latvian annual report open data) or "ee" (elements of the Estonian open data).
+            Latvian annual report open data), "ee" (elements of the Estonian open data) or "ro"
+            (ANAF indicators of Romanian accounts).
     """
+    if source == "ro":
+        return [
+            {
+                "item": i.name,
+                "label": i.label,
+                "statement": i.statement,
+                "indicators": [x.code for x in i.layouts["ro"]],
+            }
+            for i in RO_LINE_ITEMS
+        ] + [
+            {"item": r.name, "label": r.label, "statement": "ratio", "formula": r.formula, "unit": r.unit}
+            for r in RATIOS
+            if "statutory" in r.accounts
+        ]
     if source == "ee":
         estonian: list[dict[str, Any]] = [
             {

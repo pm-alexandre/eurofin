@@ -242,6 +242,17 @@ eurofin search "tallink grupp" --source ee   # find the registry code
 eurofin show EE:10238429 --consolidated
 ```
 
+## Romanian companies
+
+Every Romanian company by fiscal code (CUI), with no account needed: the key figures of its
+annual accounts (turnover, total income and expenses, gross and net profit, assets, debts,
+equity, headcount) that the tax administration ANAF publishes, from 2019
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/romanian-companies.md)).
+
+```powershell
+eurofin show RO:160796 -s all   # Automobile Dacia
+```
+
 ## Into a spreadsheet
 
 - `--copy` puts the table on the clipboard: paste it into Excel, LibreOffice or Google Sheets

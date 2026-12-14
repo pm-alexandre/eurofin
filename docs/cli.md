@@ -33,6 +33,7 @@ eurofin show FI:0681365-1                   # a Finnish company by Business ID (
 eurofin show SK:00681300                    # a Slovak company by IČO (or --country SK)
 eurofin show LV:40003032949                 # a Latvian company by registration number (or --country LV)
 eurofin show EE:10238429 --consolidated     # an Estonian group by registry code (or --country EE)
+eurofin show RO:160796                      # a Romanian company by fiscal code (CUI)
 ```
 
 `--full` shows the statement the way the company published it (its lines, order and signs)
