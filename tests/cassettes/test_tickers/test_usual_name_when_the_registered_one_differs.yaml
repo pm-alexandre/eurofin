@@ -1,0 +1,198 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - filings.xbrl.org
+      user-agent:
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
+    method: GET
+    uri: https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25Inditex%25%22%7D%5D&page%5Bsize%5D=100
+  response:
+    body:
+      string: '{"data": [], "links": {"self": "https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25Inditex%25%22%7D%5D&page%5Bsize%5D=100"},
+        "meta": {"count": 0}, "jsonapi": {"version": "1.0"}}'
+    headers:
+      connection:
+      - Keep-Alive
+      content-length:
+      - '251'
+      content-type:
+      - application/vnd.api+json
+      date:
+      - Mon, 14 Dec 2026 08:10:38 GMT
+      keep-alive:
+      - timeout=5, max=100
+      server:
+      - Apache/2.4.72 (Debian)
+      transfer-encoding:
+      - chunked
+      vary:
+      - User-Agent,Accept-Encoding
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - filings.xbrl.org
+      user-agent:
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
+    method: GET
+    uri: https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25__d_t_x%25%22%7D%5D&page%5Bsize%5D=100
+  response:
+    body:
+      string: '{"data": [], "links": {"self": "https://filings.xbrl.org/api/entities?filter=%5B%7B%22name%22%3A+%22name%22%2C+%22op%22%3A+%22ilike%22%2C+%22val%22%3A+%22%25__d_t_x%25%22%7D%5D&page%5Bsize%5D=100"},
+        "meta": {"count": 0}, "jsonapi": {"version": "1.0"}}'
+    headers:
+      connection:
+      - Keep-Alive
+      content-length:
+      - '251'
+      content-type:
+      - application/vnd.api+json
+      date:
+      - Mon, 14 Dec 2026 08:11:13 GMT
+      keep-alive:
+      - timeout=5, max=99
+      server:
+      - Apache/2.4.72 (Debian)
+      transfer-encoding:
+      - chunked
+      vary:
+      - User-Agent,Accept-Encoding
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - query.wikidata.org
+      user-agent:
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
+    method: GET
+    uri: https://query.wikidata.org/sparql?query=%0ASELECT+%3Fitem+%3FitemLabel+%3Flei+WHERE+%7B%0A++SERVICE+wikibase%3Amwapi+%7B%0A++++bd%3AserviceParam+wikibase%3Aendpoint+%22www.wikidata.org%22+%3B+wikibase%3Aapi+%22EntitySearch%22+%3B%0A++++++mwapi%3Asearch+%22Inditex%22+%3B+mwapi%3Alanguage+%22en%22+%3B+mwapi%3Alimit+%2210%22+.%0A++++%3Fitem+wikibase%3AapiOutputItem+mwapi%3Aitem+.%0A++%7D%0A++%3Fitem+wdt%3AP1278+%3Flei+.%0A++SERVICE+wikibase%3Alabel+%7B+bd%3AserviceParam+wikibase%3Alanguage+%22en%22.+%7D%0A%7D%0A&format=json
+  response:
+    body:
+      string: "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"itemLabel\", \"lei\"
+        ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"item\" : {\n        \"type\"
+        : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q44504\"\n
+        \     },\n      \"lei\" : {\n        \"type\" : \"literal\",\n        \"value\"
+        : \"549300TTCXZOGZM2EY83\"\n      },\n      \"itemLabel\" : {\n        \"xml:lang\"
+        : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Inditex\"\n
+        \     }\n    } ]\n  }\n}"
+    headers:
+      accept-ranges:
+      - bytes
+      access-control-allow-headers:
+      - accept, content-type, content-length, user-agent, api-user-agent
+      access-control-allow-origin:
+      - '*'
+      age:
+      - '1'
+      cache-control:
+      - public, max-age=300
+      content-length:
+      - '429'
+      content-type:
+      - application/sparql-results+json;charset=utf-8
+      date:
+      - Mon, 14 Dec 2026 08:11:15 GMT
+      nel:
+      - '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05, "success_fraction":
+        0.0}'
+      report-to:
+      - '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0"
+        }] }'
+      server:
+      - nginx/1.22.1
+      server-timing:
+      - cache;desc="pass", host;desc="cp6003",co_id;desc="C85CD766E43D5A8A65D3032A3173C4F745181AFA"
+      set-cookie:
+      - WMF-Uniq=gfeeuUWmie069DG94bwd5gQ2AAAAAFvdfCvK4ST3WYiaxLiRG1BE3cneS9PvhSej;Domain=.wikidata.org;Path=/;HttpOnly;secure;SameSite=None;Expires=Tue,
+        14 Dec 2027 00:00:00 GMT
+      strict-transport-security:
+      - max-age=106384710; includeSubDomains; preload
+      vary:
+      - Accept, Accept-Encoding
+      x-analytics:
+      - ''
+      x-cache:
+      - cp6016 miss, cp6003 pass
+      x-cache-status:
+      - pass
+      x-client-ip:
+      - 2a01:cb00:841b:1a00:680a:84a3:fd86:aed4
+      x-first-solution-millis:
+      - '11'
+      x-request-id:
+      - 2471e658-62c1-411b-ae33-affdb324a697
+      x-served-by:
+      - wdqs1014
+    status:
+      code: 200
+      message: OK
+- request:
+    body: ''
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - filings.xbrl.org
+      user-agent:
+      - eurofin/0.5.0 (+https://github.com/pm-alexandre/eurofin)
+    method: GET
+    uri: https://filings.xbrl.org/api/entities?filter%5Bidentifier%5D=549300TTCXZOGZM2EY83
+  response:
+    body:
+      string: '{"data": [{"type": "entity", "id": "2251", "attributes": {"identifier":
+        "549300TTCXZOGZM2EY83", "name": "INDUSTRIA DE DISE\u00d1O TEXTIL, S.A."},
+        "relationships": {"filings": {"links": {"related": "/api/entities/549300TTCXZOGZM2EY83/filings"}}},
+        "links": {"self": "/api/entities/549300TTCXZOGZM2EY83"}}], "links": {"self":
+        "https://filings.xbrl.org/api/entities?filter%5Bidentifier%5D=549300TTCXZOGZM2EY83"},
+        "meta": {"count": 1}, "jsonapi": {"version": "1.0"}}'
+    headers:
+      connection:
+      - Keep-Alive
+      content-length:
+      - '461'
+      content-type:
+      - application/vnd.api+json
+      date:
+      - Mon, 14 Dec 2026 08:11:15 GMT
+      keep-alive:
+      - timeout=5, max=100
+      server:
+      - Apache/2.4.72 (Debian)
+      transfer-encoding:
+      - chunked
+      vary:
+      - User-Agent,Accept-Encoding
+    status:
+      code: 200
+      message: OK
+version: 1

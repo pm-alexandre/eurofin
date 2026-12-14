@@ -43,3 +43,16 @@ def test_lowercase_ticker_is_offered_first_among_name_matches() -> None:
 def test_us_company_points_to_edgartools() -> None:
     with pytest.raises(CompanyNotFound, match="Nvidia.*EdgarTools"):
         Company("nvda")
+
+
+@pytest.mark.vcr
+def test_usual_name_when_the_registered_one_differs() -> None:
+    # filings.xbrl.org only knows "INDUSTRIA DE DISEÑO TEXTIL, S.A."; Wikidata knows "Inditex".
+    inditex = Company("Inditex")
+    assert (inditex.lei, inditex.name) == ("549300TTCXZOGZM2EY83", "INDUSTRIA DE DISEÑO TEXTIL, S.A.")
+
+
+@pytest.mark.vcr
+def test_unknown_name_still_raises() -> None:
+    with pytest.raises(CompanyNotFound):
+        Company("Zzqx Nonexistent Holdings")

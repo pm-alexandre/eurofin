@@ -56,6 +56,19 @@ SELECT ?item ?itemLabel ?ticker ?exchangeLabel ?lei WHERE {
 }
 """
 
+# Companies whose name or alias matches a search, with their LEI (Wikidata's own name search).
+_NAME_QUERY = """
+SELECT ?item ?itemLabel ?lei WHERE {
+  SERVICE wikibase:mwapi {
+    bd:serviceParam wikibase:endpoint "www.wikidata.org" ; wikibase:api "EntitySearch" ;
+      mwapi:search "%s" ; mwapi:language "en" ; mwapi:limit "10" .
+    ?item wikibase:apiOutputItem mwapi:item .
+  }
+  ?item wdt:P1278 ?lei .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+"""
+
 
 @dataclass(frozen=True, slots=True)
 class Listing:
@@ -135,6 +148,38 @@ class TickerLookup:
             {"fetched": datetime.now(timezone.utc).isoformat(), "listings": [asdict(x) for x in listings]},
         )
         return listings
+
+    def by_name(self, name: str) -> list[tuple[str, str]]:
+        """Companies Wikidata knows under ``name`` (their usual name or an alias), with an LEI.
+
+        For the companies whose registered name is not the one people use: "Inditex" is
+        registered as "INDUSTRIA DE DISEÑO TEXTIL, S.A.". Results are cached for 30 days. If
+        Wikidata cannot be reached, returns ``[]``.
+
+        Returns:
+            ``[(lei, label)]``, best matches first.
+
+        Example:
+            >>> TickerLookup().by_name("Inditex")  # doctest: +SKIP
+            [('549300TTCXZOGZM2EY83', 'Inditex')]
+        """
+        search = re.sub(r'["\\{}<>]', " ", name).strip()
+        if len(search) < 3:
+            return []
+        key = f"wikidata-name-{search.lower()}"
+        cached = self._cache.get(key)
+        if cached and _fresh(cached.get("fetched", "")):
+            return [(lei, label) for lei, label in cached["companies"]]
+        try:
+            resp = self._http.get(SPARQL_URL, params={"query": _NAME_QUERY % search, "format": "json"})
+            resp.raise_for_status()
+            rows = resp.json()["results"]["bindings"]
+        except (httpx.HTTPError, ValueError, KeyError) as exc:
+            logger.warning("Name lookup unavailable (Wikidata): %s", exc)
+            return []
+        companies = list(dict.fromkeys((row["lei"]["value"], row["itemLabel"]["value"]) for row in rows))
+        self._cache.set(key, {"fetched": datetime.now(timezone.utc).isoformat(), "companies": companies})
+        return companies
 
 
 def _listing(row: dict[str, Any]) -> Listing:

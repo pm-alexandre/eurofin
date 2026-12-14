@@ -102,7 +102,8 @@ order, subtotals and signs (expenses shown negative when the report puts them in
 with each line's XBRL concept in `.outline` and `.details`.
 
 Find a company by name, stock ticker or LEI: `Company("Vinci")`, `Company("DG.PA")`,
-`Company("MC")`. `Company("Total")` matches several companies: the error lists them with
+`Company("MC")`, or its usual name: `Company("Inditex")` finds "INDUSTRIA DE DISEÑO TEXTIL".
+`Company("Total")` matches several companies: the error lists them with
 their LEI. Narrow a search with `Company("Eiffage", country="FR")`. US companies are not
 covered: use [EdgarTools](https://github.com/dgunning/edgartools) for them.
 

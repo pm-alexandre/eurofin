@@ -128,10 +128,31 @@ class Company:
                 return hits[0]
             if not hits:
                 hint = self._not_covered(*ticker) if ticker else None
+                usual = [] if hint else self._usual_name_hits(query)
+                named = [u for u in usual if u[1] == fold_name(query)]
+                if len(named) == 1 or len(usual) == 1:
+                    lei, _, name = (named or usual)[0]
+                    return lei, name
+                if usual:
+                    raise AmbiguousCompany(query, [(lei, name) for lei, _, name in usual])
                 raise CompanyNotFound(query, None if hint else self._suggest(query, country), hint=hint)
         listed = [(lei, f"{name} (ticker {ticker[0] if ticker else query})") for lei, name in hits]
         others = [(m["lei"], m["name"]) for m in matches if m["lei"] not in {lei for lei, _ in hits}]
         raise AmbiguousCompany(query, listed + others)
+
+    def _usual_name_hits(self, query: str) -> list[tuple[str, str, str]]:
+        """Companies covered here that Wikidata knows as ``query``: ``[(lei, folded label, name)]``.
+
+        filings.xbrl.org only knows registered names; "Inditex" is "INDUSTRIA DE DISEÑO TEXTIL".
+        """
+        self._tickers = self._tickers or TickerLookup()
+        hits: list[tuple[str, str, str]] = []
+        for lei, label in self._tickers.by_name(query):
+            entity = self._client.get_entity(lei)
+            if entity is None or any(h[0] == entity["lei"] for h in hits):
+                continue
+            hits.append((entity["lei"], fold_name(label), entity["name"]))
+        return hits
 
     def _ticker_hits(self, symbol: str, suffix: str | None) -> list[tuple[str, str]]:
         """Companies covered by filings.xbrl.org listed under ``symbol``: ``[(lei, name)]``."""
