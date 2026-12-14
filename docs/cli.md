@@ -88,6 +88,7 @@ Every company of a country, listed or not, ranked by one figure (Estonia and Lat
 eurofin screen EE                                 # largest Estonian companies by revenue
 eurofin screen LV -m net_income --ascending       # largest Latvian losses, latest year
 eurofin screen EE -m total_assets -y 2024 --consolidated -n 100 -o ee-groups.xlsx
+eurofin screen LV -m net_margin --min-revenue 10e6  # ratios too, among companies above EUR 10m
 ```
 
 See [Ranking companies](screening.md).

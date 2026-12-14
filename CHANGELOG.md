@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `screen()` ranks on ratios too (`net_margin`, `return_on_equity`, `equity_ratio`...), with the
+  formulas of `fin.ratios()`, and keeps only companies above a revenue with `min_revenue=`
+  (`eurofin screen EE -m net_margin --min-revenue 10e6`; MCP `screen_companies`).
 - `screen(country, metric, year=, top=, consolidated=, ascending=)`, `eurofin screen` and the
   MCP tool `screen_companies`: every Estonian or Latvian company, listed or not, ranked by one
   figure of one fiscal year (revenue, net income, total assets...), with its id to open it. Each

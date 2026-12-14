@@ -1,13 +1,13 @@
 # Ranking companies
 
 In some countries every company files its accounts as open data. There, eurofin can rank all of
-them, listed or not, by one figure: the largest employers' payroll, the biggest loss makers,
-the groups with the most assets.
+them, listed or not, by one figure or ratio: the largest employers' payroll, the biggest loss
+makers, the groups with the most assets, the most profitable companies above a given size.
 
 | Country | Companies | Data | Speed |
 |---------|-----------|------|-------|
 | Estonia (`EE`) | about 250,000 reports a year, from 2019 | the e-Business Register's open data, cached locally (see [Estonian companies](estonian-companies.md)) | a few seconds once the files are cached |
-| Latvia (`LV`) | every annual report filed as data, from 2006 | an SQL query on the national open data portal | about 3 seconds |
+| Latvia (`LV`) | every annual report filed as data, from 2006 | SQL queries on the national open data portal | about 3 seconds; a ratio over every company about 25 seconds, a few seconds with `min_revenue` |
 
 ## Python
 
@@ -17,6 +17,7 @@ from eurofin import screen, screen_metrics
 screen("EE", "revenue", year=2024, top=20)  # the 20 largest Estonian companies
 screen("LV", "net_income", ascending=True)  # the largest Latvian losses, latest year
 screen("EE", "total_assets", consolidated=True)  # groups, by their consolidated figures
+screen("EE", "net_margin", min_revenue=10e6)  # ratios, among companies above EUR 10m
 screen_metrics("LV")  # the metrics a country can be ranked on
 ```
 
@@ -28,13 +29,26 @@ The result is a DataFrame, one row per company:
 | `company` | registered name |
 | `id` | `EE:<registry code>` or `LV:<registration number>`: pass it to `open_company`, `eurofin show` or `compare` |
 | `fiscal_year`, `period_end` | the fiscal year and its closing date |
-| `value` | in full currency units, signed as in the statements (costs and losses negative) |
+| `value` | in full currency units, signed as in the statements (costs and losses negative); for a ratio, a fraction (0.12 = 12 %) or a multiple |
 | `currency` | `EUR` (Latvian reports before 2014: `LVL`) |
-| `concept` | the element or column read (`ee:Revenue`, `ee:pdf:Müügitulu`, `lv:net_turnover`) |
+| `concept` | the element or column read (`ee:Revenue`, `ee:pdf:Müügitulu`, `lv:net_turnover`), or the ratio's formula (`net_income / revenue`) |
 | `accounts` | `company`, `group` or `non-profit` |
 
 Without `year`, the latest fiscal year most companies have filed for is used: annual reports
 are due by mid-year, so in December 2026 it is 2025, in March 2026 it is 2024.
+
+## Ratios and a minimum size
+
+Ratios are those of [`fin.ratios()`](python-api.md#ratios), with the same formulas, among those
+whose inputs the national data has: `net_margin`, `return_on_equity`, `return_on_assets`,
+`equity_ratio`, `asset_turnover` and, for Estonia, `operating_margin`. `screen_metrics("EE")`
+lists them. A company missing an input, or whose ratio divides by zero, is left out.
+
+Ratios of tiny companies are extreme (a 5,000 % margin on EUR 1,000 of revenue), so rank them
+with a minimum revenue: `min_revenue=10e6` keeps companies whose revenue for the year is at
+least 10 million (in the report's currency). It works with line items too:
+`screen("LV", "net_income", ascending=True, min_revenue=100e6)` gives the largest losses among
+companies above EUR 100m.
 
 ## Command line
 
@@ -43,6 +57,7 @@ eurofin screen EE                                 # largest Estonian companies b
 eurofin screen LV -m net_income --ascending       # largest Latvian losses
 eurofin screen EE -m employee_expenses --ascending -n 50   # the largest payrolls (costs are negative)
 eurofin screen LV -y 2024 --consolidated -n 200 -o lv-groups.xlsx
+eurofin screen EE -m return_on_equity --min-revenue 50e6     # percentages are shown as such
 ```
 
 ## Same numbers as the company's own statements

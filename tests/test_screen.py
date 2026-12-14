@@ -24,8 +24,12 @@ LV_FIXTURE = json.loads(
 def latvian_client(queries: list[str]) -> UrClient:
     def handler(request: httpx.Request) -> httpx.Response:
         if str(request.url).startswith(SQL_API):
-            queries.append(request.url.params["sql"])
-            return httpx.Response(200, json={"success": True, "result": {"records": LV_FIXTURE["records"]}})
+            sql = request.url.params["sql"]
+            queries.append(sql)
+            records = LV_FIXTURE["net_margin_records"] if "OFFSET" in sql else LV_FIXTURE["records"]
+            if "OFFSET 0" not in sql and "OFFSET" in sql:
+                records = []
+            return httpx.Response(200, json={"success": True, "result": {"records": records}})
         return httpx.Response(200, json={"success": True, "result": {"records": LV_FIXTURE["register"]}})
 
     return UrClient(http=httpx.Client(transport=httpx.MockTransport(handler)))
@@ -137,3 +141,43 @@ def test_cli_and_mcp(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     assert not error, rows
     assert rows[0]["id"] == "LV:40003053029" and rows[0]["period_end"] == "2024-12-31"
     assert rows[2]["value"] == 1_057_016_000
+
+
+def test_ratios_computed_like_the_companies_own(tmp_path: Path) -> None:
+    client = client_for(tmp_path)
+    margins = screen("EE", "net_margin", year=2024, ee_client=client)
+    # Tallink's company report is a PDF without net income: it cannot be ranked on a margin.
+    assert margins["id"].tolist() == [f"EE:{HORTICOM}"]
+    own = EstonianCompany(HORTICOM, client=client).financials(start=2024, end=2024).ratios().to_df()
+    assert margins["value"].iloc[0] == own.loc["net_margin", 2024]
+    assert margins["concept"].iloc[0] == "net_income / revenue"
+    assert screen("EE", "net_margin", year=2024, min_revenue=20e6, ee_client=client).empty
+    groups = screen("EE", "revenue", year=2024, consolidated=True, min_revenue=20e6, ee_client=client)
+    assert groups["id"].tolist() == [f"EE:{TALLINK}"]
+
+
+def test_latvian_ratios_and_minimum_revenue(monkeypatch: pytest.MonkeyPatch) -> None:
+    queries: list[str] = []
+    ranked = screen("LV", "net_margin", year=2024, min_revenue=1e9, lv_client=latvian_client(queries))
+    assert ranked["id"].tolist() == ["LV:40003032949", "LV:40003520643", "LV:40003053029"]
+    # The same values as LatvianCompany(...).financials().ratios() (Latvenergo in EUR thousands).
+    assert ranked["value"].tolist() == [
+        265_575_000 / 1_057_016_000,
+        50_774_566 / 1_101_650_345,
+        38_115_412 / 1_125_625_901,
+    ]
+    assert ranked["company"].iloc[0] == 'Akciju sabiedrība "Latvenergo"'
+    assert ">= 1000000000.0" in queries[0] and "OFFSET 0" in queries[0]
+    assert len([q for q in queries if "OFFSET" in q]) == 1  # one page: fewer rows than a page
+    monkeypatch.setattr(eurofin.screener, "_LV_PAGE", 3)  # a full page: the next one is read
+    queries.clear()
+    screen("LV", "net_margin", year=2024, min_revenue=1e9, lv_client=latvian_client(queries))
+    assert [q.rsplit("OFFSET ", 1)[1] for q in queries if "OFFSET" in q] == ["0", "3"]
+
+
+def test_ratio_errors() -> None:
+    assert "net_margin" in screen_metrics("EE") and "return_on_equity" in screen_metrics("LV")
+    with pytest.raises(ValueError, match="inputs are not in the national open data"):
+        screen("EE", "return_on_equity", consolidated=True)  # needs equity attributable to the parent
+    with pytest.raises(ValueError, match="inputs are not in the national open data"):
+        screen("LV", "interest_cover")

@@ -988,7 +988,9 @@ def latest(
 @app.command("screen")
 def screen_command(
     country: Annotated[str, typer.Argument(help="EE (Estonia) or LV (Latvia).")],
-    metric: Annotated[str, typer.Option("--metric", "-m", help="Line item to rank by.")] = "revenue",
+    metric: Annotated[
+        str, typer.Option("--metric", "-m", help="Line item or ratio to rank by (e.g. net_margin).")
+    ] = "revenue",
     year: Annotated[
         int | None, typer.Option("--year", "-y", help="Fiscal year (default: latest filed).")
     ] = None,
@@ -999,25 +1001,39 @@ def screen_command(
     ascending: Annotated[
         bool, typer.Option("--ascending", help="Smallest values first (largest losses for net_income).")
     ] = False,
+    min_revenue: Annotated[
+        float | None,
+        typer.Option("--min-revenue", help="Only companies with at least this revenue (e.g. 10e6)."),
+    ] = None,
     output: Annotated[
         Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx or .json.")
     ] = None,
 ) -> None:
-    """Rank every company of a country, listed or not, by one figure.
+    """Rank every company of a country, listed or not, by one figure or ratio.
 
     Example: `eurofin screen EE`, `eurofin screen LV -m net_income -y 2024 --ascending`,
+    `eurofin screen EE -m net_margin --min-revenue 10e6`,
     `eurofin screen EE -m total_assets --consolidated -n 100 -o ee.xlsx`.
     """
     with _friendly_errors():
         label = {"EE": "the Estonian", "LV": "the Latvian"}.get(country.upper(), "the national")
         with err.status(f"Ranking the companies in {label} registry's open data…"):
             frame = screen(
-                country, metric, year=year, top=top, consolidated=consolidated, ascending=ascending
+                country,
+                metric,
+                year=year,
+                top=top,
+                consolidated=consolidated,
+                ascending=ascending,
+                min_revenue=min_revenue,
             )
         if frame.empty:
             err.print("No company reports this figure for that year (yet).")
             raise typer.Exit(1)
         kind = "groups" if consolidated else "companies"
+        unit = next((r.unit for r in RATIOS if r.name == metric), None)
+        if min_revenue is not None:
+            kind += f" with revenue of at least {min_revenue:,.0f}"
         first = frame.iloc[0]
         title = (
             f"{country.upper()} {kind} by {metric}, fiscal year {first['fiscal_year']} ({first['currency']})"
@@ -1025,9 +1041,11 @@ def screen_command(
         table = Table(title=title, title_justify="left", header_style="bold")
         for column in ("#", "company", "id", metric, "closing date"):
             table.add_column(column, justify="right" if column in ("#", metric) else "left", overflow="fold")
-        for row in frame.itertuples():
+        for row in frame.to_dict(orient="records"):
+            value = float(row["value"])
+            shown = format_ratio(value, unit) if unit else f"{value:,.0f}"
             table.add_row(
-                str(row.rank), str(row.company), str(row.id), f"{row.value:,.0f}", str(row.period_end)
+                str(row["rank"]), str(row["company"]), str(row["id"]), shown, str(row["period_end"])
             )
         out.print(table)
         if output is not None:
