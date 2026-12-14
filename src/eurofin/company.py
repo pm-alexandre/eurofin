@@ -7,11 +7,13 @@ import math
 import re
 from collections.abc import Sequence
 from datetime import date
+from html import escape
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 import pandas as pd
 
+from eurofin._display import issues_html
 from eurofin.checks import Issue, check_statements
 from eurofin.concepts import StatementKind, metric_info
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, EurofinError, NoFilingsFound
@@ -520,6 +522,23 @@ class Financials:
                 stmt.to_df(millions=millions).to_excel(writer, sheet_name=stmt.kind, index_label="item")
             details = pd.concat([s.details.assign(statement=s.kind) for s in statements], ignore_index=True)
             details.to_excel(writer, sheet_name="details", index=False)
+
+    def _accounts_label(self) -> str:
+        return self.basis or (
+            "consolidated accounts" if self.accounts == "consolidated" else "statutory accounts"
+        )
+
+    def __repr__(self) -> str:
+        years = sorted({f.fiscal_year for f in self.filings})
+        span = f"{years[0]}-{years[-1]}" if len(years) > 1 else str(years[0]) if years else "no year"
+        return f"<Financials {self.company}, {span}, {self._accounts_label()}>"
+
+    def _repr_html_(self) -> str:
+        """The three statements and the notes on the data, for Jupyter notebooks."""
+        parts = [f'<p class="eurofin-caption">Accounts: {escape(self._accounts_label())}.</p>']
+        parts += [s._repr_html_() for s in (self.income_statement(), self.balance_sheet(), self.cash_flow())]
+        parts.append(issues_html(self.check()))
+        return "".join(parts)
 
 
 def compare(

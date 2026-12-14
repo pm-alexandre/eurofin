@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   from the Register of Financial Statements' open API (CC0, no account): the statutory Slovak
   GAAP accounts every company files, from 2014 (standard and micro-entity forms), with the form
   rows behind each value. Companies reporting under IFRS file PDFs only: `check()` says so.
+- Jupyter display: statements, `Ratios` and `Financials` render as readable tables (labels,
+  totals in bold, negative amounts highlighted, the accounts shown and the `check()` notes);
+  hovering a value shows its XBRL concept, period, unit, decimals, and the reported value when
+  its sign was flipped. Printed statements pick millions, thousands or units like the CLI, so
+  small companies no longer show rows of 0 and 1. `Statement.labels()` gives each item's label.
 - Long history of one line item: `Company.facts(metric)` and `FrenchCompany.facts(metric)`
   read every annual report available (not only the last 3 years) and return a DataFrame
   indexed by fiscal year with the value and its provenance (unit, concept, period, filing id).

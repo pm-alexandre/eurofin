@@ -10,7 +10,17 @@ from typing import Any
 
 import pandas as pd
 
-from eurofin.concepts import LineItem, StatementKind, items_for
+from eurofin._display import statement_html, statement_view
+from eurofin.concepts import (
+    DK_LINE_ITEMS,
+    FI_LINE_ITEMS,
+    FR_LINE_ITEMS,
+    LINE_ITEMS,
+    SK_LINE_ITEMS,
+    LineItem,
+    StatementKind,
+    items_for,
+)
 from eurofin.filing import Filing
 
 _DETAIL_COLUMNS = [
@@ -245,31 +255,46 @@ class Statement:
             Path(path).write_text(text, encoding="utf-8")
         return text
 
-    def _display(self) -> tuple[str, pd.DataFrame]:
-        """Readable view for printing: amounts in millions, per-share amounts as is."""
-        per_share = self.per_share_items()
-        currency = "/".join(self.currencies) or "?"
-        view = pd.DataFrame(index=self._table.index, columns=self._table.columns, dtype=object)
-        for item, row in self._table.iterrows():
-            for year, value in row.items():
-                if math.isnan(value):
-                    view.loc[item, year] = "NaN"
-                elif item in per_share:
-                    view.loc[item, year] = f"{value:,.2f}"
-                else:
-                    view.loc[item, year] = f"{value / 1e6:,.0f}"
-        unit = f"{currency} millions" + (
-            f"; per-share items in {currency}" if per_share & set(view.index) else ""
+    def labels(self) -> dict[str, str]:
+        """Readable label of each line item (from the source's own items, IFRS or national).
+
+        Example:
+            >>> stmt.labels()["revenue"]  # doctest: +SKIP
+            'Revenue'
+        """
+        if self.outline is not None:
+            return {str(i): str(i) for i in self._table.index}
+        concepts = self.details["concept"].astype(str)
+        sources: list[Sequence[Any]] = [
+            LINE_ITEMS,
+            FR_LINE_ITEMS,
+            DK_LINE_ITEMS,
+            FI_LINE_ITEMS,
+            SK_LINE_ITEMS,
+        ]
+        primary = next(
+            (
+                items
+                for prefix, items in (
+                    ("cerfa:", FR_LINE_ITEMS),
+                    ("fsa:", DK_LINE_ITEMS),
+                    ("fi_MC:", FI_LINE_ITEMS),
+                    ("ruz:", SK_LINE_ITEMS),
+                )
+                if concepts.str.startswith(prefix).any()
+            ),
+            LINE_ITEMS,
         )
-        return f"{self.company} — {self.kind} ({unit})", view
+        labels = {i.name: i.label for items in sources for i in items}
+        labels.update({i.name: i.label for i in primary})
+        return {str(name): labels.get(str(name), str(name)) for name in self._table.index}
 
     def __repr__(self) -> str:
-        title, view = self._display()
+        title, view = statement_view(self)
         return f"<Statement {title}>\n{view.to_string()}"
 
     def _repr_html_(self) -> str:
-        title, view = self._display()
-        return f"<p><b>{title}</b></p>{view.to_html()}"
+        return statement_html(self)
 
 
 def _clean(value: Any) -> Any:

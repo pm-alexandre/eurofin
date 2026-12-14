@@ -20,6 +20,7 @@ from rich.table import Table
 from rich.text import Text
 
 from eurofin import __version__
+from eurofin._display import pick_scale
 from eurofin.checks import Issue
 from eurofin.company import _check_history_args, compare
 from eurofin.concepts import (
@@ -111,21 +112,7 @@ def _fmt(value: float, per_share: bool, divisor: float = 1e6) -> str:
     return "0" if text.lstrip("-").strip("0.,") == "" else text  # no "-0" for tiny amounts
 
 
-_SCALES = ((1e8, 1e6, "millions"), (1e5, 1e3, "thousands"), (0.0, 1.0, ""))
-
-
-def _scale(frame: pd.DataFrame, per_share_rows: set[str]) -> tuple[float, str]:
-    """Pick millions, thousands or units so that small companies do not show rows of 0 and 1.
-
-    Example:
-        >>> _scale(pd.DataFrame({2024: [994_267.0]}, index=["revenue"]), set())
-        (1000.0, 'thousands')
-    """
-    amounts = frame.drop(index=[r for r in frame.index if str(r) in per_share_rows])
-    largest = float(amounts.abs().max().max()) if amounts.size else 0.0
-    if math.isnan(largest):
-        largest = 0.0
-    return next((divisor, name) for floor, divisor, name in _SCALES if largest >= floor)
+_scale = pick_scale
 
 
 def _render(
