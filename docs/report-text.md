@@ -13,15 +13,15 @@ This works for listed companies (found by name, ticker or LEI). National registr
 from eurofin import Company
 
 vinci = Company("Vinci")
-notes = vinci.notes()        # latest annual report; vinci.notes(2024) for another year
-notes                        # numbered list of titles
-notes.to_df()                # title, concept, language, characters
-notes.search("goodwill")     # notes whose title matches, best match first
+notes = vinci.notes()  # latest annual report; vinci.notes(2024) for another year
+notes  # numbered list of titles
+notes.to_df()  # title, concept, language, characters
+notes.search("goodwill")  # notes whose title matches, best match first
 notes.search("Cymer", in_text=True)  # notes whose text mentions a word
-note = notes["income tax"]   # by title words, concept or position
-print(note.text)             # plain text
-note.html                    # the block as tagged in the report
-note.concept                 # 'ifrs-full:DisclosureOfIncomeTaxExplanatory'
+note = notes["income tax"]  # by title words, concept or position
+print(note.text)  # plain text
+note.html  # the block as tagged in the report
+note.concept  # 'ifrs-full:DisclosureOfIncomeTaxExplanatory'
 ```
 
 Titles come from the XBRL concept: `ifrs-full:DisclosureOfIncomeTaxExplanatory` becomes
@@ -32,12 +32,12 @@ given by `note.language`.
 About the company and its reports:
 
 ```python
-vinci.info()                     # name, LEI, legal form, registered office, domicile,
-                                 # activities, parent, country, link to the report
+vinci.info()  # name, LEI, legal form, registered office, domicile,
+# activities, parent, country, link to the report
 report = vinci.annual_report(2024)
-report.open()                    # opens filings.xbrl.org's viewer in the browser
-report.viewer_url, report.package_link   # links to cite or download
-report.entity_info()             # the same details, for that report
+report.open()  # opens filings.xbrl.org's viewer in the browser
+report.viewer_url, report.package_link  # links to cite or download
+report.entity_info()  # the same details, for that report
 ```
 
 ## Command line
