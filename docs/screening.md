@@ -39,6 +39,21 @@ The result is a DataFrame, one row per company:
 Without `year`, the latest fiscal year most companies have filed for is used: annual reports
 are due by mid-year, so in December 2026 it is 2025, in March 2026 it is 2024.
 
+## By sector (Romania)
+
+Romanian accounts carry the company's activity code (CAEN, the Romanian version of the EU's
+NACE classification), as filed with each year's accounts. `sector=` keeps the companies whose
+code starts with the digits given:
+
+```python
+screen("RO", "revenue", sector="29")  # motor vehicles and parts: Dacia, Ford, Bosch...
+screen("RO", "net_income", sector="6201", top=10)  # software development
+screen("RO", "net_margin", sector="47", min_revenue=100e6)  # retail trade, above 100m lei
+```
+
+`eurofin screen RO --sector 29` from the command line. The Estonian and Latvian open data
+carry no activity code.
+
 ## Ratios and a minimum size
 
 Ratios are those of [`fin.ratios()`](python-api.md#ratios), with the same formulas, among those
