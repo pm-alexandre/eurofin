@@ -596,6 +596,67 @@ def latvian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     return tuple(item for item in LV_LINE_ITEMS if item.statement == statement)
 
 
+def _ee(
+    name: str, label: str, statement: StatementKind, *elements: str, pdf: str | None = None
+) -> FrenchLineItem:
+    """An Estonian line: report elements, summed; ``pdf`` is the label of a PDF filer's figure."""
+    layouts = {"ee": tuple(CerfaLine(0, e, "N") for e in elements)}
+    if pdf is not None:
+        layouts["ee-pdf"] = (CerfaLine(0, f"pdf:{pdf}", "N"),)
+    return FrenchLineItem(name, label, statement, statement == "balance", layouts, 1)
+
+
+# Estonian annual reports, from the key elements the e-Business Register publishes as open data
+# for every report filed since 2019 (Estonian GAAP taxonomy). Expenses are already negative there
+# (staff costs, depreciation), so no sign is flipped. Group reports give each element again with
+# the suffix "Consolidated". Companies reporting under IFRS file a PDF: the register then gives
+# only their revenue, total assets and headcount (``ee-pdf``). Equity plus current and non-current
+# liabilities equals total assets: provisions are within liabilities.
+EE_LINE_ITEMS: tuple[FrenchLineItem, ...] = (
+    _ee("revenue", "Revenue (müügitulu)", "income", "Revenue", pdf="Müügitulu"),
+    _ee("employee_expenses", "Staff costs (tööjõukulud)", "income", "EmployeeExpense"),
+    _ee(
+        "depreciation_amortisation",
+        "Depreciation and impairment of fixed assets",
+        "income",
+        "DepreciationAndImpairmentLossReversal",
+    ),
+    _ee("operating_income", "Operating profit (ärikasum)", "income", "TotalProfitLoss"),
+    _ee("profit_before_tax", "Profit before income tax", "income", "TotalProfitLossBeforeTax"),
+    _ee(
+        "net_income",
+        "Profit or loss for the year (aruandeaasta kasum)",
+        "income",
+        "TotalAnnualPeriodProfitLoss",
+    ),
+    _ee("non_current_assets", "Non-current assets (põhivarad)", "balance", "NonCurrentAssets"),
+    _ee("current_assets", "Current assets (käibevarad)", "balance", "CurrentAssets"),
+    _ee("cash", "Cash and cash equivalents", "balance", "CashAndCashEquivalents"),
+    _ee("total_assets", "Total assets", "balance", "Assets", pdf="Varad"),
+    _ee("share_capital", "Share capital at nominal value", "balance", "IssuedCapital"),
+    _ee("total_equity", "Equity (omakapital)", "balance", "Equity"),
+    _ee("non_current_liabilities", "Non-current liabilities", "balance", "NonCurrentLiabilities"),
+    _ee("current_liabilities", "Current liabilities", "balance", "CurrentLiabilities"),
+    _ee(
+        "total_liabilities",
+        "Liabilities (current and non-current)",
+        "balance",
+        "NonCurrentLiabilities",
+        "CurrentLiabilities",
+    ),
+)
+
+
+def estonian_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
+    """Estonian line items of one statement, in display order.
+
+    Example:
+        >>> [i.name for i in estonian_items_for("income")][:2]
+        ['revenue', 'employee_expenses']
+    """
+    return tuple(item for item in EE_LINE_ITEMS if item.statement == statement)
+
+
 def slovak_items_for(statement: StatementKind) -> tuple[FrenchLineItem, ...]:
     """Slovak line items of one statement, in display order.
 
@@ -914,5 +975,8 @@ def metric_info(name: str) -> tuple[str, str, StatementKind, bool]:
     for lv in LV_LINE_ITEMS:
         if lv.name == name:
             return lv.name, lv.label, lv.statement, False
+    for ee in EE_LINE_ITEMS:
+        if ee.name == name:
+            return ee.name, ee.label, ee.statement, False
     get_item(name)  # raises with suggestions
     raise AssertionError("unreachable")  # pragma: no cover

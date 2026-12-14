@@ -7,7 +7,7 @@ Claude Desktop can look up company financials and cite their XBRL source.
 
 | Tool | What it does |
 |------|--------------|
-| `search_company(name, country?, source)` | Find companies: LEI (`esef`), SIREN (`inpi`), Danish CVR (`dk`, needs CVR register credentials), Finnish Business ID (`fi`) or Latvian registration number (`lv`) |
+| `search_company(name, country?, source)` | Find companies: LEI (`esef`), SIREN (`inpi`), Danish CVR (`dk`, needs CVR register credentials), Finnish Business ID (`fi`), Latvian registration number (`lv`) or Estonian registry code (`ee`) |
 | `get_statement(company, statement, years, start_year, end_year, full)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line; `full=true` returns every line as published (label, depth, headings) |
 | `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
 | `get_ratios(company, years, start_year, end_year)` | Margins, returns, financial structure and cash flow ratios, each with its formula |
@@ -15,11 +15,11 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | `latest_filings(country?, year?, limit)` | The reports most recently added to filings.xbrl.org, with each company's LEI |
 | `get_report_notes(company, topic?, year?, search_text, max_chars)` | Listed companies: the notes to the accounts of an annual report as text (list them, or read the note on a topic such as `"income tax"`) |
 | `get_company_info(company)` | Listed companies: legal form, registered office, activities, parent and a link to the latest annual report |
-| `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) Finnish accounting codes (`fi`), Slovak form rows (`sk`) or Latvian data columns (`lv`) |
+| `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) Finnish accounting codes (`fi`), Slovak form rows (`sk`), Latvian data columns (`lv`) or Estonian elements (`ee`) |
 
 A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"`,
-Finnish Business ID written `"FI:0681365-1"`, Slovak IČO written `"SK:00681300"` or Latvian
-registration number written `"LV:40003032949"`.
+Finnish Business ID written `"FI:0681365-1"`, Slovak IČO written `"SK:00681300"`, Latvian
+registration number written `"LV:40003032949"` or Estonian registry code written `"EE:10238429"`.
 Amounts are returned in full currency units. A missing or `null` value means the company
 does not report that item: the server tells the assistant never to guess it.
 

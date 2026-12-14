@@ -20,6 +20,7 @@ eurofin show DK:54562519                    # a Danish company by CVR number (or
 eurofin show FI:0681365-1                   # a Finnish company by Business ID (or --country FI)
 eurofin show SK:00681300                    # a Slovak company by IČO (or --country SK)
 eurofin show LV:40003032949                 # a Latvian company by registration number (or --country LV)
+eurofin show EE:10238429 --consolidated     # an Estonian group by registry code (or --country EE)
 ```
 
 `--full` shows the statement the way the company published it (its lines, order and signs)
@@ -108,6 +109,7 @@ eurofin check lvmh --from 2022 --to 2024
 eurofin search total                # find companies and their LEI
 eurofin search MC.PA                # by ticker (suffix = exchange: PA Paris, AS Amsterdam...)
 eurofin search michelin --source inpi   # French companies, largest first, with revenue
+eurofin search tallink --source ee      # Estonian companies and their registry code
 eurofin search total --country FR
 eurofin items                       # list metrics and the IFRS concepts behind them
 eurofin items --statement balance
