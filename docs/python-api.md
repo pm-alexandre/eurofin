@@ -35,8 +35,15 @@ income.currencies  # ['EUR']
 income.details  # one row per value: concept, raw XBRL value, sign, unit, decimals, period, filing id
 ```
 
-Printing a statement shows amounts in millions for readability; `to_df()` and every export
-use full units.
+Printing a statement shows amounts in millions, thousands or units, whichever keeps them
+readable (a small company does not show rows of 0 and 1); `to_df()` and every export use full
+units.
+
+In a Jupyter notebook, a statement, `fin.ratios()` or `fin` itself displays as a table with
+readable labels, totals in bold and negative amounts highlighted. Hover a value to see where it
+comes from: its XBRL concept, period, unit and decimals, and the value as reported when its
+sign was flipped. `fin` shows the three statements, which accounts they are and the notes of
+`fin.check()`.
 
 Line items without a reported value are dropped from the table; pass `include_empty=True`
 to keep them as `NaN`.

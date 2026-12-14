@@ -28,6 +28,7 @@ from eurofin.concepts import (
 from eurofin.danish import DanishCompany, parse_national_id
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.finnish import FinnishCompany
+from eurofin.slovak import SlovakCompany
 from eurofin.sources.inpi import (
     CONFIDENTIALITY,
     NOT_KEYED_REASONS,
@@ -443,7 +444,7 @@ def build_french_statement(
     return Statement(kind, company, table, pd.DataFrame(records, columns=_DETAIL_COLUMNS))
 
 
-Source = Literal["auto", "esef", "inpi", "dk", "fi"]
+Source = Literal["auto", "esef", "inpi", "dk", "fi", "sk"]
 
 
 def open_company(
@@ -452,13 +453,13 @@ def open_company(
     source: Source = "auto",
     country: str | None = None,
     esef_client: XbrlFilingsClient | None = None,
-) -> Company | FrenchCompany | DanishCompany | FinnishCompany:
+) -> Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany:
     """Open a company from the right source.
 
     ``"esef"``: listed company (consolidated IFRS, filings.xbrl.org), by name or LEI.
     ``"inpi"``: French company (statutory accounts, INPI), by SIREN or name.
     ``"auto"``: INPI for a SIREN/SIRET, the national registry for a number with an explicit
-    country (``"DK:38635212"``, ``"FI:0681365-1"`` or ``country="DK"``), ESEF otherwise.
+    country (``"DK:38635212"``, ``"FI:0681365-1"``, ``"SK:00681300"`` or ``country="DK"``), ESEF otherwise.
 
     Example:
         >>> open_company("855200887")  # a SIREN: INPI  # doctest: +SKIP
@@ -473,11 +474,15 @@ def open_company(
             return DanishCompany(number)
         if code == "FI":
             return FinnishCompany(number)
+        if code == "SK":
+            return SlovakCompany(number)
         return FrenchCompany(number)
     if source == "dk":
         return DanishCompany(query)
     if source == "fi":
         return FinnishCompany(query)
+    if source == "sk":
+        return SlovakCompany(query)
     if source == "inpi" or (source == "auto" and is_siren(query)):
         return FrenchCompany(query)
     return Company(query, country=country, client=esef_client)

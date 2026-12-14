@@ -20,12 +20,14 @@ from rich.table import Table
 from rich.text import Text
 
 from eurofin import __version__
+from eurofin._display import pick_scale
 from eurofin.checks import Issue
 from eurofin.company import _check_history_args, compare, load_facts, load_financials
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     FI_LINE_ITEMS,
     LINE_ITEMS,
+    SK_LINE_ITEMS,
     cerfa_formula,
     french_items_all,
     metric_info,
@@ -35,6 +37,7 @@ from eurofin.exceptions import EurofinError
 from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.ratios import RATIOS, Ratios, format_ratio
+from eurofin.slovak import SlovakCompany
 from eurofin.sources.cvr_search import ACCESS_HELP, DanishCompanySearch
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
@@ -109,21 +112,7 @@ def _fmt(value: float, per_share: bool, divisor: float = 1e6) -> str:
     return "0" if text.lstrip("-").strip("0.,") == "" else text  # no "-0" for tiny amounts
 
 
-_SCALES = ((1e8, 1e6, "millions"), (1e5, 1e3, "thousands"), (0.0, 1.0, ""))
-
-
-def _scale(frame: pd.DataFrame, per_share_rows: set[str]) -> tuple[float, str]:
-    """Pick millions, thousands or units so that small companies do not show rows of 0 and 1.
-
-    Example:
-        >>> _scale(pd.DataFrame({2024: [994_267.0]}, index=["revenue"]), set())
-        (1000.0, 'thousands')
-    """
-    amounts = frame.drop(index=[r for r in frame.index if str(r) in per_share_rows])
-    largest = float(amounts.abs().max().max()) if amounts.size else 0.0
-    if math.isnan(largest):
-        largest = 0.0
-    return next((divisor, name) for floor, divisor, name in _SCALES if largest >= floor)
+_scale = pick_scale
 
 
 def _render(
@@ -169,6 +158,7 @@ class SourceChoice(str, Enum):
     inpi = "inpi"
     dk = "dk"
     fi = "fi"
+    sk = "sk"
 
 
 SourceOpt = Annotated[
@@ -177,8 +167,9 @@ SourceOpt = Annotated[
         "--source",
         help="esef: listed companies (IFRS, by name or LEI); inpi: French companies (statutory "
         "accounts, by SIREN or name; needs INPI_USERNAME/INPI_PASSWORD); dk: Danish companies "
-        "(by CVR number); fi: Finnish companies (statutory accounts, by Business ID); auto: inpi "
-        "for a SIREN, dk for DK:<CVR>, fi for FI:<Business ID>.",
+        "(by CVR number); fi: Finnish companies (statutory accounts, by Business ID); sk: Slovak "
+        "companies (statutory accounts, by IČO); auto: inpi for a SIREN, dk for DK:<CVR>, fi for "
+        "FI:<Business ID>, sk for SK:<IČO>.",
     ),
 ]
 
@@ -381,7 +372,7 @@ def show(
     company: Annotated[
         str,
         typer.Argument(
-            help="Company name, ticker, LEI, SIREN or DK:<CVR> or FI:<Business ID>, e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN, DK:<CVR>, FI:<Business ID> or SK:<IČO>, e.g. vinci or MC.PA."
         ),
     ],
     statement: Annotated[
@@ -440,6 +431,8 @@ def show(
                     if isinstance(target, DanishCompany)
                     else "the Finnish open data holds no cash flow statement"
                     if isinstance(target, FinnishCompany)
+                    else "Slovak statutory forms hold no cash flow statement"
+                    if isinstance(target, SlovakCompany)
                     else "no cash flow item reported for these years"
                 )
                 out.print(f"[italic]{stmt.company} — Cash flow: {why}.[/italic]")
@@ -469,7 +462,7 @@ def _print_issues(issues: list[Issue]) -> None:
 @app.command()
 def check(
     company: Annotated[
-        str, typer.Argument(help="Company name, ticker, LEI, SIREN, DK:<CVR> or FI:<Business ID>.")
+        str, typer.Argument(help="Company name, ticker, LEI, SIREN, DK:<CVR>, FI:<Business ID> or SK:<IČO>.")
     ],
     years: YearsOpt = None,
     from_year: FromOpt = None,
@@ -498,7 +491,7 @@ def ratios(
     company: Annotated[
         str,
         typer.Argument(
-            help="Company name, ticker, LEI, SIREN or DK:<CVR> or FI:<Business ID>, e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN, DK:<CVR>, FI:<Business ID> or SK:<IČO>, e.g. vinci or MC.PA."
         ),
     ],
     years: YearsOpt = None,
@@ -547,7 +540,7 @@ def history(
     company: Annotated[
         str,
         typer.Argument(
-            help="Company name, ticker, LEI, SIREN or DK:<CVR> or FI:<Business ID>, e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN, DK:<CVR>, FI:<Business ID> or SK:<IČO>, e.g. vinci or MC.PA."
         ),
     ],
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
@@ -685,6 +678,9 @@ def compare_cmd(
             err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
 
 
+_SK_TABLES = {1: "A", 2: "P", 3: "V"}  # Slovak form tables: assets, equity and liabilities, income
+
+
 @app.command()
 def items(
     statement: Annotated[StatementChoice, typer.Option("--statement", "-s", help="Filter by statement.")] = (
@@ -698,6 +694,19 @@ def items(
     table.add_column("item", no_wrap=True)
     table.add_column("statement", no_wrap=True)
     table.add_column("label")
+    if source is SourceChoice.sk:
+        table.add_column("form rows: standard (Úč POD)", overflow="fold")
+        table.add_column("micro entities (Úč MUJ)", overflow="fold")
+        for sk in SK_LINE_ITEMS:
+            if kind is None or sk.statement == kind:
+                cells = [
+                    " + ".join(f"{_SK_TABLES[line.page]}{int(line.code):03d}" for line in sk.layouts[t])
+                    or "—"
+                    for t in ("699", "687")
+                ]
+                table.add_row(sk.name, sk.statement, sk.label, *cells)
+        out.print(table)
+        return
     if source is SourceChoice.fi:
         table.add_column("Finnish SBR code (fi_MC:)", overflow="fold")
         for fi in FI_LINE_ITEMS:

@@ -73,6 +73,9 @@ fin.income_statement(full=True).to_df()  # every line, as the company presents i
 fin.ratios().to_df()  # margins, returns, structure, cash flow (formulas in .formulas)
 ```
 
+In a Jupyter notebook, `fin`, a statement or `fin.ratios()` displays as a readable table;
+hover a value to see its XBRL concept, period and unit.
+
 The standard statements give the same ~30 items for every company, ready to compare.
 `full=True` gives every line of the published statement instead: the company's own lines,
 order, subtotals and signs (expenses shown negative when the report puts them in brackets),
@@ -147,6 +150,17 @@ companies, from 2021
 ```powershell
 eurofin search sykli --source fi     # find the Business ID
 eurofin show FI:0681365-1 -s all
+```
+
+## Slovak companies
+
+Slovak companies by IČO, with no account needed: the statutory accounts every company files
+with the Register of Financial Statements, from 2014 (companies reporting under IFRS file PDFs
+and have no figures)
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/slovak-companies.md)).
+
+```powershell
+eurofin show SK:00681300 -s all
 ```
 
 ## Into a spreadsheet
