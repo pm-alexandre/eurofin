@@ -98,6 +98,7 @@ class Company:
         self._tickers = tickers
         self.lei, self.name = self._resolve(query.strip(), country)
         self._filings: list[Filing] | None = None
+        self._versions: dict[date, list[Filing]] = {}  # every filing of a closing date, newest first
 
     def _resolve(self, query: str, country: str | None) -> tuple[str, str]:
         if _LEI_RE.match(query.upper()):
@@ -179,17 +180,46 @@ class Company:
             [2025, 2024, 2023, 2022]
         """
         if self._filings is None:
-            by_period: dict[str, Filing] = {}
+            by_period: dict[date, list[Filing]] = {}
             for attrs in self._client.list_filings(self.lei):
-                if not attrs.get("json_url"):
-                    continue
-                filing = Filing.from_api(self.lei, attrs, self._client)
-                key = filing.period_end.isoformat()
-                current = by_period.get(key)
-                if current is None or (filing.date_added or "") > (current.date_added or ""):
-                    by_period[key] = filing
-            self._filings = sorted(by_period.values(), key=lambda f: f.period_end, reverse=True)
+                if attrs.get("json_url"):
+                    filing = Filing.from_api(self.lei, attrs, self._client)
+                    by_period.setdefault(filing.period_end, []).append(filing)
+            for versions in by_period.values():  # most recently added first (stable on ties)
+                versions.sort(key=lambda f: f.date_added or "", reverse=True)
+            self._versions = by_period
+            self._filings = sorted(
+                (v[0] for v in by_period.values()), key=lambda f: f.period_end, reverse=True
+            )
         return list(self._filings)
+
+    def _own_version(self, filing: Filing) -> Filing:
+        """The version of ``filing``'s closing date that names this company, when another one does.
+
+        filings.xbrl.org sometimes lists another company's report under a LEI next to the
+        company's own (PREFAB SA's 2021 report under Romgaz's, added the same day). Names alone
+        cannot condemn a report ("Grupo Inditex" files for Industria de Diseño Textil), so a
+        version is only passed over for one of the same date that does carry the company's name.
+        """
+        candidates = self._versions.get(filing.period_end, [filing])
+        if len(candidates) < 2 or self._names_company(filing):
+            return filing
+        for candidate in candidates:
+            if candidate is not filing and self._names_company(candidate):
+                logger.warning(
+                    "%s: filing %s for %s is %r's report; using filing %s",
+                    self.name,
+                    filing.id,
+                    filing.period_end,
+                    filing._entity_name(),
+                    candidate.id,
+                )
+                return candidate
+        return filing
+
+    def _names_company(self, filing: Filing) -> bool:
+        reporter = filing._entity_name()
+        return reporter == filing.lei or same_company(self.name, reporter)
 
     def annual_filings(
         self, count: int | None = None, *, start: int | None = None, end: int | None = None
@@ -225,6 +255,12 @@ class Company:
             if closing is None:
                 logger.info("%s: skipping interim report closing on %s", self.name, filing.period_end)
                 continue
+            own = self._own_version(filing)
+            if own is not filing:
+                closing = own.annual_period_end()
+                if closing is None:
+                    continue
+                filing = own
             anchor = anchor or filing  # API dates, so the drift check compares like with like
             if closing != filing.period_end:
                 logger.info(
@@ -592,6 +628,102 @@ class Financials:
         parts += [s._repr_html_() for s in (self.income_statement(), self.balance_sheet(), self.cash_flow())]
         parts.append(issues_html(self.check()))
         return "".join(parts)
+
+
+# Words that say nothing about which company a name is: legal forms and generic words.
+_GENERIC_WORDS = frozenset(
+    [
+        "sa",
+        "nv",
+        "bv",
+        "ag",
+        "se",
+        "ab",
+        "as",
+        "asa",
+        "oyj",
+        "oy",
+        "plc",
+        "spa",
+        "srl",
+        "sas",
+        "sca",
+        "kgaa",
+        "gmbh",
+        "ltd",
+        "inc",
+        "corp",
+        "co",
+        "the",
+        "and",
+        "of",
+        "de",
+        "des",
+        "du",
+        "la",
+        "le",
+        "et",
+        "der",
+        "und",
+        "group",
+        "groupe",
+        "grupp",
+        "gruppe",
+        "grupa",
+        "grupo",
+        "holding",
+        "holdings",
+        "company",
+        "societe",
+        "societa",
+        "sociedad",
+        "sociedade",
+        "spolka",
+        "public",
+        "limited",
+        "anonyme",
+        "anonima",
+        "naamloze",
+        "vennootschap",
+        "aktiengesellschaft",
+        "aktieselskab",
+        "aktiebolag",
+        "publ",
+        "nationala",
+        "national",
+        "international",
+    ]
+)
+
+
+def same_company(registered: str, reported: str) -> bool:
+    """Whether the name a report gives its company can be the company registered under the LEI.
+
+    filings.xbrl.org occasionally lists another company's report under a LEI (Romgaz's 2021
+    entry is PREFAB SA's report). Names differ legitimately (abbreviations, legal forms, "Renault"
+    and "Renault Group"), so only names sharing no distinctive word at all count as different;
+    even then the name may be an acronym ("Grupo Inditex"), so this alone never discards a report.
+
+    Example:
+        >>> same_company('SOCIETATEA NATIONALA DE GAZE NATURALE "ROMGAZ" SA', "S.N.G.N. ROMGAZ S.A.")
+        True
+        >>> same_company('SOCIETATEA NATIONALA DE GAZE NATURALE "ROMGAZ" SA', "PREFAB SA")
+        False
+    """
+
+    def words(name: str) -> set[str]:
+        found = re.findall(r"[a-z0-9]+", ascii_name(name).lower())
+        return {w for w in found if len(w) >= 3 and w not in _GENERIC_WORDS}
+
+    mine, theirs = words(registered), words(reported)
+    if not mine or not theirs:  # nothing distinctive to compare (or no name in the report)
+        return True
+    if mine & theirs:
+        return True
+    squeezed = (re.sub(r"[^a-z0-9]", "", ascii_name(n).lower()) for n in (registered, reported))
+    whole_registered, whole_reported = squeezed
+    # "LVMH" vs "LVMH Moet Hennessy", "S.N.G.N." vs "Societatea Nationala de Gaze Naturale" initials
+    return any(w in whole_reported for w in mine) or any(w in whole_registered for w in theirs)
 
 
 AnyCompany = Union[

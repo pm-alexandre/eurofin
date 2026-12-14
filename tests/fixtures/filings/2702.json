@@ -1,0 +1,190 @@
+{
+ "documentInfo": {
+  "documentType": "https://xbrl.org/2021/xbrl-json",
+  "features": {
+   "xbrl:canonicalValues": true
+  },
+  "namespaces": {
+   "ifrs-full": "http://xbrl.ifrs.org/taxonomy/2020-03-16/ifrs-full",
+   "iso4217": "http://www.xbrl.org/2003/iso4217",
+   "romgaz": "http://www.romgaz.ro/xbrl/2021",
+   "scheme": "http://standards.iso.org/iso/17442",
+   "xbrl": "https://xbrl.org/2021",
+   "xbrli": "http://www.xbrl.org/2003/instance"
+  },
+  "taxonomy": [
+   "http://www.romgaz.ro/xbrl/2021/romgaz-2021-12-31.xsd"
+  ]
+ },
+ "facts": {
+  "f2": {
+   "value": "5852926000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00/2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f3": {
+   "value": "4074893000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Revenue",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2020-01-01T00:00:00/2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f50": {
+   "value": "1914987000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00/2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f51": {
+   "value": "1247904000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2020-01-01T00:00:00/2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f116": {
+   "value": "11292973000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Assets",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f117": {
+   "value": "9261167000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Assets",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f128": {
+   "value": "8981153000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f129": {
+   "value": "7787250000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f180": {
+   "value": "7787250000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f186": {
+   "value": "1914987000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00/2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f222": {
+   "value": "8981153000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f228": {
+   "value": "7174053000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2020-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f234": {
+   "value": "1247904000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2020-01-01T00:00:00/2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f270": {
+   "value": "7787250000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:Equity",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f272": {
+   "value": "1914987000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00/2022-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f273": {
+   "value": "1247904000",
+   "decimals": 3,
+   "dimensions": {
+    "concept": "ifrs-full:ProfitLoss",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2020-01-01T00:00:00/2021-01-01T00:00:00",
+    "unit": "iso4217:RON"
+   }
+  },
+  "f403": {
+   "value": " S.N.G.N. Romgaz S.A.",
+   "dimensions": {
+    "concept": "ifrs-full:NameOfReportingEntityOrOtherMeansOfIdentification",
+    "language": "en",
+    "entity": "scheme:2549009R7KJ38D9RW354",
+    "period": "2021-01-01T00:00:00/2022-01-01T00:00:00"
+   }
+  }
+ }
+}
