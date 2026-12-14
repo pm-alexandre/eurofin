@@ -6,8 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-
 ### Added
+- Estonian companies: `EstonianCompany("10238429")`, `eurofin show EE:10238429` (or
+  `--country EE`), `eurofin search NAME --source ee`, from the key figures the e-Business
+  Register publishes as open data for every annual report since 2019 (CC BY 4.0, no account):
+  revenue, staff costs, depreciation, operating profit, profit before tax, net profit, assets,
+  cash, equity and liabilities, for the company or, with `consolidated=True`, the group. IFRS
+  filers file PDFs: only their revenue and total assets are given, and `check()` says so. The
+  bulk files (about 25 MB a year) are downloaded once, reduced and cached, then refreshed
+  monthly.
 - `latest_filings(country, year=, limit=)`: the reports most recently added to filings.xbrl.org
   (company, LEI, closing date, date added, validation errors, link), newest first, by country
   and fiscal year. CLI: `eurofin latest -c FR -y 2025 -n 100 -o file.xlsx`. MCP:
@@ -71,6 +78,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `search_company(source="fi")` find Business IDs by name (YTJ, no account).
 
 ### Fixed
+- `compare()` warns about mixed group and single-company accounts without calling every
+  registry's accounts French.
 - `check()` no longer reports a nil revenue or total (a dormant company) as a sign error; only
   a negative one.
 - `eurofin history` no longer fails when the output is not UTF-8 (redirected on Windows).

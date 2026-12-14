@@ -44,7 +44,8 @@ What this means in practice:
 | Finland | PRH (Patent and Registration Office) | Yes: `avoindata.prh.fi` open data, including an XBRL financials API | XBRL instances built from the filed iXBRL statements (one accounting code per line), listed in JSON; only digitally filed statements (PDF filings are not covered) | **Verified: no account**; CC BY 4.0; updated daily | Business ID (Y-tunnus): 7 digits + hyphen + check digit (`0112038-9`) |
 | Slovakia | Register účtovných závierok (RÚZ, Ministry of Finance) | Yes: `registeruz.sk/cruz-public/api` (JSON) | Cells of the Slovak GAAP forms (standard and micro-entity, from 2014) as data; IFRS statements as PDF only | **Verified: no account, no key**; CC0; no stated rate limit; no name search in the API | IČO: 8 digits (`00681300`) |
 | Latvia | Uzņēmumu reģistrs (Register of Enterprises), open data on data.gov.lv | Yes: CKAN DataStore API (`datastore_search`, JSON, server-side filters) | Normalised balance sheet, income statement and cash flow columns of every annual report since 2006, company and consolidated | **Verified: no account, no key**; CC0; name search in the register dataset | Registration number: 11 digits (`40003032949`) |
-| Estonia | e-Business Register (RIK) | Bulk CSV only without a contract; per-company XML/REST services need a signed agreement | Key figures only (about 15 lines: revenue, profit, assets, equity...), one 23 MB file per year | CC BY 4.0; per-company API: contract, 50,000 queries a day | Registry code: 8 digits |
+| Estonia | e-Business Register (RIK) | Bulk CSV only without a contract; per-company XML/REST services need a signed agreement | Key figures of every report since 2019 (about 15 lines: revenue, staff costs, operating profit, net profit, assets, equity, liabilities), company and group; one 24 MB file per year | **Verified: no account**; CC BY 4.0; per-company API: contract, 50,000 queries a day | Registry code: 8 digits (`10238429`) |
+| Lithuania | Registrų centras, open data on `get.data.gov.lt` | Yes: Spinta API (JSON), filterable by entity | **Verified**: only revenue, profit before tax and net profit (income statement) and a few balance sheet totals per report | No account; a filtered query took about 60 seconds (December 2026) | Company code: 9 digits (clashes with SIREN) |
 | Poland | KRS (Ministry of Justice) + RDF | Partly: `api-krs.ms.gov.pl` (register extract, **verified** open) | Financial statements in the Ministry of Finance XML schema (ESEF iXBRL for IFRS filers), downloadable from the RDF portal | KRS extract API open, no key; no documented public API for financial statements (RDF portal only) | KRS: 10 digits (`0000019193`); NIP 10 digits; REGON 9 or 14 digits (clashes with SIREN / SIRET) |
 
 ## Recommended order of implementation
@@ -74,12 +75,15 @@ Ranked by value for eurofin users divided by effort and legal friction:
    IFRS (most large ones) file PDFs only.
 7. **Latvia** (implemented, see [Latvian companies](latvian-companies.md)): every annual
    report's main lines as open data, company and group accounts, with name search.
-8. **Estonia**: only about 15 key figures per report in bulk files (23 MB a year); full
-   reports need a contract. Not implemented.
+8. **Estonia** (implemented, see [Estonian companies](estonian-companies.md)): about 15 key
+   figures of every company's report since 2019, company and group, from bulk files cached
+   locally; full reports need a contract.
 9. **Norway**: open and simple, but only the latest year's key figures: not enough for
    multi-year statements.
 10. **Belgium**: rich XBRL data, but the API requires an approved developer-portal
    subscription.
+11. **Lithuania**: only three income statement lines and a few totals, through an API too slow
+   for interactive use (about a minute a query). Not implemented.
 
 Not feasible today with free official data: **Germany, Italy, Spain** (no open accounts API),
 **Poland** (statements downloadable from a portal only, no documented API). Listed companies of

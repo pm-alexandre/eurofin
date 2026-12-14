@@ -27,6 +27,7 @@ from eurofin.checks import Issue
 from eurofin.company import Company, _check_history_args, compare, load_facts, load_financials
 from eurofin.concepts import (
     DK_LINE_ITEMS,
+    EE_LINE_ITEMS,
     FI_LINE_ITEMS,
     LINE_ITEMS,
     LV_LINE_ITEMS,
@@ -36,6 +37,7 @@ from eurofin.concepts import (
     metric_info,
 )
 from eurofin.danish import DanishCompany
+from eurofin.estonian import EstonianCompany
 from eurofin.exceptions import EurofinError
 from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
@@ -43,6 +45,7 @@ from eurofin.latest import latest_filings
 from eurofin.latvian import LatvianCompany
 from eurofin.ratios import RATIOS, Ratios, format_ratio
 from eurofin.slovak import SlovakCompany
+from eurofin.sources.ariregister import AriregisterClient
 from eurofin.sources.cvr_search import ACCESS_HELP, DanishCompanySearch
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
@@ -170,6 +173,7 @@ class SourceChoice(str, Enum):
     fi = "fi"
     sk = "sk"
     lv = "lv"
+    ee = "ee"
 
 
 SourceOpt = Annotated[
@@ -180,8 +184,9 @@ SourceOpt = Annotated[
         "accounts, by SIREN or name; needs INPI_USERNAME/INPI_PASSWORD); dk: Danish companies "
         "(by CVR number); fi: Finnish companies (statutory accounts, by Business ID); sk: Slovak "
         "companies (statutory accounts, by IČO); lv: Latvian companies (company or group accounts, "
-        "by registration number or name); auto: inpi for a SIREN, dk for DK:<CVR>, fi for "
-        "FI:<Business ID>, sk for SK:<IČO>, lv for LV:<registration number>.",
+        "by registration number or name); ee: Estonian companies (key figures, company or group, by "
+        "registry code or name); auto: inpi for a SIREN, dk for DK:<CVR>, fi for FI:<Business ID>, "
+        "sk for SK:<IČO>, lv for LV:<registration number>, ee for EE:<registry code>.",
     ),
 ]
 
@@ -202,7 +207,7 @@ ConsolidatedOpt = Annotated[
     bool,
     typer.Option(
         "--consolidated",
-        help="French (INPI) and Latvian companies: the group's consolidated accounts, not the company's.",
+        help="French (INPI), Latvian and Estonian companies: the group's accounts, not the company's.",
     ),
 ]
 CopyOpt = Annotated[
@@ -297,8 +302,20 @@ def search(
     country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code, e.g. FR.")] = None,
     source: SourceOpt = SourceChoice.esef,
 ) -> None:
-    """Find companies by name or ticker: LEI (listed), SIREN (inpi), CVR (dk), Business ID (fi), LV number."""
+    """Find companies by name or ticker: LEI, SIREN, CVR, Business ID, LV or EE number."""
     table = Table(header_style="bold")
+    if source is SourceChoice.ee:
+        with _friendly_errors(), err.status("Searching the Estonian e-Business Register…"):
+            estonian = AriregisterClient().search(name, limit=20)
+        if not estonian:
+            err.print(f"No Estonian company matches {name!r}.")
+            raise typer.Exit(1)
+        for column in ("Company", "Registry code", "Form", "Status", "Registered"):
+            table.add_column(column)
+        for r in estonian:
+            table.add_row(r["name"], f"EE:{r['code']}", r["form"], r["status"], r["registered"])
+        out.print(table)
+        return
     if source is SourceChoice.lv:
         with _friendly_errors(), err.status("Searching the Latvian Register of Enterprises…"):
             latvian = UrClient().search(name, limit=20)
@@ -396,7 +413,7 @@ def show(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:), e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:), e.g. vinci or MC.PA."
         ),
     ],
     statement: Annotated[
@@ -459,6 +476,8 @@ def show(
                     if isinstance(target, SlovakCompany)
                     else "no cash flow statement filed (small Latvian companies need not prepare one)"
                     if isinstance(target, LatvianCompany)
+                    else "the Estonian open data holds no cash flow statement"
+                    if isinstance(target, EstonianCompany)
                     else "no cash flow item reported for these years"
                 )
                 out.print(f"[italic]{stmt.company} — Cash flow: {why}.[/italic]")
@@ -488,7 +507,8 @@ def _print_issues(issues: list[Issue]) -> None:
 @app.command()
 def check(
     company: Annotated[
-        str, typer.Argument(help="Company name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:).")
+        str,
+        typer.Argument(help="Company name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:)."),
     ],
     years: YearsOpt = None,
     from_year: FromOpt = None,
@@ -517,7 +537,7 @@ def ratios(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:), e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:), e.g. vinci or MC.PA."
         ),
     ],
     years: YearsOpt = None,
@@ -566,7 +586,7 @@ def history(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:), e.g. vinci or MC.PA."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:), e.g. vinci or MC.PA."
         ),
     ],
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
@@ -720,6 +740,13 @@ def items(
     table.add_column("item", no_wrap=True)
     table.add_column("statement", no_wrap=True)
     table.add_column("label")
+    if source is SourceChoice.ee:
+        table.add_column("open data element (ee:)", overflow="fold")
+        for ee in EE_LINE_ITEMS:
+            if kind is None or ee.statement == kind:
+                table.add_row(ee.name, ee.statement, ee.label, "\n".join(x.code for x in ee.layouts["ee"]))
+        out.print(table)
+        return
     if source is SourceChoice.lv:
         table.add_column("open data column (lv:)", overflow="fold")
         for lv in LV_LINE_ITEMS:

@@ -26,6 +26,7 @@ from eurofin.concepts import (
     french_items_for,
 )
 from eurofin.danish import DanishCompany, parse_national_id
+from eurofin.estonian import EstonianCompany
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
 from eurofin.finnish import FinnishCompany
 from eurofin.latvian import LatvianCompany
@@ -445,7 +446,7 @@ def build_french_statement(
     return Statement(kind, company, table, pd.DataFrame(records, columns=_DETAIL_COLUMNS))
 
 
-Source = Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv"]
+Source = Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee"]
 
 
 def open_company(
@@ -454,14 +455,22 @@ def open_company(
     source: Source = "auto",
     country: str | None = None,
     esef_client: XbrlFilingsClient | None = None,
-) -> Company | FrenchCompany | DanishCompany | FinnishCompany | SlovakCompany | LatvianCompany:
+) -> (
+    Company
+    | FrenchCompany
+    | DanishCompany
+    | FinnishCompany
+    | SlovakCompany
+    | LatvianCompany
+    | EstonianCompany
+):
     """Open a company from the right source.
 
     ``"esef"``: listed company (consolidated IFRS, filings.xbrl.org), by name or LEI.
     ``"inpi"``: French company (statutory accounts, INPI), by SIREN or name.
     ``"auto"``: INPI for a SIREN/SIRET, the national registry for a number with an explicit
-    country (``"DK:38635212"``, ``"FI:0681365-1"``, ``"SK:00681300"``, ``"LV:40003032949"`` or
-    ``country="DK"``), ESEF otherwise.
+    country (``"DK:38635212"``, ``"FI:0681365-1"``, ``"SK:00681300"``, ``"LV:40003032949"``,
+    ``"EE:10238429"`` or ``country="DK"``), ESEF otherwise.
 
     Example:
         >>> open_company("855200887")  # a SIREN: INPI  # doctest: +SKIP
@@ -480,6 +489,8 @@ def open_company(
             return SlovakCompany(number)
         if code == "LV":
             return LatvianCompany(number)
+        if code == "EE":
+            return EstonianCompany(number)
         return FrenchCompany(number)
     if source == "dk":
         return DanishCompany(query)
@@ -489,6 +500,8 @@ def open_company(
         return SlovakCompany(query)
     if source == "lv":
         return LatvianCompany(query)
+    if source == "ee":
+        return EstonianCompany(query)
     if source == "inpi" or (source == "auto" and is_siren(query)):
         return FrenchCompany(query)
     return Company(query, country=country, client=esef_client)
@@ -505,7 +518,8 @@ def mixed_accounts_warning(kinds: dict[str, str]) -> str | None:
     if not statutory or len(statutory) == len(kinds):
         return None
     return (
-        f"Not like for like: {', '.join(statutory)} are statutory accounts of a single French entity "
-        "(INPI, French GAAP), the others consolidated group accounts (IFRS). A listed group's parent "
-        "company can show figures far from the group's: look the group up by name or ticker instead."
+        f"Not like for like: {', '.join(statutory)} are statutory accounts of a single company "
+        "(national registry, local GAAP), the others consolidated group accounts. A group's parent "
+        "company can show figures far from the group's: look the group up by name or ticker, or ask "
+        "for its consolidated accounts (consolidated=True) where the registry has them."
     )

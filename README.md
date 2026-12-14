@@ -197,6 +197,18 @@ eurofin search latvenergo --source lv   # find the registration number
 eurofin show LV:40003032949 -s all
 ```
 
+## Estonian companies
+
+Every Estonian company by registry code or name, with no account needed: about 15 key figures
+(revenue, staff costs, operating and net profit, assets, equity, liabilities) of each annual
+report since 2019, company or group, from the e-Business Register's open data
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/estonian-companies.md)).
+
+```powershell
+eurofin search "tallink grupp" --source ee   # find the registry code
+eurofin show EE:10238429 --consolidated
+```
+
 ## Into a spreadsheet
 
 - `--copy` puts the table on the clipboard: paste it into Excel, LibreOffice or Google Sheets

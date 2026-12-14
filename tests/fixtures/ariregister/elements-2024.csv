@@ -1,0 +1,45 @@
+report_id;tabel;elemendi_label;elemendi_nimetus;vaartus
+3059840;Kasumi jaotamise ettepanek;Eelmiste perioodide jaotamata kasum (kahjum);RetainedEarningsLossConsolidated;2807150.0
+3059840;Konsolideerimata bilanss;Eelmiste perioodide jaotamata kasum (kahjum);RetainedEarningsLoss;3290620.0
+3059840;Konsolideerimata bilanss;Käibevarad;CurrentAssets;4500391.0
+3059840;Konsolideerimata bilanss;Lühiajalised kohustised;CurrentLiabilities;2141564.0
+3059840;Konsolideerimata bilanss;Omakapital;Equity;3670629.0
+3059840;Konsolideerimata bilanss;Osakapital nimiväärtuses;IssuedCapital;10224.0
+3059840;Konsolideerimata bilanss;Pikaajalised kohustised;NonCurrentLiabilities;260777.0
+3059840;Konsolideerimata bilanss;Põhivarad;NonCurrentAssets;1572579.0
+3059840;Konsolideerimata bilanss;Raha;CashAndCashEquivalents;24767.0
+3059840;Konsolideerimata bilanss;Varad;Assets;6072970.0
+3059840;Konsolideerimata kasumiaruanne (skeem 1);Aruandeaasta kasum (kahjum);TotalAnnualPeriodProfitLoss;368763.0
+3059840;Konsolideerimata kasumiaruanne (skeem 1);Kasum (kahjum) enne tulumaksustamist;TotalProfitLossBeforeTax;368763.0
+3059840;Konsolideerimata kasumiaruanne (skeem 1);Müügitulu;Revenue;10489884.0
+3059840;Konsolideerimata kasumiaruanne (skeem 1);Põhivarade kulum ja väärtuse langus;DepreciationAndImpairmentLossReversal;-98958.0
+3059840;Konsolideerimata kasumiaruanne (skeem 1);Tööjõukulud;EmployeeExpense;-1525887.0
+3059840;Konsolideerimata kasumiaruanne (skeem 1);Ärikasum (kahjum);TotalProfitLoss;403973.0
+3059840;Konsolideerimata rahavoogude aruanne kaudsel meetodil;Põhivarade kulum ja väärtuse langus;DepreciationAndImpairmentLossReversalNeg;98958.0
+3059840;Konsolideerimata rahavoogude aruanne kaudsel meetodil;Ärikasum (kahjum);TotalProfitLoss;403973.0
+3059840;Konsolideeritud bilanss;Eelmiste perioodide jaotamata kasum (kahjum);RetainedEarningsLossConsolidated;2807150.0
+3059840;Konsolideeritud bilanss;Käibevarad;CurrentAssetsConsolidated;5437042.0
+3059840;Konsolideeritud bilanss;Lühiajalised kohustised;CurrentLiabilitiesConsolidated;2382538.0
+3059840;Konsolideeritud bilanss;Omakapital;EquityConsolidated;3203104.0
+3059840;Konsolideeritud bilanss;Osakapital nimiväärtuses;IssuedCapitalConsolidated;10224.0
+3059840;Konsolideeritud bilanss;Pikaajalised kohustised;NonCurrentLiabilitiesConsolidated;260777.0
+3059840;Konsolideeritud bilanss;Põhivarad;NonCurrentAssetsConsolidated;409377.0
+3059840;Konsolideeritud bilanss;Raha;CashAndCashEquivalentsConsolidated;339811.0
+3059840;Konsolideeritud bilanss;Varad;AssetsConsolidated;5846419.0
+3059840;Konsolideeritud kasumiaruanne skeem 1;Aruandeaasta kasum (kahjum);TotalAnnualPeriodProfitLossConsolidated;384708.0
+3059840;Konsolideeritud kasumiaruanne skeem 1;Kasum (kahjum) enne tulumaksustamist;TotalProfitLossBeforeTaxConsolidated;398993.0
+3059840;Konsolideeritud kasumiaruanne skeem 1;Müügitulu;RevenueConsolidated;13410453.0
+3059840;Konsolideeritud kasumiaruanne skeem 1;Põhivarade kulum ja väärtuse langus;DepreciationAndImpairmentLossReversalConsolidated;-105766.0
+3059840;Konsolideeritud kasumiaruanne skeem 1;Tööjõukulud;EmployeeExpenseConsolidated;-1949549.0
+3059840;Konsolideeritud kasumiaruanne skeem 1;Ärikasum (kahjum);TotalProfitLossConsolidated;489432.0
+3059840;Konsolideeritud rahavoogude aruanne kaudsel meetodil;Põhivarade kulum ja väärtuse langus;DepreciationAndImpairmentLossReversalNegConsolidated;105766.0
+3059840;Konsolideeritud rahavoogude aruanne kaudsel meetodil;Ärikasum (kahjum);TotalProfitLossConsolidated;489432.0
+3059840;Lisa: Tööjõukulud;Tööjõukulud;LaborExpenseConsolidated;1949549.0
+3059840;Lisa: Tööjõukulud;Töötajate keskmine arv taandatuna täistööajale;AverageNumberOfEmployeesInFullTimeEquivalentUnitsConsolidated;75.0
+3059840;PDF;Töötajate keskmine arv taandatuna täistööajale;;57
+3204397;PDF;Müügitulu;;433533000
+3204397;PDF;Müügitulu Konsolideeritud;;785822000
+3204397;PDF;Töötajate keskmine arv taandatuna täistööajale;;437
+3204397;PDF;Töötajate keskmine arv taandatuna täistööajale Konsolideeritud;;4847
+3204397;PDF;Varad;;1695456000
+3204397;PDF;Varad Konsolideeritud;;1463941000

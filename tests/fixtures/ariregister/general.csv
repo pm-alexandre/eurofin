@@ -1,0 +1,15 @@
+report_id;taidetud_aruanne_report_id;registrikood;õiguslik vorm;staatus;aruandeaasta;kas konsolideeritud?;period_start;period_end;esitatud_kpv;kas auditeeritud?;valitud aruanne kategooria;minimaalne kategooria andmete alusel;auditi töövõtu liik;audiitori otsuse tüüp;modifikatsioon asjaolu rõhutamine;modifikatsioon muu asjaolu;modifikatsioon tegevuse jatkuvus;Audiitorettevõtja (AEV)
+1637741;;10003666;OÜ;Registrisse kantud;2019;Jah;01.09.2018;31.08.2019;02.03.2020;Jah;Keskmise suurusega ettevõtja;Keskmise suurusega ettevõtja;Audit;Märkusega;;;;11417826
+1823451;;10003666;OÜ;Registrisse kantud;2020;Jah;01.09.2019;31.07.2020;31.01.2021;Jah;Keskmise suurusega ettevõtja;Keskmise suurusega ettevõtja;Audit;Märkusega;;;;11417826
+2145443;;10003666;OÜ;Registrisse kantud;2021;Jah;01.08.2020;31.07.2021;31.01.2022;Jah;Keskmise suurusega ettevõtja;Keskmise suurusega ettevõtja;Audit;Märkusega;;Muu asjaolu;;10096082
+2431958;;10003666;OÜ;Registrisse kantud;2022;Jah;01.08.2021;31.07.2022;31.01.2023;Jah;Keskmise suurusega ettevõtja;Keskmise suurusega ettevõtja;Audit;Märkusega;;;;10096082
+2720444;;10003666;OÜ;Registrisse kantud;2023;Jah;01.08.2022;31.07.2023;31.01.2024;Jah;Keskmise suurusega ettevõtja;Keskmise suurusega ettevõtja;Audit;Märkuseta;;;;16080550
+3059840;;10003666;OÜ;Registrisse kantud;2024;Jah;01.08.2023;31.07.2024;31.01.2025;Jah;Keskmise suurusega ettevõtja;Keskmise suurusega ettevõtja;Audit;Märkuseta;;;;16080550
+3361693;;10003666;OÜ;Registrisse kantud;2025;Jah;01.08.2024;31.07.2025;30.01.2026;Jah;Keskmise suurusega ettevõtja;Väikeettevõtja;Audit;Märkuseta;;;;16080550
+1807226;;10238429;AS;Registrisse kantud;2019;Jah;01.01.2019;31.12.2019;30.10.2020;Jah;Suurettevõtja;Väikeettevõtja;vt PDF;Teostatud (kuid sisu töötlemata, vt dokument);;;;
+2004414;2155027;10238429;AS;Registrisse kantud;2020;Jah;01.01.2020;31.12.2020;28.06.2021;Jah;Suurettevõtja;Väikeettevõtja;vt PDF;Teostatud (kuid sisu töötlemata, vt dokument);;;;
+2285013;2425312;10238429;AS;Registrisse kantud;2021;Jah;01.01.2021;31.12.2021;14.06.2022;Jah;Suurettevõtja;Väikeettevõtja;vt PDF;Teostatud (kuid sisu töötlemata, vt dokument);;;;
+2539885;;10238429;AS;Registrisse kantud;2022;Jah;01.01.2022;31.12.2022;14.06.2023;Jah;Suurettevõtja;Väikeettevõtja;vt PDF;Teostatud (kuid sisu töötlemata, vt dokument);;;;
+2901678;3359504;10238429;AS;Registrisse kantud;2023;Jah;01.01.2023;31.12.2023;19.06.2024;Jah;Suurettevõtja;Väikeettevõtja;vt PDF;Teostatud (kuid sisu töötlemata, vt dokument);;;;
+3204397;;10238429;AS;Registrisse kantud;2024;Jah;01.01.2024;31.12.2024;06.06.2025;Jah;Väikeettevõtja;Väikeettevõtja;vt PDF;Teostatud (kuid sisu töötlemata, vt dokument);;;;
+3491822;;10238429;AS;Registrisse kantud;2025;Jah;01.01.2025;31.12.2025;11.06.2026;Jah;Suurettevõtja;Väikeettevõtja;vt PDF;Teostatud (kuid sisu töötlemata, vt dokument);;;;
