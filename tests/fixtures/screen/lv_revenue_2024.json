@@ -1,0 +1,42 @@
+{
+ "records": [
+  {
+   "id": 2016409,
+   "regcode": 40003053029,
+   "year_ended_on": "2024-12-31T00:00:00",
+   "currency": "EUR",
+   "kind": "UGP",
+   "value": 1125625901
+  },
+  {
+   "id": 1992002,
+   "regcode": 40003520643,
+   "year_ended_on": "2024-12-31T00:00:00",
+   "currency": "EUR",
+   "kind": "UGP",
+   "value": 1101650345
+  },
+  {
+   "id": 2055514,
+   "regcode": 40003032949,
+   "year_ended_on": "2024-12-31T00:00:00",
+   "currency": "EUR",
+   "kind": "UGP",
+   "value": 1057016000
+  }
+ ],
+ "register": [
+  {
+   "regcode": 40003032949,
+   "name": "Akciju sabiedrība \"Latvenergo\""
+  },
+  {
+   "regcode": 40003053029,
+   "name": "SIA \"RIMI LATVIA\""
+  },
+  {
+   "regcode": 40003520643,
+   "name": "\"MAXIMA Latvija\" SIA"
+  }
+ ]
+}

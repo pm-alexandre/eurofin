@@ -39,6 +39,7 @@ from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings as _latest_filings
 from eurofin.latvian import LatvianCompany
 from eurofin.ratios import RATIOS
+from eurofin.screener import screen as _screen
 from eurofin.slovak import SlovakCompany
 from eurofin.sources.ariregister import AriregisterClient
 from eurofin.sources.cvr_search import DanishCompanySearch
@@ -555,6 +556,43 @@ def latest_filings(
             **{str(k): v for k, v in row.items() if k not in ("period_end", "added")},
             "period_end": row["period_end"].isoformat(),
             "added": row["added"].isoformat() if row["added"] else None,
+        }
+        for row in frame.to_dict(orient="records")
+    ]
+
+
+@server.tool()
+def screen_companies(
+    country: Literal["EE", "LV"],
+    metric: str = "revenue",
+    year: int | None = None,
+    top: int = 25,
+    consolidated: bool = False,
+    ascending: bool = False,
+) -> list[dict[str, Any]]:
+    """Rank every company of a country, listed or not, by one figure of one fiscal year.
+
+    For "the largest companies in Estonia by revenue", "the biggest loss makers in Latvia in
+    2024" and the like. Every company files its accounts as open data in these countries. Use a
+    result's "id" (e.g. "EE:10238429") as the company of get_statement.
+
+    Args:
+        country: "EE" (Estonia) or "LV" (Latvia).
+        metric: A line item, e.g. "revenue", "net_income", "total_assets", "total_equity"
+            (list_line_items with source "ee" or "lv" lists them).
+        year: Fiscal year; by default the latest one most companies have filed for.
+        top: Number of companies (at most 500).
+        consolidated: Rank groups by their consolidated figures instead of companies.
+        ascending: Smallest values first (largest losses for net_income).
+    """
+    with _tool_errors():
+        frame = _screen(
+            country, metric, year=year, top=min(top, 500), consolidated=consolidated, ascending=ascending
+        )
+    return [
+        {
+            **{str(k): v for k, v in row.items() if k != "period_end"},
+            "period_end": row["period_end"].isoformat(),
         }
         for row in frame.to_dict(orient="records")
     ]

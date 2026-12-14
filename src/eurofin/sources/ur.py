@@ -30,6 +30,7 @@ from eurofin.exceptions import CompanyNotFound, EurofinError
 logger = logging.getLogger(__name__)
 
 API = "https://data.gov.lv/dati/api/3/action/datastore_search"
+SQL_API = "https://data.gov.lv/dati/api/3/action/datastore_search_sql"
 DATASET = "https://data.gov.lv/dati/lv/dataset/gada-parskatu-finansu-dati"
 USER_AGENT = f"eurofin/{__version__} (+https://github.com/pm-alexandre/eurofin)"
 _MIN_INTERVAL = 0.2  # seconds between requests: the portal states no limit, stay polite
@@ -140,15 +141,35 @@ class UrClient:
         self._last_call = 0.0
 
     def _search(self, resource: str, **params: Any) -> list[dict[str, Any]]:
+        query = {"resource_id": resource, "limit": 1000, **params}
+        if isinstance(query.get("filters"), dict):
+            query["filters"] = json.dumps(query["filters"])
+        return self._call(API, query)
+
+    def sql(self, statement: str) -> list[dict[str, Any]]:
+        """Run a read-only SQL query on the portal's DataStore (tables are resource ids).
+
+        Example:
+            >>> UrClient().sql(f'SELECT COUNT(*) AS n FROM "{REPORTS}"')  # doctest: +SKIP
+        """
+        return self._call(SQL_API, {"sql": statement})
+
+    def names(self, regcodes: list[str]) -> dict[str, str]:
+        """Registered names of some companies: ``{registration number: name}``."""
+        names: dict[str, str] = {}
+        for start in range(0, len(regcodes), 200):
+            chunk = regcodes[start : start + 200]
+            for row in self._search(REGISTER, filters={"regcode": chunk}):
+                names[str(row["regcode"]).zfill(11)] = str(row.get("name") or "")
+        return names
+
+    def _call(self, url: str, query: dict[str, Any]) -> list[dict[str, Any]]:
         wait = _MIN_INTERVAL - (time.monotonic() - self._last_call)
         if wait > 0:
             time.sleep(wait)
         self._last_call = time.monotonic()
-        query = {"resource_id": resource, "limit": 1000, **params}
-        if isinstance(query.get("filters"), dict):
-            query["filters"] = json.dumps(query["filters"])
         try:
-            resp = self._http.get(API, params=query)
+            resp = self._http.get(url, params=query)
             resp.raise_for_status()
             body = resp.json()
         except (httpx.HTTPError, ValueError) as exc:
