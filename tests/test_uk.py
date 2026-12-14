@@ -323,3 +323,17 @@ def test_bare_creditors_need_the_totals_to_agree() -> None:
         [fact("uk:CurrentAssets", 100), fact("uk:Creditors", 50), fact("uk:NetCurrentAssetsLiabilities", 70)]
     )
     assert "uk:Creditors[WithinOneYear]" not in {f.concept for f in total}  # maybe all creditors: not read
+
+
+def test_raw_facts_of_uk_accounts(tmp_path: Path) -> None:
+    from eurofin.company import load_report
+
+    company = UKCompany("01074356", client=client_for(tmp_path))
+    report = load_report(company, 2026)
+    parts = report.query("equity", dimensional=True, own_year=True)
+    capital = parts[parts["dimensions"] == "uk:EquityClassesDimension=uk:ShareCapital"]
+    assert capital["value"].tolist() == [50_014.0]  # tagged twice in the document, one row
+    group = load_report(company, consolidated=True).query("turnover", own_year=True)
+    assert group[group["dimensions"] == ""]["value"].tolist() == [63_948_200.0]
+    by_country = group[group["dimensions"] == "uk:GeographicSegmentsDimension=frs-countries:UnitedKingdom"]
+    assert by_country["value"].tolist() == [63_948_200.0]  # all of it in the UK

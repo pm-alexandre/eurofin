@@ -143,6 +143,20 @@ vinci.annual_report(2024).open()  # open the report in the browser
 `eurofin notes vinci "income tax"`, `eurofin info vinci` and `eurofin open vinci` do the same
 from the command line ([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/report-text.md)).
 
+Go past the standard line items: every figure a report tags, with its concept, unit, period and
+dimensions, as a DataFrame: the company's own extension concepts, equity components, segment
+breakdowns where the company tags them.
+
+```python
+report = vinci.annual_report(2024)
+report.query("revenue", own_year=True)  # every fact whose concept mentions revenue, no comparatives
+report.query("lease liabilities", dimensional=False)  # totals only
+report.query(dimensional=True)  # breakdowns: segments, equity components...
+```
+
+`eurofin facts vinci revenue` does the same from the command line, for listed, Danish and
+Finnish companies.
+
 ## French companies, listed or not
 
 With a free INPI account, eurofin also reads the statutory accounts of any French company,
@@ -238,6 +252,18 @@ report since 2019, company or group, from the e-Business Register's open data
 ```powershell
 eurofin search "tallink grupp" --source ee   # find the registry code
 eurofin show EE:10238429 --consolidated
+```
+
+## Romanian companies
+
+Every Romanian company by fiscal code (CUI), with no account needed: the key figures of its
+annual accounts (turnover, total income and expenses, gross and net profit, assets, debts,
+equity, headcount) that the tax administration ANAF publishes, from 2019
+([details](https://github.com/pm-alexandre/eurofin/blob/main/docs/romanian-companies.md)).
+
+```powershell
+eurofin show RO:160796 -s all   # Automobile Dacia
+eurofin screen RO -n 20         # the 20 largest Romanian companies by turnover
 ```
 
 ## Into a spreadsheet

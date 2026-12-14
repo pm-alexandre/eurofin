@@ -24,13 +24,14 @@ from rich.text import Text
 from eurofin import __version__
 from eurofin._display import pick_scale
 from eurofin.checks import Issue
-from eurofin.company import Company, _check_history_args, compare, load_facts, load_financials
+from eurofin.company import Company, _check_history_args, compare, load_facts, load_financials, load_report
 from eurofin.concepts import (
     DK_LINE_ITEMS,
     EE_LINE_ITEMS,
     FI_LINE_ITEMS,
     LINE_ITEMS,
     LV_LINE_ITEMS,
+    RO_LINE_ITEMS,
     SK_LINE_ITEMS,
     UK_LINE_ITEMS,
     cerfa_formula,
@@ -46,6 +47,7 @@ from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
 from eurofin.latest import latest_filings
 from eurofin.latvian import LatvianCompany
 from eurofin.ratios import RATIOS, Ratios, format_ratio
+from eurofin.romanian import RomanianCompany
 from eurofin.screener import screen
 from eurofin.slovak import SlovakCompany
 from eurofin.sources.ariregister import AriregisterClient
@@ -180,6 +182,7 @@ class SourceChoice(str, Enum):
     lv = "lv"
     ee = "ee"
     gb = "gb"
+    ro = "ro"
 
 
 SourceOpt = Annotated[
@@ -192,9 +195,9 @@ SourceOpt = Annotated[
         "companies (statutory accounts, by IČO); lv: Latvian companies (company or group accounts, "
         "by registration number or name); ee: Estonian companies (key figures, company or group, by "
         "registry code or name); gb: UK companies (Companies House accounts, by company number or name; "
-        "needs CH_API_KEY); auto: inpi for a SIREN, dk for DK:<CVR>, fi for FI:<Business ID>, "
-        "sk for SK:<IČO>, lv for LV:<registration number>, ee for EE:<registry code>, "
-        "gb for GB:<company number>.",
+        "needs CH_API_KEY); ro: Romanian companies (ANAF key figures, by CUI); auto: inpi for a "
+        "SIREN, dk for DK:<CVR>, fi for FI:<Business ID>, sk for SK:<IČO>, lv for LV:<registration "
+        "number>, ee for EE:<registry code>, gb for GB:<company number>, ro for RO:<CUI>.",
     ),
 ]
 
@@ -324,6 +327,13 @@ def search(
             table.add_row(r["name"], f"GB:{r['number']}", r["status"], r["type"], r["created"])
         out.print(table)
         return
+    if source is SourceChoice.ro:
+        err.print(
+            "ANAF has no name search: look up a Romanian company by its fiscal code (CUI), e.g. "
+            "`eurofin show RO:160796`. The CUI is on the company's invoices and website, or at "
+            "https://www.listafirme.ro and https://www.onrc.ro."
+        )
+        raise typer.Exit(1)
     if source is SourceChoice.ee:
         with _friendly_errors(), err.status("Searching the Estonian e-Business Register…"):
             estonian = AriregisterClient().search(name, limit=20)
@@ -433,7 +443,7 @@ def show(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:), e.g. vinci."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:)."
         ),
     ],
     statement: Annotated[
@@ -500,6 +510,8 @@ def show(
                     if isinstance(target, EstonianCompany)
                     else "no cash flow statement tagged (small UK companies need not prepare one)"
                     if isinstance(target, UKCompany)
+                    else "ANAF publishes no cash flow figures for Romanian companies"
+                    if isinstance(target, RomanianCompany)
                     else "no cash flow item reported for these years"
                 )
                 out.print(f"[italic]{stmt.company} — Cash flow: {why}.[/italic]")
@@ -531,7 +543,7 @@ def check(
     company: Annotated[
         str,
         typer.Argument(
-            help="Company name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:)."
+            help="Company name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:)."
         ),
     ],
     years: YearsOpt = None,
@@ -561,7 +573,7 @@ def ratios(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:), e.g. vinci."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:)."
         ),
     ],
     years: YearsOpt = None,
@@ -610,7 +622,7 @@ def history(
     company: Annotated[
         str,
         typer.Argument(
-            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:), e.g. vinci."
+            help="Name, ticker, LEI, SIREN or national number (DK:, FI:, SK:, LV:, EE:, GB:, RO:)."
         ),
     ],
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
@@ -658,6 +670,96 @@ def history(
                 table_to_csv(export, None, index_label="fiscal_year", decimal=mark, sep="\t") or ""
             )
             err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
+
+
+class FactsKind(str, Enum):
+    all = "all"
+    totals = "totals"
+    breakdowns = "breakdowns"
+
+
+@app.command()
+def facts(
+    company: Annotated[
+        str,
+        typer.Argument(
+            help="Name, ticker or LEI of a listed company, or DK: / FI: / GB: and a company number."
+        ),
+    ],
+    search: Annotated[
+        str | None,
+        typer.Argument(
+            help="Words that must all appear in the concept name, e.g. revenue or 'lease liabilities'."
+        ),
+    ] = None,
+    year: Annotated[
+        int | None, typer.Option("--year", "-y", help="Fiscal year (the latest by default).")
+    ] = None,
+    kind: Annotated[
+        FactsKind,
+        typer.Option("--kind", "-k", help="totals (no dimension), breakdowns (segments...) or all."),
+    ] = FactsKind.all,
+    comparatives: Annotated[
+        bool, typer.Option("--comparatives", help="Also the earlier years the report restates.")
+    ] = False,
+    text: Annotated[
+        bool, typer.Option("--text", help="Include text facts (numeric only by default).")
+    ] = False,
+    limit: Annotated[
+        int, typer.Option("--limit", "-n", help="Rows shown (every row goes to --output).")
+    ] = 50,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Save to .csv, .xlsx or .json.")
+    ] = None,
+    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    source: SourceOpt = SourceChoice.auto,
+    consolidated: ConsolidatedOpt = False,
+) -> None:
+    """Every figure an XBRL report tags, filtered: extension concepts and segment breakdowns included.
+
+    The statements map ~40 standard items; this shows everything else, as reported.
+
+    Example: `eurofin facts vinci revenue --kind breakdowns`, `eurofin facts vinci -y 2024 -o vinci.xlsx`.
+    """
+    with _friendly_errors():
+        with err.status(f"Loading the report of {company}…"):
+            target = open_company(company, source=source.value, country=country)
+            report = load_report(target, year, consolidated=consolidated)
+            dimensional = {"all": None, "totals": False, "breakdowns": True}[kind.value]
+            frame = report.query(search, dimensional=dimensional, own_year=not comparatives, text=text)
+        title = f"{target.name} — report {report.id}, fiscal {report.fiscal_year}: {len(frame)} facts"
+        if frame.empty:
+            err.print(f"{title}. Try fewer words, --kind all or --comparatives.")
+            raise typer.Exit(1)
+        table = Table(title=title, title_justify="left", header_style="bold")
+        table.add_column("concept", overflow="fold")
+        table.add_column("value", justify="right")
+        table.add_column("unit", no_wrap=True)
+        table.add_column("period", no_wrap=True)
+        table.add_column("dimensions", overflow="fold")
+        for row in frame.head(limit).to_dict(orient="records"):
+            value = row["value"]
+            shown = f"{value + 0.0:,.0f}" if isinstance(value, float) and value == int(value) else str(value)
+            if isinstance(value, str) and len(value) > 80:
+                shown = value[:80] + "…"
+            start = row["period_start"]
+            period = f"{start} to {row['period_end']}" if start is not None else str(row["period_end"])
+            unit = str(row["unit"] or "").split(":", 1)[-1]
+            table.add_row(row["concept"], shown, unit, period, row["dimensions"])
+        out.print(table)
+        if len(frame) > limit:
+            err.print(f"{len(frame) - limit} more rows: raise --limit or save them with -o.")
+        if output is not None:
+            suffix = output.suffix.lower()
+            if suffix == ".csv":
+                frame.to_csv(output, index=False)
+            elif suffix == ".xlsx":
+                frame.to_excel(output, index=False)
+            elif suffix == ".json":
+                frame.to_json(output, orient="records", indent=2, date_format="iso")
+            else:
+                raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
+            err.print(f"Saved to {output}")
 
 
 def _history_table(frame: pd.DataFrame, per_share: bool) -> Table:
@@ -769,6 +871,11 @@ def items(
         for uk in UK_LINE_ITEMS:
             if kind is None or uk.statement == kind:
                 table.add_row(uk.name, uk.statement, uk.label, "\n".join(uk.concepts))
+    if source is SourceChoice.ro:
+        table.add_column("ANAF indicators (ro:)", overflow="fold")
+        for ro in RO_LINE_ITEMS:
+            if kind is None or ro.statement == kind:
+                table.add_row(ro.name, ro.statement, ro.label, cerfa_formula(ro.layouts["ro"], prefix=""))
         out.print(table)
         return
     if source is SourceChoice.ee:
@@ -1056,7 +1163,7 @@ def find(
 
 @app.command("screen")
 def screen_command(
-    country: Annotated[str, typer.Argument(help="EE (Estonia) or LV (Latvia).")],
+    country: Annotated[str, typer.Argument(help="EE (Estonia), LV (Latvia) or RO (Romania).")],
     metric: Annotated[
         str, typer.Option("--metric", "-m", help="Line item or ratio to rank by (e.g. net_margin).")
     ] = "revenue",

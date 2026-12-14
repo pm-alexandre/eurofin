@@ -18,8 +18,9 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from eurofin.concepts import EE_LINE_ITEMS, LV_LINE_ITEMS, FrenchLineItem
+from eurofin.concepts import EE_LINE_ITEMS, LV_LINE_ITEMS, RO_LINE_ITEMS, FrenchLineItem
 from eurofin.ratios import AccountsKind, Ratio, get_ratio, is_ratio, ratios_for
+from eurofin.sources.anaf import AnafClient
 from eurofin.sources.ariregister import AriregisterClient
 from eurofin.sources.ur import REPORTS, SCALES, TABLES, UrClient
 
@@ -36,7 +37,7 @@ SCREEN_COLUMNS = [
     "concept",
     "accounts",
 ]
-SCREEN_COUNTRIES = ("EE", "LV")
+SCREEN_COUNTRIES = ("EE", "LV", "RO")
 _EE_GROUP = "Consolidated"
 _EE_PDF_GROUP = " Konsolideeritud"
 _EE_NON_PROFIT = {"MTÜ", "SA", "KÜ", "AMETÜ", "MPÜ", "TÜH"}
@@ -71,6 +72,8 @@ def _line_items(country: str) -> list[FrenchLineItem]:
         return list(EE_LINE_ITEMS)
     if country == "LV":
         return [i for i in LV_LINE_ITEMS if len(i.layouts["lv"]) == 1]
+    if country == "RO":
+        return list(RO_LINE_ITEMS)
     raise ValueError(
         f"Screening covers {', '.join(SCREEN_COUNTRIES)} (every company of the country, from the "
         f"national registry's open data), not {country!r}."
@@ -110,12 +113,14 @@ def screen(
     min_revenue: float | None = None,
     ee_client: AriregisterClient | None = None,
     lv_client: UrClient | None = None,
+    ro_client: AnafClient | None = None,
 ) -> pd.DataFrame:
     """Rank every company of a country by one figure or ratio of one fiscal year.
 
     Args:
-        country: ``"EE"`` (Estonia) or ``"LV"`` (Latvia): every company files its accounts as open
-            data there, listed or not.
+        country: ``"EE"`` (Estonia), ``"LV"`` (Latvia) or ``"RO"`` (Romania): every company's
+            accounts are open data there, listed or not. Romania's yearly files (about 90 MB) are
+            downloaded on first use and cached.
         metric: A line item (``revenue``, ``net_income``, ``total_assets``...) or a ratio
             (``net_margin``, ``return_on_equity``, ``equity_ratio``...); see :func:`screen_metrics`.
         year: Fiscal year (by default the latest one most companies have filed for).
@@ -145,11 +150,15 @@ def screen(
     year = year if year is not None else default_year()
     if min_revenue is not None and "revenue" not in {i.name for i in items}:
         items.append(_item(country, "revenue"))
+    if country == "RO" and consolidated:
+        raise ValueError("Romanian open data holds companies' own accounts only: no consolidated figures.")
     if country == "LV" and ratio is None and min_revenue is None:
         frame = _screen_lv(items[0], year, top, consolidated, ascending, lv_client or UrClient())
     else:
         if country == "EE":
             table = _ee_table(items, year, consolidated, ee_client or AriregisterClient())
+        elif country == "RO":
+            table = _ro_table(items, year, ro_client or AnafClient())
         else:
             table = _lv_table(items, year, consolidated, lv_client or UrClient(), min_revenue)
         frame = _rank_values(table, metric, ratio, min_revenue)
@@ -157,6 +166,10 @@ def screen(
     frame = frame.reset_index(drop=True)
     if country == "LV" and "company" not in frame:
         frame.insert(0, "company", _lv_names(frame["id"], lv_client or UrClient()))
+    if country == "RO":
+        cuis = [str(i).removeprefix("RO:") for i in frame["id"]]
+        names = (ro_client or AnafClient()).names(cuis)
+        frame.insert(0, "company", [names.get(c, f"CUI {c}") for c in cuis])
     frame.insert(0, "rank", range(1, len(frame) + 1))
     return frame[SCREEN_COLUMNS]
 
@@ -424,3 +437,42 @@ def _lv_names(ids: pd.Series, client: UrClient) -> list[str]:
     regcodes = [str(i).split(":", 1)[1] for i in ids]
     names = client.names(regcodes) if regcodes else {}
     return [names.get(c) or f"registration number {c}" for c in regcodes]
+
+
+# -- Romania: ANAF's yearly bulk files --------------------------------------------------------------
+
+
+def _ro_table(items: list[FrenchLineItem], year: int, client: AnafClient) -> pd.DataFrame:
+    """One row per company reporting at least one of the items, ``v:``/``c:`` columns per item.
+
+    An item made of several indicators (profit minus loss) adds those reported, as for a single
+    company (:mod:`eurofin.romanian`).
+    """
+    data = client.bulk(year)
+    present = pd.Series(False, index=data.index)
+    columns: dict[str, Any] = {}
+    for item in items:
+        lines = item.layouts["ro"]
+        reported = pd.concat([data[line.code].notna() for line in lines], axis=1)
+        any_reported = reported.any(axis=1)
+        total = sum(
+            (data[line.code].fillna(0.0) * line.factor for line in lines), pd.Series(0.0, index=data.index)
+        )
+        columns[f"v:{item.name}"] = (total * item.sign + 0.0).where(any_reported)
+        concept = pd.Series("", index=data.index)
+        for i, line in enumerate(lines):
+            text = ("-" if line.factor < 0 else "+") + f"ro:{line.code}"
+            concept = concept + np.where(reported.iloc[:, i], text, "")
+        columns[f"c:{item.name}"] = concept.str.removeprefix("+")
+        present |= any_reported
+    table = data.assign(**columns)[present]
+    return pd.DataFrame(
+        {
+            "id": ("RO:" + table["CUI"].astype(str)).to_numpy(),
+            "fiscal_year": year,
+            "period_end": date(year, 12, 31),
+            "currency": "RON",
+            "accounts": "company",
+            **{c: table[c].to_numpy() for c in columns},
+        }
+    )

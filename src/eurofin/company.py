@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     from eurofin.finnish import FinnishCompany
     from eurofin.french import FrenchCompany
     from eurofin.latvian import LatvianCompany
+    from eurofin.romanian import RomanianCompany
     from eurofin.slovak import SlovakCompany
     from eurofin.uk import UKCompany
 
@@ -603,6 +604,7 @@ AnyCompany = Union[
     "LatvianCompany",
     "EstonianCompany",
     "UKCompany",
+    "RomanianCompany",
 ]
 
 
@@ -635,6 +637,38 @@ def load_financials(
     if consolidated and not isinstance(company, Company):
         raise ValueError(_NO_GROUP_ACCOUNTS.format(name=company.name))
     return company.financials(years, start=start, end=end)
+
+
+def load_report(company: AnyCompany, year: int | None = None, *, consolidated: bool = False) -> Filing:
+    """The XBRL report of fiscal ``year`` (the latest by default), to query its raw facts.
+
+    Listed companies (ESEF), Danish, Finnish and UK companies file XBRL reports. French, Slovak,
+    Latvian and Estonian registries publish form lines instead: their values and the line behind
+    each are in ``statement.details``.
+
+    Raises:
+        ValueError: The company's registry publishes no XBRL report.
+        NoFilingsFound: No report for that year.
+
+    Example:
+        >>> load_report(Company("Vinci"), 2024).query("revenue")  # doctest: +SKIP
+    """
+    fin = (
+        load_financials(company, start=year, end=year, consolidated=consolidated)
+        if year
+        else (load_financials(company, 1, consolidated=consolidated))
+    )
+    reports = [f for f in fin.filings if isinstance(f, Filing)]
+    if fin.filings and not reports:
+        raise ValueError(
+            f"{company.name}: raw facts exist only in XBRL reports (listed companies, Danish, "
+            "Finnish and UK companies). This registry publishes form lines instead: see each "
+            "statement's details (the line behind every value)."
+        )
+    with_facts = [f for f in reports if f.fiscal_year == year] if year else reports
+    if not with_facts:
+        raise NoFilingsFound(f"{company.name}: no report for fiscal year {year}.")
+    return max(with_facts, key=lambda f: f.fiscal_year)
 
 
 def load_facts(
@@ -680,13 +714,14 @@ def compare(
         | LatvianCompany
         | EstonianCompany
         | UKCompany
+        | RomanianCompany
     ],
     metric: str,
     *,
     years: int | None = None,
     start: int | None = None,
     end: int | None = None,
-    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb"] = "auto",
+    source: Literal["auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro"] = "auto",
     client: XbrlFilingsClient | None = None,
     consolidated: bool = False,
 ) -> pd.DataFrame:
@@ -745,6 +780,7 @@ def compare(
                 | LatvianCompany
                 | EstonianCompany
                 | UKCompany
+                | RomanianCompany
             ) = open_company(entry, source=source, esef_client=client)
         else:
             company = entry

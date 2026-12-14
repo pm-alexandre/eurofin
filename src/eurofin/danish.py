@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 
 # "DK:38635212", "FR:552081317": an explicit country before a national company number.
 _PREFIX = re.compile(r"^\s*([A-Za-z]{2})\s*:\s*(.+)$")
-SUPPORTED_COUNTRIES = ("FR", "DK", "FI", "SK", "LV", "EE", "GB")
+SUPPORTED_COUNTRIES = ("FR", "DK", "FI", "SK", "LV", "EE", "GB", "RO")
 
 Basis = Literal["ifrs", "group", "solo"]
 DanishAccounts = Literal["auto", "consolidated", "statutory"]
@@ -66,6 +66,8 @@ def parse_national_id(query: str, country: str | None = None) -> tuple[str, str]
         (('LV', '40003032949'), ('EE', '10238429'))
         >>> parse_national_id("GB:445790"), parse_national_id("SC123456", "gb")
         (('GB', '00445790'), ('GB', 'SC123456'))
+        >>> parse_national_id("RO:RO160796"), parse_national_id("160796", "ro")
+        (('RO', '160796'), ('RO', '160796'))
         >>> parse_national_id("Vinci", "FR") is None
         True
     """
@@ -77,7 +79,7 @@ def parse_national_id(query: str, country: str | None = None) -> tuple[str, str]
         return prefix, _normalise(prefix, number)
     if (
         country is not None
-        and country.upper() in ("DK", "FI", "SK", "LV", "EE", "GB")
+        and country.upper() in ("DK", "FI", "SK", "LV", "EE", "GB", "RO")
         and (
             re.fullmatch(r"[\d\s.\-]{6,11}", query.strip())
             or (country.upper() == "GB" and re.fullmatch(r"[A-Za-z]{2}\d{6}", query.strip()))
@@ -110,6 +112,10 @@ def _normalise(country: str, number: str) -> str:
         from eurofin.sources.companies_house import normalise_company_number
 
         return normalise_company_number(number)
+    if country == "RO":
+        from eurofin.sources.anaf import normalise_cui
+
+        return normalise_cui(number)
     from eurofin.sources.inpi import normalise_siren
 
     return normalise_siren(number)

@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import logging
 import math
+import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
+import pandas as pd
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 
 from eurofin.sources.xbrl_filings import BASE_URL, XbrlFilingsClient
@@ -343,6 +345,70 @@ class Filing(BaseModel):
                     other.value,
                 )
         return best
+
+    def query(
+        self,
+        search: str | None = None,
+        *,
+        dimensional: bool | None = None,
+        own_year: bool = False,
+        text: bool = False,
+    ) -> pd.DataFrame:
+        """Every fact of the report as a table, filtered: the raw material behind the statements.
+
+        Unlike the statements, nothing is mapped or left out: company-specific extension
+        concepts, segment and other dimensional breakdowns, comparatives of earlier years.
+
+        Args:
+            search: Words that must all appear in the concept name (case-insensitive), e.g.
+                ``"revenue"`` or ``"lease liabilities"``; a full concept name works too.
+            dimensional: ``False`` for totals only, ``True`` for breakdowns only (segments,
+                equity components...), ``None`` for both.
+            own_year: Only facts of the report's own fiscal year (no comparatives).
+            text: Include text facts (policies, notes); numeric facts only by default.
+
+        Returns:
+            One row per fact: ``concept``, ``value``, ``unit``, ``decimals``, ``period_start``
+            (empty for an instant), ``period_end``, ``dimensions`` (``"axis=member; ..."``,
+            empty for a total), sorted by concept then newest period first. A figure tagged
+            twice with the same value (statement and note) gives one row.
+
+        Example:
+            >>> Company("Vinci").annual_report(2024).query("revenue", dimensional=True)  # doctest: +SKIP
+        """
+        words = [w for w in re.split(r"[\s_:-]+", (search or "").lower()) if w]
+        rows = []
+        for fact in self.facts():
+            if not text and not (isinstance(fact.value, float) or fact.value is None):
+                continue
+            if dimensional is not None and bool(fact.dimensions) != dimensional:
+                continue
+            if own_year and fact.period_end != self.period_end:
+                continue
+            name = fact.concept.lower()
+            if any(w not in name for w in words) and (search or "").lower() != name:
+                continue
+            rows.append(
+                {
+                    "concept": fact.concept,
+                    "value": fact.value,
+                    "unit": fact.unit,
+                    "decimals": fact.decimals,
+                    "period_start": fact.period_start,
+                    "period_end": fact.period_end,
+                    "dimensions": "; ".join(f"{k}={v}" for k, v in sorted(fact.dimensions.items())),
+                }
+            )
+        table = pd.DataFrame(rows, columns=FACT_COLUMNS)
+        if table.empty:
+            return table
+        # Inline XBRL often tags the same figure twice (statement and note): one row is enough.
+        table = table.drop_duplicates()
+        table = table.sort_values(["concept", "period_end", "dimensions"], ascending=[True, False, True])
+        return table.reset_index(drop=True)
+
+
+FACT_COLUMNS = ["concept", "value", "unit", "decimals", "period_start", "period_end", "dimensions"]
 
 
 def _absolute(url: str | None) -> str | None:

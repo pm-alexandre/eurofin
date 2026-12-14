@@ -8,6 +8,7 @@ makers, the groups with the most assets, the most profitable companies above a g
 |---------|-----------|------|-------|
 | Estonia (`EE`) | about 250,000 reports a year, from 2019 | the e-Business Register's open data, cached locally (see [Estonian companies](estonian-companies.md)) | a few seconds once the files are cached |
 | Latvia (`LV`) | every annual report filed as data, from 2006 | SQL queries on the national open data portal | about 3 seconds; a ratio over every company about 25 seconds, a few seconds with `min_revenue` |
+| Romania (`RO`) | about 970,000 companies' accounts a year (company accounts only) | ANAF's yearly files on data.gov.ro (about 90 MB, cached compressed; see [Romanian companies](romanian-companies.md)) | about 90 seconds the first time for a year, then about 3 seconds |
 
 ## Python
 
@@ -18,6 +19,7 @@ screen("EE", "revenue", year=2024, top=20)  # the 20 largest Estonian companies
 screen("LV", "net_income", ascending=True)  # the largest Latvian losses, latest year
 screen("EE", "total_assets", consolidated=True)  # groups, by their consolidated figures
 screen("EE", "net_margin", min_revenue=10e6)  # ratios, among companies above EUR 10m
+screen("RO", "revenue", year=2024, top=20)  # the 20 largest Romanian companies
 screen_metrics("LV")  # the metrics a country can be ranked on
 ```
 
@@ -27,11 +29,11 @@ The result is a DataFrame, one row per company:
 |--------|---------|
 | `rank` | 1 for the largest value (the smallest with `ascending=True`) |
 | `company` | registered name |
-| `id` | `EE:<registry code>` or `LV:<registration number>`: pass it to `open_company`, `eurofin show` or `compare` |
+| `id` | `EE:<registry code>`, `LV:<registration number>` or `RO:<CUI>`: pass it to `open_company`, `eurofin show` or `compare` |
 | `fiscal_year`, `period_end` | the fiscal year and its closing date |
 | `value` | in full currency units, signed as in the statements (costs and losses negative); for a ratio, a fraction (0.12 = 12 %) or a multiple |
-| `currency` | `EUR` (Latvian reports before 2014: `LVL`) |
-| `concept` | the element or column read (`ee:Revenue`, `ee:pdf:Müügitulu`, `lv:net_turnover`), or the ratio's formula (`net_income / revenue`) |
+| `currency` | `EUR` (Latvian reports before 2014: `LVL`), `RON` for Romania |
+| `concept` | the element or column read (`ee:Revenue`, `ee:pdf:Müügitulu`, `lv:net_turnover`, `ro:I13`), or the ratio's formula (`net_income / revenue`) |
 | `accounts` | `company`, `group` or `non-profit` |
 
 Without `year`, the latest fiscal year most companies have filed for is used: annual reports
@@ -77,3 +79,10 @@ Keep in mind what is being compared:
   filing, not a turnover comparable to a retailer's.
 - The ranking covers the reports published so far: a company that has not filed for the year
   yet is missing.
+
+## Figures as filed
+
+Rankings show each company's figures exactly as it filed them, errors included. In Romania's
+2024 accounts, a company with eight employees and no turnover reports about a trillion lei of
+assets, and so tops the total assets ranking. `min_revenue` leaves such outliers out, and
+opening the company (`eurofin show RO:<CUI> --from 2019`) shows whether a figure is plausible.

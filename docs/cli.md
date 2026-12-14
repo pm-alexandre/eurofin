@@ -34,6 +34,7 @@ eurofin show SK:00681300                    # a Slovak company by IČO (or --cou
 eurofin show LV:40003032949                 # a Latvian company by registration number (or --country LV)
 eurofin show EE:10238429 --consolidated     # an Estonian group by registry code (or --country EE)
 eurofin show GB:02897158                    # a UK company by company number (CH_API_KEY needed)
+eurofin show RO:160796                      # a Romanian company by fiscal code (CUI)
 ```
 
 `--full` shows the statement the way the company published it (its lines, order and signs)
@@ -126,6 +127,23 @@ eurofin info asml                    # legal form, registered office, activities
 eurofin filings vinci                # every report on filings.xbrl.org, with a link
 eurofin open vinci --year 2024       # open the annual report in the browser
 ```
+
+## Every figure of a report
+
+Every fact an XBRL report tags, beyond the ~40 standard items: the company's extension
+concepts, equity components, segment breakdowns where tagged. Listed companies (ESEF), Danish
+(`DK:`), Finnish (`FI:`) and UK (`GB:`) companies.
+
+```bash
+eurofin facts vinci revenue             # facts whose concept contains every word, latest report
+eurofin facts vinci "lease liabilities" --kind totals
+eurofin facts vinci --kind breakdowns   # dimensional facts only (segments, equity components...)
+eurofin facts vinci revenue -y 2024 --comparatives   # with the earlier years the report restates
+eurofin facts vinci -o vinci-facts.xlsx # every numeric fact of the report into a spreadsheet
+```
+
+Values are as reported, in full units. A figure tagged twice with the same value (statement and
+note) is shown once; `--text` adds text facts.
 
 ## Other commands
 
