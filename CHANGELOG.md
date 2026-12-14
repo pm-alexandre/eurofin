@@ -112,8 +112,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 - Listed companies: a report of another company listed under the company's LEI on
   filings.xbrl.org is no longer used. Romgaz's 2021 year showed PREFAB SA's figures (equity
-  221 million lei instead of 8,981 million); the company's own version of the same date is now
-  taken, and when there is none the year is left out and `check()` says why.
+  221 million lei instead of 8,981 million); when another version of the same closing date names
+  the company, that one is taken (a different name alone never discards a report: "Grupo
+  Inditex" files for Industria de Diseño Textil).
 - `compare()` warns about mixed group and single-company accounts without calling every
   registry's accounts French.
 - `check()` no longer reports a nil revenue or total (a dormant company) as a sign error; only

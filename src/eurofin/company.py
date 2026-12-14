@@ -99,7 +99,6 @@ class Company:
         self.lei, self.name = self._resolve(query.strip(), country)
         self._filings: list[Filing] | None = None
         self._versions: dict[date, list[Filing]] = {}  # every filing of a closing date, newest first
-        self._foreign: dict[str, Issue] = {}  # reports of another company filed under this LEI
 
     def _resolve(self, query: str, country: str | None) -> tuple[str, str]:
         if _LEI_RE.match(query.upper()):
@@ -194,26 +193,33 @@ class Company:
             )
         return list(self._filings)
 
-    def _own_version(self, filing: Filing) -> Filing | None:
-        """``filing``, or another version filed for the same date if it is another company's report."""
+    def _own_version(self, filing: Filing) -> Filing:
+        """The version of ``filing``'s closing date that names this company, when another one does.
+
+        filings.xbrl.org sometimes lists another company's report under a LEI next to the
+        company's own (PREFAB SA's 2021 report under Romgaz's, added the same day). Names alone
+        cannot condemn a report ("Grupo Inditex" files for Industria de Diseño Textil), so a
+        version is only passed over for one of the same date that does carry the company's name.
+        """
         candidates = self._versions.get(filing.period_end, [filing])
+        if len(candidates) < 2 or self._names_company(filing):
+            return filing
         for candidate in candidates:
-            reporter = candidate._entity_name()
-            if reporter == candidate.lei or same_company(self.name, reporter):
-                if candidate is not filing:
-                    logger.info("%s: using filing %s for %s", self.name, candidate.id, filing.period_end)
+            if candidate is not filing and self._names_company(candidate):
+                logger.warning(
+                    "%s: filing %s for %s is %r's report; using filing %s",
+                    self.name,
+                    filing.id,
+                    filing.period_end,
+                    filing._entity_name(),
+                    candidate.id,
+                )
                 return candidate
+        return filing
+
+    def _names_company(self, filing: Filing) -> bool:
         reporter = filing._entity_name()
-        issue = Issue(
-            filing.fiscal_year,
-            "other company",
-            f"the report filed under this LEI for {filing.period_end} (filing {filing.id}) is "
-            f"{reporter!r}'s, not {self.name!r}'s: left out",
-        )
-        if filing.id not in self._foreign:
-            logger.warning("%s: %s", self.name, issue.message)
-        self._foreign[filing.id] = issue
-        return None
+        return reporter == filing.lei or same_company(self.name, reporter)
 
     def annual_filings(
         self, count: int | None = None, *, start: int | None = None, end: int | None = None
@@ -250,8 +256,6 @@ class Company:
                 logger.info("%s: skipping interim report closing on %s", self.name, filing.period_end)
                 continue
             own = self._own_version(filing)
-            if own is None:
-                continue
             if own is not filing:
                 closing = own.annual_period_end()
                 if closing is None:
@@ -318,15 +322,7 @@ class Company:
             expected = range(start, last + 1)
         elif years is not None and len(filings) < years:
             logger.info("%s: only %d filing(s) available out of %d requested", self.name, len(filings), years)
-        return Financials(self.name, filings, expected_years=expected, notes=self._notes_for(filings))
-
-    def _notes_for(self, filings: list[Filing]) -> list[Issue]:
-        """Reports left out because they are another company's, in the years of ``filings``."""
-        years = {f.fiscal_year for f in filings}
-        low, high = min(years), max(years)
-        return [
-            i for i in self._foreign.values() if i.fiscal_year is not None and low <= i.fiscal_year <= high
-        ]
+        return Financials(self.name, filings, expected_years=expected)
 
     def facts(self, metric: str, *, start: int | None = None, end: int | None = None) -> pd.DataFrame:
         """Return the long history of one line item, across every annual report available.
@@ -362,7 +358,7 @@ class Company:
             raise self._no_filings(_describe_span(None, start, end))
         years = [f.fiscal_year for f in filings]
         expected = _history_years(years, start, end)
-        return Financials(self.name, filings, expected, notes=self._notes_for(filings)).history(metric)
+        return Financials(self.name, filings, expected).history(metric)
 
     def annual_report(self, year: int | None = None) -> Filing:
         """The annual report of fiscal ``year`` (the latest by default).
@@ -705,7 +701,8 @@ def same_company(registered: str, reported: str) -> bool:
 
     filings.xbrl.org occasionally lists another company's report under a LEI (Romgaz's 2021
     entry is PREFAB SA's report). Names differ legitimately (abbreviations, legal forms, "Renault"
-    and "Renault Group"), so only names sharing no distinctive word at all count as different.
+    and "Renault Group"), so only names sharing no distinctive word at all count as different;
+    even then the name may be an acronym ("Grupo Inditex"), so this alone never discards a report.
 
     Example:
         >>> same_company('SOCIETATEA NATIONALA DE GAZE NATURALE "ROMGAZ" SA', "S.N.G.N. ROMGAZ S.A.")

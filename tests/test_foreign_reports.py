@@ -45,20 +45,26 @@ def test_names_of_the_same_company() -> None:
     assert same_company("ASML Holding N.V.", "ASML Holding NV")
     assert same_company("AS Tallink Grupp", "Tallink Grupp AS")
     assert same_company("Air Liquide S.A", "")  # no name in the report: nothing to say
+    assert not same_company("INDUSTRIA DE DISEÑO TEXTIL, S.A.", "Grupo Inditex")  # hence no discarding
 
 
-def test_the_company_s_own_version_is_used(cache_dir: Path) -> None:
+def test_the_company_s_own_version_is_used(cache_dir: Path, caplog: Any) -> None:
     # PREFAB's report (2701) comes first in the list: it used to be the one shown for Romgaz.
     romgaz = Company(ROMGAZ, client=OfflineClient(cache_dir, ["2701", "2702"]))
     fin = romgaz.financials(years=1)
     assert [f.id for f in fin.filings] == ["2702"]
+    assert "PREFAB SA" in caplog.text
     # Romgaz's 2021 annual report (thousand lei): equity 8,981,153; net profit 1,914,987.
     assert fin.balance_sheet().to_df().loc["total_equity", 2021] == 8_981_153_000
     assert fin.income_statement().to_df().loc["net_income", 2021] == 1_914_987_000
     assert fin.check() == []
+    # Listed in the other order, the same version is chosen.
+    reverse = Company(ROMGAZ, client=OfflineClient(cache_dir, ["2702", "2701"]))
+    assert [f.id for f in reverse.annual_filings()] == ["2702"]
 
 
-def test_another_company_s_report_alone_is_left_out(cache_dir: Path, caplog: Any) -> None:
+def test_a_lone_report_is_never_discarded_on_its_name(cache_dir: Path) -> None:
+    # Without a version naming the company, a different name proves nothing ("Grupo Inditex"
+    # files for INDUSTRIA DE DISENO TEXTIL): the report is kept, as filed.
     romgaz = Company(ROMGAZ, client=OfflineClient(cache_dir, ["2701"]))
-    assert romgaz.annual_filings() == []
-    assert "PREFAB SA" in caplog.text
+    assert [f.id for f in romgaz.annual_filings()] == ["2701"]
