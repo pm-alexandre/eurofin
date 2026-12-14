@@ -42,6 +42,9 @@ statement and reports problems:
   cash-flow subtotals = change in cash...), within the reported rounding; when an error equals
   twice one term, the warning says which sign looks inverted;
 - outflows reported as inflows (dividends, capex, lease payments);
+- earnings per share against net income (group share) / weighted average shares, when the
+  report tags all three: a factor of 2 or more means one of them is mis-scaled (an EPS of 326
+  for 3.26 euros, a share count in thousands tagged as units);
 - missing fiscal years and mixed currencies.
 
 ```python

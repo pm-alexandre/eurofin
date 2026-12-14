@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, Any, Literal, Protocol, Union
 import pandas as pd
 
 from eurofin._display import issues_html
-from eurofin.checks import Issue, check_statements
+from eurofin.checks import Issue, check_per_share, check_statements
 from eurofin.concepts import StatementKind, metric_info
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, EurofinError, NoFilingsFound
 from eurofin.filing import Filing
@@ -609,7 +609,12 @@ class Financials:
             [Issue(fiscal_year=2023, check='identity', message='net income = group share + ...')]
         """
         statements = [self.income_statement(), self.balance_sheet(), self.cash_flow()]
-        return self._notes + check_statements(statements, expected_years=self.expected_years)
+        reports = [f for f in self.filings if isinstance(f, Filing)]  # XBRL reports of listed groups
+        return (
+            self._notes
+            + check_statements(statements, expected_years=self.expected_years)
+            + check_per_share(reports)
+        )
 
     def to_excel(self, path: str | Path, *, millions: bool = False, full: bool = False) -> None:
         """Write the three statements to one workbook (one sheet each, plus a ``details`` sheet).
