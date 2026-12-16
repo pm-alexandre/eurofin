@@ -119,7 +119,8 @@ server = MCPServer(
         "(about 250 MB, a few minutes). "
         "Amounts are in full currency units (not millions) unless the "
         "item is per share. Expenses and cash outflows are negative. A null or missing value means the "
-        "company does not report that IFRS item for that year: never guess it. Use list_line_items to "
+        "company does not report that IFRS item for that year: never guess it. Use list_countries for "
+        "country codes and registry number formats, and list_line_items to "
         "know which metrics exist. When get_statement returns warnings, mention them: the published data "
         "itself is inconsistent. Use get_ratios for margins and returns rather than computing them "
         "yourself; quote its formula when you report a ratio. For listed companies, get_report_notes "
@@ -939,6 +940,31 @@ def list_line_items(
         if "consolidated" in r.accounts
     ]
     return items
+
+
+@server.tool()
+def list_countries() -> list[dict[str, Any]]:
+    """List the countries covered, by ISO 3166-1 alpha-2 code, and how to name a company of each.
+
+    "listed" says whether the country's listed groups are covered (source "esef", by name with
+    country=CODE); "registry_number" and "registry_example" say how to write a registry number
+    to read any company of the country (e.g. "DK:54562519"); "note" says why the country's
+    other companies are not covered, when they are not.
+    """
+    from eurofin.countries import COUNTRIES
+
+    return [
+        {
+            "code": c.code,
+            "country": c.name,
+            "listed": c.listed,
+            "registry": c.registry,
+            "registry_number": c.number,
+            "registry_example": c.example,
+            "note": c.note,
+        }
+        for c in COUNTRIES
+    ]
 
 
 def run() -> None:

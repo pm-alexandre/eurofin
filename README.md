@@ -61,7 +61,9 @@ Printing shows millions for readability; `.to_df()` and exports always use full 
 ![eurofin in a terminal: LEGO's accounts from the Danish registry, the largest Estonian companies, and Electrabel's accounts from the National Bank of Belgium](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/registries.gif)
 
 Write the country before the registry number (`DK:54562519`), or search by name with
-`eurofin find NAME`: it looks in every source at once.
+`eurofin find NAME`: it looks in every source at once. Country codes are ISO 3166-1 alpha-2
+(`UK` and `EL` work too); `eurofin countries` lists them with the number format of each
+registry, and `eurofin countries lu` shows how to look up a Luxembourg company.
 
 | Companies | Look up by | Accounts | Years | Try it | Details |
 |---|---|---|---|---|---|
@@ -228,6 +230,8 @@ Finnish companies.
 ## Command line
 
 ```powershell
+uv run eurofin help                                          # every command at a glance
+uv run eurofin countries                                     # country codes and registry numbers
 uv run eurofin find tallink                                  # listed and national registries at once
 uv run eurofin show vinci                                    # income statement, last 3 years
 uv run eurofin show vinci --statement all -o vinci.xlsx      # all statements to Excel
@@ -239,6 +243,7 @@ uv run eurofin history vinci revenue                         # every year availa
 uv run eurofin check lvmh                                    # check the published data
 uv run eurofin search total                                  # find a company and its LEI
 uv run eurofin search MC.PA                                  # or by ticker
+uv run eurofin show total --country FR                       # narrow a name to one country
 uv run eurofin items                                         # available metrics
 ```
 
@@ -258,7 +263,7 @@ Add to `claude_desktop_config.json` (use the folder where you cloned eurofin), t
 ```
 
 Tools: `search_company`, `get_statement`, `compare_companies`, `get_ratios`, `get_history`,
-`list_line_items`.
+`list_line_items`, `list_countries` and more ([full list](https://github.com/pm-alexandre/eurofin/blob/main/docs/mcp.md)).
 
 ## How numbers are produced
 

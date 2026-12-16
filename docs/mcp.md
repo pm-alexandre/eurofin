@@ -18,6 +18,7 @@ Claude Desktop can look up company financials and cite their XBRL source.
 | `get_report_notes(company, topic?, year?, search_text, max_chars)` | Listed companies: the notes to the accounts of an annual report as text (list them, or read the note on a topic such as `"income tax"`) |
 | `query_facts(company, search?, year?, breakdowns?, comparatives, limit)` | Every figure an XBRL report tags (listed, Danish, Finnish companies), filtered by concept name: extension concepts, segment and equity breakdowns, details of notes |
 | `get_company_info(company)` | Listed companies: legal form, registered office, activities, parent and a link to the latest annual report |
+| `list_countries()` | Country codes (ISO 3166-1 alpha-2), whether listed groups are covered, and how to write a registry number for any other company |
 | `list_line_items(source)` | Available metrics and their IFRS concepts (`esef`), French cerfa lines (`inpi`), Danish GAAP concepts (`dk`) Finnish accounting codes (`fi`), Slovak form rows (`sk`), Latvian data columns (`lv`), Estonian elements (`ee`), Belgian heading codes (`be`) or Luxembourg eCDF lines (`lu`) |
 
 A company is a name, ticker, LEI, French SIREN, Danish CVR number written `"DK:38635212"`,

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `eurofin help`: every command at a glance, grouped by what it is for.
+- `eurofin countries [CODE]`, `countries()` and the MCP tool `list_countries`: the country codes
+  (ISO 3166-1 alpha-2), whether each country's listed groups are covered, how to write a
+  registry number for its other companies, and why a country's companies are not covered.
+  `UK` and `EL` (the EU's abbreviations) are accepted for `GB` and `GR` in `country=`,
+  `--country` and as a prefix (`UK:02897158`).
 - README: a shorter storefront (why eurofin, one table of every country with a command to try)
   and a second demo GIF for unlisted companies (`docs/assets/registries.gif`);
   `scripts/make_demo_gif.py --set registries` re-records it from the real CLI output.
