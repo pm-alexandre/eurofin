@@ -16,6 +16,7 @@ import pandas as pd
 from eurofin._display import issues_html
 from eurofin.checks import Issue, check_per_share, check_statements
 from eurofin.concepts import StatementKind, metric_info
+from eurofin.countries import normalise_country
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, EurofinError, NoFilingsFound
 from eurofin.filing import Filing
 from eurofin.full_statements import build_full_statement
@@ -100,7 +101,9 @@ class Company:
     ) -> None:
         self._client = client or XbrlFilingsClient()
         self._tickers = tickers
-        self.lei, self.name = self._resolve(query.strip(), country)
+        self.lei, self.name = self._resolve(
+            query.strip(), None if country is None else normalise_country(country)
+        )
         self._filings: list[Filing] | None = None
         self._versions: dict[date, list[Filing]] = {}  # every filing of a closing date, newest first
 

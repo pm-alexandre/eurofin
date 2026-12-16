@@ -66,6 +66,8 @@ def parse_national_id(query: str, country: str | None = None) -> tuple[str, str]
         (('LV', '40003032949'), ('EE', '10238429'))
         >>> parse_national_id("GB:445790"), parse_national_id("SC123456", "gb")
         (('GB', '00445790'), ('GB', 'SC123456'))
+        >>> parse_national_id("UK:445790"), parse_national_id("445790", "uk")
+        (('GB', '00445790'), ('GB', '00445790'))
         >>> parse_national_id("RO:RO160796"), parse_national_id("160796", "ro")
         (('RO', '160796'), ('RO', '160796'))
         >>> parse_national_id("NO:923 609 016"), parse_national_id("923609016", "no")
@@ -78,8 +80,11 @@ def parse_national_id(query: str, country: str | None = None) -> tuple[str, str]
         True
     """
     match = _PREFIX.match(query)
-    if match and match.group(1).upper() in SUPPORTED_COUNTRIES:
-        prefix, number = match.group(1).upper(), match.group(2)
+    prefix = {"UK": "GB"}.get(match.group(1).upper(), match.group(1).upper()) if match else ""
+    if country is not None:
+        country = {"UK": "GB"}.get(country.strip().upper(), country.strip().upper())
+    if match and prefix in SUPPORTED_COUNTRIES:
+        number = match.group(2)
         if country is not None and country.upper() != prefix:
             raise ValueError(f"{query!r} says {prefix} but country={country!r}")
         return prefix, _normalise(prefix, number)

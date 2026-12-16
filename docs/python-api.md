@@ -14,6 +14,17 @@ inditex = Company("Inditex")  # the usual name, when the registered one differs
 eiffage = Company("Eiffage", country="FR")  # narrow by filing country
 ```
 
+Country codes are ISO 3166-1 alpha-2 (`"UK"` and `"EL"` are read as `"GB"` and `"GR"`).
+`countries()` lists every country eurofin knows, with whether its listed groups are covered
+and how to write a registry number for its other companies:
+
+```python
+from eurofin import countries
+
+countries()  # indexed by code: country, listed, registry, registry_number, registry_example, note
+countries().loc["LU", "registry_example"]  # 'LU:B10807'
+```
+
 If several companies match, `AmbiguousCompany` lists them with their LEI (a company whose
 ticker matches comes first). Tickers come from Wikidata and are cached for 30 days. A US
 ticker such as `NVDA` gives an error pointing to

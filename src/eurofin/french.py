@@ -26,6 +26,7 @@ from eurofin.concepts import (
     cerfa_formula,
     french_items_for,
 )
+from eurofin.countries import normalise_country
 from eurofin.danish import DanishCompany, parse_national_id
 from eurofin.estonian import EstonianCompany
 from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
@@ -490,6 +491,8 @@ def open_company(
         >>> open_company("Vinci")  # doctest: +SKIP
         Company(name='VINCI', lei='213800WFQ334R8UXUG83')
     """
+    if country is not None:
+        country = normalise_country(country)
     national = parse_national_id(query, country) if source == "auto" else None
     if national is not None:
         code, number = national

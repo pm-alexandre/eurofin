@@ -3,6 +3,18 @@
 After `uv sync`, the `eurofin` command is available through `uv run eurofin` (or directly
 once the virtual environment is activated).
 
+## Where to start
+
+```bash
+eurofin help                # every command at a glance, grouped by what it is for
+eurofin countries           # country codes (ISO 3166-1 alpha-2) and registry number formats
+eurofin countries lu        # how to look up a company of one country (code or English name)
+eurofin show total --country FR   # narrow a name search to one country
+```
+
+Country codes are ISO 3166-1 alpha-2, as on filings.xbrl.org; the EU's `UK` and `EL` are read as
+`GB` and `GR`. The same code goes before a registry number: `DK:54562519`, `LU:B10807`.
+
 ## Find a company
 
 ```bash

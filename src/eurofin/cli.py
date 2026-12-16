@@ -42,6 +42,8 @@ from eurofin.concepts import (
     french_items_all,
     metric_info,
 )
+from eurofin.countries import Country, normalise_country
+from eurofin.countries import country as country_info
 from eurofin.danish import DanishCompany
 from eurofin.estonian import EstonianCompany
 from eurofin.exceptions import EurofinError
@@ -78,6 +80,18 @@ app = typer.Typer(
 )
 out = Console()
 err = Console(stderr=True)
+
+
+def _country_code(value: str | None) -> str | None:
+    """--country: an ISO 3166-1 alpha-2 code (UK and EL accepted), checked before any search."""
+    if value is None:
+        return None
+    try:
+        return normalise_country(value)
+    except ValueError as exc:
+        found = country_info(value)
+        hint = f" ({found.name} is {found.code})" if found else ""
+        raise typer.BadParameter(f"{exc}{hint}") from exc
 
 
 class StatementChoice(str, Enum):
@@ -326,7 +340,15 @@ def _copy_statements(stmts: list[Statement], *, millions: bool, decimal: str) ->
 @app.command()
 def search(
     name: Annotated[str, typer.Argument(help="Part of the company name (case-insensitive).")],
-    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code, e.g. FR.")] = None,
+    country: Annotated[
+        str | None,
+        typer.Option(
+            "--country",
+            "-c",
+            help="ISO country code, e.g. FR (see `eurofin countries`).",
+            callback=_country_code,
+        ),
+    ] = None,
     source: SourceOpt = SourceChoice.esef,
 ) -> None:
     """Find companies by name or ticker: LEI, SIREN, CVR, Business ID, LV or EE number."""
@@ -502,7 +524,15 @@ def show(
     years: YearsOpt = None,
     from_year: FromOpt = None,
     to_year: ToOpt = None,
-    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    country: Annotated[
+        str | None,
+        typer.Option(
+            "--country",
+            "-c",
+            help="ISO country code, e.g. FR (see `eurofin countries`).",
+            callback=_country_code,
+        ),
+    ] = None,
     output: Annotated[
         Path | None,
         typer.Option(
@@ -605,7 +635,15 @@ def check(
     years: YearsOpt = None,
     from_year: FromOpt = None,
     to_year: ToOpt = None,
-    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    country: Annotated[
+        str | None,
+        typer.Option(
+            "--country",
+            "-c",
+            help="ISO country code, e.g. FR (see `eurofin countries`).",
+            callback=_country_code,
+        ),
+    ] = None,
     source: SourceOpt = SourceChoice.auto,
     consolidated: ConsolidatedOpt = False,
 ) -> None:
@@ -633,7 +671,15 @@ def ratios(
     years: YearsOpt = None,
     from_year: FromOpt = None,
     to_year: ToOpt = None,
-    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    country: Annotated[
+        str | None,
+        typer.Option(
+            "--country",
+            "-c",
+            help="ISO country code, e.g. FR (see `eurofin countries`).",
+            callback=_country_code,
+        ),
+    ] = None,
     output: Annotated[
         Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx (with formulas) or .json.")
     ] = None,
@@ -680,7 +726,15 @@ def history(
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
     from_year: FromOpt = None,
     to_year: ToOpt = None,
-    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    country: Annotated[
+        str | None,
+        typer.Option(
+            "--country",
+            "-c",
+            help="ISO country code, e.g. FR (see `eurofin countries`).",
+            callback=_country_code,
+        ),
+    ] = None,
     output: Annotated[
         Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx or .json.")
     ] = None,
@@ -763,7 +817,15 @@ def facts(
     output: Annotated[
         Path | None, typer.Option("--output", "-o", help="Save to .csv, .xlsx or .json.")
     ] = None,
-    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")] = None,
+    country: Annotated[
+        str | None,
+        typer.Option(
+            "--country",
+            "-c",
+            help="ISO country code, e.g. FR (see `eurofin countries`).",
+            callback=_country_code,
+        ),
+    ] = None,
     source: SourceOpt = SourceChoice.auto,
     consolidated: ConsolidatedOpt = False,
 ) -> None:
@@ -1032,7 +1094,12 @@ def _ratio_list() -> Table:
 CompanyArg = Annotated[
     str, typer.Argument(help="Name, ticker or LEI of a listed company, e.g. vinci or MC.PA.")
 ]
-CountryOpt = Annotated[str | None, typer.Option("--country", "-c", help="ISO country code.")]
+CountryOpt = Annotated[
+    str | None,
+    typer.Option(
+        "--country", "-c", help="ISO country code, e.g. FR (see `eurofin countries`).", callback=_country_code
+    ),
+]
 
 
 def _listed(company: str, country: str | None) -> Company:
@@ -1158,7 +1225,15 @@ def notes(
 
 @app.command()
 def latest(
-    country: Annotated[str | None, typer.Option("--country", "-c", help="ISO country code, e.g. FR.")] = None,
+    country: Annotated[
+        str | None,
+        typer.Option(
+            "--country",
+            "-c",
+            help="ISO country code, e.g. FR (see `eurofin countries`).",
+            callback=_country_code,
+        ),
+    ] = None,
     year: Annotated[int | None, typer.Option("--year", "-y", help="Fiscal year of the reports.")] = None,
     limit: Annotated[int, typer.Option("--limit", "-n", help="Number of reports.")] = 30,
     output: Annotated[
@@ -1318,6 +1393,155 @@ def screen_command(
                 raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
             err.print(f"Saved to {output}")
         err.print("Open one with `eurofin show <id>`.")
+
+
+_SEARCH_SOURCES = {
+    "FR": "inpi",
+    "DK": "dk",
+    "FI": "fi",
+    "LV": "lv",
+    "EE": "ee",
+    "GB": "gb",
+    "NO": "no",
+    "BE": "be",
+    "LU": "lu",
+}
+
+
+@app.command("countries")
+def countries_command(
+    code: Annotated[
+        str | None,
+        typer.Argument(help="A country code (FR, DK, LU...) or name, to see how to look up its companies."),
+    ] = None,
+) -> None:
+    """Countries covered, their codes (ISO 3166-1 alpha-2) and how to name a company of each.
+
+    Use the code with --country to narrow a search by name (`eurofin show total --country FR`),
+    or before a registry number (`eurofin show DK:54562519`).
+
+    Example: `eurofin countries`, `eurofin countries lu`.
+    """
+    from eurofin.countries import COUNTRIES, country
+
+    with _friendly_errors():
+        if code is not None:
+            found = country(code)
+            if found is None:
+                raise ValueError(
+                    f"eurofin has nothing for {code.upper()!r}: `eurofin countries` lists the codes."
+                )
+            _print_country(found)
+            return
+    table = Table(title="Countries and codes (ISO 3166-1 alpha-2)", title_justify="left", show_lines=False)
+    table.add_column("code", style="bold")
+    table.add_column("country")
+    table.add_column("listed groups")
+    table.add_column("every company: registry number", overflow="fold")
+    order = sorted(COUNTRIES, key=lambda c: (c.registry is None, not c.listed, c.name))
+    for c in order:
+        listed = "[green]yes[/]" if c.listed else "[dim]no[/]"
+        registry = (
+            f"{c.number} [dim](e.g. {c.example})[/]" if c.registry else f"[dim]not covered: {c.note}[/]"
+        )
+        table.add_row(c.code, c.name, listed, registry)
+    out.print(table)
+    out.print(
+        "Listed group by name in one country: [bold]eurofin show NAME --country FR[/]. "
+        "Any company of a registry: [bold]eurofin show DK:54562519[/]. "
+        "Details: [bold]eurofin countries DK[/].",
+        highlight=False,
+    )
+
+
+def _print_country(c: Country) -> None:
+    out.print(f"[bold]{c.name}[/] ({c.code})", highlight=False)
+    if c.listed:
+        out.print(
+            f"  Listed groups: consolidated IFRS accounts from their annual reports (ESEF).\n"
+            f"    eurofin search NAME --country {c.code}\n    eurofin show NAME --country {c.code}",
+            highlight=False,
+        )
+    else:
+        out.print(
+            "  Listed groups: not covered (their reports are not on filings.xbrl.org).", highlight=False
+        )
+    if c.registry:
+        out.print(f"  Every company: {c.registry}.", highlight=False)
+        out.print(f"    Registry number: {c.number}", highlight=False)
+        if c.code in _SEARCH_SOURCES:
+            out.print(f"    eurofin search NAME --source {_SEARCH_SOURCES[c.code]}", highlight=False)
+        out.print(f"    eurofin show {c.example}", highlight=False)
+        if c.note:
+            out.print(f"    Note: {c.note}.", highlight=False)
+    else:
+        out.print(f"  Other companies: not covered ({c.note}).", highlight=False)
+
+
+_GUIDE: list[tuple[str, list[tuple[str, str]]]] = [
+    (
+        "Find a company",
+        [
+            ("find NAME", "search every source at once (listed groups and national registries)"),
+            ("search NAME", "listed groups by name or ticker, with their LEI (--source for one registry)"),
+            ("countries [CODE]", "country codes, and how to write a registry number (DK:, LU:...)"),
+        ],
+    ),
+    (
+        "Financial statements",
+        [
+            ("show COMPANY", "income statement, last 3 years (-s balance, cash-flow, all; --full)"),
+            ("show COMPANY -o file.xlsx", "save to Excel or CSV (--copy: to the clipboard)"),
+            ("history COMPANY ITEM", "one item over every year available"),
+            ("facts COMPANY TEXT", "every figure a report tags, with its XBRL concept"),
+            ("items", "the standard items and ratios (--source for a registry's own lines)"),
+        ],
+    ),
+    (
+        "Analyse",
+        [
+            ("ratios COMPANY", "margins, returns, structure, cash flow, with their formulas"),
+            ("compare A B C -m ITEM", "several companies side by side, one item or ratio"),
+            ("screen COUNTRY", "rank every company of a country (EE, LV, RO) by one figure"),
+            ("check COMPANY", "what does not add up in the published data"),
+        ],
+    ),
+    (
+        "Annual report of a listed group",
+        [
+            ("filings COMPANY", "its reports, with links"),
+            ("notes COMPANY [TITLE]", "the notes to the accounts, as text"),
+            ("info COMPANY", "legal form, address, activities, parent"),
+            ("open COMPANY", "open the report in the browser"),
+            ("latest [COUNTRY]", "the newest reports filed in Europe"),
+        ],
+    ),
+    ("With Claude", [("mcp", "start the MCP server, so Claude answers with real figures")]),
+]
+
+
+@app.command("help")
+def help_command() -> None:
+    """Every command at a glance, with what it is for.
+
+    Example: `eurofin help`; then `eurofin show --help` for one command's options.
+    """
+    table = Table(box=None, show_header=False, pad_edge=False, padding=(0, 2, 0, 0))
+    table.add_column("command", style="bold cyan", no_wrap=True)
+    table.add_column("what it does", overflow="fold")
+    for i, (section, commands) in enumerate(_GUIDE):
+        if i:
+            table.add_row("", "")
+        table.add_row(f"[bold yellow]{section}[/]", "")
+        for command, description in commands:
+            table.add_row(f"  eurofin {command}", description)
+    out.print(table)
+    out.print(
+        "\nCOMPANY is a name, a ticker, an LEI, a SIREN, or a registry number with its country "
+        "(DK:54562519, LU:B10807: see [bold]eurofin countries[/]).\n"
+        "Options of one command: [bold]eurofin show --help[/]. Docs: https://github.com/pm-alexandre/eurofin",
+        highlight=False,
+    )
 
 
 @app.command()
