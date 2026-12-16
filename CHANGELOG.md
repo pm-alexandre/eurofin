@@ -163,6 +163,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   enterprises), like the Estonian one.
 
 ### Fixed
+- A name that is one company's registered name without its legal form now finds it:
+  `Company("Enel")` is "ENEL - SPA" (not also "Genel Energy"), `"Eni"`, `"Ferrari"`,
+  `"Banco Santander"`, `"Sonae"` likewise. Names shared by several companies still list them.
 - Listed companies: a report of another company listed under the company's LEI on
   filings.xbrl.org is no longer used. Romgaz's 2021 year showed PREFAB SA's figures (equity
   221 million lei instead of 8,981 million); when another version of the same closing date names

@@ -52,6 +52,62 @@ def fold_name(text: str) -> str:
     return ascii_name(text).casefold()
 
 
+# Legal forms that end registered names ("ENEL - SPA", "FERRARI N.V.", "SONAE - SGPS, S.A.").
+_LEGAL_FORMS = frozenset(
+    [
+        "sa",
+        "spa",
+        "nv",
+        "se",
+        "ag",
+        "plc",
+        "asa",
+        "ab",
+        "oyj",
+        "abp",
+        "as",
+        "sgps",
+        "sas",
+        "sca",
+        "bv",
+        "kgaa",
+        "ltd",
+        "limited",
+        "oy",
+        "sl",
+        "sau",
+        "aps",
+        "hf",
+        "ehf",
+        "dd",
+        "ad",
+        "doo",
+        "sarl",
+        "sae",
+        "sanv",
+        "tbk",
+    ]
+)
+
+
+def core_name(text: str) -> str:
+    """A company name without its legal form, to tell "Enel" from "Genel Energy".
+
+    Example:
+        >>> core_name("ENEL - SPA"), core_name("FERRARI N.V."), core_name("SONAE - SGPS, S.A.")
+        ('enel', 'ferrari', 'sonae')
+        >>> core_name("Ferrari Group PLC"), core_name("ENI S.p.A."), core_name("Sonaecom - S.G.P.S. S.A.")
+        ('ferrari group', 'eni', 'sonaecom')
+    """
+    # Words are split on spaces, commas and dashes; dots, slashes and apostrophes inside a word
+    # go ("S.G.P.S." -> "sgps", "A/S" -> "as", "L'OREAL" -> "loreal").
+    words = (re.sub(r"[^0-9a-z&]", "", word) for word in re.split(r"[\s,\-–()]+", fold_name(text)))
+    tokens = [word for word in words if word]
+    while len(tokens) > 1 and tokens[-1] in _LEGAL_FORMS:
+        tokens.pop()
+    return " ".join(tokens)
+
+
 def _retry_delay(attempt: int, resp: httpx.Response | None) -> float:
     """Seconds to wait before the next attempt.
 

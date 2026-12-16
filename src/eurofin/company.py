@@ -23,7 +23,7 @@ from eurofin.full_statements import build_full_statement
 from eurofin.notes import Notes
 from eurofin.ratios import AccountsKind, Ratios, compute_ratios, get_ratio, is_ratio
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
-from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, fold_name
+from eurofin.sources.xbrl_filings import XbrlFilingsClient, ascii_name, core_name, fold_name
 from eurofin.statements import Statement, build_statement
 
 if TYPE_CHECKING:
@@ -129,6 +129,10 @@ class Company:
             return exact[0]["lei"], exact[0]["name"]
         if len(matches) == 1:
             return matches[0]["lei"], matches[0]["name"]
+        # "Enel" is "ENEL - SPA" once its legal form is dropped; "Genel Energy" is not.
+        core = [m for m in matches if core_name(m["name"]) == core_name(query)]
+        if len(core) == 1:
+            return core[0]["lei"], core[0]["name"]
         hits = self._ticker_hits(*ticker) if ticker else []
         if not matches:
             if len(hits) == 1:
