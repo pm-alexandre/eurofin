@@ -16,6 +16,15 @@ uv run mkdocs serve                  # this documentation, live
   regenerated with `uv run python scripts/make_fixtures.py`. Full filings are never committed.
 - Every new concept mapping needs a test against a real filing.
 
+## Tour notebook
+
+`notebooks/eurofin_tour.ipynb` is generated and run by a script, so that GitHub and Colab show
+real outputs. Regenerate it after a user-facing change (it needs matplotlib and the network):
+
+```powershell
+uv run --with matplotlib python scripts/make_tour_notebook.py
+```
+
 ## Demo GIF
 
 The GIF in the README is rendered from the real CLI output; regenerate it when the output changes:

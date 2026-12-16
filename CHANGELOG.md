@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Tour notebook (`notebooks/eurofin_tour.ipynb`), runnable on Google Colab: statements,
+  provenance, ratios, comparisons with a chart, data checks, unlisted companies, search and
+  country rankings, report text and exports. `scripts/make_tour_notebook.py` regenerates it.
+
 ### Fixed
 
 - `capex_ppe` (purchase of property, plant and equipment) was empty for every listed group: it

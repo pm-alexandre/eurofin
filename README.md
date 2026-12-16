@@ -41,6 +41,9 @@ eps_diluted                          8.18    8.43    8.65
 
 Printing shows millions for readability; `.to_df()` and exports always use full units.
 
+**Try it without installing anything:** the [tour notebook](https://github.com/pm-alexandre/eurofin/blob/main/notebooks/eurofin_tour.ipynb) runs in your browser on
+[Google Colab](https://colab.research.google.com/github/pm-alexandre/eurofin/blob/main/notebooks/eurofin_tour.ipynb): statements, ratios, a chart, unlisted companies and a country ranking.
+
 ## Why eurofin
 
 - **Listed and unlisted.** Every EU-listed group that publishes an ESEF report, by name, ticker
