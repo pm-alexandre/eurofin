@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Tour notebook (`notebooks/eurofin_tour.ipynb`), runnable on Google Colab: statements,
+  provenance, ratios, comparisons with a chart, data checks, unlisted companies, search and
+  country rankings, report text and exports. `scripts/make_tour_notebook.py` regenerates it.
+
 ## [0.6.0] - 2026-12-16
 
 Unlisted companies from 11 national registries (France's group accounts, Denmark, Finland,

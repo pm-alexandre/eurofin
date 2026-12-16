@@ -29,6 +29,9 @@ eps_basic                            8.28    8.53    8.76
 ...
 ```
 
+Try it without installing anything: the [tour notebook](https://github.com/pm-alexandre/eurofin/blob/main/notebooks/eurofin_tour.ipynb) runs on
+[Google Colab](https://colab.research.google.com/github/pm-alexandre/eurofin/blob/main/notebooks/eurofin_tour.ipynb).
+
 Three ways to use it:
 
 - **[Python API](python-api.md)**: DataFrames, exports to CSV, Excel and JSON.
