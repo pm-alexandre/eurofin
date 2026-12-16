@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   provenance, ratios, comparisons with a chart, data checks, unlisted companies, search and
   country rankings, report text and exports. `scripts/make_tour_notebook.py` regenerates it.
 
+### Fixed
+
+- `capex_ppe` (purchase of property, plant and equipment) was empty for every listed group: it
+  was mapped to an IFRS element that does not exist. It now reads
+  `PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities`, so `free_cash_flow`,
+  `free_cash_flow_margin` and `capex_to_revenue` are filled where a group reports both its
+  property, plant and equipment and its intangible assets purchases. Checked by hand on the 2025
+  reports of Novo Nordisk, Philips and Ahold Delhaize.
+
 ## [0.6.0] - 2026-12-16
 
 Unlisted companies from 11 national registries (France's group accounts, Denmark, Finland,

@@ -918,6 +918,26 @@
    },
    "value": "6224000000.0"
   },
+  "f-317": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2024-12-30T00:00:00/2025-12-29T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2564000000.0"
+  },
+  "f-318": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2024-01-01T00:00:00/2024-12-30T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2299000000.0"
+  },
   "f-32": {
    "decimals": -6,
    "dimensions": {
