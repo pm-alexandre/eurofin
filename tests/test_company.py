@@ -54,6 +54,28 @@ def test_ambiguous_name_lists_candidates() -> None:
     assert "TOTAL GABON" in str(exc.value) and "529900S21EQ1BO4ESM68" in str(exc.value)
 
 
+def test_name_without_legal_form_picks_the_one_company() -> None:
+    entities = [  # registered names, as on filings.xbrl.org
+        {"lei": "259400C3GI6IVAOIM347", "name": "Centrum Medyczne ENEL - MED Spółka Akcyjna"},
+        {"lei": "549300IVCJDWC3LR8F94", "name": "GENEL ENERGY PLC"},
+        {"lei": "WOCMU6HCI0OJWNPRZS33", "name": "ENEL - SPA"},
+        {"lei": "549300RIVY5EX8RCON76", "name": "FERRARI N.V."},
+        {"lei": "984500Y7F9EB3DRC4406", "name": "FERRARI GROUP PLC"},
+        {"lei": "549300WZEEMSSMZ1MP04", "name": "Sonaecom - S.G.P.S. S.A."},
+        {"lei": "549300847SOBT7HY7R50", "name": "SONAE - SGPS, S.A."},
+    ]
+
+    def lookup(query: str) -> str:
+        return Company(query, client=FakeClient(entities)).lei  # type: ignore[arg-type]
+
+    assert lookup("Enel") == "WOCMU6HCI0OJWNPRZS33"
+    assert lookup("ferrari") == "549300RIVY5EX8RCON76"
+    assert lookup("Sonae") == "549300847SOBT7HY7R50"
+    twins = [*entities, {"lei": "815600FERRARIXXXXX12", "name": "Ferrari S.p.A."}]
+    with pytest.raises(AmbiguousCompany):  # two companies are just "Ferrari": never guess
+        Company("Ferrari", client=FakeClient(twins))  # type: ignore[arg-type]
+
+
 def test_not_found_suggests_close_names() -> None:
     with pytest.raises(CompanyNotFound) as exc:
         company("Totalenergy")
