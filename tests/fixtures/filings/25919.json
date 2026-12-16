@@ -517,6 +517,16 @@
    },
    "value": "854000000.0"
   },
+  "f1__s4__3__15": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "entity": "scheme:549300DAQ1CVT6CXN342",
+    "period": "2026-01-01T00:00:00/2026-07-01T00:00:00",
+    "unit": "iso4217:DKK"
+   },
+   "value": "23986000000.0"
+  },
   "f1__s4__3__22": {
    "decimals": -6,
    "dimensions": {
@@ -606,6 +616,16 @@
     "unit": "iso4217:DKK"
    },
    "value": "2778000000.0"
+  },
+  "f1__s4__4__15": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "entity": "scheme:549300DAQ1CVT6CXN342",
+    "period": "2025-01-01T00:00:00/2025-07-01T00:00:00",
+    "unit": "iso4217:DKK"
+   },
+   "value": "28083000000.0"
   },
   "f1__s4__4__22": {
    "decimals": -6,
