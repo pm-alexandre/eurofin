@@ -3,7 +3,7 @@
 [![CI](https://github.com/pm-alexandre/eurofin/actions/workflows/ci.yml/badge.svg)](https://github.com/pm-alexandre/eurofin/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/eurofin)](https://pypi.org/project/eurofin/)
 [![Python](https://img.shields.io/pypi/pyversions/eurofin)](https://pypi.org/project/eurofin/)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](https://github.com/pm-alexandre/eurofin/blob/main/LICENSE)
 
 **Financial statements of European companies, listed or not, in two lines of Python.**
 
@@ -93,7 +93,7 @@ are covered for their listed groups only: [other registries](https://github.com/
 Sources include the National Bank of Belgium and STATEC – Centrale des bilans (CC BY 4.0); each
 country's page gives its source and licence.
 
-> Status: beta (v0.5). Feedback and issues welcome.
+> Status: beta (v0.6). Feedback and issues welcome.
 
 ## Installation
 
@@ -298,7 +298,7 @@ uv run mypy
 uv run mkdocs serve                 # documentation (docs/)
 ```
 
-Full documentation: see [`docs/`](docs/index.md).
+Full documentation: see [`docs/`](https://github.com/pm-alexandre/eurofin/blob/main/docs/index.md).
 
 ## Licence
 

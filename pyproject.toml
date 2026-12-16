@@ -1,7 +1,7 @@
 [project]
 name = "eurofin"
-version = "0.5.0"
-description = "European company financial statements (ESEF/XBRL annual reports) as clean pandas tables, a CLI and an MCP server"
+version = "0.6.0"
+description = "Financial statements of European companies, listed (ESEF reports) or not (11 national registries), as clean pandas tables, a CLI and an MCP server"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -9,7 +9,7 @@ authors = [
     { name = "Alexandre", email = "111090208+pm-alexandre@users.noreply.github.com" }
 ]
 requires-python = ">=3.10"
-keywords = ["finance", "financial statements", "xbrl", "esef", "ifrs", "europe", "pandas", "mcp"]
+keywords = ["finance", "financial statements", "annual accounts", "company registry", "xbrl", "esef", "ifrs", "europe", "pandas", "mcp"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",

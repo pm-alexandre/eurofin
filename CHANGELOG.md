@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
+Unlisted companies from 11 national registries (France's group accounts, Denmark, Finland,
+Slovakia, Latvia, Estonia, the United Kingdom, Romania, Norway, Belgium, Luxembourg), one
+search across every source, country rankings, raw XBRL facts, the text of annual reports, and
+`eurofin help` / `eurofin countries`.
+
 ### Added
 - `eurofin help`: every command at a glance, grouped by what it is for.
 - `eurofin countries [CODE]`, `countries()` and the MCP tool `list_countries`: the country codes
@@ -306,7 +313,8 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/pm-alexandre/eurofin/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/pm-alexandre/eurofin/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/pm-alexandre/eurofin/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/pm-alexandre/eurofin/compare/v0.3.0...v0.3.1
