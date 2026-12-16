@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-17
+
 ### Added
 
 - Tour notebook (`notebooks/eurofin_tour.ipynb`), runnable on Google Colab: statements,
@@ -328,7 +330,8 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/pm-alexandre/eurofin/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/pm-alexandre/eurofin/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/pm-alexandre/eurofin/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/pm-alexandre/eurofin/compare/v0.3.1...v0.4.0
