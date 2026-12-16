@@ -101,6 +101,13 @@ country's page gives its source and licence.
 pip install eurofin
 ```
 
+Then, to find your way around:
+
+```powershell
+eurofin help        # every command at a glance, grouped by what it is for
+eurofin countries   # country codes, and how to write a company's registry number
+```
+
 Or run the command line without installing anything, with [uv](https://docs.astral.sh/uv/):
 
 ```powershell
