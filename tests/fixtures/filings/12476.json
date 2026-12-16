@@ -858,6 +858,16 @@
    },
    "value": "6110000000"
   },
+  "f-299": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2023-01-02T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2434000000"
+  },
   "f-3": {
    "decimals": -6,
    "dimensions": {
@@ -877,6 +887,16 @@
     "unit": "iso4217:EUR"
    },
    "value": "714000000"
+  },
+  "f-300": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2022-01-03T00:00:00/2023-01-02T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2490000000"
   },
   "f-31": {
    "decimals": -6,

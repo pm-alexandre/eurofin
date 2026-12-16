@@ -1118,6 +1118,26 @@
    },
    "value": "6343000000"
   },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzIxLTItMS0xLTEyMzM5NQ_2e360c0b-869d-4dee-968e-1143b07b4137": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2021-01-04T00:00:00/2022-01-03T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2371000000"
+  },
+  "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzIxLTMtMS0xLTEyMzM5NQ_46971d33-e8b2-4325-b53a-a106ea9d6d65": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "entity": "scheme:724500C9GNBV20UYRX36",
+    "period": "2019-12-30T00:00:00/2021-01-04T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "2659000000"
+  },
   "id3VybDovL2RvY3MudjEvZG9jOmExZjNkZGI2YWI1MDQ3MzU5NzNmZDhkMzg4YjBlYjM3L3NlYzphMWYzZGRiNmFiNTA0NzM1OTczZmQ4ZDM4OGIwZWIzN18yNTAvZnJhZzphMTZhMjZhNmMyNDA0ODVlOGE4ZDMwZWRkODI0YmJlNi90YWJsZTplOWMyNzViZTY1NmM0ZTI4YjkzY2Y3NjJlY2I1MGFjZC90YWJsZXJhbmdlOmU5YzI3NWJlNjU2YzRlMjhiOTNjZjc2MmVjYjUwYWNkXzM3LTItMS0xLTEyMzM5NQ_11171894-b5e9-4f9f-a28b-e0f32d7401fd": {
    "decimals": -6,
    "dimensions": {

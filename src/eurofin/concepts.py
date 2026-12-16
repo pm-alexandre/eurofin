@@ -140,10 +140,13 @@ LINE_ITEMS: tuple[LineItem, ...] = (
         "Cash flow from operating activities, continuing operations",
         "CashFlowsFromUsedInOperatingActivitiesContinuingOperations",
     ),
+    # The IFRS element is "...ClassifiedAsInvestingActivities"; there is no plain
+    # "PurchaseOfPropertyPlantAndEquipment". The element that also includes intangibles and
+    # investment property (Michelin) is a different, wider line and is not mapped.
     _c(
         "capex_ppe",
         "Purchase of property, plant and equipment",
-        "PurchaseOfPropertyPlantAndEquipment",
+        "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
         sign=-1,
     ),
     _c(
