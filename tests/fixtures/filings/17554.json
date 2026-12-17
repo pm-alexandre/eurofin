@@ -737,6 +737,26 @@
    },
    "value": "31811000000.0"
   },
+  "f31394": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentTradeReceivables",
+    "entity": "scheme:549300DAQ1CVT6CXN342",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:DKK"
+   },
+   "value": "71949000000.0"
+  },
+  "f31397": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:CurrentTradeReceivables",
+    "entity": "scheme:549300DAQ1CVT6CXN342",
+    "period": "2024-01-01T00:00:00",
+    "unit": "iso4217:DKK"
+   },
+   "value": "64770000000.0"
+  },
   "f31446": {
    "decimals": -6,
    "dimensions": {
@@ -856,6 +876,26 @@
     "unit": "iso4217:DKK"
    },
    "value": "6478000000.0"
+  },
+  "f31576": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TradeAndOtherCurrentPayablesToTradeSuppliers",
+    "entity": "scheme:549300DAQ1CVT6CXN342",
+    "period": "2025-01-01T00:00:00",
+    "unit": "iso4217:DKK"
+   },
+   "value": "28846000000.0"
+  },
+  "f31579": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:TradeAndOtherCurrentPayablesToTradeSuppliers",
+    "entity": "scheme:549300DAQ1CVT6CXN342",
+    "period": "2024-01-01T00:00:00",
+    "unit": "iso4217:DKK"
+   },
+   "value": "25606000000.0"
   },
   "f31618": {
    "decimals": -6,

@@ -79,7 +79,9 @@ is recorded in `details`.
   result a group reports (`FinanceIncomeCost`, positive for a net income); it is never computed
   from `finance_income` and `finance_costs`, which many groups do not report on their own.
   Likewise `interest_expense` (`InterestExpense`) is its own line, never used for
-  `finance_costs`.
+  `finance_costs`, and customers or suppliers alone (`current_trade_receivables`,
+  `current_trade_payables`) never stand in for `trade_receivables` or `trade_payables`, which
+  include other receivables and payables.
 - Net debt is not provided: IFRS has no standard concept for it and each group defines it differently.
 
 ## Units and signs
