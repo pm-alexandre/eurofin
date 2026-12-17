@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Faster downloads of listed companies' reports: the reports a request needs are downloaded up
+  to four at a time, and `compare` loads up to four listed groups side by side (national
+  registries stay one at a time). Vinci's last three years from an empty cache: 207 s before,
+  64 s now; four groups over three years compared in about 5 minutes, then 0.8 s the second
+  time. Calls to filings.xbrl.org stay spaced, across threads too.
+- Company searches and each company's list of reports are cached for 12 hours, so asking again
+  about a company needs no API call. A report filed in the meantime appears once that time has
+  passed.
+- The cache is compressed (gzip): a 7 MB report takes about 0.7 MB on disk. Caches written by
+  0.6 are still read, and compressed on first use.
+
 ## [0.6.1] - 2026-12-17
 
 ### Added

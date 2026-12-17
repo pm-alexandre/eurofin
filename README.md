@@ -289,7 +289,9 @@ Tools: `search_company`, `get_statement`, `compare_companies`, `get_ratios`, `ge
 - Published data is **checked, never corrected**: accounting identities, inverted signs and
   missing years are reported by `financials().check()`, under each table in the CLI, and in
   the MCP `warnings` field.
-- Downloaded reports are cached on disk (`EUROFIN_CACHE_DIR` to change the location).
+- Downloaded reports are cached on disk, compressed (about 1 MB each; `EUROFIN_CACHE_DIR` to
+  change the location). A company's list of reports is kept 12 hours, so asking again is
+  instant; several reports, or several listed groups in `compare`, download side by side.
 
 ## Development
 

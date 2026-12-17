@@ -11,6 +11,7 @@ files the abbreviated (2025) and micro (2024) models, which give a gross margin,
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 from pathlib import Path
@@ -158,7 +159,9 @@ def test_search_and_dispatch(client: NbbClient) -> None:
 def test_cache_keeps_figures_only(client: NbbClient, tmp_path: Path) -> None:
     BelgianCompany(ELECTRABEL, client=client).financials(1)
     cached = "".join(
-        p.read_text(encoding="utf-8", errors="replace") for p in tmp_path.rglob("*") if p.is_file()
+        (gzip.decompress(p.read_bytes()) if p.suffix == ".gz" else p.read_bytes()).decode("utf-8", "replace")
+        for p in tmp_path.rglob("*")
+        if p.is_file()
     )
     assert "9904" in cached
     assert "Entity" not in cached and "Reference number" not in cached

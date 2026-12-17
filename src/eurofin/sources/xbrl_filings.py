@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
+import threading
 import time
 import unicodedata
+from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import httpx
@@ -25,6 +29,10 @@ _RETRY_STATUSES = {429, 500, 502, 503, 504}
 _MAX_RETRIES = 5
 _MAX_WAIT = 120.0  # never wait longer than this between two attempts
 _REPORT_TIMEOUT = 300.0  # seconds
+_PARALLEL_DOWNLOADS = 4  # reports downloaded at the same time, at most (the server is slow per file)
+# Answers that change slowly are kept this long: a second command on the same company then needs
+# no API call at all. A report filed since then shows up once the entry has expired.
+METADATA_MAX_AGE = 12 * 3600.0  # seconds
 
 
 _APOSTROPHES = str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'"})
@@ -145,6 +153,18 @@ class XbrlFilingsClient:
             headers={"User-Agent": USER_AGENT},
         )
         self._last_call = 0.0
+        self._lock = threading.Lock()  # guards _last_call and _loading
+        self._downloads = threading.BoundedSemaphore(_PARALLEL_DOWNLOADS)
+        self._loading: dict[str, threading.Lock] = {}  # one lock per report being downloaded
+
+    def _wait_for_slot(self) -> None:
+        """Keep API calls at least ``_MIN_INTERVAL`` apart, across threads."""
+        with self._lock:
+            slot = max(time.monotonic(), self._last_call + _MIN_INTERVAL)
+            self._last_call = slot
+        wait = slot - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
 
     def _get(
         self,
@@ -156,10 +176,7 @@ class XbrlFilingsClient:
     ) -> httpx.Response:
         """GET with polite spacing, retrying transient network errors and 429/5xx responses."""
         for attempt in range(_MAX_RETRIES + 1):
-            wait = _MIN_INTERVAL - (time.monotonic() - self._last_call)
-            if wait > 0:
-                time.sleep(wait)
-            self._last_call = time.monotonic()
+            self._wait_for_slot()
             last = attempt == _MAX_RETRIES
             resp: httpx.Response | None = None
             try:
@@ -178,7 +195,6 @@ class XbrlFilingsClient:
             backoff = _retry_delay(attempt, resp)
             logger.warning("filings.xbrl.org: %s on %s, retrying in %.0fs", reason, path, backoff)
             time.sleep(backoff)
-            self._last_call = time.monotonic()
         raise AssertionError("unreachable")  # pragma: no cover
 
     def search_entities(self, name: str, country: str | None = None) -> list[dict[str, str]]:
@@ -209,7 +225,16 @@ class XbrlFilingsClient:
         return [{"lei": lei, "name": n} for lei, n in found.items()]
 
     def _search(self, pattern: str, country: str | None) -> dict[str, str]:
-        """One ``ilike`` search on entity names; returns ``{lei: name}``."""
+        """One ``ilike`` search on entity names; returns ``{lei: name}`` (cached 12 hours)."""
+        key = "xf-search-" + hashlib.sha1(f"{pattern}|{country or ''}".encode()).hexdigest()[:20]
+        cached = self.cache.get(key, max_age=METADATA_MAX_AGE)
+        if cached is not None:
+            return dict(cached["entities"])
+        found = self._search_api(pattern, country)
+        self.cache.set(key, {"entities": found})
+        return found
+
+    def _search_api(self, pattern: str, country: str | None) -> dict[str, str]:
         name_filter = {"name": "name", "op": "ilike", "val": f"%{pattern}%"}
         if country is None:
             resp = self._get("/api/entities", params={"filter": json.dumps([name_filter]), "page[size]": 100})
@@ -236,11 +261,20 @@ class XbrlFilingsClient:
             >>> client.get_entity("213800WFQ334R8UXUG83")  # doctest: +SKIP
             {'lei': '213800WFQ334R8UXUG83', 'name': 'VINCI'}
         """
-        resp = self._get("/api/entities", params={"filter[identifier]": lei})
-        data = resp.json()["data"]
-        if not data:
-            return None
-        return {"lei": data[0]["attributes"]["identifier"], "name": data[0]["attributes"]["name"]}
+        key = f"xf-entity-{lei}"
+        cached = self.cache.get(key, max_age=METADATA_MAX_AGE)
+        if cached is None:
+            resp = self._get("/api/entities", params={"filter[identifier]": lei})
+            data = resp.json()["data"]
+            entity = (
+                {"lei": data[0]["attributes"]["identifier"], "name": data[0]["attributes"]["name"]}
+                if data
+                else None
+            )
+            cached = {"entity": entity}
+            self.cache.set(key, cached)
+        entity = cached["entity"]
+        return dict(entity) if entity else None
 
     def list_filings(self, lei: str) -> list[dict[str, Any]]:
         """List a company's filings, most recent period first.
@@ -255,11 +289,16 @@ class XbrlFilingsClient:
             >>> client.list_filings("213800WFQ334R8UXUG83")[0]["period_end"]  # doctest: +SKIP
             '2025-12-31'
         """
-        resp = self._get(
-            "/api/filings",
-            params={"filter[entity.identifier]": lei, "sort": "-period_end", "page[size]": 200},
-        )
-        return [{"id": f["id"], **f["attributes"]} for f in resp.json()["data"]]
+        key = f"xf-filings-{lei}"
+        cached = self.cache.get(key, max_age=METADATA_MAX_AGE)
+        if cached is None:
+            resp = self._get(
+                "/api/filings",
+                params={"filter[entity.identifier]": lei, "sort": "-period_end", "page[size]": 200},
+            )
+            cached = {"filings": [{"id": f["id"], **f["attributes"]} for f in resp.json()["data"]]}
+            self.cache.set(key, cached)
+        return [dict(f) for f in cached["filings"]]
 
     def recent_filings(
         self,
@@ -349,8 +388,39 @@ class XbrlFilingsClient:
         cached = self.cache.get(filing_id)
         if cached is not None:
             return cached
-        logger.info("Downloading filing %s from %s", filing_id, json_url)
-        # Reports weigh several MB and the server can be slow: allow a long read timeout.
-        report: dict[str, Any] = self._get(json_url, timeout=_REPORT_TIMEOUT).json()
-        self.cache.set(filing_id, report)
-        return report
+        with self._lock:
+            loading = self._loading.setdefault(filing_id, threading.Lock())
+        with loading:  # a report asked for twice at once (prefetch and use) is downloaded once
+            cached = self.cache.get(filing_id)
+            if cached is not None:
+                return cached
+            with self._downloads:
+                logger.info("Downloading filing %s from %s", filing_id, json_url)
+                # Reports weigh several MB and the server can be slow: allow a long read timeout.
+                report: dict[str, Any] = self._get(json_url, timeout=_REPORT_TIMEOUT).json()
+            self.cache.set(filing_id, report)
+            return report
+
+    def prefetch(self, reports: Iterable[tuple[str, str]]) -> None:
+        """Download several reports at once (up to 4 in parallel) into the cache.
+
+        filings.xbrl.org serves each report slowly (often 20 s or more for 7 MB), so fetching
+        the reports of several years or companies side by side saves most of the wait. Errors
+        are left for the later :meth:`load_report` call to raise.
+
+        Args:
+            reports: ``(filing_id, json_url)`` pairs; cached ones are skipped.
+
+        Example:
+            >>> vinci = Company("Vinci").filings()[:3]  # doctest: +SKIP
+            >>> client.prefetch([(f.id, f.json_url) for f in vinci])  # doctest: +SKIP
+        """
+        missing = list(dict.fromkeys((i, url) for i, url in reports if not self.cache.has(i)))
+        if len(missing) < 2:
+            return  # nothing to gain: the caller downloads it when it needs it
+        with ThreadPoolExecutor(max_workers=_PARALLEL_DOWNLOADS, thread_name_prefix="eurofin") as pool:
+            for future in [pool.submit(self.load_report, i, url) for i, url in missing]:
+                try:
+                    future.result()
+                except Exception as exc:  # noqa: BLE001 - load_report raises it again where it matters
+                    logger.debug("Prefetch failed: %s", exc)

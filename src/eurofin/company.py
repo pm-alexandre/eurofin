@@ -6,6 +6,7 @@ import logging
 import math
 import re
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -43,6 +44,7 @@ logger = logging.getLogger(__name__)
 
 _LEI_RE = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
 _CLOSING_DRIFT_DAYS = 10
+_PARALLEL_COMPANIES = 4  # listed groups loaded at the same time by compare()
 
 
 class StatementBuilder(Protocol):
@@ -275,6 +277,7 @@ class Company:
             >>> [f.fiscal_year for f in vinci.annual_filings(start=2022, end=2023)]  # doctest: +SKIP
             [2023, 2022]
         """
+        self._prefetch(count, start, end)
         selected: list[Filing] = []
         anchor: Filing | None = None
         for filing in self.filings():
@@ -319,6 +322,26 @@ class Company:
             if len(selected) == count:
                 break
         return selected
+
+    def _prefetch(self, count: int | None, start: int | None, end: int | None) -> None:
+        """Download the reports the selection will most likely open, side by side.
+
+        :meth:`annual_filings` opens reports one at a time (it must read each to know whether
+        it is annual); fetching the likely ones in parallel first saves most of the wait.
+        Companies that also file interim reports (closing dates spread over the year) are left
+        to the one-by-one selection, which skips interim reports without downloading them.
+        """
+        filings = self.filings()
+        if any(_days_apart(f.period_end, filings[0].period_end) > _CLOSING_DRIFT_DAYS for f in filings):
+            return
+        likely = [
+            f
+            for f in filings
+            if (end is None or f.fiscal_year <= end) and (start is None or f.fiscal_year >= start)
+        ]
+        if count is not None:
+            likely = likely[:count]
+        self._client.prefetch((f.id, f.json_url) for f in likely)
 
     def financials(
         self, years: int | None = None, *, start: int | None = None, end: int | None = None
@@ -969,30 +992,15 @@ def compare(
     else:
         name, _, kind, _ = metric_info(metric)
     client = client or XbrlFilingsClient()
-    rows: dict[str, pd.Series] = {}
-    kinds: dict[str, str] = {}
-    for entry in companies:
-        if isinstance(entry, str):
-            from eurofin.french import open_company  # french.py builds on this module
+    from eurofin.french import open_company  # french.py builds on this module
 
-            company: (
-                Company
-                | FrenchCompany
-                | DanishCompany
-                | FinnishCompany
-                | SlovakCompany
-                | LatvianCompany
-                | EstonianCompany
-                | UKCompany
-                | RomanianCompany
-                | NorwegianCompany
-                | BelgianCompany
-                | LuxembourgCompany
-                | BelgianCompany
-                | LuxembourgCompany
-            ) = open_company(entry, source=source, esef_client=client)
-        else:
-            company = entry
+    opened = [
+        open_company(entry, source=source, esef_client=client) if isinstance(entry, str) else entry
+        for entry in companies
+    ]
+
+    def column(company: Any) -> tuple[str, pd.Series]:
+        """The accounts kind and the metric's values of one company, by fiscal year."""
         fin = load_financials(company, years, start=start, end=end, consolidated=consolidated)
         if kind is None:
             get_ratio(metric, fin.accounts)  # raises if the ratio does not apply to these accounts
@@ -1004,7 +1012,17 @@ def compare(
                 "cash_flow": fin.cash_flow,
             }
             table_t = builders[kind](include_empty=True).to_df().T
-        accounts = fin.accounts
+        return fin.accounts, table_t[name] if name in table_t else pd.Series(dtype=float)
+
+    # Listed groups are loaded side by side (their reports download slowly, one server, polite
+    # spacing kept by the shared client); national registries stay one at a time.
+    with ThreadPoolExecutor(max_workers=_PARALLEL_COMPANIES, thread_name_prefix="eurofin") as pool:
+        pending = {i: pool.submit(column, c) for i, c in enumerate(opened) if isinstance(c, Company)}
+        results = [pending[i].result() if i in pending else column(c) for i, c in enumerate(opened)]
+
+    rows: dict[str, pd.Series] = {}
+    kinds: dict[str, str] = {}
+    for company, (accounts, values) in zip(opened, results, strict=True):
         label = company.name
         if label in rows:  # e.g. a listed group and its parent company (SIREN) share one name
             if kinds.get(label) != accounts:
@@ -1014,7 +1032,7 @@ def compare(
                 label = f"{label} ({accounts})"
             else:
                 label = f"{label} #{sum(1 for k in rows if k.startswith(label)) + 1}"
-        rows[label] = table_t[name] if name in table_t else pd.Series(dtype=float)
+        rows[label] = values
         kinds[label] = accounts
     table = pd.DataFrame(rows).T
     if start is not None:  # every requested year gets a column, even if nobody reported it
