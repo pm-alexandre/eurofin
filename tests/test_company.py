@@ -24,6 +24,9 @@ class FakeClient:
     def list_filings(self, lei: str) -> list[dict[str, Any]]:
         return self.filings
 
+    def prefetch(self, reports: Any) -> None:
+        pass
+
 
 ENTITIES = [
     {"lei": "529900S21EQ1BO4ESM68", "name": "TotalEnergies SE"},

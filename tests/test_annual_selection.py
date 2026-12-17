@@ -36,6 +36,10 @@ class OfflineClient(XbrlFilingsClient):
         super().__init__(cache=DiskCache(cache_dir))
         self.lists = {**FILINGS, AHOLD: ahold}
         self.downloaded: list[str] = []
+        self.prefetched: list[list[str]] = []
+
+    def prefetch(self, reports: Any) -> None:
+        self.prefetched.append([filing_id for filing_id, _url in reports])
 
     def get_entity(self, lei: str) -> dict[str, str] | None:
         return {"lei": lei, "name": "NOVO NORDISK A/S" if lei == NOVO else "Ahold Delhaize"}
@@ -147,3 +151,21 @@ def test_invalid_year_range(cache_dir: Path) -> None:
     novo = Company(NOVO, client=OfflineClient(cache_dir, ahold=[]))
     with pytest.raises(ValueError, match="after end"):
         novo.financials(start=2025, end=2021)
+
+
+def test_likely_reports_are_fetched_side_by_side(cache_dir: Path) -> None:
+    client = OfflineClient(cache_dir, ahold=AHOLD_FILINGS)
+    Company(AHOLD, client=client).annual_filings(3)
+    assert client.prefetched == [["23719", "17058", "12476"]]  # 2 Jan and 31 Dec are 2 days apart
+
+    client = OfflineClient(cache_dir, ahold=AHOLD_FILINGS)
+    Company(AHOLD, client=client).annual_filings(start=2022, end=2023)
+    assert client.prefetched == [["12476", "4415"]]
+
+
+def test_companies_with_interim_reports_are_not_prefetched(cache_dir: Path) -> None:
+    # Novo Nordisk files quarterly: prefetching would download interim reports for nothing.
+    client = OfflineClient(cache_dir, ahold=[])
+    Company(NOVO, client=client).annual_filings(2)
+    assert client.prefetched == []
+    assert "21240" not in client.downloaded

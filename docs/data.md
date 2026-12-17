@@ -8,6 +8,13 @@ EU-listed companies publish their annual financial report in the ESEF format: an
 document with XBRL tags. filings.xbrl.org collects these reports and converts them to
 xBRL-JSON, which eurofin downloads (once, then from a local cache).
 
+Reports are immutable once published, so they are cached for good, compressed (a 7 MB report
+takes about 0.7 MB). Company searches and each company's list of reports are cached for 12
+hours: a report filed in the meantime shows up once that time has passed. Reports are
+downloaded up to four at a time (the server is slow per file, typically 20 seconds or more for
+one report), and `compare` loads up to four listed groups side by side. Caches written by
+eurofin 0.6 (plain JSON) are read as they are and compressed on first use.
+
 ## Which facts are used
 
 - Only **consolidated totals**: facts without dimensions (segments, equity components...).
