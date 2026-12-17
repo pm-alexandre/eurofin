@@ -96,7 +96,7 @@ are covered for their listed groups only: [other registries](https://github.com/
 Sources include the National Bank of Belgium and STATEC – Centrale des bilans (CC BY 4.0); each
 country's page gives its source and licence.
 
-> Status: beta (v0.6). Feedback and issues welcome.
+> Status: beta (v0.7). Feedback and issues welcome.
 
 ## Installation
 

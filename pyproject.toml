@@ -1,6 +1,6 @@
 [project]
 name = "eurofin"
-version = "0.6.1"
+version = "0.7.0"
 description = "Financial statements of European companies, listed (ESEF reports) or not (11 national registries), as clean pandas tables, a CLI and an MCP server"
 readme = "README.md"
 license = "MIT"
