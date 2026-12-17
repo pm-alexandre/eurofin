@@ -335,6 +335,26 @@
     "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
     "unit": "iso4217:EUR"
    }
+  },
+  "f-13": {
+   "value": "2605000000.0",
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DepreciationAmortisationAndImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss",
+    "entity": "scheme:724500K5PTPSST86UQ23",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   }
+  },
+  "f-14": {
+   "value": "3096000000.0",
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:DepreciationAmortisationAndImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss",
+    "entity": "scheme:724500K5PTPSST86UQ23",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   }
   }
  }
 }

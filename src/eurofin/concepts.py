@@ -70,6 +70,15 @@ LINE_ITEMS: tuple[LineItem, ...] = (
         "DepreciationAndAmortisationExpense",
         sign=-1,
     ),
+    # Depreciation and amortisation together with impairment losses (net of reversals), as many
+    # groups report them on one line (Heineken, Equinor). A line of its own: never used for
+    # depreciation_amortisation, which excludes impairment.
+    _i(
+        "depreciation_amortisation_impairment",
+        "Depreciation, amortisation and impairment",
+        "DepreciationAmortisationAndImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss",
+        sign=-1,
+    ),
     _i("operating_income", "Operating income", "ProfitLossFromOperatingActivities"),
     _i("finance_income", "Finance income", "FinanceIncome"),
     _i("finance_costs", "Finance costs", "FinanceCosts", sign=-1),
