@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-17
+
+Faster (reports downloaded side by side, a 12-hour cache of company lookups, a cache ten times
+smaller), five new line items for listed groups that fill many empty cells (net financial
+result, interest expense, customers and suppliers alone, depreciation with impairment), and
+Swedish company names.
+
 ### Added
 
 - `financial_result` for listed groups: the net financial result as reported
@@ -370,7 +377,8 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/pm-alexandre/eurofin/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/pm-alexandre/eurofin/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/pm-alexandre/eurofin/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/pm-alexandre/eurofin/compare/v0.4.0...v0.5.0
