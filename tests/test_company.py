@@ -79,6 +79,26 @@ def test_name_without_legal_form_picks_the_one_company() -> None:
         Company("Ferrari", client=FakeClient(twins))  # type: ignore[arg-type]
 
 
+def test_swedish_legal_forms() -> None:
+    entities = [  # registered names, as on filings.xbrl.org
+        {"lei": "5299000EAMGGBEYP7J33", "name": "Volvo Car AB"},
+        {"lei": "549300HGV012CNC8JD22", "name": "Aktiebolaget Volvo"},
+        {"lei": "549300VEBQPHRZBKUX38", "name": "Investor Aktiebolag"},
+        {"lei": "74370058ZYOB0GIYUT38", "name": "Investors House Oyj"},
+        {"lei": "5299001W91BFWSUOVD63", "name": "ERICSSON NIKOLA TESLA d.d."},
+        {"lei": "549300W9JLPW15XIFM52", "name": "Telefonaktiebolaget LM Ericsson"},
+    ]
+
+    def lookup(query: str) -> str:
+        return Company(query, client=FakeClient(entities)).lei  # type: ignore[arg-type]
+
+    assert lookup("Volvo") == "549300HGV012CNC8JD22"  # AB Volvo; Volvo Cars is "Volvo Car"
+    assert lookup("Volvo Car") == "5299000EAMGGBEYP7J33"
+    assert lookup("Investor") == "549300VEBQPHRZBKUX38"
+    with pytest.raises(AmbiguousCompany):  # neither name is just "Ericsson": never guess
+        Company("Ericsson", client=FakeClient(entities))  # type: ignore[arg-type]
+
+
 def test_not_found_suggests_close_names() -> None:
     with pytest.raises(CompanyNotFound) as exc:
         company("Totalenergy")
