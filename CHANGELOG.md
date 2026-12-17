@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `financial_result` for listed groups: the net financial result as reported
+  (`FinanceIncomeCost`), which many groups show instead of separate finance income and costs.
+  Same name as the national registries' line, so `compare(..., "financial_result")` mixes listed
+  and unlisted companies. Checked by hand on Ahold Delhaize 2025 (-647), LVMH 2024 (-792),
+  Airbus 2025 (+268) and AB InBev 2025 (-4,465).
+
 ### Changed
 
 - Faster downloads of listed companies' reports: the reports a request needs are downloaded up
