@@ -26,6 +26,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   impairment on one line, as many groups report them (Heineken 2025: -2,609, Equinor 2025:
   -12,318), never used for `depreciation_amortisation`, which excludes impairment.
 
+### Fixed
+
+- Swedish names: "Volvo" now finds AB Volvo ("Aktiebolaget Volvo") and "Investor" finds
+  Investor AB ("Investor Aktiebolag"); Swedish legal forms are set aside when a name matches
+  several companies, as for "Enel" or "Ferrari". Volvo Cars stays "Volvo Car", and "Ericsson"
+  still lists both companies of that name.
+
 ### Changed
 
 - Faster downloads of listed companies' reports: the reports a request needs are downloaded up

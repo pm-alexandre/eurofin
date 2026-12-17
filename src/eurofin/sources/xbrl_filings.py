@@ -94,8 +94,12 @@ _LEGAL_FORMS = frozenset(
         "sae",
         "sanv",
         "tbk",
+        "aktiebolag",  # Swedish "AB" spelt out: "Investor Aktiebolag", "Sandvik Aktiebolag"
+        "publ",  # Swedish "(publ)": a public company
     ]
 )
+# Legal forms that start registered names: Swedish "Aktiebolaget Volvo" ("the company Volvo").
+_LEADING_LEGAL_FORMS = frozenset(["aktiebolaget"])
 
 
 def core_name(text: str) -> str:
@@ -106,6 +110,10 @@ def core_name(text: str) -> str:
         ('enel', 'ferrari', 'sonae')
         >>> core_name("Ferrari Group PLC"), core_name("ENI S.p.A."), core_name("Sonaecom - S.G.P.S. S.A.")
         ('ferrari group', 'eni', 'sonaecom')
+        >>> core_name("Aktiebolaget Volvo"), core_name("Investor Aktiebolag")
+        ('volvo', 'investor')
+        >>> core_name("Volvo Car AB (publ)")
+        'volvo car'
     """
     # Words are split on spaces, commas and dashes; dots, slashes and apostrophes inside a word
     # go ("S.G.P.S." -> "sgps", "A/S" -> "as", "L'OREAL" -> "loreal").
@@ -113,6 +121,8 @@ def core_name(text: str) -> str:
     tokens = [word for word in words if word]
     while len(tokens) > 1 and tokens[-1] in _LEGAL_FORMS:
         tokens.pop()
+    while len(tokens) > 1 and tokens[0] in _LEADING_LEGAL_FORMS:
+        tokens.pop(0)
     return " ".join(tokens)
 
 
