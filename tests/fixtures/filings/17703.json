@@ -377,6 +377,16 @@
    },
    "value": "2242000000.0"
   },
+  "f0__s2__3__22": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:InterestExpense",
+    "entity": "scheme:969500MOCLNQFNZN0D63",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "391000000.0"
+  },
   "f0__s2__3__27": {
    "decimals": -6,
    "dimensions": {
@@ -476,6 +486,16 @@
     "unit": "iso4217:EUR"
    },
    "value": "2113000000.0"
+  },
+  "f0__s2__4__22": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:InterestExpense",
+    "entity": "scheme:969500MOCLNQFNZN0D63",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "387000000.0"
   },
   "f0__s2__4__27": {
    "decimals": -6,
