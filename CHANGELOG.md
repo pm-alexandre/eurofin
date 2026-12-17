@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   interest alone where a group reports it (Ahold Delhaize 2025: -350, Airbus 2025: -770), or the
   line a company chooses to tag with it (Bouygues' "charges financières", 2024: -391). Never
   mixed with `finance_costs`.
+- `current_trade_receivables` and `current_trade_payables` for listed groups: customers and
+  suppliers alone (`CurrentTradeReceivables`, `TradeAndOtherCurrentPayablesToTradeSuppliers`),
+  next to the existing "trade and other" lines, which many groups do not report (Stellantis
+  2025: 5,662 and 29,999). Checked by hand on Novo Nordisk's 2024 and 2025 reports and on
+  Stellantis 2025.
 
 ### Changed
 

@@ -113,6 +113,8 @@ LINE_ITEMS: tuple[LineItem, ...] = (
     _b("non_current_assets", "Non-current assets", "NoncurrentAssets"),
     _b("inventories", "Inventories", "Inventories"),
     _b("trade_receivables", "Trade and other current receivables", "TradeAndOtherCurrentReceivables"),
+    # Customers alone, without "other" receivables: a line of its own, as the group reports it.
+    _b("current_trade_receivables", "Current trade receivables", "CurrentTradeReceivables"),
     _b("cash_and_equivalents", "Cash and cash equivalents", "CashAndCashEquivalents"),
     _b("current_assets", "Current assets", "CurrentAssets"),
     _b("total_assets", "Total assets", "Assets"),
@@ -135,6 +137,8 @@ LINE_ITEMS: tuple[LineItem, ...] = (
     ),
     _b("current_lease_liabilities", "Current lease liabilities", "CurrentLeaseLiabilities"),
     _b("trade_payables", "Trade and other current payables", "TradeAndOtherCurrentPayables"),
+    # Suppliers alone (IFRS label "Current trade payables"): a line of its own.
+    _b("current_trade_payables", "Current trade payables", "TradeAndOtherCurrentPayablesToTradeSuppliers"),
     _b("current_liabilities", "Current liabilities", "CurrentLiabilities"),
     _b("total_liabilities", "Total liabilities", "Liabilities"),
     _b("total_equity_and_liabilities", "Total equity and liabilities", "EquityAndLiabilities"),
