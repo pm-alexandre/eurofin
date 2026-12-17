@@ -81,7 +81,8 @@ is recorded in `details`.
   Likewise `interest_expense` (`InterestExpense`) is its own line, never used for
   `finance_costs`, and customers or suppliers alone (`current_trade_receivables`,
   `current_trade_payables`) never stand in for `trade_receivables` or `trade_payables`, which
-  include other receivables and payables.
+  include other receivables and payables. `depreciation_amortisation_impairment` (with
+  impairment) never stands in for `depreciation_amortisation` (without).
 - Net debt is not provided: IFRS has no standard concept for it and each group defines it differently.
 
 ## Units and signs

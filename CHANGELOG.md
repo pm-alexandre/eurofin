@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   next to the existing "trade and other" lines, which many groups do not report (Stellantis
   2025: 5,662 and 29,999). Checked by hand on Novo Nordisk's 2024 and 2025 reports and on
   Stellantis 2025.
+- `depreciation_amortisation_impairment` for listed groups: depreciation, amortisation and
+  impairment on one line, as many groups report them (Heineken 2025: -2,609, Equinor 2025:
+  -12,318), never used for `depreciation_amortisation`, which excludes impairment.
 
 ### Changed
 
