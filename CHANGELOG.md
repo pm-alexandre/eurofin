@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Same name as the national registries' line, so `compare(..., "financial_result")` mixes listed
   and unlisted companies. Checked by hand on Ahold Delhaize 2025 (-647), LVMH 2024 (-792),
   Airbus 2025 (+268) and AB InBev 2025 (-4,465).
+- `interest_expense` for listed groups (`InterestExpense`), shown negative like other expenses:
+  interest alone where a group reports it (Ahold Delhaize 2025: -350, Airbus 2025: -770), or the
+  line a company chooses to tag with it (Bouygues' "charges financières", 2024: -391). Never
+  mixed with `finance_costs`.
 
 ### Changed
 

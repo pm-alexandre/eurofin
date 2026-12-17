@@ -78,6 +78,8 @@ is recorded in `details`.
 - Close but different figures are separate lines. `financial_result` is the net financial
   result a group reports (`FinanceIncomeCost`, positive for a net income); it is never computed
   from `finance_income` and `finance_costs`, which many groups do not report on their own.
+  Likewise `interest_expense` (`InterestExpense`) is its own line, never used for
+  `finance_costs`.
 - Net debt is not provided: IFRS has no standard concept for it and each group defines it differently.
 
 ## Units and signs

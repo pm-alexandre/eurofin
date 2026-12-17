@@ -73,6 +73,10 @@ LINE_ITEMS: tuple[LineItem, ...] = (
     _i("operating_income", "Operating income", "ProfitLossFromOperatingActivities"),
     _i("finance_income", "Finance income", "FinanceIncome"),
     _i("finance_costs", "Finance costs", "FinanceCosts", sign=-1),
+    # Interest alone (Ahold, Airbus), a part of finance costs; some groups tag their whole
+    # finance costs line with it (Bouygues' "charges financières"). For banks it is the interest
+    # paid on deposits and debt. Never mixed with finance_costs.
+    _i("interest_expense", "Interest expense", "InterestExpense", sign=-1),
     # The net figure many groups show instead of (or besides) the two lines above: signed,
     # positive for net income (Airbus 2025: 268), negative for a net cost (LVMH 2024: -792).
     # A line of its own, never derived from finance_income and finance_costs. Same name as the
