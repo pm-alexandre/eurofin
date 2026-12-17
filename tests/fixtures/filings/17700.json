@@ -27,6 +27,16 @@
    },
    "value": "28000000.0"
   },
+  "f1__s1__3__17": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:FinanceIncomeCost",
+    "entity": "scheme:IOG4E947OATN0KJYSD45",
+    "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-792000000.0"
+  },
   "f1__s1__3__18": {
    "decimals": -6,
    "dimensions": {
@@ -127,6 +137,16 @@
    },
    "value": "7000000.0"
   },
+  "f1__s1__4__17": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:FinanceIncomeCost",
+    "entity": "scheme:IOG4E947OATN0KJYSD45",
+    "period": "2023-01-01T00:00:00/2024-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-935000000.0"
+  },
   "f1__s1__4__18": {
    "decimals": -6,
    "dimensions": {
@@ -226,6 +246,16 @@
     "unit": "iso4217:EUR"
    },
    "value": "37000000.0"
+  },
+  "f1__s1__5__17": {
+   "decimals": -6,
+   "dimensions": {
+    "concept": "ifrs-full:FinanceIncomeCost",
+    "entity": "scheme:IOG4E947OATN0KJYSD45",
+    "period": "2022-01-01T00:00:00/2023-01-01T00:00:00",
+    "unit": "iso4217:EUR"
+   },
+   "value": "-888000000.0"
   },
   "f1__s1__5__18": {
    "decimals": -6,

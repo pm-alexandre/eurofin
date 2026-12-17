@@ -75,6 +75,9 @@ is recorded in `details`.
 
 - Company-specific extension concepts are never mapped; they remain in `Filing.facts()`.
 - A concept that is not reported gives `NaN`: nothing is estimated or derived.
+- Close but different figures are separate lines. `financial_result` is the net financial
+  result a group reports (`FinanceIncomeCost`, positive for a net income); it is never computed
+  from `finance_income` and `finance_costs`, which many groups do not report on their own.
 - Net debt is not provided: IFRS has no standard concept for it and each group defines it differently.
 
 ## Units and signs
