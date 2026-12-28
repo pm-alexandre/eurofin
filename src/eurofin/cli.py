@@ -46,7 +46,7 @@ from eurofin.countries import Country, normalise_country
 from eurofin.countries import country as country_info
 from eurofin.danish import DanishCompany
 from eurofin.estonian import EstonianCompany
-from eurofin.exceptions import EurofinError
+from eurofin.exceptions import EurofinError, SourceUnavailable
 from eurofin.find import find_company
 from eurofin.finnish import FinnishCompany
 from eurofin.french import FrenchCompany, mixed_accounts_warning, open_company
@@ -133,6 +133,9 @@ def _friendly_errors() -> Iterator[None]:
     """Turn library and network errors into a clear message and a non-zero exit code."""
     try:
         yield
+    except SourceUnavailable as exc:
+        err.print(f"[bold red]Network error:[/] {exc}", highlight=False)
+        raise typer.Exit(2) from exc
     except (EurofinError, ValueError) as exc:
         err.print(f"[bold red]Error:[/] {exc}", highlight=False)
         raise typer.Exit(1) from exc

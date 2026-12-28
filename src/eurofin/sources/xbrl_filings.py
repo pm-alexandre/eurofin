@@ -9,15 +9,16 @@ import re
 import threading
 import time
 import unicodedata
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from typing import Any
 
 import httpx
 
 from eurofin import __version__
 from eurofin.cache import DiskCache
-from eurofin.exceptions import EurofinError
+from eurofin.exceptions import EurofinError, SourceUnavailable
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +28,10 @@ USER_AGENT = f"eurofin/{__version__} (+https://github.com/pm-alexandre/eurofin)"
 _MIN_INTERVAL = 0.5  # seconds between two API calls (be polite with a free service)
 _RETRY_STATUSES = {429, 500, 502, 503, 504}
 _MAX_RETRIES = 5
+_MAX_CONNECTION_RETRIES = 2  # when the server cannot be reached at all: say so within a minute
+_CONNECT_TIMEOUT = 10.0  # seconds
+_STALE_TIMEOUT = 8.0  # seconds; short, as an older saved answer can be used instead
+_OUTAGE_PAUSE = 60.0  # seconds during which saved answers are used without asking again
 _MAX_WAIT = 120.0  # never wait longer than this between two attempts
 _REPORT_TIMEOUT = 300.0  # seconds
 _PARALLEL_DOWNLOADS = 4  # reports downloaded at the same time, at most (the server is slow per file)
@@ -141,6 +146,13 @@ def _retry_delay(attempt: int, resp: httpx.Response | None) -> float:
     return min(float(2**attempt), _MAX_WAIT)
 
 
+def _unavailable(reason: str) -> SourceUnavailable:
+    return SourceUnavailable(
+        f"filings.xbrl.org does not answer ({reason}). It holds the reports of listed groups, and what "
+        "you asked for is not saved on this computer yet. Try again later; other sources still work."
+    )
+
+
 class XbrlFilingsClient:
     """Thin client for filings.xbrl.org with polite rate limiting and an on-disk report cache.
 
@@ -158,12 +170,14 @@ class XbrlFilingsClient:
         self.cache = cache or DiskCache()
         self._http = http or httpx.Client(
             base_url=BASE_URL,
-            timeout=60,
+            timeout=httpx.Timeout(60, connect=_CONNECT_TIMEOUT),
             follow_redirects=True,
             headers={"User-Agent": USER_AGENT},
         )
         self._last_call = 0.0
         self._lock = threading.Lock()  # guards _last_call and _loading
+        self._down_until = 0.0  # after a failure, saved answers are used until then
+        self._outdated: dict[str, float] = {}  # expired answers used during an outage: when saved
         self._downloads = threading.BoundedSemaphore(_PARALLEL_DOWNLOADS)
         self._loading: dict[str, threading.Lock] = {}  # one lock per report being downloaded
 
@@ -183,29 +197,81 @@ class XbrlFilingsClient:
         *,
         timeout: float | None = None,
         headers: dict[str, str] | None = None,
+        retries: int = _MAX_RETRIES,
     ) -> httpx.Response:
-        """GET with polite spacing, retrying transient network errors and 429/5xx responses."""
-        for attempt in range(_MAX_RETRIES + 1):
+        """GET with polite spacing, retrying transient network errors and 429/5xx responses.
+
+        Raises:
+            SourceUnavailable: The server still does not answer after the retries.
+            httpx.HTTPStatusError: It refuses the request (404...).
+        """
+        limits = self._http.timeout if timeout is None else httpx.Timeout(timeout, connect=_CONNECT_TIMEOUT)
+        for attempt in range(retries + 1):
             self._wait_for_slot()
-            last = attempt == _MAX_RETRIES
             resp: httpx.Response | None = None
             try:
-                resp = self._http.get(
-                    path, params=params, headers=headers, timeout=timeout or self._http.timeout
-                )
+                resp = self._http.get(path, params=params, headers=headers, timeout=limits)
             except httpx.TransportError as exc:
-                if last:
-                    raise
-                reason = f"{type(exc).__name__}"
+                reason = type(exc).__name__
+                unreachable = isinstance(exc, (httpx.ConnectError, httpx.ConnectTimeout))
+                if attempt >= (min(retries, _MAX_CONNECTION_RETRIES) if unreachable else retries):
+                    raise _unavailable(reason) from exc
             else:
-                if resp.status_code not in _RETRY_STATUSES or last:
+                if resp.status_code not in _RETRY_STATUSES:
                     resp.raise_for_status()
                     return resp
                 reason = f"HTTP {resp.status_code}"
+                if attempt == retries:
+                    raise _unavailable(reason)
             backoff = _retry_delay(attempt, resp)
             logger.warning("filings.xbrl.org: %s on %s, retrying in %.0fs", reason, path, backoff)
             time.sleep(backoff)
         raise AssertionError("unreachable")  # pragma: no cover
+
+    def _saved_or(self, key: str, ask: Callable[..., dict[str, Any]]) -> dict[str, Any]:
+        """The saved answer if it is recent, else a new one, else the expired one.
+
+        An expired answer beats none when the server is down: the reports it lists are usually in
+        the cache too. A warning gives its date, and :meth:`outdated_since` lets callers say so.
+        """
+        cached = self.cache.get(key, max_age=METADATA_MAX_AGE)
+        if cached is not None:
+            return cached
+        expired = self.cache.get(key)
+        if expired is None:
+            answer = ask()
+        else:
+            try:
+                if time.monotonic() < self._down_until:
+                    raise SourceUnavailable("filings.xbrl.org did not answer a moment ago.")
+                answer = ask(timeout=_STALE_TIMEOUT, retries=1)
+            except SourceUnavailable:
+                saved = self.cache.saved_at(key) or 0.0
+                with self._lock:
+                    first = not self._outdated
+                    self._outdated[key] = saved
+                    if time.monotonic() >= self._down_until:
+                        self._down_until = time.monotonic() + _OUTAGE_PAUSE
+                if first:
+                    logger.warning(
+                        "filings.xbrl.org does not answer. Using what was saved on %s: newer reports "
+                        "may be missing.",
+                        f"{datetime.fromtimestamp(saved):%Y-%m-%d}",
+                    )
+                return expired
+        self.cache.set(key, answer)
+        self._outdated.pop(key, None)
+        return answer
+
+    def outdated_since(self, lei: str) -> datetime | None:
+        """When a company's list of reports was saved, if an expired one was used in an outage.
+
+        Example:
+            >>> client.outdated_since("213800WFQ334R8UXUG83") is None  # doctest: +SKIP
+            True
+        """
+        saved = self._outdated.get(f"xf-filings-{lei}")
+        return None if saved is None else datetime.fromtimestamp(saved)
 
     def search_entities(self, name: str, country: str | None = None) -> list[dict[str, str]]:
         """Search companies whose name contains ``name``, ignoring case and accents.
@@ -237,17 +303,14 @@ class XbrlFilingsClient:
     def _search(self, pattern: str, country: str | None) -> dict[str, str]:
         """One ``ilike`` search on entity names; returns ``{lei: name}`` (cached 12 hours)."""
         key = "xf-search-" + hashlib.sha1(f"{pattern}|{country or ''}".encode()).hexdigest()[:20]
-        cached = self.cache.get(key, max_age=METADATA_MAX_AGE)
-        if cached is not None:
-            return dict(cached["entities"])
-        found = self._search_api(pattern, country)
-        self.cache.set(key, {"entities": found})
-        return found
+        answer = self._saved_or(key, lambda **how: {"entities": self._search_api(pattern, country, **how)})
+        return dict(answer["entities"])
 
-    def _search_api(self, pattern: str, country: str | None) -> dict[str, str]:
+    def _search_api(self, pattern: str, country: str | None, **how: Any) -> dict[str, str]:
         name_filter = {"name": "name", "op": "ilike", "val": f"%{pattern}%"}
         if country is None:
-            resp = self._get("/api/entities", params={"filter": json.dumps([name_filter]), "page[size]": 100})
+            params = {"filter": json.dumps([name_filter]), "page[size]": 100}
+            resp = self._get("/api/entities", params=params, **how)
             entities = resp.json()["data"]
         else:
             filters = [
@@ -257,6 +320,7 @@ class XbrlFilingsClient:
             resp = self._get(
                 "/api/filings",
                 params={"filter": json.dumps(filters), "include": "entity", "page[size]": 200},
+                **how,
             )
             entities = resp.json().get("included", [])
         seen: dict[str, str] = {}
@@ -272,18 +336,15 @@ class XbrlFilingsClient:
             {'lei': '213800WFQ334R8UXUG83', 'name': 'VINCI'}
         """
         key = f"xf-entity-{lei}"
-        cached = self.cache.get(key, max_age=METADATA_MAX_AGE)
-        if cached is None:
-            resp = self._get("/api/entities", params={"filter[identifier]": lei})
-            data = resp.json()["data"]
-            entity = (
-                {"lei": data[0]["attributes"]["identifier"], "name": data[0]["attributes"]["name"]}
-                if data
-                else None
-            )
-            cached = {"entity": entity}
-            self.cache.set(key, cached)
-        entity = cached["entity"]
+
+        def ask(**how: Any) -> dict[str, Any]:
+            data = self._get("/api/entities", params={"filter[identifier]": lei}, **how).json()["data"]
+            if not data:
+                return {"entity": None}
+            attrs = data[0]["attributes"]
+            return {"entity": {"lei": attrs["identifier"], "name": attrs["name"]}}
+
+        entity = self._saved_or(key, ask)["entity"]
         return dict(entity) if entity else None
 
     def list_filings(self, lei: str) -> list[dict[str, Any]]:
@@ -299,16 +360,13 @@ class XbrlFilingsClient:
             >>> client.list_filings("213800WFQ334R8UXUG83")[0]["period_end"]  # doctest: +SKIP
             '2025-12-31'
         """
-        key = f"xf-filings-{lei}"
-        cached = self.cache.get(key, max_age=METADATA_MAX_AGE)
-        if cached is None:
-            resp = self._get(
-                "/api/filings",
-                params={"filter[entity.identifier]": lei, "sort": "-period_end", "page[size]": 200},
-            )
-            cached = {"filings": [{"id": f["id"], **f["attributes"]} for f in resp.json()["data"]]}
-            self.cache.set(key, cached)
-        return [dict(f) for f in cached["filings"]]
+
+        def ask(**how: Any) -> dict[str, Any]:
+            params = {"filter[entity.identifier]": lei, "sort": "-period_end", "page[size]": 200}
+            data = self._get("/api/filings", params=params, **how).json()["data"]
+            return {"filings": [{"id": f["id"], **f["attributes"]} for f in data]}
+
+        return [dict(f) for f in self._saved_or(f"xf-filings-{lei}", ask)["filings"]]
 
     def recent_filings(
         self,

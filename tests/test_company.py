@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,9 @@ class FakeClient:
 
     def prefetch(self, reports: Any) -> None:
         pass
+
+    def outdated_since(self, lei: str) -> datetime | None:
+        return None
 
 
 ENTITIES = [

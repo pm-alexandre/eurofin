@@ -92,6 +92,14 @@ class DiskCache:
         logger.debug("Cache hit for %s", key)
         return data
 
+    def saved_at(self, key: str) -> float | None:
+        """When ``key`` was saved (seconds since the epoch), or ``None`` if it is not cached."""
+        path = self._path(key)
+        for source in (path, path.with_suffix("")):
+            if source.exists():
+                return source.stat().st_mtime
+        return None
+
     def has(self, key: str) -> bool:
         """Whether ``key`` is cached, without reading it (age not checked)."""
         path = self._path(key)

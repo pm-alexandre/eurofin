@@ -18,6 +18,7 @@ from eurofin.exceptions import (  # noqa: E402
     CompanyNotFound,
     EurofinError,
     NoFilingsFound,
+    SourceUnavailable,
 )
 from eurofin.filing import Fact, Filing  # noqa: E402
 from eurofin.find import find_company  # noqa: E402
@@ -58,6 +59,7 @@ __all__ = [
     "Notes",
     "SlovakCompany",
     "NoFilingsFound",
+    "SourceUnavailable",
     "Statement",
     "__version__",
     "compare",

@@ -377,7 +377,23 @@ class Company:
             expected = range(start, last + 1)
         elif years is not None and len(filings) < years:
             logger.info("%s: only %d filing(s) available out of %d requested", self.name, len(filings), years)
-        return Financials(self.name, filings, expected_years=expected)
+        return Financials(self.name, filings, expected_years=expected, notes=self.outage_notes())
+
+    def outage_notes(self) -> list[Issue]:
+        """A remark when the list of reports is an old one, because filings.xbrl.org is down.
+
+        Example:
+            >>> Company("Vinci").outage_notes()  # doctest: +SKIP
+            []
+        """
+        saved = self._client.outdated_since(self.lei)
+        if saved is None:
+            return []
+        message = (
+            f"filings.xbrl.org does not answer: {self.name}'s list of reports was saved on "
+            f"{saved:%Y-%m-%d}, newer ones may be missing"
+        )
+        return [Issue(None, "outdated list", message)]
 
     def facts(self, metric: str, *, start: int | None = None, end: int | None = None) -> pd.DataFrame:
         """Return the long history of one line item, across every annual report available.
@@ -1040,6 +1056,8 @@ def compare(
         table = table.reindex(columns=sorted({*table.columns, *range(start, last + 1)}))
     table = table.sort_index(axis=1)
     table.index.name = "company"
+    outages = [note for c in opened if isinstance(c, Company) for note in c.outage_notes()]
+    table.attrs["warnings"] = [str(note) for note in outages]
     table.attrs["accounts"] = kinds  # "consolidated" (group, IFRS) or "statutory" (one French entity)
     table.columns.name = "fiscal_year"
     return table
