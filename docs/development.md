@@ -46,6 +46,10 @@ Publishing is automatic and needs no password or token (PyPI "trusted publishing
 3. The `Release` workflow runs the tests, checks that the tag matches the version, builds the
    package and uploads it to PyPI.
 
+4. Once the version is on PyPI, move the Claude plugin to it: set it in
+   `plugins/eurofin/pyproject.toml` (twice) and `.claude-plugin/plugin.json`, run `uv lock` in
+   `plugins/eurofin/`, then `claude plugin validate plugins/eurofin --strict --profile directory`.
+
 ## Conventions
 
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), one branch per feature.

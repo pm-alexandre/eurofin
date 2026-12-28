@@ -17,6 +17,7 @@ from typing import Any, Literal
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
 
 from eurofin import __version__
 from eurofin.belgian import BelgianCompany
@@ -71,6 +72,9 @@ from eurofin.sources.ur import UrClient
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
 from eurofin.statements import Statement
 from eurofin.uk import UKCompany
+
+# Every tool only looks things up: clients can then run them without asking each time.
+LOOKUP = ToolAnnotations(read_only_hint=True, open_world_hint=True)
 
 server = MCPServer(
     name="eurofin",
@@ -179,7 +183,7 @@ def _statement_payload(stmt: Statement) -> list[dict[str, Any]]:
     ]
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def search_company(
     name: str,
     country: str | None = None,
@@ -285,7 +289,7 @@ def _span(years: int, start_year: int | None, end_year: int | None) -> int | Non
     return None if start_year is not None else max(1, min(years, 10))
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def get_statement(
     company: str,
     statement: Literal["income", "balance", "cash_flow"] = "income",
@@ -380,7 +384,7 @@ def get_statement(
     }
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def compare_companies(
     companies: list[str],
     metric: str = "revenue",
@@ -436,7 +440,7 @@ def compare_companies(
     }
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def get_ratios(
     company: str,
     years: int = 3,
@@ -496,7 +500,7 @@ def get_ratios(
     }
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def get_history(
     company: str,
     metric: str = "revenue",
@@ -564,7 +568,7 @@ def _listed(company: str) -> Company:
     return target
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def get_report_notes(
     company: str,
     topic: str | None = None,
@@ -620,7 +624,7 @@ def get_report_notes(
         return result
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def query_facts(
     company: str,
     search: str | None = None,
@@ -672,7 +676,7 @@ def query_facts(
     }
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def get_company_info(company: str) -> dict[str, str]:
     """What a listed company's latest annual report says about it.
 
@@ -687,7 +691,7 @@ def get_company_info(company: str) -> dict[str, str]:
         return _listed(company).info()
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def latest_filings(
     country: str | None = None, year: int | None = None, limit: int = 30
 ) -> list[dict[str, Any]]:
@@ -712,7 +716,7 @@ def latest_filings(
     ]
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def find_company(name: str, sources: list[str] | None = None, limit: int = 5) -> dict[str, Any]:
     """Find a company by name in every source at once: listed companies and national registries.
 
@@ -730,7 +734,7 @@ def find_company(name: str, sources: list[str] | None = None, limit: int = 5) ->
     return {"matches": frame.to_dict(orient="records"), "failed_sources": frame.attrs.get("errors", {})}
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def screen_companies(
     country: Literal["EE", "LV", "RO"],
     metric: str = "revenue",
@@ -782,7 +786,7 @@ def screen_companies(
     ]
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def list_line_items(
     source: Literal["esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be", "lu"] = "esef",
 ) -> list[dict[str, Any]]:
@@ -942,7 +946,7 @@ def list_line_items(
     return items
 
 
-@server.tool()
+@server.tool(annotations=LOOKUP)
 def list_countries() -> list[dict[str, Any]]:
     """List the countries covered, by ISO 3166-1 alpha-2 code, and how to name a company of each.
 

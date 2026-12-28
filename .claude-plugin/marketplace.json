@@ -1,0 +1,14 @@
+{
+  "name": "eurofin",
+  "owner": {
+    "name": "pm-alexandre"
+  },
+  "description": "Financial statements of European companies in Claude",
+  "plugins": [
+    {
+      "name": "eurofin",
+      "source": "./plugins/eurofin",
+      "description": "Look up the income statement, balance sheet and cash flow of European companies, listed or not, from official filings."
+    }
+  ]
+}
