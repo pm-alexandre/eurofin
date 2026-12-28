@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-29
+
+eurofin keeps working from the reports saved on your computer when filings.xbrl.org is down. Also a
+plugin for Claude Code. No change to the figures.
+
 ### Added
 
 - A plugin for Claude Code: the MCP server and a skill, installed with two commands.
@@ -415,7 +420,8 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/pm-alexandre/eurofin/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/pm-alexandre/eurofin/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/pm-alexandre/eurofin/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/pm-alexandre/eurofin/compare/v0.6.0...v0.6.1
