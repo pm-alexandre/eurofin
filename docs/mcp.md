@@ -33,23 +33,27 @@ does not report that item: the server tells the assistant never to guess it.
 
 ## Claude Desktop
 
-Add this to Claude Desktop's configuration file (`claude_desktop_config.json`), replacing the
-path with the folder where you cloned eurofin:
+Install [uv](https://docs.astral.sh/uv/), then add this to Claude Desktop's configuration file
+(`claude_desktop_config.json`):
 
 ```json
 {
   "mcpServers": {
     "eurofin": {
-      "command": "uv",
-      "args": ["--directory", "C:\\dev\\eurofin", "run", "eurofin", "mcp"]
+      "command": "uvx",
+      "args": ["eurofin", "mcp"]
     }
   }
 }
 ```
+
+The first start downloads eurofin and can take a minute or more. To avoid that wait, run
+`uvx eurofin --version` once in a terminal before.
 
 Restart Claude Desktop, then ask for example: *"Compare Vinci, Bouygues and Eiffage revenue
 over the last three years."*
 
 ## Other clients
 
-The server speaks MCP over stdio: start it with `uv run eurofin mcp` from the project folder.
+The server speaks MCP over stdio: start it with `uvx eurofin mcp`, or `eurofin mcp`
+if you installed it with pip.
