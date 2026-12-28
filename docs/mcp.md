@@ -65,7 +65,7 @@ Install [uv](https://docs.astral.sh/uv/), then add this to Claude Desktop's conf
 The first start downloads eurofin and can take a minute or more. To avoid that wait, run
 `uvx eurofin --version` once in a terminal before.
 
-Restart Claude Desktop, then ask for example: *"Compare Vinci, Bouygues and Eiffage revenue
+Restart Claude Desktop, then ask for example: *"Compare Vinci, Inditex and Stellantis revenue
 over the last three years."*
 
 ## Other clients

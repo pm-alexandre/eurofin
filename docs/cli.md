@@ -80,10 +80,10 @@ On Linux, `--copy` needs `xclip` or `xsel`.
 ## Compare companies
 
 ```bash
-eurofin compare vinci bouygues eiffage --metric revenue
-eurofin compare vinci bouygues --metric net_income_attributable_to_parent --years 5 -o cmp.xlsx
+eurofin compare vinci inditex stellantis --metric revenue
+eurofin compare vinci inditex --metric net_income_attributable_to_parent --years 5 -o cmp.xlsx
 eurofin compare vinci airbus michelin -m revenue --from 2022 --to 2025 --copy --millions
-eurofin compare vinci bouygues eiffage -m operating_margin   # ratios too
+eurofin compare vinci inditex stellantis -m operating_margin   # ratios too
 ```
 
 ## History of one item

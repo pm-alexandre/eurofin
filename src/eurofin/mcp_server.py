@@ -399,7 +399,7 @@ def compare_companies(
     """Compare one financial metric across several companies.
 
     Args:
-        companies: Company names, tickers, LEIs or SIRENs (e.g. ["Vinci", "Bouygues", "Eiffage"]).
+        companies: Company names, tickers, LEIs or SIRENs (e.g. ["Vinci", "Inditex", "Stellantis"]).
         metric: Line item name such as "revenue", "net_income", "total_assets", or ratio name such
             as "operating_margin", "return_on_equity" (see list_line_items).
         years: Number of most recent fiscal years per company (1 to 10); ignored when start_year is given.

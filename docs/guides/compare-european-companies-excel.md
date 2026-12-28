@@ -18,10 +18,16 @@ pip install eurofin
 ## One figure, several companies
 
 ```powershell
-eurofin compare vinci bouygues eiffage --metric revenue --millions -o revenue.xlsx
+eurofin compare vinci inditex stellantis --metric revenue --millions -o revenue.xlsx
 ```
 
-The file has one row per company and one column per financial year, with amounts in millions. Add
+| company | 2023 | 2024 | 2025 |
+|---|---:|---:|---:|
+| Vinci | 69,619 | 72,459 | 75,372 |
+| Inditex | 35,947 | 38,632 | 39,864 |
+| Stellantis | 189,544 | 156,878 | 153,508 |
+
+The file has this table, in millions of euros. Add
 `--from 2021` to go further back.
 
 Replace `revenue` with another line, such as `net_income` or `total_assets`, or with a ratio,
@@ -30,7 +36,7 @@ such as `operating_margin`. `eurofin items` lists them all.
 To paste into a workbook that is already open, copy the table instead, then press Ctrl+V:
 
 ```powershell
-eurofin compare vinci bouygues eiffage --metric revenue --millions --copy
+eurofin compare vinci inditex stellantis --metric revenue --millions --copy
 ```
 
 Decimal marks follow your computer's settings, so the numbers arrive as numbers.
@@ -51,7 +57,7 @@ import pandas as pd
 
 from eurofin import compare
 
-groups = ["Vinci", "Bouygues", "Eiffage"]
+groups = ["Vinci", "Inditex", "Stellantis"]
 with pd.ExcelWriter("comparison.xlsx") as workbook:
     for metric in ["revenue", "net_income", "operating_margin"]:
         compare(groups, metric).to_excel(workbook, sheet_name=metric)
@@ -64,6 +70,8 @@ This writes one sheet per figure, with amounts in full euros.
 - **Currencies are not converted.** Carlsberg reports in Danish kroner and Heineken in euros, so their
   revenues can't be compared directly. Ratios such as `operating_margin` can.
 - **Financial years differ.** Some groups close in March or September.
+- **Some cells can be empty.** eurofin shows the latest reports available for each group, and
+  filings.xbrl.org receives some of them late. A missing year stays empty.
 - **Some groups are missing.** German listed groups are not available: see
   [Countries and sources](../coverage.md).
 - **The first run is slower.** Each report is downloaded once, then kept on your computer.

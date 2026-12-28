@@ -81,7 +81,7 @@ France needs a free account and the UK a free key; the other registries need not
 ```python
 from eurofin import compare
 
-compare(["Vinci", "Bouygues", "Eiffage"], "operating_margin")  # any line item or ratio
+compare(["Vinci", "Inditex", "Stellantis"], "operating_margin")  # any line item or ratio
 ```
 
 **Rank a whole country**, listed or not
@@ -132,7 +132,7 @@ the other.
 }
 ```
 
-Then ask: *"Compare Vinci, Bouygues and Eiffage revenue over the last three years."*
+Then ask: *"Compare Vinci, Inditex and Stellantis revenue over the last three years."*
 [Every tool](https://pm-alexandre.github.io/eurofin/mcp/)
 
 ## Documentation
