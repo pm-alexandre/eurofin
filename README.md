@@ -105,9 +105,21 @@ eurofin show vinci -s all -o vinci.xlsx    # the three statements in one workboo
 
 <!-- mcp-name: io.github.pm-alexandre/eurofin -->
 
-eurofin includes an MCP server, so Claude can answer with real figures and their source. With
-[uv](https://docs.astral.sh/uv/) installed, add this to `claude_desktop_config.json` and restart
-Claude Desktop:
+eurofin includes an MCP server, so Claude can answer with real figures and their source. Install
+[uv](https://docs.astral.sh/uv/) first.
+
+**Claude Code** (needs Python 3.12 or later): add the plugin with these two commands, one after
+the other.
+
+```
+/plugin marketplace add pm-alexandre/eurofin
+```
+
+```
+/plugin install eurofin@eurofin
+```
+
+**Claude Desktop**: add this to `claude_desktop_config.json`, then restart Claude Desktop.
 
 ```json
 {
@@ -119,9 +131,6 @@ Claude Desktop:
   }
 }
 ```
-
-In Claude Code, install the plugin instead: `/plugin marketplace add pm-alexandre/eurofin`, then
-`/plugin install eurofin@eurofin`.
 
 Then ask: *"Compare Vinci, Bouygues and Eiffage revenue over the last three years."*
 [Every tool](https://pm-alexandre.github.io/eurofin/mcp/)

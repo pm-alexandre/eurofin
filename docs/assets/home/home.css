@@ -139,8 +139,7 @@ td .neg,.neg{color:var(--red)}
 .way>div{display:grid;gap:.9rem;justify-items:start}
 .js .way{min-height:15rem}
 pre{background:var(--ink);color:#fff;padding:clamp(1.3rem,3vw,2.4rem);overflow-x:auto;line-height:1.9;font-size:clamp(.88rem,1.15vw,1.02rem)}
-pre.ask{background:var(--paper);color:var(--ink);white-space:normal}
-pre.ask code{font:500 clamp(1.2rem,2vw,1.6rem)/1.4 Archivo,Arial,sans-serif}
+.ask{color:var(--marker)}
 
 .coverage{background:var(--ink);color:#fff;padding-block:clamp(3rem,5vw,5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:auto 1fr;gap:2rem clamp(1rem,3vw,3rem);--soft:#B9C4EC}
 .coverage :focus-visible{outline-color:var(--marker)}

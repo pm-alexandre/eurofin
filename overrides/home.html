@@ -173,8 +173,12 @@ Company("Inditex").financials().ratios()
 compare(["Vinci", "Bouygues", "Eiffage"], "revenue")</code></pre>
   </div>
   <div class="way" role="tabpanel" id="w-claude" aria-labelledby="t-claude">
-    <div><h3>For questions in plain words</h3><p>eurofin includes an MCP server. Claude looks the figures up in the filings and can cite the tag behind each one, instead of answering from memory.</p><a class="link" href="{{ 'mcp/'|url }}">Set it up in Claude Desktop</a></div>
-    <pre class="ask"><code>Compare Vinci, Bouygues and Eiffage revenue over the last three years.</code></pre>
+    <div><h3>For questions in plain words</h3><p>eurofin includes an MCP server. Claude looks the figures up in the filings and can cite the tag behind each one, instead of answering from memory.</p><a class="link" href="{{ 'mcp/'|url }}">Set it up in Claude Code or Claude Desktop</a></div>
+    <pre><code>/plugin marketplace add pm-alexandre/eurofin
+/plugin install eurofin@eurofin
+
+<span class="ask">Compare Vinci, Bouygues and Eiffage revenue
+over the last three years.</span></code></pre>
   </div>
   <div class="way" role="tabpanel" id="w-screen" aria-labelledby="t-screen">
     <div><h3>For market studies</h3><p>In Estonia, Latvia and Romania, companies’ accounts are open data. Rank them by revenue, profit or margin, listed or not.</p><a class="link" href="{{ 'screening/'|url }}">Ranking guide</a></div>
