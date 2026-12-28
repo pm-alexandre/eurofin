@@ -103,6 +103,8 @@ eurofin show vinci -s all -o vinci.xlsx    # the three statements in one workboo
 
 ## Ask Claude
 
+<!-- mcp-name: io.github.pm-alexandre/eurofin -->
+
 eurofin includes an MCP server, so Claude can answer with real figures and their source. With
 [uv](https://docs.astral.sh/uv/) installed, add this to `claude_desktop_config.json` and restart
 Claude Desktop:

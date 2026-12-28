@@ -1,0 +1,61 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pm-alexandre/eurofin",
+  "title": "eurofin",
+  "description": "Financial statements of European companies, listed or not, from official filings, with sources",
+  "websiteUrl": "https://pm-alexandre.github.io/eurofin/",
+  "repository": {
+    "url": "https://github.com/pm-alexandre/eurofin",
+    "source": "github"
+  },
+  "version": "0.7.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "eurofin",
+      "version": "0.7.1",
+      "runtimeHint": "uvx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CH_API_KEY",
+          "description": "Free Companies House key, only for unlisted UK companies",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "INPI_USERNAME",
+          "description": "Free data.inpi.fr account, only for unlisted French companies",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "INPI_PASSWORD",
+          "description": "Password of the data.inpi.fr account",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "CVR_USERNAME",
+          "description": "Danish CVR register account, only to search Danish companies by name",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "CVR_PASSWORD",
+          "description": "Password of the CVR register account",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

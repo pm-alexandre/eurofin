@@ -6,15 +6,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-28
+
+A website with a home page, a shorter README, and an entry in the official MCP registry. No
+change to the figures.
+
 ### Added
 
 - A home page for the website: real figures to click through with their source, a time estimate,
   and the countries covered. The previous page is now the quick start.
+- Each release also updates eurofin's entry in the official MCP registry, where MCP clients and
+  directories look for servers.
 
 ### Changed
 
 - Shorter README; the full documentation is now a website, with a page on every country covered.
 - Claude Desktop setup no longer needs a clone of the project: `uvx eurofin mcp`.
+
+### Fixed
+
+- The MCP server needs version 2 of the `mcp` package: eurofin now asks for it, so an older one
+  already installed is upgraded instead of stopping the server.
 
 ## [0.7.0] - 2026-12-17
 
@@ -387,7 +399,8 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/pm-alexandre/eurofin/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/pm-alexandre/eurofin/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/pm-alexandre/eurofin/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/pm-alexandre/eurofin/compare/v0.5.0...v0.6.0

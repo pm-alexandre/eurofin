@@ -1,6 +1,6 @@
 [project]
 name = "eurofin"
-version = "0.7.0"
+version = "0.7.1"
 description = "Financial statements of European companies, listed (ESEF reports) or not (11 national registries), as clean pandas tables, a CLI and an MCP server"
 readme = "README.md"
 license = "MIT"
@@ -28,7 +28,7 @@ classifiers = [
 dependencies = [
     "defusedxml>=0.7",
     "httpx>=0.29.0",
-    "mcp",
+    "mcp>=2",
     "openpyxl",
     "pandas>=2.2",
     "platformdirs",
