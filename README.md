@@ -120,6 +120,9 @@ Claude Desktop:
 }
 ```
 
+In Claude Code, install the plugin instead: `/plugin marketplace add pm-alexandre/eurofin`, then
+`/plugin install eurofin@eurofin`.
+
 Then ask: *"Compare Vinci, Bouygues and Eiffage revenue over the last three years."*
 [Every tool](https://pm-alexandre.github.io/eurofin/mcp/)
 

@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A plugin for Claude Code: the MCP server and a skill, installed with two commands.
+- The MCP server marks its tools as read-only, so clients can run them without asking each time.
+
 ## [0.7.1] - 2026-12-28
 
 A website with a home page, a shorter README, and an entry in the official MCP registry. No

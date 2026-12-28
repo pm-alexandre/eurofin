@@ -1,0 +1,40 @@
+{
+  "name": "eurofin",
+  "version": "0.7.1",
+  "description": "Look up the income statement, balance sheet and cash flow of European companies, listed or not, from official filings.",
+  "author": {
+    "name": "pm-alexandre"
+  },
+  "license": "MIT",
+  "homepage": "https://pm-alexandre.github.io/eurofin/",
+  "repository": "https://github.com/pm-alexandre/eurofin",
+  "keywords": [
+    "finance",
+    "financial statements",
+    "europe",
+    "xbrl",
+    "esef"
+  ],
+  "icon": "./icon.svg",
+  "documentationUrl": "https://pm-alexandre.github.io/eurofin/mcp/",
+  "supportUrl": "https://github.com/pm-alexandre/eurofin/issues",
+  "network": {
+    "hosts": [
+      "filings.xbrl.org",
+      "query.wikidata.org",
+      "registre-national-entreprises.inpi.fr",
+      "recherche-entreprises.api.gouv.fr",
+      "api.company-information.service.gov.uk",
+      "distribution.virk.dk",
+      "data.brreg.no",
+      "consult.cbso.nbb.be",
+      "data.public.lu",
+      "avoindata.prh.fi",
+      "avaandmed.ariregister.rik.ee",
+      "data.gov.lv",
+      "www.registeruz.sk",
+      "webservicesp.anaf.ro",
+      "data.gov.ro"
+    ]
+  }
+}

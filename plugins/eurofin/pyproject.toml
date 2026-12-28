@@ -1,0 +1,6 @@
+[project]
+name = "eurofin-plugin"
+version = "0.7.1"
+description = "Runs the eurofin MCP server for the Claude plugin"
+requires-python = ">=3.12"
+dependencies = ["eurofin==0.7.1"]

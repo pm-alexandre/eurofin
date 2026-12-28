@@ -31,6 +31,18 @@ written `"LU:B10807"`.
 Amounts are returned in full currency units. A missing or `null` value means the company
 does not report that item: the server tells the assistant never to guess it.
 
+## Claude Code
+
+With [uv](https://docs.astral.sh/uv/) and Python 3.12 or later installed, add the eurofin plugin:
+
+```
+/plugin marketplace add pm-alexandre/eurofin
+/plugin install eurofin@eurofin
+```
+
+It contains the MCP server and a skill that tells Claude which tool to use and how to report
+missing figures.
+
 ## Claude Desktop
 
 Install [uv](https://docs.astral.sh/uv/), then add this to Claude Desktop's configuration file
