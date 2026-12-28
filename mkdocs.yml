@@ -6,6 +6,7 @@ repo_name: pm-alexandre/eurofin
 
 theme:
   name: material
+  custom_dir: overrides
   features:
     - content.code.copy
     - navigation.sections
@@ -23,6 +24,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Quick start: getting-started.md
   - Countries and sources: coverage.md
   - Python API: python-api.md
   - Command line: cli.md

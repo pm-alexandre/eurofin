@@ -38,7 +38,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/pm-alexandre/eurofin"
+Homepage = "https://pm-alexandre.github.io/eurofin/"
+Repository = "https://github.com/pm-alexandre/eurofin"
 Documentation = "https://pm-alexandre.github.io/eurofin/"
 Changelog = "https://github.com/pm-alexandre/eurofin/blob/main/CHANGELOG.md"
 Issues = "https://github.com/pm-alexandre/eurofin/issues"
