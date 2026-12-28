@@ -89,7 +89,9 @@ fiscal_year
 
 Lidl opened its first stores in 2022, so its earlier years are empty. Its financial year runs
 from March to February. Coop is left out because its stores belong to separate regional
-cooperatives. The figures are not adjusted for inflation.
+cooperatives. The figures are not adjusted for inflation. They
+cover everything each company does, which can go beyond its supermarkets: Grossi's are those of AS OG
+Elektra as a whole.
 
 ## Rank every company in the country
 
