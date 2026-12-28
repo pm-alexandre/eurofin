@@ -8,8 +8,8 @@
 **Financial statements of European companies, listed or not, in two lines of Python.**
 
 Income statement, balance sheet and cash flow as clean pandas tables, straight from official
-sources: the ESEF annual reports of every EU-listed group, and the national registries of 11
-countries for unlisted companies. Every number keeps its source next to it; nothing is ever
+sources: the ESEF annual reports of listed groups (except Germany, Ireland and Bulgaria), and the
+national registries of 11 countries for unlisted companies. Every number keeps its source next to it; nothing is ever
 estimated. [Click through real figures on the website](https://pm-alexandre.github.io/eurofin/).
 
 ![eurofin in a terminal: an income statement, a comparison of three companies and a data check](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/demo.gif)
@@ -46,7 +46,7 @@ Printing shows millions for readability; `.to_df()` and exports always use full 
 
 ## Why eurofin
 
-- **Listed and unlisted.** Every EU-listed group that publishes an ESEF report, by name, ticker
+- **Listed and unlisted.** Listed groups whose ESEF report is on filings.xbrl.org, by name, ticker
   or LEI, and millions of unlisted companies from the registries of France, the UK, Denmark,
   Norway, Belgium, Luxembourg, Finland, Estonia, Latvia, Slovakia and Romania.
 - **Numbers you can trust.** Every value keeps its XBRL concept, unit, period and filing. A
