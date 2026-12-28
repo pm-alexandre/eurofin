@@ -10,6 +10,9 @@ You need [uv](https://docs.astral.sh/uv/) and Python 3.12 or later. In Claude Co
 
 ```
 /plugin marketplace add pm-alexandre/eurofin
+```
+
+```
 /plugin install eurofin@eurofin
 ```
 

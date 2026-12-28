@@ -37,6 +37,9 @@ With [uv](https://docs.astral.sh/uv/) and Python 3.12 or later installed, add th
 
 ```
 /plugin marketplace add pm-alexandre/eurofin
+```
+
+```
 /plugin install eurofin@eurofin
 ```
 
