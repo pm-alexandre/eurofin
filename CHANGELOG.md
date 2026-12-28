@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Three guides on the website: comparing companies in Excel, reading an ESEF report in Python, and
   Estonian company data in Python.
 - The MCP server marks its tools as read-only, so clients can run them without asking each time.
+- `SourceUnavailable`, the error raised when filings.xbrl.org does not answer.
+
+### Changed
+
+- When filings.xbrl.org is down, companies already looked up still work, from the reports saved on
+  your computer. A warning gives the date of the list used, in Python, the command line and the MCP
+  server.
+- When nothing is saved, the error comes in under a minute if the server cannot be reached, and says
+  what is happening. It is now a `SourceUnavailable` (an `EurofinError`) instead of an `httpx` error.
 
 ## [0.7.1] - 2026-12-28
 

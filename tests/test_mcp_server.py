@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 from pathlib import Path
 from typing import Any
 
 import pytest
 from mcp import Client
 
+from eurofin.exceptions import SourceUnavailable
 from eurofin.mcp_server import server
+from eurofin.sources.xbrl_filings import XbrlFilingsClient
 
 
 def call(tool: str, arguments: dict[str, Any] | None = None) -> tuple[bool, Any]:
@@ -120,6 +123,36 @@ def test_get_full_statement(cache_dir: Path) -> None:
     expense = next(i for i in payload["items"] if i["label"] == "Operating expense")
     assert expense["values"]["2024"] == -63_770_000_000
     assert expense["xbrl_concept"] == "ifrs-full:OperatingExpense"
+
+
+@pytest.mark.vcr("test_get_statement_vinci.yaml")
+def test_an_outage_is_reported_with_the_figures(cache_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    question = {"company": "Vinci", "statement": "income", "years": 3}
+    _, before = call("get_statement", question)
+    assert not any("does not answer" in w for w in before["warnings"])
+
+    def down(*_: Any, **__: Any) -> None:
+        raise SourceUnavailable("filings.xbrl.org does not answer (ConnectError).")
+
+    monkeypatch.setattr(XbrlFilingsClient, "_get", down)
+    for path in cache_dir.rglob("xf-*"):
+        os.utime(path, (1_700_000_000, 1_700_000_000))
+    _, after = call("get_statement", question)
+    assert after["items"] == before["items"]
+    for tool, arguments in {
+        "get_statement": question,
+        "compare_companies": {"companies": ["Vinci"], "metric": "revenue"},
+        "get_ratios": {"company": "Vinci"},
+        "get_history": {"company": "Vinci", "metric": "revenue", "start_year": 2024},
+    }.items():
+        error, payload = call(tool, arguments)
+        assert not error, payload
+        assert [w for w in payload["warnings"] if "VINCI's list of reports was saved on 2023-11-14" in w], (
+            tool
+        )
+
+    error, message = call("get_statement", {"company": "Heineken", "statement": "income"})
+    assert error and "does not answer" in message
 
 
 @pytest.mark.vcr

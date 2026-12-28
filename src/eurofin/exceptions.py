@@ -67,5 +67,9 @@ class AmbiguousCompany(EurofinError):
         )
 
 
+class SourceUnavailable(EurofinError):
+    """The service that holds the reports does not answer, and no saved copy can replace it."""
+
+
 class NoFilingsFound(EurofinError):
     """The company exists but has no usable filing for the request."""

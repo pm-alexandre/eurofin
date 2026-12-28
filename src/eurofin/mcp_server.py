@@ -125,9 +125,10 @@ server = MCPServer(
         "item is per share. Expenses and cash outflows are negative. A null or missing value means the "
         "company does not report that IFRS item for that year: never guess it. Use list_countries for "
         "country codes and registry number formats, and list_line_items to "
-        "know which metrics exist. When get_statement returns warnings, mention them: the published data "
-        "itself is inconsistent. Use get_ratios for margins and returns rather than computing them "
-        "yourself; quote its formula when you report a ratio. For listed companies, get_report_notes "
+        "know which metrics exist. When a tool returns warnings, mention them: the published data "
+        "itself is inconsistent, or newer reports may be missing. Use "
+        "get_ratios for margins and returns rather than computing them yourself; quote its formula when "
+        "you report a ratio. For listed companies, get_report_notes "
         "reads the notes to the accounts (income tax, segments, goodwill, risks, accounting policies...) "
         "as tagged in the annual report, and get_company_info gives the legal form, address and "
         "activities: quote them rather than relying on memory."
@@ -146,6 +147,11 @@ def _tool_errors() -> Iterator[None]:
         raise ToolError(str(exc)) from exc
     except httpx.HTTPError as exc:
         raise ToolError(f"Could not reach filings.xbrl.org ({type(exc).__name__}); try again later.") from exc
+
+
+def _outages(target: object) -> list[str]:
+    """What to tell the user when a listed company's reports come from an old list (server down)."""
+    return [str(note) for note in target.outage_notes()] if isinstance(target, Company) else []
 
 
 def _num(value: Any) -> float | None:
@@ -436,7 +442,10 @@ def compare_companies(
             for company, row in table.iterrows()
         },
         "accounts": table.attrs.get("accounts", {}),
-        "warnings": [w] if (w := mixed_accounts_warning(table.attrs.get("accounts", {}))) else [],
+        "warnings": [
+            *([w] if (w := mixed_accounts_warning(table.attrs.get("accounts", {}))) else []),
+            *table.attrs.get("warnings", []),
+        ],
     }
 
 
@@ -497,6 +506,7 @@ def get_ratios(
             }
             for r in info
         ],
+        "warnings": _outages(target),
     }
 
 
@@ -555,6 +565,7 @@ def get_history(
             }
             for year, row in frame.iterrows()
         ],
+        "warnings": _outages(target),
     }
 
 

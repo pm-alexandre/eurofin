@@ -38,6 +38,9 @@ class OfflineClient(XbrlFilingsClient):
         self.downloaded: list[str] = []
         self.prefetched: list[list[str]] = []
 
+    def outdated_since(self, lei: str) -> None:
+        return None
+
     def prefetch(self, reports: Any) -> None:
         self.prefetched.append([filing_id for filing_id, _url in reports])
 

@@ -8,6 +8,8 @@ from typer.testing import CliRunner
 
 from eurofin import __version__
 from eurofin.cli import app
+from eurofin.exceptions import SourceUnavailable
+from eurofin.sources.xbrl_filings import XbrlFilingsClient
 
 runner = CliRunner()
 
@@ -23,6 +25,16 @@ def test_items_lists_metrics_and_concepts() -> None:
     assert result.exit_code == 0
     assert "revenue" in result.output and "CostOfSales" in result.output
     assert "total_assets" not in result.output
+
+
+def test_outage_is_a_network_error(cache_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def down(*_: object, **__: object) -> None:
+        raise SourceUnavailable("filings.xbrl.org does not answer (ConnectError).")
+
+    monkeypatch.setattr(XbrlFilingsClient, "_get", down)
+    result = runner.invoke(app, ["show", "vinci"])
+    assert result.exit_code == 2
+    assert "Network error" in result.output and "does not answer" in result.output
 
 
 def test_unknown_metric_suggests_and_fails_without_network() -> None:

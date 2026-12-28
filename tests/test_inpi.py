@@ -409,6 +409,7 @@ def test_compare_keeps_a_group_and_its_parent_company_apart(
 
     group = object.__new__(Company)
     group.lei, group.name = "LEI", "ACME"
+    monkeypatch.setattr(Company, "outage_notes", lambda self: [])
     income = pd.DataFrame({2023: [5000.0]}, index=pd.Index(["revenue"], name="item"))
     statement = Statement("income", "ACME", income, pd.DataFrame())
     builder = lambda kind, company, filings, include_empty=False: statement  # noqa: E731
