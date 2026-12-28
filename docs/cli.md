@@ -1,7 +1,8 @@
 # Command line
 
-After `uv sync`, the `eurofin` command is available through `uv run eurofin` (or directly
-once the virtual environment is activated).
+`pip install eurofin` gives you the `eurofin` command. To run it without installing anything, use
+[uv](https://docs.astral.sh/uv/): `uvx eurofin show vinci`. From a clone of the project, after
+`uv sync`: `uv run eurofin show vinci`.
 
 ## Where to start
 
@@ -129,6 +130,8 @@ See [Ranking companies](screening.md).
 eurofin latest                        # the 30 reports most recently added, every country
 eurofin latest --country FR -n 100    # French ones
 eurofin latest -c DK -y 2025 -n 500 -o dk-2025.xlsx   # every Danish report of fiscal 2025
+```
+
 ## Annual report text
 
 Listed companies only (ESEF reports): the notes to the accounts, the company's details and

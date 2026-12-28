@@ -1,5 +1,6 @@
 site_name: eurofin
-site_description: European company financial statements from official ESEF (XBRL) annual reports.
+site_url: https://pm-alexandre.github.io/eurofin/
+site_description: European company financial statements from official sources, listed (ESEF) or not (11 national registries).
 repo_url: https://github.com/pm-alexandre/eurofin
 repo_name: pm-alexandre/eurofin
 
@@ -22,6 +23,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Countries and sources: coverage.md
   - Python API: python-api.md
   - Command line: cli.md
   - French companies (INPI): french-companies.md

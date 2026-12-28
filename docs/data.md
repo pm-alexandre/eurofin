@@ -14,6 +14,7 @@ hours: a report filed in the meantime shows up once that time has passed. Report
 downloaded up to four at a time (the server is slow per file, typically 20 seconds or more for
 one report), and `compare` loads up to four listed groups side by side. Caches written by
 eurofin 0.6 (plain JSON) are read as they are and compressed on first use.
+Set `EUROFIN_CACHE_DIR` to change where the cache is kept.
 
 ## Which facts are used
 

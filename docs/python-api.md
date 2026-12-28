@@ -147,6 +147,17 @@ with the report's `filing_id`. Nothing is filled in or interpolated. `history.at
 company, metric, label and kind of accounts. Ratios are not supported: use
 `financials(start=...).ratios()`.
 
+## Search, rankings and latest reports
+
+```python
+from eurofin import find_company, latest_filings, screen
+
+find_company("tallink")  # listed (LEI) and national registries (SIREN, FI:, LV:, EE:...), with ids
+latest_filings("FR", limit=20)  # company, LEI, closing date, date added, link
+latest_filings("DK", year=2025, limit=500)  # every Danish report of fiscal 2025
+screen("EE", "net_margin", min_revenue=10e6)  # see "Ranking companies"
+```
+
 ## Ratios
 
 ```python
@@ -197,4 +208,13 @@ fact = filing.fact("ifrs-full:ProfitLoss", instant=False)
 fact.value, fact.unit, fact.decimals
 
 filing.facts()  # every fact of the report, including company-specific extensions
+```
+
+Search the facts of a report by concept, with their unit, period and dimensions:
+
+```python
+report = vinci.annual_report(2024)
+report.query("revenue", own_year=True)  # every fact whose concept mentions revenue, no comparatives
+report.query("lease liabilities", dimensional=False)  # totals only
+report.query(dimensional=True)  # breakdowns: segments, equity components...
 ```

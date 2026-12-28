@@ -8,7 +8,7 @@ pandas tables, with the source XBRL concept kept next to every number.
 
 ![eurofin in a terminal: an income statement, a comparison of three companies and a data check](assets/demo.gif)
 
-Unlisted companies too, from national registries:
+Unlisted companies too, from [11 national registries](coverage.md):
 
 ![eurofin in a terminal: LEGO's accounts from the Danish registry, the largest Estonian companies, and Electrabel's accounts from the National Bank of Belgium](assets/registries.gif)
 
@@ -38,16 +38,13 @@ Three ways to use it:
 - **[Command line](cli.md)**: `eurofin show vinci`, `eurofin compare vinci bouygues eiffage --metric revenue`.
 - **[MCP server](mcp.md)**: give Claude Desktop (or any MCP client) access to company financials.
 
-!!! info "Status"
-    Early development (v0.1). Not yet on PyPI: install from source.
-
 ## Installation
 
-With [uv](https://docs.astral.sh/uv/), which installs Python itself:
-
 ```bash
-git clone https://github.com/pm-alexandre/eurofin
-cd eurofin
-uv sync
-uv run eurofin show vinci
+pip install eurofin
+eurofin show vinci
 ```
+
+Or run it without installing anything, with [uv](https://docs.astral.sh/uv/): `uvx eurofin show vinci`.
+
+eurofin is in beta: [open an issue](https://github.com/pm-alexandre/eurofin/issues) if something looks wrong.

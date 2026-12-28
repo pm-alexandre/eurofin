@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Shorter README; the full documentation is now a website, with a page on every country covered.
+- Claude Desktop setup no longer needs a clone of the project: `uvx eurofin mcp`.
+
 ## [0.7.0] - 2026-12-17
 
 Faster (reports downloaded side by side, a 12-hour cache of company lookups, a cache ten times
