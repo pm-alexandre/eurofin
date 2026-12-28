@@ -118,7 +118,7 @@ is consistent. Values are never corrected: see [Data rules](data.md#consistency-
 ```python
 from eurofin import compare
 
-compare(["Vinci", "Bouygues", "Eiffage"], "revenue", years=3)
+compare(["Vinci", "Inditex", "Stellantis"], "revenue", years=3)
 compare(["Vinci", "Airbus"], "net_income", start=2022, end=2024)
 ```
 
@@ -167,7 +167,7 @@ ratios.formulas  # how each ratio is computed
 ratios.details  # the input values of every ratio and year
 ratios.to_excel("vinci_ratios.xlsx")  # sheets: ratios, formulas, details
 
-compare(["Vinci", "Bouygues", "Eiffage"], "operating_margin")  # ratios compare like line items
+compare(["Vinci", "Inditex", "Stellantis"], "operating_margin")  # ratios compare like line items
 ```
 
 Every ratio is a fixed formula over the normalised statements, with their signs (expenses and

@@ -1,7 +1,7 @@
 # eurofin plugin for Claude
 
 Ask Claude for the accounts of European companies and get figures from official filings, with
-their source. For example: *"Compare Vinci, Bouygues and Eiffage revenue over the last three
+their source. For example: *"Compare Vinci, Inditex and Stellantis revenue over the last three
 years."*
 
 ## Install

@@ -980,7 +980,7 @@ def compare(
         do not compare the two kinds as if they were alike.
 
     Example:
-        >>> compare(["Vinci", "Bouygues", "Eiffage"], "revenue")  # doctest: +SKIP
+        >>> compare(["Vinci", "Inditex", "Stellantis"], "revenue")  # doctest: +SKIP
         fiscal_year          2021          2022          2023  ...
         >>> compare(["Vinci", "Airbus"], "net_income", start=2022, end=2024)  # doctest: +SKIP
     """
