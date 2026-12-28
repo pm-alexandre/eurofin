@@ -268,7 +268,7 @@
   drawTable();
 
   // Map of Europe
-  const place = (country) => {
+  const describe = (country) => {
     const parts = [el("h3", { textContent: country.name })];
     const say = (text) => parts.push(el("p", { textContent: text }));
     if (country.registry) {
@@ -281,7 +281,22 @@
     } else {
       say("Not covered. The source of listed groups’ reports has none for this country.");
     }
-    $("place").replaceChildren(...parts);
+    return parts;
+  };
+  const place = (country) => $("place").replaceChildren(...describe(country));
+  // Room for the longest text, so that nothing moves under the pointer when the country changes
+  const reserve = () => {
+    const box = $("place");
+    const probe = box.cloneNode(false);
+    for (const name of ["id", "aria-live"]) probe.removeAttribute(name);
+    probe.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${box.offsetWidth}px`;
+    box.after(probe);
+    const heights = countries.map((country) => {
+      probe.replaceChildren(...describe(country));
+      return probe.offsetHeight;
+    });
+    probe.remove();
+    box.style.minHeight = `${Math.max(...heights)}px`;
   };
   const { EUROFIN_MAP } = window;
   if (!EUROFIN_MAP) return;
@@ -336,4 +351,11 @@
   }
   map.append(over, picked, name);
   choose(countries.find((country) => country.code === "FR"));
+  document.fonts.ready.then(reserve);
+  let width = 0;
+  new ResizeObserver(([{ target }]) => {
+    if (target.offsetWidth === width) return;
+    width = target.offsetWidth;
+    reserve();
+  }).observe($("place"));
 })();

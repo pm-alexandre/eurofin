@@ -151,7 +151,7 @@ pre.ask code{font:500 clamp(1.2rem,2vw,1.6rem)/1.4 Archivo,Arial,sans-serif}
 .key .k-all::before{background:var(--marker)}
 .key .k-listed::before{border-color:#9DB0F2;background:#3D52A8}
 .key .k-none::before{border:1.5px dashed #9DB0F2;background:#223180}
-.map{grid-row:1/3;grid-column:2;margin-right:calc(-1*var(--edge));align-self:center}
+.map{grid-row:1/3;grid-column:2;margin-right:calc(-1*var(--edge));align-self:start}
 #map{display:block;width:100%;height:auto;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-composite:intersect}
 #map .land{fill:#223180}
 #map g{cursor:pointer;outline:none}
