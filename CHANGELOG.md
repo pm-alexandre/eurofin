@@ -23,6 +23,11 @@ change to the figures.
 - Shorter README; the full documentation is now a website, with a page on every country covered.
 - Claude Desktop setup no longer needs a clone of the project: `uvx eurofin mcp`.
 
+### Fixed
+
+- The MCP server needs version 2 of the `mcp` package: eurofin now asks for it, so an older one
+  already installed is upgraded instead of stopping the server.
+
 ## [0.7.0] - 2026-12-17
 
 Faster (reports downloaded side by side, a 12-hour cache of company lookups, a cache ten times

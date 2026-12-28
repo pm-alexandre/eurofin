@@ -874,7 +874,7 @@ dev = [
 requires-dist = [
     { name = "defusedxml", specifier = ">=0.7" },
     { name = "httpx", specifier = ">=0.29.0" },
-    { name = "mcp" },
+    { name = "mcp", specifier = ">=2" },
     { name = "openpyxl" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "platformdirs" },

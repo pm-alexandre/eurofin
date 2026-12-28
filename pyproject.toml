@@ -28,7 +28,7 @@ classifiers = [
 dependencies = [
     "defusedxml>=0.7",
     "httpx>=0.29.0",
-    "mcp",
+    "mcp>=2",
     "openpyxl",
     "pandas>=2.2",
     "platformdirs",
