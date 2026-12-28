@@ -38,7 +38,8 @@ uv run python scripts/make_demo_gif.py --set registries   # docs/assets/registri
 
 Publishing is automatic and needs no password or token (PyPI "trusted publishing"):
 
-1. Set the version in `pyproject.toml` (`uv version 0.2.0`) and move the `[Unreleased]`
+1. Set the version in `pyproject.toml` (`uv version 0.2.0`), `src/eurofin/__init__.py` and
+   `server.json` (the MCP registry entry, twice) and move the `[Unreleased]`
    entries of `CHANGELOG.md` under that version; merge.
 2. On GitHub: **Releases → Draft a new release**, tag `v0.2.0` (the version with a `v`),
    then **Publish release**.
