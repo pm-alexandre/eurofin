@@ -75,7 +75,9 @@
     const hours = Math.floor(total / 60);
     return total % 60 && hours < 10 ? `${hours} h ${total % 60} min` : `${Math.round(total / 60)} h`;
   };
+  let counting = 0;
   const estimate = () => {
+    cancelAnimationFrame(counting);
     const [companies, years, minutes] = ["companies", "years", "minutes"].map((name) => {
       const value = Number($(`c-${name}`).value);
       $(`o-${name}`).textContent = value;
@@ -83,6 +85,11 @@
     });
     const hand = companies * years * minutes;
     const tool = (companies * years * SECONDS_PER_REPORT) / 60;
+    const gain = hand - tool;
+    const days = gain / 60 / 8;
+    $("r-gain").textContent = duration(gain);
+    $("r-days").textContent =
+      days < 1 ? "" : `About ${days < 10 ? Number(days.toFixed(1)) : Math.round(days)} working days of 8 hours`;
     $("r-hand").textContent = duration(hand);
     $("r-tool").textContent = duration(tool);
     const longest = Math.max(hand, tool);
@@ -92,6 +99,22 @@
   $("calc").addEventListener("input", estimate);
   $("calc").addEventListener("submit", (event) => event.preventDefault());
   estimate();
+  if (!still) {
+    // The time saved counts up once, when it comes into view
+    new IntersectionObserver((entries, observer) => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      const [c, y, m] = ["companies", "years", "minutes"].map((name) => Number($(`c-${name}`).value));
+      const gain = c * y * (m - SECONDS_PER_REPORT / 60);
+      const began = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - began) / 1100);
+        $("r-gain").textContent = duration(gain * (1 - (1 - t) ** 3));
+        if (t < 1) counting = requestAnimationFrame(step);
+      };
+      counting = requestAnimationFrame(step);
+    }, { threshold: 0.5 }).observe($("gain"));
+  }
 
   // Tabs
   const tabs = [...document.querySelectorAll("[role=tab]")];
@@ -114,32 +137,44 @@
   open(tabs[0]);
 
   if (!window.EUROFIN) return;
-  const { companies, countries } = window.EUROFIN;
+  const { companies, countries, rates } = window.EUROFIN;
 
   // Live statements
   const perShare = (cell) => cell.unit.includes("/");
+  const currency = (cell) => cell.unit.replace(/iso4217:/g, "").split("/")[0];
+  // Conversion for display: the period's average rate, or the closing rate for a balance sheet
+  const target = (cell) => state.money || currency(cell);
+  const perEuro = (cell, money) =>
+    money === "EUR" ? 1 : rates[cell.period_start ? `${cell.period_start}/${cell.period_end}` : cell.period_end][money];
+  const converted = (cell) =>
+    target(cell) === currency(cell) ? cell.value : (cell.value / perEuro(cell, currency(cell))) * perEuro(cell, target(cell));
   const amount = (cell) => {
-    const value = perShare(cell) ? cell.value : cell.value / 1e6;
+    const value = perShare(cell) ? converted(cell) : converted(cell) / 1e6;
     const [least, most] = perShare(cell) ? [2, 3] : [0, 0];
     const text = Math.abs(value).toLocaleString("en-GB", { minimumFractionDigits: least, maximumFractionDigits: most });
     return value < 0 && text !== "0" ? `−${text}` : text;
   };
-  const currency = (cell) => cell.unit.replace(/iso4217:/g, "").split("/")[0];
   const day = (iso) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const state = { company: "inditex", kind: "income", item: "revenue", year: null };
+  const state = { company: "inditex", kind: "income", item: "revenue", year: null, money: "EUR" };
 
   const facts = (pairs) => pairs.map(([term, text]) => el("div", {}, el("dt", { textContent: term }), el("dd", { textContent: text })));
+
+  const rateText = (cell) => {
+    const rate = perEuro(cell, currency(cell)) / perEuro(cell, target(cell));
+    const kind = cell.period_start ? "average over the period" : "at the closing date";
+    return `${rate.toLocaleString("en-GB", { maximumFractionDigits: 4 })} ${currency(cell)} for 1 ${target(cell)}, ${kind}`;
+  };
 
   const drawProof = () => {
     const { years, rows } = companies[state.company].statements[state.kind];
     const row = rows.find((r) => r.item === state.item);
     const cell = row.cells[years.indexOf(state.year)];
     $("p-item").textContent = `${row.label}, ${state.year}`;
-    $("p-value").textContent = `${amount(cell)}${perShare(cell) ? "" : " m"} ${currency(cell)}`;
+    $("p-value").textContent = `${amount(cell)}${perShare(cell) ? "" : " M"} ${target(cell)}`;
     $("p-value").classList.toggle("neg", cell.value < 0);
 
-    const values = row.cells.map((c) => (c ? c.value : 0));
+    const values = row.cells.map((c) => (c ? converted(c) : 0));
     const top = Math.max(0, ...values);
     const span = top - Math.min(0, ...values) || 1;
     const bars = $("bars");
@@ -160,8 +195,9 @@
     const raw = `${cell.xbrl_value.toLocaleString("en-GB", { maximumFractionDigits: 4 })} ${currency(cell)}`;
     $("p-facts").replaceChildren(
       ...facts([
-        ["Tag in the report", cell.concept],
+        ["Tag in the report", cell.concept.split(":")[1]],
         ["Value in the report", cell.sign < 0 ? `${raw}, shown negative because it is money out` : raw],
+        ...(target(cell) === currency(cell) ? [] : [["Exchange rate", rateText(cell)]]),
         ["Period", period],
         ["Report", `filings.xbrl.org no. ${cell.filing_id}`],
       ]),
@@ -175,7 +211,11 @@
     const known = rows.find((r) => r.item === state.item && r.cells.some(Boolean)) || rows[0];
     state.item = known.item;
     if (!known.cells[years.indexOf(state.year)]) state.year = years[known.cells.findLastIndex(Boolean)];
-    $("caption").textContent = `${company.name}, ${company.country}. Millions of ${currency(first)}, except per share.`;
+    $("caption").textContent = `${company.name}, ${company.country}. Millions of ${target(first)}, except per share.`;
+    $("rate").textContent =
+      target(first) === currency(first)
+        ? ""
+        : `Converted on this page from ${currency(first)} with European Central Bank rates. eurofin itself returns the currency of the report.`;
     const table = $("table");
     table.tHead.replaceChildren(
       el("tr", {}, el("th", { scope: "col", textContent: "Fiscal year" }), ...years.map((y) => el("th", { scope: "col", className: "num", textContent: y }))),
@@ -221,17 +261,13 @@
     press($("kinds"), event.target);
     drawTable();
   });
+  $("money").addEventListener("change", (event) => {
+    state.money = event.target.value;
+    drawTable();
+  });
   drawTable();
 
-  // Country tiles: [column, row] on an 8-column grid, roughly where each country is
-  const TILES = {
-    IS: [1, 1], NO: [4, 1], SE: [5, 1], FI: [6, 1], DK: [4, 2], EE: [6, 2],
-    IE: [1, 3], GB: [2, 3], NL: [3, 3], DE: [4, 3], PL: [5, 3], LV: [6, 3],
-    BE: [2, 4], LU: [3, 4], CZ: [4, 4], SK: [5, 4], LT: [6, 4],
-    FR: [2, 5], LI: [3, 5], AT: [4, 5], HU: [5, 5], RO: [6, 5],
-    PT: [1, 6], ES: [2, 6], IT: [3, 6], SI: [4, 6], HR: [5, 6], BG: [6, 6],
-    MT: [3, 7], GR: [6, 7], CY: [8, 7],
-  };
+  // Map of Europe
   const place = (country) => {
     const parts = [el("h3", { textContent: country.name })];
     const say = (text) => parts.push(el("p", { textContent: text }));
@@ -247,23 +283,57 @@
     }
     $("place").replaceChildren(...parts);
   };
-  for (const country of countries) {
-    const [column, row] = TILES[country.code] || [];
-    if (!column) continue;
-    const button = el("button", {
-      type: "button",
-      textContent: country.code,
-      title: country.name,
-      ariaLabel: country.name,
-      className: country.registry ? "all" : country.listed ? "listed" : "none",
+  const { EUROFIN_MAP } = window;
+  if (!EUROFIN_MAP) return;
+  const shape = (tag, attributes, ...children) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    node.append(...children);
+    return node;
+  };
+  const DOTS = { MT: 6, LI: 5 }; // too small to see on this map
+  const map = $("map");
+  map.setAttribute("viewBox", `0 0 ${EUROFIN_MAP.size.join(" ")}`);
+  map.append(shape("path", { class: "land", d: EUROFIN_MAP.land }));
+  const picked = shape("path", { class: "outline" });
+  const over = shape("path", { class: "outline over" });
+  const name = shape("text", {});
+  let chosen = null;
+  const point = (country) => {
+    const { path, label } = EUROFIN_MAP.countries[country.code];
+    over.setAttribute("d", country === chosen ? "" : path);
+    name.setAttribute("x", Math.min(Math.max(label[0], 130), EUROFIN_MAP.size[0] - 130));
+    name.setAttribute("y", label[1] + (DOTS[country.code] ? -16 : 8));
+    name.textContent = country.name;
+    place(country);
+  };
+  const choose = (country) => {
+    chosen = country;
+    picked.setAttribute("d", EUROFIN_MAP.countries[country.code].path);
+    for (const g of map.querySelectorAll("g")) g.setAttribute("aria-pressed", String(g.dataset.code === country.code));
+    point(country);
+  };
+  for (const country of [...countries].sort((a, b) => a.name.localeCompare(b.name))) {
+    const { path, label } = EUROFIN_MAP.countries[country.code];
+    const g = shape(
+      "g",
+      { class: country.registry ? "all" : country.listed ? "listed" : "none", role: "button", tabindex: 0, "aria-label": country.name, "data-code": country.code },
+      shape("path", { d: path }),
+    );
+    if (DOTS[country.code]) g.append(shape("circle", { class: "dot", cx: label[0], cy: label[1], r: DOTS[country.code] }));
+    if (DOTS[country.code] || country.code === "LU") g.append(shape("circle", { class: "hit", cx: label[0], cy: label[1], r: 15 }));
+    g.addEventListener("pointerenter", () => point(country));
+    g.addEventListener("focus", () => point(country));
+    g.addEventListener("pointerleave", () => point(chosen));
+    g.addEventListener("blur", () => point(chosen));
+    g.addEventListener("click", () => choose(country));
+    g.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      choose(country);
     });
-    button.style.gridArea = `${row} / ${column}`;
-    button.setAttribute("aria-pressed", String(country.code === "DK"));
-    button.addEventListener("click", () => {
-      press($("map"), button);
-      place(country);
-    });
-    $("map").append(button);
-    if (country.code === "DK") place(country);
+    map.append(g);
   }
+  map.append(over, picked, name);
+  choose(countries.find((country) => country.code === "FR"));
 })();

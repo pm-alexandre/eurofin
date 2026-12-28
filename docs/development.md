@@ -60,7 +60,12 @@ newer annual reports are out or a country changes:
 ```bash
 uv run python scripts/make_site_data.py --offline   # report ids written in the script, from the cache
 uv run python scripts/make_site_data.py             # latest reports, needs the network
+uv run python scripts/make_site_map.py              # borders, only when a country is added
 ```
 
 The "as published" lines at the top (`Ventas`, `Liikevaihto`...) were read by hand in each
 annual report: check the report again before changing one.
+
+The page can show amounts in another currency, with the European Central Bank's rates (the
+period's average, or the closing rate for a balance sheet). Both data commands download these
+rates. This conversion exists only on the page: eurofin returns the currency of the report.

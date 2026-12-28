@@ -84,7 +84,7 @@
 <section class="try" id="try">
   <div class="intro">
     <h2>Click a figure to see where it comes from</h2>
-    <p>These are real accounts, as eurofin returns them. Each value keeps the tag, unit, period and report it was read from, so you can check it instead of trusting it.</p>
+    <p>These are real accounts, read by eurofin. Each value keeps the tag, unit, period and report it was read from, so you can check it instead of trusting it.</p>
   </div>
   <div class="desk">
     <div class="picker">
@@ -94,8 +94,18 @@
         <button type="button" data-kind="balance" aria-pressed="false">Balance sheet</button>
         <button type="button" data-kind="cash_flow" aria-pressed="false">Cash flow</button>
       </div>
+      <label class="money">Currency
+        <select id="money">
+          <option value="EUR">Euro (EUR)</option>
+          <option value="USD">US dollar (USD)</option>
+          <option value="GBP">Pound (GBP)</option>
+          <option value="CHF">Swiss franc (CHF)</option>
+          <option value="SEK">Swedish krona (SEK)</option>
+          <option value="">As published</option>
+        </select>
+      </label>
     </div>
-    <div class="ledger"><table id="table"><caption id="caption"></caption><thead></thead><tbody></tbody></table></div>
+    <div class="ledger"><table id="table"><caption id="caption"></caption><thead></thead><tbody></tbody></table><p class="small" id="rate"></p></div>
     <aside class="proof" id="proof" aria-live="polite">
       <h3 id="p-item"></h3>
       <p class="p-value" id="p-value"></p>
@@ -127,14 +137,19 @@
     <input type="range" id="c-years" min="1" max="5" value="3">
     <label for="c-minutes"><span>Minutes to copy one report by hand</span><output id="o-minutes">20</output></label>
     <input type="range" id="c-minutes" min="5" max="60" step="5" value="20">
+  </form>
+  <div class="gain" id="gain">
+    <p class="g-label">Time you get back</p>
+    <p class="g-value" id="r-gain">9 h 47 min</p>
+    <p class="g-days" id="r-days"></p>
     <div class="race">
       <p><span>By hand, by your estimate</span><b id="r-hand">10 h</b></p>
       <div class="track"><i id="b-hand"></i></div>
-      <p><span>eurofin, first time</span><b id="r-tool">13 min</b></p>
+      <p><span>With eurofin, first time</span><b id="r-tool">13 min</b></p>
       <div class="track"><i id="b-tool"></i></div>
     </div>
-    <p class="small">eurofin’s time assumes 25 seconds a report, mostly download: we measured 12 reports in 303 seconds with version 0.7. The same request then took 0.8 seconds, because reports stay on your computer. A busy source can make the first time longer.</p>
-  </form>
+  </div>
+  <p class="small how">eurofin’s time assumes 25 seconds a report, mostly download: we measured 12 reports in 303 seconds with version 0.7. The same request then took 0.8 seconds, because reports stay on your computer. A busy source can make the first time longer.</p>
 </section>
 
 <section class="ways" id="ways">
@@ -174,7 +189,7 @@ eurofin screen LV --metric net_income</code></pre>
     <p>Choose a country to see what eurofin can read there.</p>
     <ul class="key"><li class="k-all">Listed and unlisted</li><li class="k-listed">Listed groups only</li><li class="k-none">Not covered</li></ul>
   </div>
-  <div class="map" id="map" role="group" aria-label="Countries"></div>
+  <div class="map"><svg id="map" role="group" aria-label="Map of Europe"></svg></div>
   <div class="place" id="place" aria-live="polite"></div>
   <noscript><p><a href="{{ 'coverage/'|url }}">See every country and its source</a></p></noscript>
 </section>
@@ -201,9 +216,10 @@ eurofin screen LV --metric net_income</code></pre>
 
 <footer>
   <p>eurofin is an independent open-source project. Company names belong to their owners, who are not affiliated with it.</p>
-  <p>Sources: <a href="https://filings.xbrl.org">filings.xbrl.org</a> and national registries, including the National Bank of Belgium and STATEC – Centrale des bilans (CC BY 4.0). <a href="{{ 'coverage/'|url }}">All sources and licences</a></p>
+  <p>Sources: <a href="https://filings.xbrl.org">filings.xbrl.org</a> and national registries, including the National Bank of Belgium and STATEC – Centrale des bilans (CC BY 4.0). Exchange rates: European Central Bank. Map: Natural Earth. <a href="{{ 'coverage/'|url }}">All sources and licences</a></p>
 </footer>
 <script src="{{ 'assets/home/data.js'|url }}" defer></script>
+<script src="{{ 'assets/home/map.js'|url }}" defer></script>
 <script src="{{ 'assets/home/home.js'|url }}" defer></script>
 </body>
 </html>
