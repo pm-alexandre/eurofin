@@ -161,12 +161,12 @@
     <button role="tab" id="t-screen" aria-controls="w-screen" aria-selected="false" tabindex="-1">Whole countries</button>
   </div>
   <div class="way" role="tabpanel" id="w-excel" aria-labelledby="t-excel">
-    <div><h3>For analysts who build models</h3><p>One command writes the three statements to a workbook, with the source of each figure on its own sheet. Or copy a table and paste it: decimal marks follow your computer’s settings.</p><a class="link" href="{{ 'cli/'|url }}">Command line guide</a></div>
+    <div><h3>For analysts who build models</h3><p>One command writes the three statements to a workbook, with the source of each figure on its own sheet. Or copy a table and paste it: decimal marks follow your computer’s settings.</p><a class="link" href="{{ 'guides/compare-european-companies-excel/'|url }}">Compare companies in Excel</a></div>
     <pre><code>eurofin show vinci -s all -o vinci.xlsx
 eurofin show vinci --copy</code></pre>
   </div>
   <div class="way" role="tabpanel" id="w-python" aria-labelledby="t-python">
-    <div><h3>For developers and researchers</h3><p>Statements, ratios and comparisons come back as pandas tables with the same line names for every group. A figure a company does not report stays empty, so it cannot slip into your results.</p><a class="link" href="{{ 'python-api/'|url }}">Python guide</a></div>
+    <div><h3>For developers and researchers</h3><p>Statements, ratios and comparisons come back as pandas tables with the same line names for every group. A figure a company does not report stays empty, so it cannot slip into your results.</p><a class="link" href="{{ 'guides/read-esef-report-python/'|url }}">Read an annual report in Python</a></div>
     <pre><code>from eurofin import Company, compare
 
 Company("Inditex").financials().ratios()
@@ -181,7 +181,7 @@ compare(["Vinci", "Bouygues", "Eiffage"], "revenue")</code></pre>
 over the last three years.</span></code></pre>
   </div>
   <div class="way" role="tabpanel" id="w-screen" aria-labelledby="t-screen">
-    <div><h3>For market studies</h3><p>In Estonia, Latvia and Romania, companies’ accounts are open data. Rank them by revenue, profit or margin, listed or not.</p><a class="link" href="{{ 'screening/'|url }}">Ranking guide</a></div>
+    <div><h3>For market studies</h3><p>In Estonia, Latvia and Romania, companies’ accounts are open data. Rank them by revenue, profit or margin, listed or not.</p><a class="link" href="{{ 'guides/estonian-company-accounts-python/'|url }}">Example with Estonian companies</a></div>
     <pre><code>eurofin screen EE -n 20
 eurofin screen LV --metric net_income</code></pre>
   </div>

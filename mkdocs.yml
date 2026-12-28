@@ -25,6 +25,10 @@ theme:
 nav:
   - Home: index.md
   - Quick start: getting-started.md
+  - Guides:
+      - Compare companies in Excel: guides/compare-european-companies-excel.md
+      - Read an ESEF report in Python: guides/read-esef-report-python.md
+      - Estonian company data in Python: guides/estonian-company-accounts-python.md
   - Countries and sources: coverage.md
   - Python API: python-api.md
   - Command line: cli.md

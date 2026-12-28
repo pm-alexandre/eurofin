@@ -4,6 +4,8 @@ eurofin reads the **key figures of every Estonian company's annual report** from
 data of the e-Business Register (Registrite ja Infosüsteemide Keskus, RIK), licensed
 CC BY 4.0. No account or key is needed. Companies can be found by name.
 
+New to eurofin? Start with the [guide with examples](guides/estonian-company-accounts-python.md).
+
 !!! note "Always say it is Estonian"
     Like every national number other than a French SIREN, an Estonian registry code
     (8 digits: `10238429`) is never guessed: write `EE:` before it, or pass `country="EE"` /
