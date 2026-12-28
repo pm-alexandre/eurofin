@@ -10,7 +10,7 @@
 Income statement, balance sheet and cash flow as clean pandas tables, straight from official
 sources: the ESEF annual reports of every EU-listed group, and the national registries of 11
 countries for unlisted companies. Every number keeps its source next to it; nothing is ever
-estimated.
+estimated. [Click through real figures on the website](https://pm-alexandre.github.io/eurofin/).
 
 ![eurofin in a terminal: an income statement, a comparison of three companies and a data check](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/demo.gif)
 

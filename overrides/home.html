@@ -1,0 +1,225 @@
+{#- Home page of the site: a standalone page, on purpose not built on Material's layout.
+    Figures come from docs/assets/home/data.js (scripts/make_site_data.py). The "as published"
+    lines of the first table were read by hand in each company's annual report. -#}
+{%- set colab = "https://colab.research.google.com/github/pm-alexandre/eurofin/blob/main/notebooks/eurofin_tour.ipynb" -%}
+{%- set published = [
+  ("Inditex", "Spain", "Ventas", "39.864", "39,864", "EUR", "serif"),
+  ("Vinci", "France", "Chiffre d’affaires total", "75 372", "75,372", "EUR", "sans"),
+  ("KONE", "Finland", "Liikevaihto", "11 245,2", "11,245", "EUR", "light"),
+  ("Volvo", "Sweden", "Nettoomsättning", "479.183", "479,183", "SEK", "sans"),
+  ("Equinor", "Norway", "Sum inntekter", "106.462", "106,462", "USD", "light"),
+] -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eurofin: European company accounts in one table</title>
+  <meta name="description" content="Free, open-source tool that reads the official filings of European companies, listed or not, and returns clean income statements, balance sheets and cash flows. Python, Excel, command line and Claude.">
+  <link rel="canonical" href="{{ config.site_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ config.site_url }}">
+  <meta property="og:title" content="eurofin: European company accounts in one table">
+  <meta property="og:description" content="Official filings in, clean statements out. Free and open source.">
+  <meta property="og:image" content="{{ config.site_url }}assets/home/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#E3EFE4">
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/home/icon.svg'|url }}">
+  <link rel="preload" href="{{ 'assets/home/archivo.woff2'|url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ 'assets/home/home.css'|url }}">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="{{ '.'|url }}">eurofin</a>
+  <nav aria-label="Main">
+    <a href="#try" class="wide">Live figures</a>
+    <a href="#coverage" class="wide">Countries</a>
+    <a href="{{ 'getting-started/'|url }}">Documentation</a>
+    <a href="{{ config.repo_url }}">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="pitch">
+    <h1>European company accounts, all in one table</h1>
+    <div class="lede">
+      <p>Each group publishes its annual report in its own language, layout and number format. eurofin reads the official filings and gives every line the same name and format, in Python, Excel, your terminal or Claude.</p>
+      <div>
+        <div class="actions">
+          <button class="install" type="button" data-copy="pip install eurofin"><code>pip install eurofin</code><span class="do" aria-live="polite">Copy</span></button>
+          <a class="link" href="{{ colab }}">Try it in your browser</a>
+        </div>
+        <p class="small">Free and open source, MIT licence.</p>
+      </div>
+    </div>
+  </div>
+
+  <figure class="stage is-read" id="stage">
+    <div class="switch" role="group" aria-label="Show the figures">
+      <button type="button" data-view="raw" aria-pressed="false">As published</button>
+      <button type="button" data-view="read" aria-pressed="true">With eurofin</button>
+    </div>
+    <div class="sheet" role="table" aria-label="Revenue of the latest fiscal year, as published and as eurofin returns it">
+      <div class="head" role="row">
+        <span role="columnheader">Company</span><span role="columnheader">Line</span><span role="columnheader" class="num">Millions</span><span role="columnheader">Currency</span>
+      </div>
+      {%- for name, country, label, raw, value, currency, face in published %}
+      <div class="strip {{ face }}" role="row" style="--i:{{ loop.index0 }}">
+        <span class="who" role="cell">{{ name }} <small>{{ country }}</small></span>
+        <span class="swap" role="cell"><span class="raw">{{ label }}</span><span class="read">revenue</span></span>
+        <span class="swap num" role="cell"><span class="raw"><mark>{{ raw }}</mark></span><span class="read">{{ value }}</span></span>
+        <span class="cur" role="cell">{{ currency }}</span>
+      </div>
+      {%- endfor %}
+    </div>
+    <figcaption>Consolidated revenue, copied from the income statement each group published in its own language.</figcaption>
+  </figure>
+</section>
+
+<section class="try" id="try">
+  <div class="intro">
+    <h2>Click a figure to see where it comes from</h2>
+    <p>These are real accounts, read by eurofin. Each value keeps the tag, unit, period and report it was read from, so you can check it instead of trusting it.</p>
+  </div>
+  <div class="desk">
+    <div class="picker">
+      <div class="companies" role="group" aria-label="Company" id="companies"></div>
+      <div class="kinds" role="group" aria-label="Statement" id="kinds">
+        <button type="button" data-kind="income" aria-pressed="true">Income statement</button>
+        <button type="button" data-kind="balance" aria-pressed="false">Balance sheet</button>
+        <button type="button" data-kind="cash_flow" aria-pressed="false">Cash flow</button>
+      </div>
+      <label class="money">Currency
+        <select id="money">
+          <option value="EUR">Euro (EUR)</option>
+          <option value="USD">US dollar (USD)</option>
+          <option value="GBP">Pound (GBP)</option>
+          <option value="CHF">Swiss franc (CHF)</option>
+          <option value="SEK">Swedish krona (SEK)</option>
+          <option value="">As published</option>
+        </select>
+      </label>
+    </div>
+    <div class="ledger"><table id="table"><caption id="caption"></caption><thead></thead><tbody></tbody></table><p class="small" id="rate"></p></div>
+    <aside class="proof" id="proof" aria-live="polite">
+      <h3 id="p-item"></h3>
+      <p class="p-value" id="p-value"></p>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <dl id="p-facts"></dl>
+    </aside>
+  </div>
+  <noscript><p>The live table needs JavaScript. <a href="{{ 'getting-started/'|url }}">See an example in the documentation</a>.</p></noscript>
+</section>
+
+<section class="chores" id="time">
+  <div class="list">
+    <h2>What you stop doing</h2>
+    <ul id="chores">
+      <li><s>Find the right report on each company’s website</s></li>
+      <li><s>Look for the income statement in a PDF of several hundred pages</s></li>
+      <li><s>Work out which line “Liikevaihto” is</s></li>
+      <li><s>Turn 39.864 and 11 245,2 into numbers Excel accepts</s></li>
+      <li><s>Decide whether a cost should be negative</s></li>
+      <li><s>Check that the balance sheet balances</s></li>
+      <li><s>Start again for the year before</s></li>
+    </ul>
+  </div>
+  <form class="calc" id="calc">
+    <h3>Estimate it for your own work</h3>
+    <label for="c-companies"><span>Companies</span><output id="o-companies">10</output></label>
+    <input type="range" id="c-companies" min="1" max="50" value="10">
+    <label for="c-years"><span>Years for each</span><output id="o-years">3</output></label>
+    <input type="range" id="c-years" min="1" max="5" value="3">
+    <label for="c-minutes"><span>Minutes to copy one report by hand</span><output id="o-minutes">20</output></label>
+    <input type="range" id="c-minutes" min="5" max="60" step="5" value="20">
+  </form>
+  <div class="gain" id="gain">
+    <p class="g-label">Time you get back</p>
+    <p class="g-value" id="r-gain">9 h 47 min</p>
+    <p class="g-days" id="r-days"></p>
+    <div class="race">
+      <p><span>By hand, by your estimate</span><b id="r-hand">10 h</b></p>
+      <div class="track"><i id="b-hand"></i></div>
+      <p><span>With eurofin, first time</span><b id="r-tool">13 min</b></p>
+      <div class="track"><i id="b-tool"></i></div>
+    </div>
+  </div>
+  <p class="small how">eurofin’s time assumes 25 seconds a report, mostly download: we measured 12 reports in 303 seconds with version 0.7. The same request then took 0.8 seconds, because reports stay on your computer. A busy source can make the first time longer.</p>
+</section>
+
+<section class="ways" id="ways">
+  <h2>Use it where you already work</h2>
+  <div class="tabs" role="tablist" aria-label="Ways to use eurofin">
+    <button role="tab" id="t-excel" aria-controls="w-excel" aria-selected="true">Excel</button>
+    <button role="tab" id="t-python" aria-controls="w-python" aria-selected="false" tabindex="-1">Python</button>
+    <button role="tab" id="t-claude" aria-controls="w-claude" aria-selected="false" tabindex="-1">Claude</button>
+    <button role="tab" id="t-screen" aria-controls="w-screen" aria-selected="false" tabindex="-1">Whole countries</button>
+  </div>
+  <div class="way" role="tabpanel" id="w-excel" aria-labelledby="t-excel">
+    <div><h3>For analysts who build models</h3><p>One command writes the three statements to a workbook, with the source of each figure on its own sheet. Or copy a table and paste it: decimal marks follow your computer’s settings.</p><a class="link" href="{{ 'cli/'|url }}">Command line guide</a></div>
+    <pre><code>eurofin show vinci -s all -o vinci.xlsx
+eurofin show vinci --copy</code></pre>
+  </div>
+  <div class="way" role="tabpanel" id="w-python" aria-labelledby="t-python">
+    <div><h3>For developers and researchers</h3><p>Statements, ratios and comparisons come back as pandas tables with the same line names for every group. A figure a company does not report stays empty, so it cannot slip into your results.</p><a class="link" href="{{ 'python-api/'|url }}">Python guide</a></div>
+    <pre><code>from eurofin import Company, compare
+
+Company("Inditex").financials().ratios()
+compare(["Vinci", "Bouygues", "Eiffage"], "revenue")</code></pre>
+  </div>
+  <div class="way" role="tabpanel" id="w-claude" aria-labelledby="t-claude">
+    <div><h3>For questions in plain words</h3><p>eurofin includes an MCP server. Claude looks the figures up in the filings and can cite the tag behind each one, instead of answering from memory.</p><a class="link" href="{{ 'mcp/'|url }}">Set it up in Claude Desktop</a></div>
+    <pre class="ask"><code>Compare Vinci, Bouygues and Eiffage revenue over the last three years.</code></pre>
+  </div>
+  <div class="way" role="tabpanel" id="w-screen" aria-labelledby="t-screen">
+    <div><h3>For market studies</h3><p>In Estonia, Latvia and Romania, companies’ accounts are open data. Rank them by revenue, profit or margin, listed or not.</p><a class="link" href="{{ 'screening/'|url }}">Ranking guide</a></div>
+    <pre><code>eurofin screen EE -n 20
+eurofin screen LV --metric net_income</code></pre>
+  </div>
+</section>
+
+<section class="coverage" id="coverage">
+  <div class="intro">
+    <h2>Listed groups across Europe, and unlisted companies in 11 countries</h2>
+    <p>Choose a country to see what eurofin can read there.</p>
+    <ul class="key"><li class="k-all">Listed and unlisted</li><li class="k-listed">Listed groups only</li><li class="k-none">Not covered</li></ul>
+  </div>
+  <div class="map"><svg id="map" role="group" aria-label="Map of Europe"></svg></div>
+  <div class="place" id="place" aria-live="polite"></div>
+  <noscript><p><a href="{{ 'coverage/'|url }}">See every country and its source</a></p></noscript>
+</section>
+
+<section class="limits">
+  <h2>Good to know before you rely on it</h2>
+  <dl>
+    <div><dt>Empty means empty</dt><dd>When a company does not tag a figure, the cell stays blank. eurofin does not estimate or fill it in. <a href="{{ 'data/'|url }}">How figures are produced</a></dd></div>
+    <div><dt>Problems are shown</dt><dd>If published accounts do not add up, eurofin warns you and leaves the figures as they were filed.</dd></div>
+    <div><dt>It is a beta</dt><dd>German listed groups are missing, because the source does not collect their reports. France needs a free account and the UK a free key. If a figure looks wrong, <a href="{{ config.repo_url }}/issues">report it</a>.</dd></div>
+  </dl>
+</section>
+
+<section class="end">
+  <h2>Look up your first company</h2>
+  <div class="actions">
+    <button class="install" type="button" data-copy="pip install eurofin"><code>pip install eurofin</code><span class="do" aria-live="polite">Copy</span></button>
+    <a class="link" href="{{ 'getting-started/'|url }}">Read the quick start</a>
+    <a class="link" href="{{ config.repo_url }}">Star it on GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>eurofin is an independent open-source project. Company names belong to their owners, who are not affiliated with it.</p>
+  <p>Sources: <a href="https://filings.xbrl.org">filings.xbrl.org</a> and national registries, including the National Bank of Belgium and STATEC – Centrale des bilans (CC BY 4.0). Exchange rates: European Central Bank. Map: Natural Earth. <a href="{{ 'coverage/'|url }}">All sources and licences</a></p>
+</footer>
+<script src="{{ 'assets/home/data.js'|url }}" defer></script>
+<script src="{{ 'assets/home/map.js'|url }}" defer></script>
+<script src="{{ 'assets/home/home.js'|url }}" defer></script>
+</body>
+</html>

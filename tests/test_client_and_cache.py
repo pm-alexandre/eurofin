@@ -182,20 +182,13 @@ def test_prefetch_downloads_side_by_side_and_once(tmp_path: Path) -> None:
 
 def test_calls_stay_spaced_across_threads(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     client = make_client(tmp_path, httpx.MockTransport(lambda r: httpx.Response(200, json={"data": []})))
-    slots: list[float] = []
-    monkeypatch.setattr(xbrl_filings.time, "sleep", _REAL_SLEEP)
+    waits: list[float] = []  # with a stopped clock, each call's wait is its place in the queue
+    monkeypatch.setattr(xbrl_filings.time, "monotonic", lambda: 100.0)
+    monkeypatch.setattr(xbrl_filings.time, "sleep", waits.append)
     monkeypatch.setattr(xbrl_filings, "_MIN_INTERVAL", 0.05)
-    original = client._wait_for_slot
-
-    def record() -> None:
-        original()
-        slots.append(time.monotonic())
-
-    monkeypatch.setattr(client, "_wait_for_slot", record)
     threads = [threading.Thread(target=client.list_filings, args=(f"L{i}",)) for i in range(4)]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
-    slots.sort()
-    assert all(b - a >= 0.04 for a, b in zip(slots, slots[1:], strict=False))
+    assert sorted(waits) == pytest.approx([0.05, 0.10, 0.15])  # the first call does not wait

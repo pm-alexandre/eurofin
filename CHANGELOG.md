@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A home page for the website: real figures to click through with their source, a time estimate,
+  and the countries covered. The previous page is now the quick start.
+
 ### Changed
 
 - Shorter README; the full documentation is now a website, with a page on every country covered.

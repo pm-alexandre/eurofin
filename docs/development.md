@@ -50,3 +50,22 @@ Publishing is automatic and needs no password or token (PyPI "trusted publishing
 - Conventional commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), one branch per feature.
 - `CHANGELOG.md` follows Keep a Changelog.
 - CI (GitHub Actions) runs ruff, mypy, the tests on Python 3.10 to 3.13 and builds these docs.
+
+## Home page
+
+The site's home page is `overrides/home.html`, with its style and behaviour in
+`docs/assets/home/`. Its figures and countries come from eurofin itself. Write them again when
+newer annual reports are out or a country changes:
+
+```bash
+uv run python scripts/make_site_data.py --offline   # report ids written in the script, from the cache
+uv run python scripts/make_site_data.py             # latest reports, needs the network
+uv run python scripts/make_site_map.py              # borders, only when a country is added
+```
+
+The "as published" lines at the top (`Ventas`, `Liikevaihto`...) were read by hand in each
+annual report: check the report again before changing one.
+
+The page can show amounts in another currency, with the European Central Bank's rates (the
+period's average, or the closing rate for a balance sheet). Both data commands download these
+rates. This conversion exists only on the page: eurofin returns the currency of the report.
