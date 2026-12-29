@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Any company by name: `eurofin show LV:lidl` searches one country's registry, and a name alone is
+  searched among listed companies, then in the national registries. Several matches are listed with
+  the id to pass, never guessed. Works in every command that takes a company, in `compare()`, in the
+  MCP server and with `open_company()`, now part of the public API. Romania still needs a number.
+- Growth since a year, as an amount and in %: `--growth` with `eurofin compare` and
+  `eurofin history`, `growth()` in Python, `growth=true` in the MCP server.
+- Slovak companies can be searched by name (register of legal persons, RPO).
 - Charts: `chart()` in Python, or `-o file.png` (`.svg`, `.pdf`) with `eurofin compare` and
   `eurofin history`. Needs matplotlib: `pip install "eurofin[charts]"`. The footer says whose
   accounts are shown, a missing year stays empty, and amounts in different currencies are refused.

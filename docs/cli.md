@@ -28,6 +28,38 @@ with its prefix (`FI:0114296-7`, `LV:40003032949`, `EE:10238429`). Denmark is se
 credentials are set, Estonia once its register has been downloaded (after a first Estonian
 search or lookup). Sole traders are never listed.
 
+### By name, in any country
+
+From version 0.8.0, a name works wherever a number does:
+
+```bash
+eurofin show vinci                     # listed companies first, then the national registries
+eurofin show LV:lidl                   # a country and a name: only that country's registry
+eurofin show ES:inditex                # no registry covered there: its listed companies
+eurofin show lidl --country LV         # listed companies of the country, then its registry
+```
+
+eurofin opens a company only when one clearly bears the name, and says which one it read when
+others are close. Otherwise it lists them with the id to pass:
+
+```text
+Error: 3 companies match 'rimi'. Use a more precise name or pass the id:
+  - SIA "RIMI LATVIA" (id LV:40003053029)
+  - SIA "RIMI BALTIC" (id LV:40003592957)
+  - RIMI Logistics SIA (id LV:40003275102)
+```
+
+| Country | Search by name |
+|---|---|
+| Belgium, Finland, France, Latvia, Norway, Slovakia | Yes |
+| Estonia, Luxembourg | Yes, after a one-time download (about 20 MB and 250 MB). A name without a country searches them only once they are downloaded |
+| United Kingdom | With the free `CH_API_KEY` |
+| Denmark | With free CVR credentials |
+| Romania | No: use the fiscal code (`RO:160796`) |
+
+If filings.xbrl.org does not answer, a name alone opens no unlisted company, because a listed one
+could have the same name: the error lists the registries' matches instead.
+
 ## Show a company
 
 ```bash
@@ -85,6 +117,23 @@ eurofin compare vinci inditex --metric net_income_attributable_to_parent --years
 eurofin compare vinci airbus michelin -m revenue --from 2022 --to 2025 --copy --millions
 eurofin compare vinci inditex stellantis -m operating_margin   # ratios too
 ```
+
+### Growth since a year
+
+From version 0.8.0, `--growth` adds the change between two years, as an amount and in %:
+
+```bash
+eurofin compare EE:selver "EE:maxima eesti" "EE:rimi eesti food" -m revenue --from 2019 --growth
+eurofin history EE:selver revenue --from 2019 --growth    # every year against 2019
+```
+
+Choose the years with `--from` and `--to`; otherwise it runs from the first full year that every
+company reports to the last one. The change stays empty when one of the two years is missing, or
+when the currency or the length of the fiscal year changed. There is no % from a loss or from
+zero, a figure more than 11 times its start is shown as a multiple (`×56`), and ratios give a
+difference in points. Amounts are not adjusted for inflation. Files saved
+with `-o` have the columns `change` and `change_pct` (0.32 for +32%); a chart is drawn without
+them.
 
 ## History of one item
 

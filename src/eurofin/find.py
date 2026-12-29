@@ -1,8 +1,9 @@
 """Find a company by name everywhere at once: listed companies and national registries.
 
 ``find_company("tallink")`` searches the listed companies of filings.xbrl.org and the national
-registries eurofin reads (France, Finland, Latvia, Estonia, and Denmark when CVR credentials are
-set), and returns the id to pass to ``open_company`` or ``eurofin show`` for each match.
+registries eurofin reads (all but Romania, whose registry has no name search; Denmark and the UK
+when their credentials are set), and returns the id to pass to ``open_company`` or
+``eurofin show`` for each match.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from eurofin.sources.cvr_search import DanishCompanySearch
 from eurofin.sources.nbb import NbbClient
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
+from eurofin.sources.ruz import RuzClient
 from eurofin.sources.statec import StatecClient
 from eurofin.sources.ur import UrClient
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
@@ -31,7 +33,7 @@ from eurofin.sources.xbrl_filings import XbrlFilingsClient
 logger = logging.getLogger(__name__)
 
 FIND_COLUMNS = ["company", "id", "country", "source", "details"]
-FIND_SOURCES = ("listed", "FR", "GB", "DK", "FI", "LV", "EE", "NO", "BE", "LU")
+FIND_SOURCES = ("listed", "FR", "GB", "DK", "FI", "LV", "EE", "NO", "BE", "LU", "SK")
 _SOURCE_NAMES = {
     "listed": "listed (ESEF, filings.xbrl.org)",
     "FR": "French registry (SIREN; accounts need an INPI account)",
@@ -43,6 +45,7 @@ _SOURCE_NAMES = {
     "NO": "Norwegian register of legal entities (Brønnøysund)",
     "BE": "National Bank of Belgium (Central Balance Sheet Office)",
     "LU": "STATEC Centrale des bilans (Luxembourg open data)",
+    "SK": "Slovak register of legal persons (RPO)",
 }
 
 Row = dict[str, str]
@@ -78,6 +81,7 @@ def _british(name: str, limit: int) -> list[Row]:
             "company": r["name"],
             "id": f"GB:{r['number']}",
             "country": "GB",
+            "status": r["status"],
             "details": ", ".join(r[k] for k in ("type", "status") if r.get(k)),
         }
         for r in CompaniesHouseClient().search(name, limit=limit)
@@ -90,6 +94,7 @@ def _danish(name: str, limit: int) -> list[Row]:
             "company": str(r["name"]),
             "id": f"DK:{r['cvr']}",
             "country": "DK",
+            "status": str(r.get("status") or ""),
             "details": ", ".join(str(r.get(k) or "") for k in ("form", "city", "status") if r.get(k)),
         }
         for r in DanishCompanySearch().search(name, limit=limit)
@@ -102,6 +107,7 @@ def _finnish(name: str, limit: int) -> list[Row]:
             "company": r["name"],
             "id": f"FI:{r['business_id']}",
             "country": "FI",
+            "status": r["status"],
             "details": ", ".join(r[k] for k in ("form", "city", "status") if r.get(k)),
         }
         for r in sorted(
@@ -117,6 +123,7 @@ def _latvian(name: str, limit: int) -> list[Row]:
             "company": r["name"],
             "id": f"LV:{r['regcode']}",
             "country": "LV",
+            "status": r["status"],
             "details": ", ".join(r[k] for k in ("form", "status") if r.get(k)),
         }
         for r in UrClient().search(name, limit=limit)
@@ -129,6 +136,7 @@ def _estonian(name: str, limit: int) -> list[Row]:
             "company": r["name"],
             "id": f"EE:{r['code']}",
             "country": "EE",
+            "status": r["status"],
             "details": ", ".join(r[k] for k in ("form", "status") if r.get(k)),
         }
         for r in AriregisterClient().search(name, limit=limit)
@@ -141,6 +149,7 @@ def _norwegian(name: str, limit: int) -> list[Row]:
             "company": r["name"],
             "id": f"NO:{r['number']}",
             "country": "NO",
+            "status": r["status"],
             "details": ", ".join(r[k] for k in ("form", "status") if r.get(k)),
         }
         for r in BrregClient().search(name, limit=limit)
@@ -153,6 +162,7 @@ def _belgian(name: str, limit: int) -> list[Row]:
             "company": r["name"],
             "id": f"BE:{r['number']}",
             "country": "BE",
+            "status": r["status"],
             "details": ", ".join(r[k] for k in ("form", "status", "town") if r.get(k)),
         }
         for r in NbbClient().search(name, limit=limit)
@@ -163,6 +173,19 @@ def _luxembourg(name: str, limit: int) -> list[Row]:
     return [
         {"company": r["name"], "id": f"LU:{r['number']}", "country": "LU", "details": ""}
         for r in StatecClient().search(name, limit=limit)
+    ]
+
+
+def _slovak(name: str, limit: int) -> list[Row]:
+    return [
+        {
+            "company": r["name"],
+            "id": f"SK:{r['ico']}",
+            "country": "SK",
+            "status": r["status"],
+            "details": r["status"],
+        }
+        for r in RuzClient().search(name, limit=limit)
     ]
 
 
@@ -196,12 +219,56 @@ _SEARCHES: dict[str, Callable[[str, int], list[Row]]] = {
     "NO": _norwegian,
     "BE": _belgian,
     "LU": _luxembourg,
+    "SK": _slovak,
 }
+# How each registry says that a company is in business ("status" of its rows).
+_ACTIVE = {
+    "GB": "active",
+    "DK": "NORMAL",
+    "FI": "active",
+    "LV": "active",
+    "EE": "Registrisse kantud",
+    "NO": "active",
+    "BE": "normal",
+    "SK": "active",
+}
+
+
+def is_active(row: Row) -> bool:
+    """Whether the registry says the company is in business; ``True`` when it does not say.
+
+    Example:
+        >>> is_active({"country": "LV", "status": "closed"}), is_active({"country": "LU"})
+        (False, True)
+    """
+    return not row.get("status") or row["status"] == _ACTIVE.get(row["country"], row["status"])
+
+
+def search_sources(
+    name: str, sources: Sequence[str], limit: int
+) -> tuple[dict[str, list[Row]], dict[str, str]]:
+    """Matches of each source, searched side by side, and the message of each one that failed."""
+    results: dict[str, list[Row]] = {}
+    errors: dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=max(len(sources), 1)) as pool:
+        futures = {source: pool.submit(_SEARCHES[source], name, limit) for source in sources}
+        for source, future in futures.items():
+            try:
+                results[source] = future.result()
+            except Exception as exc:  # one registry down must not hide the others' matches
+                logger.warning("Search in %s failed: %s", _SOURCE_NAMES[source], exc)
+                errors[source] = str(exc)
+    return results, errors
+
+
+def search_source(source: str, name: str, limit: int) -> list[Row]:
+    """Matches of one source; its failure is raised, not logged."""
+    return _SEARCHES[source](name, limit)
 
 
 def _default_sources() -> list[str]:
     """Sources searched when none is named: those that need no download or account."""
-    sources = ["listed", "FR", "FI", "LV", "NO", "BE"]
+    sources = ["listed", "FR", "FI", "LV", "NO", "BE", "SK"]
     if os.environ.get("CVR_USERNAME") and os.environ.get("CVR_PASSWORD"):
         sources.insert(2, "DK")
     if os.environ.get("CH_API_KEY"):
@@ -219,10 +286,11 @@ def find_company(name: str, *, sources: Sequence[str] | None = None, limit: int 
     Args:
         name: Part of the company name, case-insensitive (``"tallink"``).
         sources: Where to search, among ``"listed"`` (EU-listed companies), ``"FR"``, ``"GB"``,
-            ``"DK"``, ``"FI"``, ``"LV"``, ``"EE"``, ``"NO"``, ``"BE"`` and ``"LU"``. By default
-            every source that needs no account or download: listed, France, Finland, Latvia, Norway,
-            Belgium; the UK when ``CH_API_KEY`` is set; Denmark when CVR credentials are set;
-            Estonia once its register is cached (after a first Estonian search or lookup);
+            ``"DK"``, ``"FI"``, ``"LV"``, ``"EE"``, ``"NO"``, ``"BE"``, ``"LU"`` and ``"SK"``. By
+            default every source that needs no account or download: listed, France, Finland, Latvia,
+            Norway, Belgium, Slovakia; the UK when ``CH_API_KEY`` is set; Denmark when CVR
+            credentials are set; Estonia once its register is cached (after a first Estonian
+            search or lookup);
             Luxembourg once a yearly file is cached.
         limit: Matches per source.
 
@@ -241,16 +309,7 @@ def find_company(name: str, *, sources: Sequence[str] | None = None, limit: int 
         raise ValueError(f"Unknown source {unknown[0]!r}: choose among {', '.join(FIND_SOURCES)}.")
     if not name.strip():
         raise ValueError("Give part of the company name to search for.")
-    results: dict[str, list[Row]] = {}
-    errors: dict[str, str] = {}
-    with ThreadPoolExecutor(max_workers=len(chosen)) as pool:
-        futures = {source: pool.submit(_SEARCHES[source], name, limit) for source in chosen}
-        for source, future in futures.items():
-            try:
-                results[source] = future.result()
-            except Exception as exc:  # one registry down must not hide the others' matches
-                logger.warning("Search in %s failed: %s", _SOURCE_NAMES[source], exc)
-                errors[source] = str(exc)
+    results, errors = search_sources(name, chosen, limit)
     rows: list[dict[str, Any]] = [
         {**row, "source": _SOURCE_NAMES[source]} for source in chosen for row in results.get(source, [])
     ]
