@@ -12,6 +12,11 @@ sources: the ESEF annual reports of listed groups (except Germany, Ireland and B
 national registries of 11 countries for unlisted companies. Every number keeps its source next to it; nothing is ever
 estimated. [Click through real figures on the website](https://pm-alexandre.github.io/eurofin/).
 
+> [!NOTE]
+> **29 December 2026:** filings.xbrl.org, the source for listed groups, is slow and often not responding, so the
+> Vinci example below may fail for now. Unlisted companies do not depend on it: try
+> `eurofin show DK:54562519` (LEGO).
+
 ![eurofin in a terminal: an income statement, a comparison of three companies and a data check](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/demo.gif)
 
 ```powershell
