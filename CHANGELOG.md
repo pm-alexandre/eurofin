@@ -8,8 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [0.8.0] - 2026-12-29
 
-eurofin keeps working from the reports saved on your computer when filings.xbrl.org is down. Also a
-plugin for Claude Code. No change to the figures.
+Charts, Estonian sales by activity and country, and a plugin for Claude Code. eurofin also keeps
+working from the reports saved on your computer when filings.xbrl.org is down. No change to the
+figures.
 
 ### Added
 
