@@ -33,6 +33,18 @@ filings.xbrl.org only knows registered names ("INDUSTRIA DE DISEÑO TEXTIL, S.A.
 name matches none of them, the companies Wikidata knows under that name ("Inditex") are
 tried, by their LEI. If none matches, `CompanyNotFound` suggests close names.
 
+From version 0.8.0, `open_company` opens any company, listed or not, by name or number:
+
+```python
+from eurofin import open_company
+
+open_company("LV:lidl")  # a country and a name: that country's registry
+open_company("Vinci")  # listed companies first, then the national registries
+```
+
+It never guesses: when several companies match, `AmbiguousCompany` lists them, with their ids in
+`error.matches`. [How each country is searched](cli.md#by-name-in-any-country).
+
 ## Statements
 
 ```python
@@ -124,6 +136,20 @@ compare(["Vinci", "Airbus"], "net_income", start=2022, end=2024)
 
 Returns one row per company and one column per fiscal year. The metric can be a line item or
 a [ratio](#ratios). Run `eurofin items` to list the available metrics.
+
+### Growth since a year
+
+From version 0.8.0, `growth()` reads what `compare()`, `history()` and `facts()` return:
+
+```python
+from eurofin import compare, growth
+
+table = compare(["EE:10379733", "EE:10054238"], "revenue", start=2019)
+growth(table, start=2019)  # start_year, end_year, change, change_pct (0.32 for +32%)
+```
+
+A value is `NaN` when a year is missing, when the currency or the length of the fiscal year
+changed, and, for `change_pct`, when the starting figure is zero or negative.
 
 ## Long history of one item
 

@@ -15,6 +15,7 @@ class CompanyNotFound(EurofinError):
     Attributes:
         query: What the user searched for.
         suggestions: Names of close matches, possibly empty.
+        hint: What eurofin knows about the query (e.g. the ticker of a US company), or ``None``.
     """
 
     def __init__(
@@ -28,6 +29,7 @@ class CompanyNotFound(EurofinError):
     ) -> None:
         self.query = query
         self.suggestions = suggestions or []
+        self.hint = hint
         msg = f"No company found for {query!r} on {source}."
         if hint:
             msg += f" {hint}"
@@ -62,7 +64,7 @@ class AmbiguousCompany(EurofinError):
         if len(matches) > len(shown):
             listing += f"\n  ... and {len(matches) - len(shown)} more"
         super().__init__(
-            f"{len(matches)} companies match {query!r}. "
+            f"{len(matches)} {'company matches' if len(matches) == 1 else 'companies match'} {query!r}. "
             f"Use a more precise name or pass the {identifier}:\n{listing}"
         )
 

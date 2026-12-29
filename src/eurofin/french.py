@@ -9,15 +9,24 @@ from __future__ import annotations
 import calendar
 import logging
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import date, timedelta
 from typing import Any, Literal
 
 import pandas as pd
 
+from eurofin._lookup import find_unlisted, is_name, national_id, registry_matches, split_named
 from eurofin.belgian import BelgianCompany
 from eurofin.checks import Issue
-from eurofin.company import Company, Financials, _check_history_args, _describe_span, _history_years
+from eurofin.company import (
+    _LEI_RE,
+    AnyCompany,
+    Company,
+    Financials,
+    _check_history_args,
+    _describe_span,
+    _history_years,
+)
 from eurofin.concepts import (
     FR_CONSOLIDATED_ITEMS,
     CerfaLine,
@@ -29,7 +38,8 @@ from eurofin.concepts import (
 from eurofin.countries import normalise_country
 from eurofin.danish import DanishCompany, parse_national_id
 from eurofin.estonian import EstonianCompany
-from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound
+from eurofin.exceptions import AmbiguousCompany, CompanyNotFound, NoFilingsFound, SourceUnavailable
+from eurofin.find import FIND_SOURCES
 from eurofin.finnish import FinnishCompany
 from eurofin.latvian import LatvianCompany
 from eurofin.luxembourg import LuxembourgCompany
@@ -461,6 +471,7 @@ def open_company(
     source: Source = "auto",
     country: str | None = None,
     esef_client: XbrlFilingsClient | None = None,
+    listed_only: bool = False,
 ) -> (
     Company
     | FrenchCompany
@@ -475,71 +486,105 @@ def open_company(
     | BelgianCompany
     | LuxembourgCompany
 ):
-    """Open a company from the right source.
+    """Open any company, listed or not, by name or by number.
 
-    ``"esef"``: listed company (consolidated IFRS, filings.xbrl.org), by name or LEI.
-    ``"inpi"``: French company (statutory accounts, INPI), by SIREN or name.
-    ``"auto"``: INPI for a SIREN/SIRET, the national registry for a number with an explicit
-    country (``"DK:38635212"``, ``"FI:0681365-1"``, ``"SK:00681300"``, ``"LV:40003032949"``,
-    ``"EE:10238429"``, ``"GB:00445790"``, ``"RO:160796"``, ``"NO:923609016"``, ``"BE:0403170701"``,
-    ``"LU:B10807"`` or ``country="DK"``),
-    ESEF otherwise.
+    A name is looked up among listed companies first, then in the national registries. With a
+    country before it (``"LV:lidl"``), only that country's registry is searched. A name that
+    several companies bear is never guessed: the error lists them with the id to pass.
+
+    Args:
+        query: Name, ticker, LEI, SIREN, or a country prefix and a number or name
+            (``"DK:38635212"``, ``"LV:lidl"``).
+        source: ``"auto"``, ``"esef"`` for listed companies only (consolidated IFRS accounts), or
+            one registry (``"inpi"`` for France, ``"dk"``, ``"lv"``...).
+        country: ISO country code: narrows a name search, or says whose registry a number is from.
+        esef_client: Optional client for listed companies.
+        listed_only: Search a bare name among listed companies only.
+
+    Raises:
+        CompanyNotFound: No company matches.
+        AmbiguousCompany: Several companies match.
+        SourceUnavailable: filings.xbrl.org does not answer; the message lists the unlisted
+            companies found with this name.
 
     Example:
         >>> open_company("855200887")  # a SIREN: INPI  # doctest: +SKIP
         FrenchCompany(name=?, siren='855200887')
         >>> open_company("Vinci")  # doctest: +SKIP
         Company(name='VINCI', lei='213800WFQ334R8UXUG83')
+        >>> open_company("LV:lidl latvija").name  # doctest: +SKIP
     """
     if country is not None:
         country = normalise_country(country)
-    national = parse_national_id(query, country) if source == "auto" else None
+    registries = _registries()
+    if source != "auto":
+        if source == "esef":
+            return Company(query, country=country, client=esef_client)
+        code = "FR" if source == "inpi" else source.upper()
+        if code != "FR" and is_name(code, query.split(":", 1)[-1].strip()):
+            query = national_id(code, query.split(":", 1)[-1].strip())
+        return registries[code](query.split(":", 1)[-1])
+
+    named = split_named(query)
+    if named is not None:
+        code, name = named
+        if country is not None and country != code:
+            raise ValueError(f"{query!r} says {code} but country={country!r}")
+        if code not in registries:  # no registry here: the country's listed companies
+            return Company(name, country=code, client=esef_client)
+        if code == "FR":
+            return FrenchCompany(name)
+        query = national_id(code, name)
+    national = parse_national_id(query, country)
     if national is not None:
         code, number = national
-        if code == "DK":
-            return DanishCompany(number)
-        if code == "FI":
-            return FinnishCompany(number)
-        if code == "SK":
-            return SlovakCompany(number)
-        if code == "LV":
-            return LatvianCompany(number)
-        if code == "EE":
-            return EstonianCompany(number)
-        if code == "GB":
-            return UKCompany(number)
-        if code == "RO":
-            return RomanianCompany(number)
-        if code == "NO":
-            return NorwegianCompany(number)
-        if code == "BE":
-            return BelgianCompany(number)
-        if code == "LU":
-            return LuxembourgCompany(number)
-        return FrenchCompany(number)
-    if source == "dk":
-        return DanishCompany(query)
-    if source == "fi":
-        return FinnishCompany(query)
-    if source == "sk":
-        return SlovakCompany(query)
-    if source == "lv":
-        return LatvianCompany(query)
-    if source == "ee":
-        return EstonianCompany(query)
-    if source == "gb":
-        return UKCompany(query)
-    if source == "ro":
-        return RomanianCompany(query)
-    if source == "no":
-        return NorwegianCompany(query)
-    if source == "be":
-        return BelgianCompany(query)
-    if source == "lu":
-        return LuxembourgCompany(query)
-    if source == "inpi" or (source == "auto" and is_siren(query)):
+        return registries[code](number)
+    if is_siren(query):
         return FrenchCompany(query)
-    return Company(query, country=country, client=esef_client)
+    try:
+        return Company(query, country=country, client=esef_client)
+    except CompanyNotFound as exc:
+        if listed_only or exc.hint or _LEI_RE.match(query.strip().upper()):
+            raise
+        if country is None:
+            found = find_unlisted(query)
+        elif country == "FR":
+            return FrenchCompany(query)
+        else:
+            found = national_id(country, query) if country in FIND_SOURCES else None
+        if found is None:
+            raise
+    except SourceUnavailable as exc:
+        if listed_only or _LEI_RE.match(query.strip().upper()):
+            raise
+        # Never open an unlisted company by itself here: a listed one may have the same name.
+        rows, _ = registry_matches(query, country)
+        if not rows:
+            raise
+        listing = "\n".join(f"  - {r['company']} (id {r['id']})" for r in rows[:15])
+        raise SourceUnavailable(
+            f"{exc}\nIn the national registries, these companies match {query!r}; pass the id to "
+            f"open one:\n{listing}"
+        ) from exc
+    national = parse_national_id(found, None)
+    return registries[national[0]](national[1]) if national else FrenchCompany(found)
+
+
+def _registries() -> dict[str, Callable[[str], AnyCompany]]:
+    """The class that reads each national registry."""
+    return {
+        "FR": FrenchCompany,
+        "DK": DanishCompany,
+        "FI": FinnishCompany,
+        "SK": SlovakCompany,
+        "LV": LatvianCompany,
+        "EE": EstonianCompany,
+        "GB": UKCompany,
+        "RO": RomanianCompany,
+        "NO": NorwegianCompany,
+        "BE": BelgianCompany,
+        "LU": LuxembourgCompany,
+    }
 
 
 def mixed_accounts_warning(kinds: dict[str, str]) -> str | None:

@@ -130,7 +130,8 @@ Danish and Norwegian numbers both use modulus 11, and some valid SIRENs pass it 
 4. `"FR:552081317"` is accepted and means the same as `"552081317"`; `country="FR"` with a
    SIREN is a no-op.
 5. If both a prefix and `country=` are given and disagree, raise `ValueError`.
-6. `country=` with a **name** keeps its current meaning (narrow the ESEF name search). With a
+6. `country=` with a **name** narrows the ESEF name search; since 0.8.0, when no listed company
+   matches, that country's registry is searched. A prefix takes a name too (`LV:lidl`). With a
    string that matches the country's number pattern, it means "look up this number in that
    country's registry".
 7. A bare number that is not a SIREN/SIRET (8 or 10 digits, `SC123456`, `0112038-9`…) keeps

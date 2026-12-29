@@ -20,6 +20,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
 from eurofin import __version__
+from eurofin._growth import growth as _growth
 from eurofin.belgian import BelgianCompany
 from eurofin.company import (
     Company,
@@ -67,6 +68,7 @@ from eurofin.sources.cvr_search import DanishCompanySearch
 from eurofin.sources.nbb import NbbClient
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
+from eurofin.sources.ruz import RuzClient
 from eurofin.sources.statec import StatecClient
 from eurofin.sources.ur import UrClient
 from eurofin.sources.xbrl_filings import XbrlFilingsClient
@@ -193,7 +195,7 @@ def _statement_payload(stmt: Statement) -> list[dict[str, Any]]:
 def search_company(
     name: str,
     country: str | None = None,
-    source: Literal["esef", "inpi", "dk", "fi", "lv", "ee", "gb", "no", "be", "lu"] = "esef",
+    source: Literal["esef", "inpi", "dk", "fi", "lv", "ee", "gb", "no", "be", "lu", "sk"] = "esef",
 ) -> list[dict[str, Any]]:
     """Search companies by (part of) their name.
 
@@ -216,9 +218,13 @@ def search_company(
             NACE activity code, headcount; no account needed); "be" for Belgian companies (returns
             name, enterprise number as "BE:<number>", legal form, status, postcode, town; no account
             needed); "lu" for Luxembourg companies (returns name and RCS number as "LU:<number>";
-            the first search downloads the latest yearly file, about 250 MB, once).
+            the first search downloads the latest yearly file, about 250 MB, once); "sk" for
+            Slovak companies (returns name, IČO as "SK:<number>", status, registration date; no
+            account needed).
     """
     with _tool_errors():
+        if source == "sk":
+            return [{**r, "ico": f"SK:{r['ico']}"} for r in RuzClient().search(name, limit=20)]
         if source == "lu":
             return [{**r, "number": f"LU:{r['number']}"} for r in StatecClient().search(name, limit=20)]
         if source == "be":
@@ -319,6 +325,9 @@ def get_statement(
             9-digit SIREN, "DK:" and an 8-digit Danish CVR number (e.g. "DK:38635212"), or "FI:"
             and a Finnish Business ID (e.g. "FI:0681365-1"), or "SK:" and a Slovak IČO (e.g.
             "SK:00681300"), or "LV:" and a Latvian registration number (e.g. "LV:40003032949").
+            A country prefix also takes a name ("LV:lidl", "EE:selver"), except "RO:". A name is
+            looked up among listed companies, then in the national registries; if several
+            companies match, the error lists them with the id to pass.
             US companies are not covered.
         statement: "income" (income statement), "balance" (balance sheet) or "cash_flow".
         years: Number of most recent fiscal years (1 to 10); ignored when start_year is given.
@@ -401,6 +410,7 @@ def compare_companies(
         "auto", "esef", "inpi", "dk", "fi", "sk", "lv", "ee", "gb", "ro", "no", "be", "lu"
     ] = "auto",
     consolidated: bool = False,
+    growth: bool = False,
 ) -> dict[str, Any]:
     """Compare one financial metric across several companies.
 
@@ -414,6 +424,9 @@ def compare_companies(
         source: "auto" (SIRENs use INPI), "esef" (listed companies) or "inpi" (French companies).
         consolidated: Use the group's consolidated accounts for French companies too (INPI), so
             that unlisted French groups compare with listed ones.
+        growth: Also return the change from start_year (or the first year every company reports) to
+            the last year, as an amount and as a fraction (0.32 is +32%). Null means no figure for one of
+            the two years, or no percentage because the starting figure is zero or negative.
     """
     with _tool_errors():
         ratio = next((r for r in RATIOS if r.name == metric), None)
@@ -431,10 +444,26 @@ def compare_companies(
             source=source,
             consolidated=consolidated,
         )
+        grown = _growth(table, start=start_year, end=end_year) if growth else None
     return {
         "metric": name,
         "label": label,
         "per_share": per_share,
+        **(
+            {
+                "growth": {
+                    str(company): {
+                        "start_year": int(row["start_year"]),
+                        "end_year": int(row["end_year"]),
+                        "change": _num(row["change"]),
+                        "change_pct": _num(row["change_pct"]),
+                    }
+                    for company, row in grown.iterrows()
+                }
+            }
+            if grown is not None
+            else {}
+        ),
         **({"ratio_unit": ratio.unit, "formula": ratio.formula} if ratio is not None else {}),
         "values": {
             # Only years with a reported value: other years are outside the company's window or unreported.
@@ -570,7 +599,7 @@ def get_history(
 
 
 def _listed(company: str) -> Company:
-    target = open_company(company, source="auto")
+    target = open_company(company, source="auto", listed_only=True)
     if not isinstance(target, Company):
         raise ValueError(
             f"{target.name}: report text and company details come from ESEF annual reports, which only "
@@ -737,7 +766,7 @@ def find_company(name: str, sources: list[str] | None = None, limit: int = 5) ->
 
     Args:
         name: Part of the company name (e.g. "tallink").
-        sources: Optional subset of "listed", "FR", "DK", "FI", "LV", "EE".
+        sources: Optional subset of "listed", "FR", "GB", "DK", "FI", "LV", "EE", "NO", "BE", "LU", "SK".
         limit: Matches per source (at most 20).
     """
     with _tool_errors():
