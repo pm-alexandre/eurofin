@@ -14,6 +14,9 @@ from eurofin import chart
 from eurofin.charts import _Numbers, _spread, currency_of
 from eurofin.cli import app
 
+# The recording of another test: an absolute path, as Linux refuses "../" through a missing folder.
+VINCI = str(Path(__file__).parent / "cassettes" / "test_cli" / "test_compare_copy_with_year_range.yaml")
+
 
 def compared(rows: dict[str, dict[int, float]], metric: str = "revenue", **attrs: object) -> pd.DataFrame:
     table = pd.DataFrame(rows).T
@@ -115,7 +118,7 @@ def test_currencies_come_from_units() -> None:
     ]
 
 
-@pytest.mark.vcr("../test_cli/test_compare_copy_with_year_range.yaml")
+@pytest.mark.vcr(VINCI)
 def test_compare_command_saves_a_chart(cache_dir: Path, tmp_path: Path) -> None:
     image = tmp_path / "vinci.png"
     args = ["compare", "vinci", "-m", "revenue", "--from", "2024", "-o", str(image), "--title", "Vinci"]
@@ -124,7 +127,7 @@ def test_compare_command_saves_a_chart(cache_dir: Path, tmp_path: Path) -> None:
     assert image.read_bytes().startswith(b"\x89PNG")
 
 
-@pytest.mark.vcr("../test_cli/test_compare_copy_with_year_range.yaml")
+@pytest.mark.vcr(VINCI)
 def test_real_comparison_carries_what_a_chart_needs(cache_dir: Path) -> None:
     from eurofin import compare
 
