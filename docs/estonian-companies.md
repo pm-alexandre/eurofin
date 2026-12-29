@@ -58,7 +58,8 @@ eurofin items --source ee                     # items and the elements behind th
 
 ## Sales by activity or country
 
-Most annual reports split the year's sales by activity, and many by country of the customers:
+Most annual reports split the year's sales by activity, and many by country of the customers
+(eurofin 0.8.0 or later):
 
 ```python
 selver = EstonianCompany("10379733")
