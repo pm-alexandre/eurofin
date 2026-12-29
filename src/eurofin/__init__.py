@@ -7,6 +7,7 @@ Example:
 
 __version__ = "0.8.0"
 
+from eurofin._growth import growth  # noqa: E402
 from eurofin.belgian import BelgianCompany  # noqa: E402
 from eurofin.charts import chart  # noqa: E402
 from eurofin.checks import Issue  # noqa: E402
@@ -24,7 +25,7 @@ from eurofin.exceptions import (  # noqa: E402
 from eurofin.filing import Fact, Filing  # noqa: E402
 from eurofin.find import find_company  # noqa: E402
 from eurofin.finnish import FinnishCompany  # noqa: E402
-from eurofin.french import FrenchCompany  # noqa: E402
+from eurofin.french import FrenchCompany, open_company  # noqa: E402
 from eurofin.latest import latest_filings  # noqa: E402
 from eurofin.latvian import LatvianCompany  # noqa: E402
 from eurofin.luxembourg import LuxembourgCompany  # noqa: E402
@@ -65,7 +66,9 @@ __all__ = [
     "__version__",
     "chart",
     "compare",
+    "growth",
     "latest_filings",
+    "open_company",
     "find_company",
     "screen",
     "screen_metrics",

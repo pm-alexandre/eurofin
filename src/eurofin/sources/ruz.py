@@ -8,8 +8,9 @@ statements, filed by large companies, are PDF documents only and are not read.
 
 A form's ``data`` arrays hold the cells row by row, left to right: for each row of the template,
 the current and the previous period (on the assets side of template 699: gross, adjustments,
-net current and net previous period). The register has no name search: companies are looked up
-by IČO (8 digits).
+net current and net previous period). Companies are looked up by IČO (8 digits); the register has
+no name search, so names are searched in the register of legal persons (RPO) of the Statistical
+Office of the Slovak Republic (CC BY 4.0, no account or key).
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+import unicodedata
 from dataclasses import dataclass
 from datetime import date
 from typing import Any
@@ -31,8 +33,11 @@ logger = logging.getLogger(__name__)
 
 API = "https://www.registeruz.sk/cruz-public/api"
 WEB = "https://www.registeruz.sk/cruz-public/domain/accountingentity/show"
+NAMES_API = "https://api.statistics.sk/rpo/v1/search"
+_TRADE_REGISTER = "Obchodný register"  # companies; sole traders are in another register
 USER_AGENT = f"eurofin/{__version__} (+https://github.com/pm-alexandre/eurofin)"
 _MIN_INTERVAL = 0.2  # seconds between requests: the register states no limit, stay polite
+_NAMES_PAUSE = 3.0
 _ICO = re.compile(r"^\d{6,8}$")
 
 # Templates read, with, for each table (1 assets, 2 equity and liabilities, 3 income
@@ -58,6 +63,10 @@ def normalise_ico(value: str) -> str:
     if not _ICO.match(compact):
         raise ValueError(f"{value!r} is not a Slovak company number (IČO: 8 digits, e.g. 31333532)")
     return compact.zfill(8)
+
+
+def _fold(text: str) -> str:
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().casefold()
 
 
 @dataclass(frozen=True)
@@ -194,6 +203,48 @@ class RuzClient:
             )
             return merged
         return live[0]
+
+    def search(self, name: str, *, limit: int = 10) -> list[dict[str, str]]:
+        """Companies of the trade register whose current name contains every word of ``name``.
+
+        Returns:
+            Dicts with ``ico``, ``name``, ``status`` (``"active"`` or ``"closed"``) and
+            ``registered``: active companies first, then the shortest names.
+
+        Example:
+            >>> RuzClient().search("lidl slovenská")[0]["ico"]  # doctest: +SKIP
+            '35793783'
+        """
+        words = _fold(name).split()
+        if not words:
+            return []
+        try:
+            resp = self._http.get(NAMES_API, params={"fullName": name.strip()})
+            if resp.status_code == 429:  # too many requests: the limit clears within seconds
+                time.sleep(_NAMES_PAUSE)
+                resp = self._http.get(NAMES_API, params={"fullName": name.strip()})
+            resp.raise_for_status()
+            found = resp.json().get("results") or []
+        except (httpx.HTTPError, ValueError) as exc:
+            raise EurofinError(f"The Slovak register of legal persons (RPO) failed: {exc}") from exc
+        rows: dict[str, dict[str, str]] = {}
+        for raw in found:
+            register = ((raw.get("sourceRegister") or {}).get("value") or {}).get("value")
+            current = [n["value"] for n in raw.get("fullNames") or [] if not n.get("validTo")]
+            icos = [i["value"] for i in raw.get("identifiers") or [] if not i.get("validTo")]
+            if register != _TRADE_REGISTER or not current or not icos:
+                continue
+            if not all(word in _fold(current[0]) for word in words):  # a former name matched
+                continue
+            ico = normalise_ico(icos[0])
+            rows[ico] = {
+                "ico": ico,
+                "name": " ".join(str(current[0]).split()),
+                "status": "closed" if raw.get("termination") else "active",
+                "registered": str(raw.get("establishment") or ""),
+            }
+        ordered = sorted(rows.values(), key=lambda r: (r["status"] != "active", len(r["name"]), r["name"]))
+        return ordered[:limit]
 
     def list_statements(self, ico: str, entity: dict[str, Any] | None = None) -> list[SlovakStatement]:
         """The company's annual financial statements (interim ones left out), oldest first.

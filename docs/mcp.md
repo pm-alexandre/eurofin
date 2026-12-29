@@ -7,10 +7,10 @@ Claude Desktop can look up company financials and cite their XBRL source.
 
 | Tool | What it does |
 |------|--------------|
-| `find_company(name, sources?, limit)` | Search every source at once (listed companies, France, Finland, Latvia, Estonia, Denmark with credentials): each match with the id to pass to the other tools |
-| `search_company(name, country?, source)` | Find companies: LEI (`esef`), SIREN (`inpi`), Danish CVR (`dk`, needs CVR register credentials), Finnish Business ID (`fi`), Latvian registration number (`lv`) or Estonian registry code (`ee`) |
+| `find_company(name, sources?, limit)` | Search every source at once (listed companies and the national registries except Romania; the UK and Denmark with credentials): each match with the id to pass to the other tools |
+| `search_company(name, country?, source)` | Find companies: LEI (`esef`), SIREN (`inpi`), Danish CVR (`dk`, needs CVR register credentials), Finnish Business ID (`fi`), Latvian registration number (`lv`), Estonian registry code (`ee`), Slovak IČO (`sk`)... |
 | `get_statement(company, statement, years, start_year, end_year, full)` | Income statement, balance sheet or cash flow, with the XBRL concept of every line; `full=true` returns every line as published (label, depth, headings) |
-| `compare_companies(companies, metric, years, start_year, end_year)` | One metric across several companies |
+| `compare_companies(companies, metric, years, start_year, end_year, growth)` | One metric across several companies; `growth=true` adds the change between the first and last year, as an amount and a fraction |
 | `get_ratios(company, years, start_year, end_year)` | Margins, returns, financial structure and cash flow ratios, each with its formula |
 | `get_history(company, metric, start_year, end_year)` | One line item over every annual report available, with the filing, concept and period of each value |
 | `screen_companies(country, metric, year?, top, consolidated, ascending)` | Every Estonian, Latvian or Romanian company, listed or not, ranked by one figure ("the largest companies in Estonia") |
@@ -27,7 +27,8 @@ registration number written `"LV:40003032949"`, Estonian registry code written `
 UK company number written `"GB:02897158"` (the server then needs `CH_API_KEY`).
 Romanian fiscal code written `"RO:160796"`, Norwegian organisation number written
 `"NO:923609016"`, Belgian enterprise number written `"BE:0403170701"` or Luxembourg RCS number
-written `"LU:B10807"`.
+written `"LU:B10807"`. From version 0.8.0, a name works after the prefix too (`"LV:lidl"`), except
+for Romania.
 Amounts are returned in full currency units. A missing or `null` value means the company
 does not report that item: the server tells the assistant never to guess it.
 

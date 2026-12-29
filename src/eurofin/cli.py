@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from enum import Enum
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import httpx
 import pandas as pd
@@ -23,6 +23,7 @@ from rich.text import Text
 
 from eurofin import __version__
 from eurofin._display import pick_scale
+from eurofin._growth import growth, signed
 from eurofin.belgian import BelgianCompany
 from eurofin.charts import FORMATS as CHART_FORMATS
 from eurofin.charts import chart
@@ -67,6 +68,7 @@ from eurofin.sources.cvr_search import ACCESS_HELP, DanishCompanySearch
 from eurofin.sources.nbb import NbbClient
 from eurofin.sources.prh import PrhClient
 from eurofin.sources.recherche_entreprises import FrenchCompanySearch
+from eurofin.sources.ruz import RuzClient
 from eurofin.sources.statec import StatecClient
 from eurofin.sources.tickers import TickerLookup, on_exchange, split_ticker
 from eurofin.sources.ur import UrClient
@@ -178,16 +180,20 @@ def _render(
     first_column: str,
     divisor: float = 1e6,
     outline: pd.DataFrame | None = None,
+    extra: pd.DataFrame | None = None,
 ) -> Table:
     table = Table(title=title, title_justify="left", header_style="bold")
     table.add_column(first_column)
     for col in frame.columns:
         table.add_column(str(col), justify="right")
+    for col in extra.columns if extra is not None else ():
+        table.add_column(str(col), justify="right", style="bold")
     depth = dict(zip(outline["item"], outline["depth"], strict=True)) if outline is not None else {}
     headings = set(outline.loc[outline["abstract"], "item"]) if outline is not None else set()
-    for label, row in frame.iterrows():
+    for position, (label, row) in enumerate(frame.iterrows()):
         name = str(label)
         values = [_fmt(float(v), name in per_share_rows, divisor) for v in row]
+        values += [] if extra is None else [str(v) for v in extra.iloc[position]]
         shown = "  " * int(depth.get(name, 0)) + name
         if name in headings:  # a heading of a full statement: no values
             table.add_row(Text(shown, style="bold"))
@@ -264,6 +270,13 @@ ConsolidatedOpt = Annotated[
         help="French (INPI), Latvian, Estonian and UK companies: the group's accounts, not the company's.",
     ),
 ]
+GrowthOpt = Annotated[
+    bool,
+    typer.Option(
+        "--growth",
+        help="Add the change since the first year, as an amount and in %. Choose that year with --from.",
+    ),
+]
 TitleOpt = Annotated[str | None, typer.Option("--title", help="Title of the chart (.png, .svg, .pdf).")]
 CopyOpt = Annotated[
     bool, typer.Option("--copy", help="Copy the table to the clipboard, ready to paste into a spreadsheet.")
@@ -315,14 +328,17 @@ def _ratios_table(ratios: Ratios) -> Table:
     return table
 
 
-def _render_ratio(title: str, frame: pd.DataFrame, unit: str) -> Table:
+def _render_ratio(title: str, frame: pd.DataFrame, unit: str, extra: pd.DataFrame | None = None) -> Table:
     # A narrow table would wrap the formula in the title: make the table at least as wide.
     table = Table(title=title, title_justify="left", header_style="bold", min_width=len(title))
     table.add_column("company")
     for col in frame.columns:
         table.add_column(str(col), justify="right")
-    for name, row in frame.iterrows():
-        table.add_row(str(name), *(format_ratio(float(v), unit) for v in row))
+    for col in extra.columns if extra is not None else ():
+        table.add_column(str(col), justify="right", style="bold")
+    for position, (name, row) in enumerate(frame.iterrows()):
+        more = [] if extra is None else [str(v) for v in extra.iloc[position]]
+        table.add_row(str(name), *(format_ratio(float(v), unit) for v in row), *more)
     return table
 
 
@@ -413,6 +429,18 @@ def search(
             table.add_column(column)
         for r in norwegian:
             table.add_row(r["name"], f"NO:{r['number']}", r["form"], r["status"], r["registered"])
+        out.print(table)
+        return
+    if source is SourceChoice.sk:
+        with _friendly_errors(), err.status("Searching the Slovak register of legal persons…"):
+            slovak = RuzClient().search(name, limit=20)
+        if not slovak:
+            err.print(f"No Slovak company matches {name!r}.")
+            raise typer.Exit(1)
+        for column in ("Company", "IČO", "Status", "Registered"):
+            table.add_column(column)
+        for r in slovak:
+            table.add_row(r["name"], f"SK:{r['ico']}", r["status"], r["registered"])
         out.print(table)
         return
     if source is SourceChoice.ro:
@@ -530,7 +558,9 @@ def search(
 def show(
     company: Annotated[
         str,
-        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:, LU:...)."),
+        typer.Argument(
+            help="Name, ticker, LEI, SIREN, or a country and a name or number (LV:lidl, DK:54562519)."
+        ),
     ],
     statement: Annotated[
         StatementChoice, typer.Option("--statement", "-s", help="Which statement to show.")
@@ -680,7 +710,9 @@ def check(
 def ratios(
     company: Annotated[
         str,
-        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:, LU:...)."),
+        typer.Argument(
+            help="Name, ticker, LEI, SIREN, or a country and a name or number (LV:lidl, DK:54562519)."
+        ),
     ],
     years: YearsOpt = None,
     from_year: FromOpt = None,
@@ -735,7 +767,9 @@ def ratios(
 def history(
     company: Annotated[
         str,
-        typer.Argument(help="Name, ticker, LEI, SIREN or national number (DK:, FI:, GB:, NO:, BE:, LU:...)."),
+        typer.Argument(
+            help="Name, ticker, LEI, SIREN, or a country and a name or number (LV:lidl, DK:54562519)."
+        ),
     ],
     metric: Annotated[str, typer.Argument(help="Line item, e.g. revenue (see `eurofin items`).")],
     from_year: FromOpt = None,
@@ -754,6 +788,7 @@ def history(
         typer.Option("--output", "-o", help="Also save to .csv, .xlsx, .json, or a chart: .png, .svg, .pdf."),
     ] = None,
     title: TitleOpt = None,
+    grow: GrowthOpt = False,
     copy: CopyOpt = False,
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
@@ -770,9 +805,13 @@ def history(
         with err.status(f"Loading every annual report of {company}…"):
             target = open_company(company, source=source.value, country=country)
             frame = load_facts(target, name, start=from_year, end=to_year, consolidated=consolidated)
-        out.print(_history_table(frame, per_share))
+        grown = growth(frame, start=from_year, end=to_year) if grow else None
+        out.print(_history_table(frame, per_share, grown))
         values = frame[["value"]].rename(columns={"value": name})
         export = scale_to_millions(values) if millions and not per_share else values
+        if grown is not None:
+            _growth_notes(grown, False)
+            export = export.join(_growth_columns(grown, millions and not per_share))
         mark = _decimal_mark(decimal)
         if output is not None:
             suffix = output.suffix.lower()
@@ -949,7 +988,7 @@ def facts(
             err.print(f"Saved to {output}")
 
 
-def _history_table(frame: pd.DataFrame, per_share: bool) -> Table:
+def _history_table(frame: pd.DataFrame, per_share: bool, grown: pd.DataFrame | None = None) -> Table:
     units = sorted({str(u) for u in frame["unit"].dropna()})
     currency = "/".join(u.split(":", 1)[-1] for u in units) or "?"
     values = frame[["value"]].T
@@ -958,6 +997,12 @@ def _history_table(frame: pd.DataFrame, per_share: bool) -> Table:
     table = Table(title=title, title_justify="left", header_style="bold")
     table.add_column("year", no_wrap=True)
     table.add_column("value", justify="right", no_wrap=True)
+    by_year: dict[Any, list[str]] = {}
+    if grown is not None:
+        texts = _growth_texts(grown, "per_share" if per_share else "amount", divisor)
+        by_year = {year: list(row) for year, *row in texts.itertuples()}
+        table.add_column(f"since {grown['start_year'].iloc[0]}", justify="right", no_wrap=True)
+        table.add_column("%", justify="right", no_wrap=True)
     table.add_column("concept", overflow="fold")
     table.add_column("period", no_wrap=True)
     table.add_column("filing", no_wrap=True)
@@ -965,10 +1010,58 @@ def _history_table(frame: pd.DataFrame, per_share: bool) -> Table:
         start, end = row["period_start"], row["period_end"]
         period = f"{start} to {end}" if start is not None and end is not None else str(end or "")
         filing = row["filing_id"] or "no report"
-        table.add_row(
-            str(year), _fmt(float(row["value"]), per_share, divisor), row["concept"] or "", period, filing
-        )
+        since = [] if grown is None else by_year.get(year, ["", ""])
+        value = _fmt(float(row["value"]), per_share, divisor)
+        table.add_row(str(year), value, *since, row["concept"] or "", period, filing)
     return table
+
+
+def _growth_texts(grown: pd.DataFrame, unit: str, divisor: float) -> pd.DataFrame:
+    """The change and percentage columns as shown on screen; ``unit`` as in ``Ratio.unit``."""
+
+    def change(value: float) -> str:
+        if math.isnan(value):
+            return "—"
+        if unit == "percent":
+            return signed(f"{value * 100:.1f} pts", value)
+        if unit == "times":
+            return signed(f"{value:.2f}x", value)
+        return signed(_fmt(value, unit == "per_share", divisor), value)
+
+    def percent(value: float) -> str:
+        if value >= 10:  # "+26762429.1%" from a tiny start says less than the multiple
+            return f"×{1 + value:,.0f}"
+        return signed(format_ratio(value, "percent"), value)
+
+    return pd.DataFrame(
+        {
+            "change": [change(float(v)) for v in grown["change"]],
+            "%": [percent(float(v)) for v in grown["change_pct"]],
+        },
+        index=grown.index,
+    )
+
+
+def _growth_columns(grown: pd.DataFrame, millions: bool) -> pd.DataFrame:
+    """The change and percentage columns of an exported table."""
+    return pd.DataFrame(
+        {"change": grown["change"] / (1e6 if millions else 1.0), "change_pct": grown["change_pct"]}
+    )
+
+
+def _growth_notes(grown: pd.DataFrame, is_ratio: bool) -> None:
+    first, last = int(grown["start_year"].iloc[0]), int(grown["end_year"].iloc[-1])
+    inflation = "" if is_ratio else ", not adjusted for inflation"
+    err.print(f"Change from {first} to {last}{inflation}.", highlight=False)
+    unknown = [str(name) for name in grown.index[grown["change"].isna()]]
+    if unknown:
+        err.print(
+            f"No growth for {', '.join(unknown)}: no figure for one of the two years, or fiscal years "
+            "of different lengths or currencies.",
+            highlight=False,
+        )
+    if not is_ratio and (grown["change"].notna() & grown["change_pct"].isna()).any():
+        err.print("No % where the starting figure is zero or negative.", highlight=False)
 
 
 @app.command("compare")
@@ -990,6 +1083,7 @@ def compare_cmd(
         typer.Option("--output", "-o", help="Also save to .csv, .xlsx, or a chart: .png, .svg, .pdf."),
     ] = None,
     title: TitleOpt = None,
+    grow: GrowthOpt = False,
     copy: CopyOpt = False,
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
@@ -998,7 +1092,8 @@ def compare_cmd(
 ) -> None:
     """Compare one line item or ratio across companies (listed, French, or both).
 
-    Example: `eurofin compare vinci airbus michelin -m revenue --from 2022 --copy --millions`.
+    Example: `eurofin compare vinci airbus michelin -m revenue --from 2022 --copy --millions`,
+    `eurofin compare EE:selver "EE:rimi eesti food" -m revenue --from 2019 --growth`.
     """
     with _friendly_errors():
         ratio = next((r for r in RATIOS if r.name == metric), None)
@@ -1016,16 +1111,25 @@ def compare_cmd(
                 source=source.value,
                 consolidated=consolidated,
             )
+        grown = growth(table, start=from_year, end=to_year) if grow else None
         if ratio is not None and ratio.unit != "amount":
-            out.print(_render_ratio(f"{label} ({ratio.formula})", table, ratio.unit))
+            texts = _growth_texts(grown, ratio.unit, 1.0).drop(columns="%") if grown is not None else None
+            out.print(_render_ratio(f"{label} ({ratio.formula})", table, ratio.unit, texts))
         else:
             rows = set(table.index) if per_share else set()
             divisor, unit = (1.0, "per share") if per_share else _scale(table, set())
-            out.print(_render(f"{label} ({unit or 'units'})", table, rows, "company", divisor))
+            kind = "per_share" if per_share else "amount"
+            texts = _growth_texts(grown, kind, divisor) if grown is not None else None
+            out.print(_render(f"{label} ({unit or 'units'})", table, rows, "company", divisor, extra=texts))
         if warning := mixed_accounts_warning(table.attrs.get("accounts", {})):
             err.print(f"[yellow]⚠ {warning}[/yellow]")
         is_amount = ratio is None or ratio.unit == "amount"
-        export = scale_to_millions(table) if millions and not per_share and is_amount else table
+        if grown is not None:
+            _growth_notes(grown, not is_amount)
+        in_millions = millions and not per_share and is_amount
+        export = scale_to_millions(table) if in_millions else table
+        if grown is not None:
+            export = export.join(_growth_columns(grown, in_millions))
         mark = _decimal_mark(decimal)
         if output is not None:
             suffix = output.suffix.lower()
@@ -1185,7 +1289,7 @@ CountryOpt = Annotated[
 
 def _listed(company: str, country: str | None) -> Company:
     """A listed company: annual report text exists only in ESEF reports."""
-    target = open_company(company, source="auto", country=country)
+    target = open_company(company, source="auto", country=country, listed_only=True)
     if not isinstance(target, Company):
         raise ValueError(
             f"{target.name}: annual report text, links and details come from ESEF reports, which "
@@ -1619,8 +1723,8 @@ def help_command() -> None:
             table.add_row(f"  eurofin {command}", description)
     out.print(table)
     out.print(
-        "\nCOMPANY is a name, a ticker, an LEI, a SIREN, or a registry number with its country "
-        "(DK:54562519, LU:B10807: see [bold]eurofin countries[/]).\n"
+        "\nCOMPANY is a name, a ticker, an LEI, a SIREN, or a country and a name or number "
+        "(LV:lidl, DK:54562519: see [bold]eurofin countries[/]).\n"
         "Options of one command: [bold]eurofin show --help[/]. Docs: https://github.com/pm-alexandre/eurofin",
         highlight=False,
     )

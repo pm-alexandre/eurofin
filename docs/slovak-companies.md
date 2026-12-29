@@ -45,9 +45,11 @@ eurofin items --source sk   # the form rows behind each line item
 
 ## Find an IČO
 
-The register has no name search in its API: find the IČO on
-[registeruz.sk](https://www.registeruz.sk) (search by name) or on the business register
-[orsr.sk](https://www.orsr.sk).
+From version 0.8.0, a name works too: `eurofin show SK:martinus`, or
+`eurofin search lidl --source sk` to list the matches. Names come from the register of legal
+persons (RPO) of the Statistical Office of the Slovak Republic (CC BY 4.0), because the register of
+financial statements has no name search. Only current names of companies in the trade register are
+matched.
 
 ## Good to know
 

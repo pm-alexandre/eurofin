@@ -12,6 +12,11 @@ sources: the ESEF annual reports of listed groups (except Germany, Ireland and B
 national registries of 11 countries for unlisted companies. Every number keeps its source next to it; nothing is ever
 estimated. [Click through real figures on the website](https://pm-alexandre.github.io/eurofin/).
 
+> [!NOTE]
+> **29 December 2026:** filings.xbrl.org, the source for listed groups, is slow and often not responding, so the
+> Vinci example below may fail for now. Unlisted companies do not depend on it: try
+> `eurofin show DK:54562519` (LEGO).
+
 ![eurofin in a terminal: an income statement, a comparison of three companies and a data check](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/demo.gif)
 
 ```powershell
@@ -63,13 +68,16 @@ Printing shows millions for readability; `.to_df()` and exports always use full 
 
 ![eurofin in a terminal: LEGO's accounts from the Danish registry, the largest Estonian companies, and Electrabel's accounts from the National Bank of Belgium](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/registries.gif)
 
-Write the country before the registry number:
+Write the country before the registry number, or before the name (version 0.8.0 or later):
 
 ```powershell
 eurofin show DK:54562519     # LEGO, from the Danish registry
-eurofin show BE:0403170701   # Electrabel, from the National Bank of Belgium
+eurofin show LV:lidl         # Lidl's Latvian company, by name
 eurofin find tallink         # not sure where? search several sources at once
 ```
+
+When several companies share a name, eurofin lists them instead of picking one. Denmark needs free
+credentials to search by name, and Romania takes numbers only.
 
 France needs a free account and the UK a free key; the other registries need nothing.
 [Every country, with its years and number format](https://pm-alexandre.github.io/eurofin/coverage/)
@@ -97,6 +105,12 @@ screen("EE", "revenue", year=2024, top=20)  # the 20 largest Estonian companies
 ```powershell
 eurofin show vinci --copy                  # then Ctrl+V in Excel or Google Sheets
 eurofin show vinci -s all -o vinci.xlsx    # the three statements in one workbook
+```
+
+**Measure growth** (version 0.8.0 or later), as an amount and in %, from the year you choose
+
+```powershell
+eurofin compare EE:selver "EE:maxima eesti" "EE:rimi eesti food" -m revenue --from 2019 --growth
 ```
 
 **Draw a chart** (version 0.8.0 or later), after `pip install "eurofin[charts]"`
