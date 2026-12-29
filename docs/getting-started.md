@@ -34,7 +34,8 @@ Try it without installing anything: the [tour notebook](https://github.com/pm-al
 
 Three ways to use it:
 
-- **[Python API](python-api.md)**: DataFrames, exports to CSV, Excel and JSON.
+- **[Python API](python-api.md)**: DataFrames, exports to CSV, Excel and JSON,
+  and [charts](python-api.md#charts) from version 0.8.0.
 - **[Command line](cli.md)**: `eurofin show vinci`, `eurofin compare vinci inditex stellantis --metric revenue`.
 - **[MCP server](mcp.md)**: give Claude Desktop (or any MCP client) access to company financials.
 
