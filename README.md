@@ -13,7 +13,7 @@ national registries of 11 countries for unlisted companies. Every number keeps i
 estimated. [Click through real figures on the website](https://pm-alexandre.github.io/eurofin/).
 
 > [!NOTE]
-> **29 December 2026:** filings.xbrl.org, the source for listed groups, is not responding, so the
+> **29 December 2026:** filings.xbrl.org, the source for listed groups, is slow and often not responding, so the
 > Vinci example below may fail for now. Unlisted companies do not depend on it: try
 > `eurofin show DK:54562519` (LEGO).
 
