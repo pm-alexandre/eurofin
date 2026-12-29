@@ -147,7 +147,7 @@ Then ask: *"Compare Vinci, Inditex and Stellantis revenue over the last three ye
 
 [Python API](https://pm-alexandre.github.io/eurofin/python-api/) · [Command line](https://pm-alexandre.github.io/eurofin/cli/) · [Countries and sources](https://pm-alexandre.github.io/eurofin/coverage/) · [Report text and notes](https://pm-alexandre.github.io/eurofin/report-text/) · [How numbers are produced](https://pm-alexandre.github.io/eurofin/data/) · [Development](https://pm-alexandre.github.io/eurofin/development/)
 
-Beta (v0.7). A company missing, a figure that looks wrong, a country you need?
+eurofin is in beta. A company missing, a figure that looks wrong, a country you need?
 [Open an issue](https://github.com/pm-alexandre/eurofin/issues).
 
 ## Licence

@@ -178,7 +178,7 @@ unchanged. On the command line: `eurofin show DK:24256790`, or `eurofin show 242
   [accounts bulk data](https://download.companieshouse.gov.uk/en_accountsdata.html)
 - Germany: [handelsregister (bundesAPI notes)](https://github.com/bundesAPI/handelsregister),
   [e-Justice: German business register](https://e-justice.europa.eu/pdf-export/2031_de)
-- Italy: [Unioncamere guide to filing accounts (XBRL)](https://www.mn.camcom.gov.it/files/RegistroImprese/Manuale-Operativo-Bilanci-2025.pdf)
+- Italy: [Unioncamere guide to filing accounts, summary](https://www.fisco7.it/2025/05/deposito-bilanci-2025-la-guida-unioncamere/)
 - Netherlands: [KVK Open Dataset Jaarrekeningen](https://developers.kvk.nl/documentation/open-dataset-jaarrekeningen-api),
   [KVK FAQ](https://developers.kvk.nl/faq),
   [data.overheid.nl entry](https://data.overheid.nl/en/dataset/kvk-handelsregister-open-dataset-jaarrekeningen)
@@ -193,6 +193,6 @@ unchanged. On the command line: `eurofin show DK:24256790`, or `eurofin show 242
 - Sweden: [e-Justice: Swedish business register](https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-eu-countries/se_en),
   [SCB: värdefulla datamängder](https://www.scb.se/vara-tjanster/oppna-data/vardefulla-datamangder-hvd/)
 - Finland: [PRH open data](https://avoindata.prh.fi/en),
-  [digital financial statements in open data](https://prh.fi/en/asiakastiedotteet/2025/open-data-digital-financial-statements-22.4.2025.html)
-- Poland: [KRS API](https://api-krs.ms.gov.pl/) (queried directly),
+  [what a digital financial statement is](https://www.prh.fi/en/companiesandorganisations/financial_statements/digital-financial-reporting/what.html)
+- Poland: `https://api-krs.ms.gov.pl` (KRS API, queried directly),
   [e-Sprawozdania API description](https://www.podatki.gov.pl/media/d0rduxgq/esprawozdania_opisapi_v70.pdf)
