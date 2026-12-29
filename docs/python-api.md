@@ -149,7 +149,7 @@ company, metric, label and kind of accounts. Ratios are not supported: use
 
 ## Charts
 
-`chart()` draws what `compare()`, `history()` and `facts()` return. It needs matplotlib:
+From version 0.8.0, `chart()` draws what `compare()`, `history()` and `facts()` return. It needs matplotlib:
 `pip install "eurofin[charts]"`.
 
 ```python

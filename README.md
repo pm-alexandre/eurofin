@@ -99,7 +99,7 @@ eurofin show vinci --copy                  # then Ctrl+V in Excel or Google Shee
 eurofin show vinci -s all -o vinci.xlsx    # the three statements in one workbook
 ```
 
-**Draw a chart**, after `pip install "eurofin[charts]"`
+**Draw a chart** (version 0.8.0 or later), after `pip install "eurofin[charts]"`
 
 ```powershell
 eurofin compare LV:40203023760 LV:40003053029 LV:40003520643 -m net_income --from 2019 -o latvia.png

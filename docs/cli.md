@@ -102,7 +102,7 @@ the report does not contain the item. Exports: `.csv`, `.xlsx` (value and proven
 
 ## Charts
 
-Give `compare` or `history` an image file and they draw the table (`.png`, `.svg` or `.pdf`):
+From version 0.8.0, give `compare` or `history` an image file and they draw the table (`.png`, `.svg` or `.pdf`):
 
 ```bash
 pip install "eurofin[charts]"               # once: adds matplotlib
@@ -114,7 +114,7 @@ See [Charts in Python](python-api.md#charts) for what is drawn and what is refus
 
 ## Sales by activity or country
 
-For Estonian companies, from their annual reports since 2019:
+For Estonian companies, from their annual reports since 2019 (eurofin 0.8.0 or later):
 
 ```bash
 eurofin sales EE:10379733                   # what the company sells, by activity
