@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import zipfile
+from collections.abc import Iterator
 from pathlib import Path
 
 import httpx
@@ -13,7 +14,7 @@ import pytest
 from eurofin import EstonianCompany
 from eurofin.cache import DiskCache
 from eurofin.danish import parse_national_id
-from eurofin.exceptions import CompanyNotFound, NoFilingsFound
+from eurofin.exceptions import CompanyNotFound, EurofinError, NoFilingsFound
 from eurofin.sources.ariregister import BASE_URL, LISTING, AriregisterClient, normalise_code
 
 FIXTURES = Path(__file__).parent / "fixtures" / "ariregister"
@@ -38,6 +39,10 @@ def _site(requests: list[str]) -> httpx.MockTransport:
             "register", "utf-8-sig"
         ),
     }
+    files["/sites/default/files/2.EMTAK_myygitulu_kuni_30112026_0.zip"] = _zipped("activities", "utf-8-sig")
+    files["/sites/default/files/3.myygitulu_geograafiline_kuni_30112026_0.zip"] = _zipped(
+        "countries", "utf-8-sig"
+    )
     for year in YEARS:
         files[f"/sites/default/files/4.{year}_aruannete_elemendid_kuni_30112026_0.zip"] = _zipped(
             f"elements-{year}"
@@ -190,3 +195,62 @@ def test_cli_and_mcp(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     assert not error and hits[0]["code"] == "EE:10238429"
     error, listed = call("list_line_items", {"source": "ee"})
     assert not error and any(i.get("elements") == ["Revenue"] for i in listed)
+
+
+def test_sales_by_activity_and_country_say_whose_they_are(horticom: EstonianCompany) -> None:
+    activities = horticom.sales("activity", start=2024, end=2024)
+    assert dict(zip(activities["code"], activities["value"], strict=True)) == {
+        "4675": 4_158_523,
+        "4649": 3_042_328,
+        "46221": 1_963_137,
+        "46211": 1_325_896,
+    }
+    assert activities["value"].sum() == 10_489_884  # the company's own revenue
+    assert set(activities["scope"]) == {"company"} and set(activities["name"]) == {"Wholesale trade"}
+    assert activities.loc[activities["main"], "code"].tolist() == ["4675"]
+    countries = horticom.sales("country", start=2024, end=2024)
+    # Same report, but this split covers the group: 13,410,453 of consolidated revenue.
+    assert countries["value"].sum() == pytest.approx(13_410_453, abs=2)
+    assert set(countries["scope"]) == {"group"}
+    assert countries["name"].tolist() == ["Estonia", "Lithuania", "Other EU countries", "Latvia"]
+    assert countries["share"].sum() == pytest.approx(1)
+    assert "main" not in countries
+
+
+def test_sales_that_match_no_revenue_are_flagged(tmp_path: Path) -> None:
+    tallink = EstonianCompany(TALLINK, client=client_for(tmp_path))
+    frame = tallink.sales(start=2024, end=2024)
+    assert frame.iloc[0]["code"] == "50101" and frame.iloc[0]["value"] == 145_866_000
+    assert set(frame["scope"]) == {"unclear"}
+    assert tallink.sales("country", start=2024, end=2024).empty
+    with pytest.raises(ValueError, match="activity"):
+        tallink.sales("product")  # type: ignore[arg-type]
+
+
+class _Cut(httpx.SyncByteStream):
+    """A response body whose connection drops halfway."""
+
+    def __iter__(self) -> Iterator[bytes]:
+        yield b"half"
+        raise httpx.RemoteProtocolError("peer closed connection")
+
+
+def test_a_cut_download_resumes_where_it_stopped(tmp_path: Path) -> None:
+    ranges: list[str | None] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        ranges.append(request.headers.get("Range"))
+        if len(ranges) == 1:
+            return httpx.Response(200, stream=_Cut())
+        return httpx.Response(206, content=b" and half")
+
+    http = httpx.Client(base_url=BASE_URL, transport=httpx.MockTransport(handler))
+    client = AriregisterClient(cache=DiskCache(tmp_path), http=http)
+    assert client._get("/file.zip") == b"half and half"
+    assert ranges == [None, "bytes=4-"]
+
+
+def test_a_dead_server_is_a_clear_error(tmp_path: Path) -> None:
+    http = httpx.Client(base_url=BASE_URL, transport=httpx.MockTransport(lambda _: httpx.Response(503)))
+    with pytest.raises(EurofinError, match="unreachable"):
+        AriregisterClient(cache=DiskCache(tmp_path), http=http)._get("/file.zip")

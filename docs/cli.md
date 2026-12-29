@@ -100,6 +100,29 @@ from. "—" with "no report" means no annual report for that year; "—" with a 
 the report does not contain the item. Exports: `.csv`, `.xlsx` (value and provenance) or
 `.json`.
 
+## Charts
+
+Give `compare` or `history` an image file and they draw the table (`.png`, `.svg` or `.pdf`):
+
+```bash
+pip install "eurofin[charts]"               # once: adds matplotlib
+eurofin compare LV:40203023760 LV:40003053029 LV:40003520643 -m net_income --from 2019 -o latvia.png
+eurofin history EE:10379733 revenue -o selver.png --title "Selver's sales since 2019"
+```
+
+See [Charts in Python](python-api.md#charts) for what is drawn and what is refused.
+
+## Sales by activity or country
+
+For Estonian companies, from their annual reports since 2019:
+
+```bash
+eurofin sales EE:10379733                   # what the company sells, by activity
+eurofin sales EE:10003666 --by country -o sales.xlsx
+```
+
+See [Estonian companies](estonian-companies.md#sales-by-activity-or-country).
+
 ## Ratios
 
 ```bash

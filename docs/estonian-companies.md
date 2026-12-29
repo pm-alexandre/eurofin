@@ -56,13 +56,39 @@ eurofin history EE:10003666 net_income
 eurofin items --source ee                     # items and the elements behind them
 ```
 
+## Sales by activity or country
+
+Most annual reports split the year's sales by activity, and many by country of the customers:
+
+```python
+selver = EstonianCompany("10379733")
+selver.sales("activity", start=2025)  # groceries, but also services and rents
+horticom.sales("country", start=2024)
+```
+
+```powershell
+eurofin sales EE:10379733
+eurofin sales EE:10003666 --by country
+```
+
+Check the `scope` column before using a split. The register does not say whose sales they are, so
+eurofin compares the total with both revenues of the report: `company`, `group`, or `unclear` when
+it matches neither. In the 2024 reports of companies with a group, the split by country nearly
+always covers the group and the split by activity the company alone.
+
+Activities use EMTAK codes, the Estonian version of NACE. `name` gives the broad activity (the
+first two digits); the codes changed with EMTAK 2025, so an activity can move to another code from
+one year to the next. A company chooses the codes it declares: one that reports everything under
+one code may still have other activities.
+
 ## Downloads and cache
 
 The register publishes bulk files, not a per-company service (that needs a contract):
 
 - the general data of every report (21 MB, zipped);
 - one file of report elements per fiscal year (about 24 MB, zipped);
-- the register's names, for name search (19 MB).
+- the register's names, for name search (19 MB);
+- sales by activity (12 MB) and by country (4 MB), for `sales()` only.
 
 eurofin downloads a file the first time it needs it (only the fiscal years asked for), keeps
 the few columns it uses as compact arrays in its cache, and downloads it again when it is more
