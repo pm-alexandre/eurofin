@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import math
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from html import escape
@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any, Literal, Protocol, Union
 import pandas as pd
 
 from eurofin._display import issues_html
+from eurofin.charts import currency_of
 from eurofin.checks import Issue, check_per_share, check_statements
 from eurofin.concepts import StatementKind, metric_info
 from eurofin.countries import normalise_country
@@ -1015,20 +1016,26 @@ def compare(
         for entry in companies
     ]
 
-    def column(company: Any) -> tuple[str, pd.Series]:
-        """The accounts kind and the metric's values of one company, by fiscal year."""
+    def column(company: Any) -> tuple[str, pd.Series, list[str]]:
+        """The accounts kind, the metric's values by fiscal year and their currencies."""
         fin = load_financials(company, years, start=start, end=end, consolidated=consolidated)
+        units: Iterable[Any]
         if kind is None:
             get_ratio(metric, fin.accounts)  # raises if the ratio does not apply to these accounts
             table_t = fin.ratios().to_df().T
+            units = fin.income_statement().details.get("unit", [])
         else:
             builders = {
                 "income": fin.income_statement,
                 "balance": fin.balance_sheet,
                 "cash_flow": fin.cash_flow,
             }
-            table_t = builders[kind](include_empty=True).to_df().T
-        return fin.accounts, table_t[name] if name in table_t else pd.Series(dtype=float)
+            statement = builders[kind](include_empty=True)
+            table_t = statement.to_df().T
+            details = statement.details
+            units = details.loc[details["item"] == name, "unit"] if len(details) else []
+        values = table_t[name] if name in table_t else pd.Series(dtype=float)
+        return fin.accounts, values, currency_of(list(units))
 
     # Listed groups are loaded side by side (their reports download slowly, one server, polite
     # spacing kept by the shared client); national registries stay one at a time.
@@ -1038,18 +1045,21 @@ def compare(
 
     rows: dict[str, pd.Series] = {}
     kinds: dict[str, str] = {}
-    for company, (accounts, values) in zip(opened, results, strict=True):
+    currencies: dict[str, list[str]] = {}
+    for company, (accounts, values, codes) in zip(opened, results, strict=True):
         label = company.name
         if label in rows:  # e.g. a listed group and its parent company (SIREN) share one name
             if kinds.get(label) != accounts:
                 earlier = kinds.pop(label)
                 rows[f"{label} ({earlier})"] = rows.pop(label)
                 kinds[f"{label} ({earlier})"] = earlier
+                currencies[f"{label} ({earlier})"] = currencies.pop(label)
                 label = f"{label} ({accounts})"
             else:
                 label = f"{label} #{sum(1 for k in rows if k.startswith(label)) + 1}"
         rows[label] = values
         kinds[label] = accounts
+        currencies[label] = codes
     table = pd.DataFrame(rows).T
     if start is not None:  # every requested year gets a column, even if nobody reported it
         last = end if end is not None else max([*table.columns, start])
@@ -1059,5 +1069,7 @@ def compare(
     outages = [note for c in opened if isinstance(c, Company) for note in c.outage_notes()]
     table.attrs["warnings"] = [str(note) for note in outages]
     table.attrs["accounts"] = kinds  # "consolidated" (group, IFRS) or "statutory" (one French entity)
+    table.attrs["currencies"] = currencies  # {company: ["EUR"]}, not converted
+    table.attrs["metric"] = name
     table.columns.name = "fiscal_year"
     return table

@@ -47,6 +47,11 @@ Issues = "https://github.com/pm-alexandre/eurofin/issues"
 [project.scripts]
 eurofin = "eurofin.cli:app"
 
+[project.optional-dependencies]
+charts = [
+    "matplotlib>=3.8",
+]
+
 [build-system]
 requires = ["uv_build>=0.12.13,<0.14.0"]
 build-backend = "uv_build"
@@ -55,6 +60,7 @@ build-backend = "uv_build"
 dev = [
     "ipykernel",
     "jupyter",
+    "matplotlib>=3.8",
     "mkdocs-material",
     "mypy",
     "pandas-stubs",

@@ -16,10 +16,11 @@ import logging
 import math
 from collections.abc import Sequence
 from datetime import date
-from typing import Any
+from typing import Any, Literal
 
 import pandas as pd
 
+from eurofin._breakdowns import activity_name, country_name
 from eurofin.checks import Issue
 from eurofin.company import Financials, _check_history_args, _describe_span, _history_years
 from eurofin.concepts import FrenchLineItem, StatementKind, estonian_items_for
@@ -34,6 +35,17 @@ CONSOLIDATED_BASIS = "consolidated accounts of the group (Estonian annual report
 _GROUP_SUFFIX = "Consolidated"
 _PDF_GROUP_SUFFIX = " Konsolideeritud"
 _NON_PROFIT_FORMS = {"MTÜ", "SA", "KÜ", "AMETÜ", "MPÜ", "TÜH"}
+_SALES_COLUMNS = [
+    "fiscal_year",
+    "code",
+    "name",
+    "value",
+    "share",
+    "scope",
+    "main",
+    "classification",
+    "filing_id",
+]
 
 
 class EstonianFiling:
@@ -245,6 +257,78 @@ class EstonianCompany:
             raise self._none_found(_describe_span(None, start, end), consolidated)
         expected = _history_years([f.fiscal_year for f in filings], start, end)
         return self._financials(filings, expected, consolidated).history(metric)
+
+    def sales(
+        self,
+        by: Literal["activity", "country"] = "activity",
+        *,
+        start: int | None = None,
+        end: int | None = None,
+    ) -> pd.DataFrame:
+        """Sales of every annual report split by activity, or by country of the customers.
+
+        The register does not say whether a split covers the company or its group, and the two
+        splits of one report can differ: ``scope`` is worked out by comparing their total with the
+        revenue of each. Years without a split have no rows.
+
+        Args:
+            by: ``"activity"`` (EMTAK codes, the Estonian version of NACE) or ``"country"``.
+            start: First fiscal year (data exist from 2019).
+            end: Last fiscal year.
+
+        Returns:
+            DataFrame with one row per year and activity or country, largest first: ``fiscal_year``,
+            ``code`` (EMTAK code, or the country as the register writes it), ``name`` (broad
+            activity, or country in English), ``value`` (euros), ``share`` of the split's total,
+            ``scope`` (``"company"``, ``"group"``, or ``"unclear"`` when the total matches neither
+            revenue), ``main`` and ``classification`` (activities only) and ``filing_id``.
+
+        Raises:
+            ValueError: Unknown ``by``.
+            NoFilingsFound: No annual report for the request.
+
+        Example:
+            >>> EstonianCompany("10379733").sales("activity", start=2025)  # doctest: +SKIP
+        """
+        if by not in ("activity", "country"):
+            raise ValueError(f'by must be "activity" or "country", not {by!r}.')
+        filings = self.annual_accounts(start=start, end=end)
+        if not filings:
+            raise self._none_found(_describe_span(None, start, end), False)
+        records = []
+        for filing in sorted(filings, key=lambda f: f.fiscal_year):
+            rows = self._client.sales(filing.report, "activities" if by == "activity" else "countries")
+            total = math.fsum(r["value"] for r in rows)
+            scope = self._sales_scope(filing.report, total)
+            for row in sorted(rows, key=lambda r: -r["value"]):
+                label = str(row["label"])
+                records.append(
+                    {
+                        "fiscal_year": filing.fiscal_year,
+                        "code": label,
+                        "name": activity_name(label) if by == "activity" else country_name(label),
+                        "value": row["value"],
+                        "share": row["value"] / total if total else math.nan,
+                        "scope": scope,
+                        "main": row.get("main"),
+                        "classification": row.get("version"),
+                        "filing_id": filing.id,
+                    }
+                )
+        frame = pd.DataFrame(records, columns=_SALES_COLUMNS)
+        if by == "country":
+            frame = frame.drop(columns=["main", "classification"])
+        frame.attrs.update(company=self.name, by=by)
+        return frame
+
+    def _sales_scope(self, report: EstonianReport, total: float) -> str:
+        """Whose revenue a split adds up to: the company's, its group's, or neither."""
+        for scope, consolidated in (("company", False), ("group", True)):
+            elements = EstonianFiling(report, self, consolidated=consolidated).elements()
+            revenue = elements.get("Revenue") or elements.get("pdf:Müügitulu")
+            if revenue is not None and abs(total - revenue[0]) <= max(2.0, abs(revenue[0]) * 0.001):
+                return scope
+        return "unclear"
 
     def _financials(
         self, filings: list[EstonianFiling], expected: Sequence[int] | None, consolidated: bool

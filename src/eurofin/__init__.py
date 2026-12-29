@@ -8,6 +8,7 @@ Example:
 __version__ = "0.8.0"
 
 from eurofin.belgian import BelgianCompany  # noqa: E402
+from eurofin.charts import chart  # noqa: E402
 from eurofin.checks import Issue  # noqa: E402
 from eurofin.company import Company, Financials, compare  # noqa: E402
 from eurofin.countries import countries  # noqa: E402
@@ -62,6 +63,7 @@ __all__ = [
     "SourceUnavailable",
     "Statement",
     "__version__",
+    "chart",
     "compare",
     "latest_filings",
     "find_company",

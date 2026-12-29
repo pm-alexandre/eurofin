@@ -26,7 +26,7 @@ import zipfile
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 import numpy as np
@@ -46,7 +46,10 @@ LICENCE = "CC BY 4.0, Estonian e-Business Register (RIK) open data"
 USER_AGENT = f"eurofin/{__version__} (+https://github.com/pm-alexandre/eurofin)"
 REFRESH_DAYS = 30
 _GENERAL = re.compile(r'href="(/sites/default/files/1\.aruannete_yldandmed[^"]*?\.zip)"')
+_ACTIVITIES = re.compile(r'href="(/sites/default/files/2\.EMTAK_[^"]*?\.zip)"')
+_COUNTRIES = re.compile(r'href="(/sites/default/files/3\.[^"]*?geograafili[^"]*?\.zip)"')
 _ELEMENTS = re.compile(r'href="(/sites/default/files/4\.(\d{4})_aruannete_elemendid[^"]*?\.zip)"')
+_DOWNLOAD_ATTEMPTS = 8  # the server cuts long downloads: carry on from where it stopped
 _CODE = re.compile(r"^\d{8}$")
 # Sole traders are natural persons: never listed by name search.
 _PERSON_FORMS = {"Füüsilisest isikust ettevõtja"}
@@ -160,6 +163,34 @@ def reduce_elements(frame: pd.DataFrame) -> dict[str, np.ndarray]:
     }
 
 
+def reduce_activities(frame: pd.DataFrame) -> dict[str, np.ndarray]:
+    """Arrays of the sales by activity (EMTAK code), sorted by report id."""
+    values = pd.to_numeric(frame["Jaotatud müügitulu"], errors="coerce")
+    frame, values = frame[values.notna()], values[values.notna()]
+    report = frame["report_id"].to_numpy(dtype=np.int64)
+    order = np.argsort(report, kind="stable")
+    return {
+        "report": report[order],
+        "label": frame["emtak"].astype(str).to_numpy(dtype=str)[order],
+        "value": values.to_numpy(dtype=np.float64)[order],
+        "main": (frame["põhitegevusala"].astype(str) == "jah").to_numpy()[order],
+        "version": frame["emtak_version"].astype(str).to_numpy(dtype=str)[order],
+    }
+
+
+def reduce_countries(frame: pd.DataFrame) -> dict[str, np.ndarray]:
+    """Arrays of the sales by country (names as the register writes them), sorted by report id."""
+    values = pd.to_numeric(frame["Müügitulu geograafiliste piirkondade lõikes"], errors="coerce")
+    frame, values = frame[values.notna()], values[values.notna()]
+    report = frame["report_id"].to_numpy(dtype=np.int64)
+    order = np.argsort(report, kind="stable")
+    return {
+        "report": report[order],
+        "label": frame["Riigi nimetus"].astype(str).to_numpy(dtype=str)[order],
+        "value": values.to_numpy(dtype=np.float64)[order],
+    }
+
+
 def reduce_register(frame: pd.DataFrame) -> pd.DataFrame:
     """Name, legal form, status and first entry date of every registered entity."""
     out = pd.DataFrame(
@@ -198,14 +229,28 @@ class AriregisterClient:
     # -- downloads -------------------------------------------------------------------------
 
     def _get(self, path: str) -> bytes:
-        try:
-            resp = self._http.get(path)
-            resp.raise_for_status()
-        except httpx.HTTPError as exc:
-            raise EurofinError(
-                f"The Estonian e-Business Register open data ({BASE_URL}) is unreachable: {exc}"
-            ) from exc
-        return resp.content
+        data = bytearray()
+        for attempt in range(1, _DOWNLOAD_ATTEMPTS + 1):
+            before = len(data)
+            headers = {"Accept-Encoding": "identity"}  # so that a resumed download counts file bytes
+            if before:
+                headers["Range"] = f"bytes={before}-"
+            try:
+                with self._http.stream("GET", path, headers=headers) as resp:
+                    resp.raise_for_status()
+                    if before and resp.status_code != 206:  # the whole file again
+                        data.clear()
+                    for chunk in resp.iter_bytes():
+                        data += chunk
+                return bytes(data)
+            except httpx.HTTPError as exc:
+                stuck = isinstance(exc, httpx.HTTPStatusError) or len(data) <= before
+                if stuck or attempt == _DOWNLOAD_ATTEMPTS:
+                    raise EurofinError(
+                        f"The Estonian e-Business Register open data ({BASE_URL}) is unreachable: {exc}"
+                    ) from exc
+                logger.info("Download cut after %.1f MB, resuming…", len(data) / 1e6)
+        raise AssertionError("unreachable")
 
     def links(self) -> dict[str, str]:
         """Current links of the bulk files: ``general``, ``register`` and ``elements-<year>``."""
@@ -215,6 +260,9 @@ class AriregisterClient:
             if general is None:
                 raise EurofinError(f"No annual report files found on {LISTING}: the page has changed.")
             links = {"general": general.group(1), "register": REGISTER_FILE}
+            for name, pattern in (("activities", _ACTIVITIES), ("countries", _COUNTRIES)):
+                if found := pattern.search(page):
+                    links[name] = found.group(1)
             for match in _ELEMENTS.finditer(page):
                 links[f"elements-{match.group(2)}"] = match.group(1)
             self._links = links
@@ -252,6 +300,9 @@ class AriregisterClient:
             if name == "general":
                 frame = _read_zipped_csv(data, dtype=str)
                 arrays = reduce_general(frame)
+            elif name in ("activities", "countries"):
+                frame = _read_zipped_csv(data, dtype=str, encoding="utf-8-sig", keep_default_na=False)
+                arrays = reduce_activities(frame) if name == "activities" else reduce_countries(frame)
             else:
                 frame = _read_zipped_csv(
                     data, usecols=["report_id", "tabel", "elemendi_label", "elemendi_nimetus", "vaartus"]
@@ -381,6 +432,28 @@ class AriregisterClient:
             if found:
                 break
         return found
+
+    def sales(self, report: EstonianReport, by: Literal["activities", "countries"]) -> list[dict[str, Any]]:
+        """A report's sales split by activity or by country, as published.
+
+        Returns:
+            Dicts with ``label`` (EMTAK code or country name) and ``value``; also ``main`` and
+            ``version`` (of the classification) for activities.
+
+        Raises:
+            EurofinError: The register no longer lists the file.
+        """
+        arrays = self._arrays(by)
+        if arrays is None:
+            raise EurofinError(f"No file of sales by {by} found on {LISTING}: the page has changed.")
+        for report_id in (report.id, report.filed_id):
+            if report_id is None:
+                continue
+            lo, hi = np.searchsorted(arrays["report"], [report_id, report_id + 1])
+            if hi > lo:
+                keys = [k for k in arrays if k != "report"]
+                return [{k: arrays[k][i].item() for k in keys} for i in range(int(lo), int(hi))]
+        return []
 
     def years(self) -> list[int]:
         """Fiscal years for which the register publishes report elements."""

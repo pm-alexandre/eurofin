@@ -24,6 +24,8 @@ from rich.text import Text
 from eurofin import __version__
 from eurofin._display import pick_scale
 from eurofin.belgian import BelgianCompany
+from eurofin.charts import FORMATS as CHART_FORMATS
+from eurofin.charts import chart
 from eurofin.checks import Issue
 from eurofin.company import Company, _check_history_args, compare, load_facts, load_financials, load_report
 from eurofin.concepts import (
@@ -148,6 +150,14 @@ def _friendly_errors() -> Iterator[None]:
         raise typer.Exit(2) from exc
 
 
+def _save_chart(frame: pd.DataFrame, output: Path, title: str | None) -> None:
+    """Save a chart of the table; a missing matplotlib or an impossible chart is a clear error."""
+    try:
+        chart(frame, output, title=title)
+    except ImportError as exc:
+        raise ValueError(str(exc)) from exc
+
+
 def _fmt(value: float, per_share: bool, divisor: float = 1e6) -> str:
     if math.isnan(value):
         return "—"
@@ -254,6 +264,7 @@ ConsolidatedOpt = Annotated[
         help="French (INPI), Latvian, Estonian and UK companies: the group's accounts, not the company's.",
     ),
 ]
+TitleOpt = Annotated[str | None, typer.Option("--title", help="Title of the chart (.png, .svg, .pdf).")]
 CopyOpt = Annotated[
     bool, typer.Option("--copy", help="Copy the table to the clipboard, ready to paste into a spreadsheet.")
 ]
@@ -739,8 +750,10 @@ def history(
         ),
     ] = None,
     output: Annotated[
-        Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx or .json.")
+        Path | None,
+        typer.Option("--output", "-o", help="Also save to .csv, .xlsx, .json, or a chart: .png, .svg, .pdf."),
     ] = None,
+    title: TitleOpt = None,
     copy: CopyOpt = False,
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
@@ -771,14 +784,71 @@ def history(
                 export.join(frame.drop(columns="value")).to_excel(output)
             elif suffix == ".json":
                 frame.reset_index().to_json(output, orient="records", indent=2, date_format="iso")
+            elif suffix in CHART_FORMATS:
+                _save_chart(frame, output, title)
             else:
-                raise ValueError(f"Unsupported output format {suffix!r}: use .csv, .xlsx or .json.")
+                raise ValueError(
+                    f"Unsupported output format {suffix!r}: use .csv, .xlsx, .json, .png, .svg or .pdf."
+                )
             err.print(f"Saved to {output}")
         if copy:
             copy_to_clipboard(
                 table_to_csv(export, None, index_label="fiscal_year", decimal=mark, sep="\t") or ""
             )
             err.print("Copied to the clipboard: paste it into your spreadsheet (Ctrl+V).")
+
+
+class SalesSplit(str, Enum):
+    activity = "activity"
+    country = "country"
+
+
+@app.command()
+def sales(
+    company: Annotated[str, typer.Argument(help="An Estonian company, e.g. EE:10379733.")],
+    by: Annotated[SalesSplit, typer.Option("--by", help="Split by activity or by country.")] = (
+        SalesSplit.activity
+    ),
+    from_year: FromOpt = None,
+    to_year: ToOpt = None,
+    output: Annotated[Path | None, typer.Option("--output", "-o", help="Save to .csv or .xlsx.")] = None,
+) -> None:
+    """Sales split by activity or country, from Estonian annual reports (since 2019).
+
+    Example: `eurofin sales EE:10379733`, `eurofin sales EE:10003666 --by country -o sales.xlsx`.
+    """
+    with _friendly_errors():
+        target = open_company(company)
+        if not isinstance(target, EstonianCompany):
+            raise ValueError("Sales splits exist for Estonian companies only, e.g. EE:10379733.")
+        if output is not None and output.suffix.lower() not in (".csv", ".xlsx"):
+            raise ValueError(f"Unsupported output format {output.suffix!r}: use .csv or .xlsx.")
+        with err.status(f"Loading the sales of {company}…"):
+            frame = target.sales(by.value, start=from_year, end=to_year)
+        if frame.empty:
+            err.print(f"{target.name}: no sales by {by.value} in its annual reports.")
+            raise typer.Exit(1)
+        labels = frame["name"] if by is SalesSplit.country else frame["code"] + " " + frame["name"]
+        table = frame.assign(label=labels.str.strip()).pivot_table(
+            index="label", columns="fiscal_year", values="value", aggfunc="sum"
+        )
+        table = table.sort_values(table.columns[-1], ascending=False)
+        divisor, unit = _scale(table, set())
+        out.print(
+            _render(f"{target.name} — Sales by {by.value} (EUR {unit})", table, set(), by.value, divisor)
+        )
+        for scope, years in frame.groupby("scope")["fiscal_year"].unique().items():
+            meaning = {
+                "company": "adds up to the revenue of the company itself",
+                "group": "adds up to the revenue of the whole group, not of the company alone",
+            }.get(str(scope), "does not add up to the revenue in the accounts: use with care")
+            err.print(f"{', '.join(str(y) for y in years)}: {meaning}.", highlight=False)
+        if output is not None:
+            if output.suffix.lower() == ".csv":
+                frame.to_csv(output, index=False)
+            else:
+                frame.to_excel(output, index=False)
+            err.print(f"Saved to {output}")
 
 
 class FactsKind(str, Enum):
@@ -915,7 +985,11 @@ def compare_cmd(
     years: YearsOpt = None,
     from_year: FromOpt = None,
     to_year: ToOpt = None,
-    output: Annotated[Path | None, typer.Option("--output", "-o", help="Also save to .csv or .xlsx.")] = None,
+    output: Annotated[
+        Path | None,
+        typer.Option("--output", "-o", help="Also save to .csv, .xlsx, or a chart: .png, .svg, .pdf."),
+    ] = None,
+    title: TitleOpt = None,
     copy: CopyOpt = False,
     millions: MillionsOpt = False,
     decimal: DecimalOpt = DecimalChoice.auto,
@@ -959,8 +1033,12 @@ def compare_cmd(
                 table_to_csv(export, output, index_label="company", decimal=mark)
             elif suffix == ".xlsx":
                 export.to_excel(output)
+            elif suffix in CHART_FORMATS:
+                _save_chart(table, output, title)
             else:
-                raise ValueError(f"Unsupported output format {suffix!r}: use .csv or .xlsx.")
+                raise ValueError(
+                    f"Unsupported output format {suffix!r}: use .csv, .xlsx, .png, .svg or .pdf."
+                )
             err.print(f"Saved to {output}")
         if copy:
             copy_to_clipboard(table_to_csv(export, None, index_label="company", decimal=mark, sep="\t") or "")
@@ -1496,6 +1574,7 @@ _GUIDE: list[tuple[str, list[tuple[str, str]]]] = [
             ("show COMPANY", "income statement, last 3 years (-s balance, cash-flow, all; --full)"),
             ("show COMPANY -o file.xlsx", "save to Excel or CSV (--copy: to the clipboard)"),
             ("history COMPANY ITEM", "one item over every year available"),
+            ("sales EE:10379733", "sales by activity or country (Estonia)"),
             ("facts COMPANY TEXT", "every figure a report tags, with its XBRL concept"),
             ("items", "the standard items and ratios (--source for a registry's own lines)"),
         ],

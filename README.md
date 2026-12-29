@@ -74,7 +74,7 @@ eurofin find tallink         # not sure where? search several sources at once
 France needs a free account and the UK a free key; the other registries need nothing.
 [Every country, with its years and number format](https://pm-alexandre.github.io/eurofin/coverage/)
 
-## Three things to try
+## Four things to try
 
 **Compare companies**
 
@@ -98,6 +98,14 @@ screen("EE", "revenue", year=2024, top=20)  # the 20 largest Estonian companies
 eurofin show vinci --copy                  # then Ctrl+V in Excel or Google Sheets
 eurofin show vinci -s all -o vinci.xlsx    # the three statements in one workbook
 ```
+
+**Draw a chart**, after `pip install "eurofin[charts]"`
+
+```powershell
+eurofin compare LV:40203023760 LV:40003053029 LV:40003520643 -m net_income --from 2019 -o latvia.png
+```
+
+![Net income of Lidl, Rimi and Maxima in Latvia, 2019 to 2025, drawn by eurofin](https://raw.githubusercontent.com/pm-alexandre/eurofin/main/docs/assets/chart.png)
 
 `eurofin help` lists every command. No installation? `uvx eurofin show vinci` works too.
 
