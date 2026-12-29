@@ -147,6 +147,29 @@ with the report's `filing_id`. Nothing is filled in or interpolated. `history.at
 company, metric, label and kind of accounts. Ratios are not supported: use
 `financials(start=...).ratios()`.
 
+## Charts
+
+`chart()` draws what `compare()`, `history()` and `facts()` return. It needs matplotlib:
+`pip install "eurofin[charts]"`.
+
+```python
+from eurofin import chart, compare
+
+table = compare(["LV:40203023760", "LV:40003053029", "LV:40003520643"], "net_income", start=2019)
+chart(table, "latvia.png", title="Lidl has not made a yearly profit in Latvia yet")
+```
+
+![Net income of Lidl, Rimi and Maxima in Latvia, 2019 to 2025, drawn by eurofin](assets/chart.png)
+
+One company gives columns, several companies give lines, and several companies over one year give
+a ranking. The result is a matplotlib `Figure`, to adjust or save yourself.
+
+- The footer says whether the accounts are those of a group or of one company, and that revenue
+  is sales, not profit.
+- A year without a figure stays empty, and axes always include zero.
+- Amounts in different currencies are refused, because nothing is converted: chart a ratio such as
+  `net_margin` instead. Eight companies at most.
+
 ## Search, rankings and latest reports
 
 ```python

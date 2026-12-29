@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Charts: `chart()` in Python, or `-o file.png` (`.svg`, `.pdf`) with `eurofin compare` and
+  `eurofin history`. Needs matplotlib: `pip install "eurofin[charts]"`. The footer says whose
+  accounts are shown, a missing year stays empty, and amounts in different currencies are refused.
+- Estonian companies: sales by activity or by country, with `EstonianCompany.sales()` and
+  `eurofin sales`. Each split says whether it covers the company alone or its group.
+- `compare()` also gives the metric and each company's currency, in `table.attrs`.
 - A plugin for Claude Code: the MCP server and a skill, installed with two commands.
 - Three guides on the website: comparing companies in Excel, reading an ESEF report in Python, and
   Estonian company data in Python.
@@ -19,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - When filings.xbrl.org is down, companies already looked up still work, from the reports saved on
   your computer. A warning gives the date of the list used, in Python, the command line and the MCP
   server.
+- Downloads from the Estonian register carry on from where they stopped when the server cuts them.
 - When nothing is saved, the error comes in under a minute if the server cannot be reached, and says
   what is happening. It is now a `SourceUnavailable` (an `EurofinError`) instead of an `httpx` error.
 
