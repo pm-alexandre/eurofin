@@ -45,7 +45,6 @@ _CASH_FLOW_TERMS = (
     "cfo_dm_net_operating_cash_flow",
     "cfi_net_investing_cash_flow",
     "cff_net_financing_cash_flow",
-    "effect_of_exchange_rate_change",
 )
 
 
@@ -63,6 +62,10 @@ def cash_flow_status(figures: dict[str, dict[str, Any]]) -> tuple[bool, bool]:
     fails: an activity total left at zero, or a sign reversed. Which line is wrong cannot always be
     told, and a sign is never guessed: the lines that fail are left out.
 
+    The effect of exchange rates, which eurofin does not show, is sometimes published with the
+    opposite sign (Lidl Latvija, fiscal years 2022 to 2024). The three totals are kept when they
+    match the change in cash with that line taken either way: they are shown as published.
+
     Returns:
         ``(totals_ok, change_ok)``.
 
@@ -78,7 +81,9 @@ def cash_flow_status(figures: dict[str, dict[str, Any]]) -> tuple[bool, bool]:
     if change is None:
         return False, False
     terms = [float(flows.get(k) or 0) for k in _CASH_FLOW_TERMS]
-    totals_ok = abs(math.fsum(terms) - float(change)) <= _tolerance(*terms, float(change))
+    exchange = float(flows.get("effect_of_exchange_rate_change") or 0)
+    allowed = _tolerance(*terms, exchange, float(change))
+    totals_ok = any(abs(math.fsum([*terms, fx, -float(change)])) <= allowed for fx in (exchange, -exchange))
     change_ok = published is not None and abs(float(published) - float(change)) <= _tolerance(float(change))
     return totals_ok, change_ok
 

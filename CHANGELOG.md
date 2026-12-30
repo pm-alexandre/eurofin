@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 Any company by name, growth since a year, charts, Estonian sales by activity and country, and a
 plugin for Claude Code. eurofin also keeps working from the reports saved on your computer when
-filings.xbrl.org is down. No change to the figures.
+filings.xbrl.org is down. The figures already shown do
+not change.
 
 ### Added
 
@@ -41,6 +42,11 @@ filings.xbrl.org is down. No change to the figures.
 - Downloads from the Estonian register carry on from where they stopped when the server cuts them.
 - When nothing is saved, the error comes in under a minute if the server cannot be reached, and says
   what is happening. It is now a `SourceUnavailable` (an `EurofinError`) instead of an `httpx` error.
+
+### Fixed
+
+- Latvian companies: operating, investing and financing cash flows are no longer left out when only
+  the exchange-rate line was published with the opposite sign (Lidl Latvija, 2022 to 2024).
 
 ## [0.7.1] - 2026-12-28
 
