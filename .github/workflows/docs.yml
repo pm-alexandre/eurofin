@@ -1,11 +1,13 @@
 name: Docs
 
-# Publishes docs/ to GitHub Pages.
+# Publishes docs/ to GitHub Pages, and refreshes the figures of the lookup page every week.
 
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "overrides/**", "mkdocs.yml", ".github/workflows/docs.yml"]
+    paths: ["docs/**", "overrides/**", "mkdocs.yml", "scripts/make_lookup_data.py", ".github/workflows/docs.yml"]
+  schedule:
+    - cron: "17 4 * * 1"  # Mondays: the registers add annual reports all year
   workflow_dispatch:
 
 permissions:
@@ -31,6 +33,8 @@ jobs:
           python-version: "3.12"
           enable-cache: true
       - run: uv sync --locked
+      - run: uv run python scripts/make_lookup_data.py --keep-online
+        timeout-minutes: 15
       - run: uv run mkdocs build --strict
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -33,3 +33,6 @@ site/
 
 # Local instructions for Claude Code (kept on disk, not published)
 CLAUDE.md
+
+# Built by the docs workflow from the registers (scripts/make_lookup_data.py)
+docs/assets/lookup/*.json

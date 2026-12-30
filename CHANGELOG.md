@@ -6,10 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Website: look up and compare the largest Estonian and Latvian companies online, without installing
+  anything. The figures are the ones eurofin returns, refreshed every week.
+
 ### Fixed
 
 - Latvian companies: operating, investing and financing cash flows are no longer left out when only
   the exchange-rate line was published with the opposite sign (Lidl Latvija, 2022 to 2024).
+- Name searches that differ only by a space or punctuation ("air liquide", "airliquide") no longer
+  share the same saved answer. Thanks to @xmacg198620.
 
 ### Added
 

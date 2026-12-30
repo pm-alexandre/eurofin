@@ -24,6 +24,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Look up a company online: lookup.md
   - Quick start: getting-started.md
   - Guides:
       - Compare companies in Excel: guides/compare-european-companies-excel.md
