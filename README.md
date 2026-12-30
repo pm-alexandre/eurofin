@@ -101,6 +101,7 @@ compare(["Vinci", "Inditex", "Stellantis"], "operating_margin")  # any line item
 from eurofin import screen
 
 screen("EE", "revenue", year=2024, top=20)  # the 20 largest Estonian companies
+screen("EE", since=2019, min_revenue=50e6)  # the fastest-growing ones (version 0.8.0 or later)
 ```
 
 **Send it to a spreadsheet**

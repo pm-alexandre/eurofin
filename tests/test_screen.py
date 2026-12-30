@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 import json
+import math
 from datetime import date
 from pathlib import Path
 
 import httpx
+import pandas as pd
 import pytest
 
 import eurofin.screener
 from eurofin import EstonianCompany, screen, screen_metrics
-from eurofin.screener import SCREEN_COLUMNS, default_year, latvian_sql
+from eurofin.screener import GROWTH_COLUMNS, SCREEN_COLUMNS, default_year, latvian_sql
 from eurofin.sources.ur import SQL_API, UrClient
 
 from .test_estonian import HORTICOM, TALLINK, client_for
@@ -181,3 +183,91 @@ def test_ratio_errors() -> None:
         screen("EE", "return_on_equity", consolidated=True)  # needs equity attributable to the parent
     with pytest.raises(ValueError, match="inputs are not in the national open data"):
         screen("LV", "interest_cover")
+
+
+def growth_table(year: int, rows: dict[str, tuple[float, float, str, float]]) -> pd.DataFrame:
+    """One year of a register: revenue, net income, currency and days covered, by company."""
+    revenue, income, currency, days = zip(*rows.values(), strict=True)
+    return pd.DataFrame(
+        {
+            "company": [f"Company {i}" for i in rows],
+            "id": [f"EE:{i}" for i in rows],
+            "fiscal_year": year,
+            "period_end": date(year, 12, 31),
+            "currency": currency,
+            "accounts": "company",
+            "days": days,
+            "v:revenue": revenue,
+            "c:revenue": "ee:Revenue",
+            "v:net_income": income,
+            "c:net_income": "ee:TotalProfitLoss",
+        }
+    )
+
+
+def test_ranked_by_growth(monkeypatch: pytest.MonkeyPatch) -> None:
+    from typer.testing import CliRunner
+
+    from eurofin.cli import app
+
+    from .test_mcp_server import call
+
+    tables = {
+        2019: growth_table(
+            2019,
+            {
+                "1": (471_176_000, 14e6, "EUR", 365),
+                "2": (2e6, -1e6, "EUR", 365),
+                "3": (1.5e6, 1e5, "EUR", 150),  # started during the year
+                "4": (9e5, 1e5, "EUR", 365),  # too small then
+                "5": (3e6, 1e5, "LVL", 365),
+                "6": (4e6, 1e5, "EUR", math.nan),
+            },
+        ),
+        2025: growth_table(
+            2025,
+            {
+                "1": (622_002_000, 10e6, "EUR", 365),
+                "2": (30e6, 2e6, "EUR", 366),
+                "3": (9e6, 1e6, "EUR", 365),
+                "4": (9e6, 1e6, "EUR", 365),
+                "5": (9e6, 1e6, "EUR", 365),
+                "6": (3e6, 1e6, "EUR", 365),
+                "7": (9e6, 1e6, "EUR", 365),  # no accounts in 2019
+            },
+        ),
+    }
+    monkeypatch.setattr(eurofin.screener, "_ee_table", lambda items, year, *args: tables[year])
+
+    grown = screen("EE", year=2025, since=2019)
+    assert list(grown.columns) == SCREEN_COLUMNS + GROWTH_COLUMNS
+    assert grown["id"].tolist() == ["EE:2", "EE:1", "EE:6"] and grown["rank"].tolist() == [1, 2, 3]
+    selver = grown.iloc[1]
+    assert (selver["start_value"], selver["value"], selver["change"]) == (
+        471_176_000,
+        622_002_000,
+        150_826_000,
+    )
+    assert selver["change_pct"] == pytest.approx(0.3201, abs=1e-4) and selver["start_year"] == 2019
+    assert screen("EE", year=2025, since=2019, ascending=True, top=1)["id"].tolist() == ["EE:6"]
+    large = screen("EE", year=2025, since=2019, min_revenue=50e6)
+    assert large["id"].tolist() == ["EE:1"]
+    # A loss at the start has no growth in %.
+    assert screen("EE", "net_income", year=2025, since=2019)["id"].tolist() == ["EE:6", "EE:1"]
+
+    result = CliRunner().invoke(
+        app, ["screen", "EE", "-y", "2025", "--since", "2019"], env={"COLUMNS": "200"}
+    )
+    assert result.exit_code == 0, result.output
+    text = " ".join(result.output.split())
+    assert "growth of revenue from 2019 to 2025 (EUR)" in text and "1,000,000 in both years" in text
+    assert (
+        "+32.0%" in text and "×15" in text and "+150,826,000" in text and "not adjusted for inflation" in text
+    )
+    error, rows = call("screen_companies", {"country": "EE", "year": 2025, "since": 2019, "top": 1})
+    assert not error and rows[0]["change_pct"] == 14.0 and rows[0]["start_year"] == 2019
+
+    with pytest.raises(ValueError, match="before 2025"):
+        screen("EE", year=2025, since=2025)
+    with pytest.raises(ValueError, match="not on the ratio net_margin"):
+        screen("EE", "net_margin", year=2025, since=2019)

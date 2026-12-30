@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Rank a country's companies by growth: `screen("EE", since=2019)`, `eurofin screen EE --since 2019`,
+  or `since` in the MCP server.
 - Website: look up and compare the largest Estonian and Latvian companies online, without installing
   anything. The figures are the ones eurofin returns, refreshed every week.
 
