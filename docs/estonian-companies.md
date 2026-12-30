@@ -4,6 +4,8 @@ eurofin reads the **key figures of every Estonian company's annual report** from
 data of the e-Business Register (Registrite ja Infosüsteemide Keskus, RIK), licensed
 CC BY 4.0. No account or key is needed. Companies can be found by name.
 
+**Nothing to install:** [look up and compare the largest Estonian companies online](https://pm-alexandre.github.io/eurofin/lookup/).
+
 New to eurofin? Start with the [guide with examples](guides/estonian-company-accounts-python.md).
 
 !!! note "Always say it is Estonian"

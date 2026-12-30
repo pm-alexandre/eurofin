@@ -4,6 +4,8 @@ eurofin reads the **annual reports of Latvian companies** from the open data of 
 Enterprises (Uzņēmumu reģistrs) on the national open data portal (`data.gov.lv`, CC0). No
 account or key is needed. Companies can be found by name.
 
+**Nothing to install:** [look up and compare the largest Latvian companies online](https://pm-alexandre.github.io/eurofin/lookup/).
+
 !!! note "Always say it is Latvian"
     Like every national number other than a French SIREN, a Latvian registration number
     (11 digits: `40003032949`) is never guessed: write `LV:` before it, or pass
