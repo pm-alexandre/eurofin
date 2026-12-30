@@ -784,6 +784,7 @@ def screen_companies(
     ascending: bool = False,
     min_revenue: float | None = None,
     sector: str | None = None,
+    since: int | None = None,
 ) -> list[dict[str, Any]]:
     """Rank every company of a country, listed or not, by one figure or ratio of one fiscal year.
 
@@ -805,6 +806,10 @@ def screen_companies(
             lei for RO); use it with ratios, which tiny companies dominate otherwise (e.g. 10000000).
         sector: Romania only: activity code prefix (NACE / CAEN digits), e.g. "29" motor
             vehicles, "47" retail trade, "6201" software development.
+        since: Rank by growth in % from this fiscal year to `year` ("the fastest-growing companies
+            in Estonia since 2019"), line items only. Adds start_year, start_value, change and
+            change_pct (0.32 = +32%). min_revenue then applies to both years and is 1000000 unless
+            given. Not adjusted for inflation; growth can come from a merger.
     """
     with _tool_errors():
         frame = _screen(
@@ -816,6 +821,7 @@ def screen_companies(
             ascending=ascending,
             min_revenue=min_revenue,
             sector=sector,
+            since=since,
         )
     return [
         {

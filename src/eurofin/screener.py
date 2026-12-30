@@ -19,6 +19,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from eurofin._growth import SAME_LENGTH
 from eurofin.concepts import EE_LINE_ITEMS, LV_LINE_ITEMS, RO_LINE_ITEMS, FrenchLineItem
 from eurofin.ratios import AccountsKind, Ratio, get_ratio, is_ratio, ratios_for
 from eurofin.sources.anaf import AnafClient
@@ -38,6 +39,8 @@ SCREEN_COLUMNS = [
     "concept",
     "accounts",
 ]
+GROWTH_COLUMNS = ["start_year", "start_value", "change", "change_pct"]
+GROWTH_MIN_REVENUE = 1_000_000.0  # tiny companies grow a thousandfold: they would fill the ranking
 SCREEN_COUNTRIES = ("EE", "LV", "RO")
 _EE_GROUP = "Consolidated"
 _EE_PDF_GROUP = " Konsolideeritud"
@@ -116,8 +119,9 @@ def screen(
     lv_client: UrClient | None = None,
     ro_client: AnafClient | None = None,
     sector: str | None = None,
+    since: int | None = None,
 ) -> pd.DataFrame:
-    """Rank every company of a country by one figure or ratio of one fiscal year.
+    """Rank every company of a country by one figure or ratio of one fiscal year, or by its growth.
 
     Args:
         country: ``"EE"`` (Estonia), ``"LV"`` (Latvia) or ``"RO"`` (Romania): every company's
@@ -135,17 +139,23 @@ def screen(
         sector: Only companies whose activity code starts with these digits (NACE / CAEN:
             ``"29"`` motor vehicles, ``"47"`` retail, ``"6201"`` software); Romania only, whose
             data gives the code filed with each year's accounts.
+        since: Rank by growth, in %, from this fiscal year to ``year``. Only for line items, and
+            for companies whose revenue was at least ``min_revenue`` in both years (1 million by
+            default here). Companies whose starting figure is zero or negative, or whose currency
+            or length of fiscal year changed, are left out: their growth cannot be measured.
 
     Returns:
         A DataFrame with one row per company: ``rank``, ``company``, ``id`` (``EE:<code>`` or
         ``LV:<number>``, to pass to ``open_company``), ``fiscal_year``, ``period_end``, ``value``
         (full currency units, signed as in the statements; a fraction for a percentage ratio),
         ``currency``, ``concept`` (the element or column read, or the ratio's formula) and
-        ``accounts`` (``company``, ``group`` or ``non-profit``).
+        ``accounts`` (``company``, ``group`` or ``non-profit``). With ``since``, also
+        ``start_year``, ``start_value``, ``change`` and ``change_pct`` (0.32 for +32%).
 
     Example:
         >>> screen("EE", "revenue", year=2024, top=10)  # doctest: +SKIP
         >>> screen("LV", "net_margin", min_revenue=10_000_000)  # doctest: +SKIP
+        >>> screen("EE", "revenue", since=2019, min_revenue=50e6)  # doctest: +SKIP
     """
     country = country.upper().strip()
     if sector is not None:
@@ -163,6 +173,12 @@ def screen(
     if top < 1:
         raise ValueError("top must be at least 1.")
     year = year if year is not None else default_year()
+    if since is not None:
+        if ratio is not None:
+            raise ValueError(f"Growth is measured on a line item such as revenue, not on the ratio {metric}.")
+        if since >= year:
+            raise ValueError(f"since must be a year before {year}, not {since}.")
+        min_revenue = GROWTH_MIN_REVENUE if min_revenue is None else min_revenue
     if min_revenue is not None and "revenue" not in {i.name for i in items}:
         items.append(_item(country, "revenue"))
     if country == "RO" and consolidated:
@@ -170,14 +186,19 @@ def screen(
     if country == "LV" and ratio is None and min_revenue is None:
         frame = _screen_lv(items[0], year, top, consolidated, ascending, lv_client or UrClient())
     else:
-        if country == "EE":
-            table = _ee_table(items, year, consolidated, ee_client or AriregisterClient())
-        elif country == "RO":
-            table = _ro_table(items, year, ro_client or AnafClient(), sector)
-        else:
-            table = _lv_table(items, year, consolidated, lv_client or UrClient(), min_revenue)
-        frame = _rank_values(table, metric, ratio, min_revenue)
-    frame = frame.sort_values(["value", "id"], ascending=[ascending, True], kind="stable").head(top)
+
+        def ranked(fiscal_year: int) -> pd.DataFrame:
+            if country == "EE":
+                table = _ee_table(items, fiscal_year, consolidated, ee_client or AriregisterClient())
+            elif country == "RO":
+                table = _ro_table(items, fiscal_year, ro_client or AnafClient(), sector)
+            else:
+                table = _lv_table(items, fiscal_year, consolidated, lv_client or UrClient(), min_revenue)
+            return _rank_values(table, metric, ratio, min_revenue)
+
+        frame = ranked(year) if since is None else _with_growth(ranked(since), ranked(year), since)
+    order = "value" if since is None else "change_pct"
+    frame = frame.sort_values([order, "id"], ascending=[ascending, True], kind="stable").head(top)
     frame = frame.reset_index(drop=True)
     if country == "LV" and "company" not in frame:
         frame.insert(0, "company", _lv_names(frame["id"], lv_client or UrClient()))
@@ -186,7 +207,30 @@ def screen(
         names = (ro_client or AnafClient()).names(cuis)
         frame.insert(0, "company", [names.get(c, f"CUI {c}") for c in cuis])
     frame.insert(0, "rank", range(1, len(frame) + 1))
-    return frame[SCREEN_COLUMNS]
+    return frame[SCREEN_COLUMNS if since is None else SCREEN_COLUMNS + GROWTH_COLUMNS]
+
+
+def _with_growth(before: pd.DataFrame, after: pd.DataFrame, since: int) -> pd.DataFrame:
+    """The companies present in both years whose growth can be measured, as ``growth()`` does."""
+    start = before[["id", "value", "currency", "days"]]
+    frame = after.merge(start, on="id", suffixes=("", "_start"), validate="one_to_one")
+    unlike = (frame["days"] - frame["days_start"]).abs() > SAME_LENGTH  # unknown lengths compare
+    kept = (frame["value_start"] > 0) & (frame["currency"] == frame["currency_start"]) & ~unlike
+    frame = frame[kept]
+    change = frame["value"] - frame["value_start"]
+    return frame.assign(
+        start_year=since,
+        start_value=frame["value_start"],
+        change=change,
+        change_pct=change / frame["value_start"],
+    )
+
+
+def _length(start: Any, end: Any) -> float:
+    """Days a fiscal year covers, NaN when its start is unknown."""
+    if not start or not end:
+        return math.nan
+    return float((date.fromisoformat(str(end)[:10]) - date.fromisoformat(str(start)[:10])).days + 1)
 
 
 def _rank_values(
@@ -231,6 +275,7 @@ def _ee_reports(client: AriregisterClient, year: int, consolidated: bool) -> pd.
             "consolidated": general["consolidated"],
             "form": general["form"],
             "end": end,
+            "start": pd.to_datetime(pd.Series(general["start"]), format="%d.%m.%Y", errors="coerce"),
         }
     ).dropna(subset=["end"])
     reports["fiscal_year"] = reports["end"].dt.year - (reports["end"].dt.month <= 2)
@@ -308,7 +353,7 @@ def _ee_table(
     columns = [c for c in table if c != "code"]
     if table.empty:
         return pd.DataFrame(
-            columns=["company", "id", "fiscal_year", "period_end", "currency", "accounts", *columns]
+            columns=["company", "id", "fiscal_year", "period_end", "currency", "accounts", "days", *columns]
         )
     table = table.merge(reports, on="code")
     register = client._register()[["code", "name"]]
@@ -325,6 +370,7 @@ def _ee_table(
             "accounts": np.where(
                 consolidated, "group", np.where(table["form"].isin(_EE_NON_PROFIT), "non-profit", "company")
             ),
+            "days": ((table["end"] - table["start"]).dt.days + 1).to_numpy(dtype=float),
             **{c: table[c].to_numpy() for c in columns},
         }
     )
@@ -353,7 +399,8 @@ def _lv_latest(year: int, consolidated: bool) -> str:
     scales = ", ".join(f"'{s}'" for s in SCALES)
     return (
         "(SELECT DISTINCT ON (regcode) * FROM ("
-        "SELECT id, legal_entity_registration_number AS regcode, year_ended_on, created_at, currency, "
+        "SELECT id, legal_entity_registration_number AS regcode, year_started_on, year_ended_on, "
+        "created_at, currency, "
         f'rounded_to_nearest, {_LV_KIND} AS kind FROM "{REPORTS}" '
         f"WHERE year_ended_on >= '{year}-03-01' AND year_ended_on < '{year + 1}-03-01' "
         f"AND rounded_to_nearest IN ({scales}) AND currency IS NOT NULL AND currency <> ''"
@@ -396,7 +443,7 @@ def latvian_table_sql(
         revenue = next(i for i in items if i.name == "revenue")
         where = f"WHERE {_lv_scaled(revenue, aliases[revenue.statement])} >= {float(min_revenue)!r} "
     return (
-        f"SELECT l.id, l.regcode, l.year_ended_on, l.currency, l.kind, {values} "
+        f"SELECT l.id, l.regcode, l.year_started_on, l.year_ended_on, l.currency, l.kind, {values} "
         f"FROM {_lv_latest(year, consolidated)} {joins} {where}"
         f"ORDER BY l.id LIMIT {_LV_PAGE} OFFSET {int(offset)}"
     )
@@ -440,6 +487,7 @@ def _lv_table(
         if len(page) < _LV_PAGE:
             break
     frame = _lv_frame(rows, year)
+    frame["days"] = [_length(r.get("year_started_on"), r["year_ended_on"]) for r in rows]
     for item in items:
         frame[f"v:{item.name}"] = [
             math.nan if r[item.name] is None else float(r[item.name]) + 0.0 for r in rows
@@ -492,6 +540,7 @@ def _ro_table(
             "period_end": date(year, 12, 31),
             "currency": "RON",
             "accounts": "company",
+            "days": math.nan,  # the yearly files do not say how long a fiscal year lasted
             **{c: table[c].to_numpy() for c in columns},
         }
     )

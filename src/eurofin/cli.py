@@ -59,7 +59,7 @@ from eurofin.luxembourg import LuxembourgCompany
 from eurofin.norwegian import NorwegianCompany
 from eurofin.ratios import RATIOS, Ratios, format_ratio
 from eurofin.romanian import RomanianCompany
-from eurofin.screener import screen
+from eurofin.screener import GROWTH_MIN_REVENUE, screen
 from eurofin.slovak import SlovakCompany
 from eurofin.sources.ariregister import AriregisterClient
 from eurofin.sources.brreg import BrregClient
@@ -1518,15 +1518,24 @@ def screen_command(
         str | None,
         typer.Option("--sector", help="Activity code prefix (NACE / CAEN), e.g. 29 car makers; RO only."),
     ] = None,
+    since: Annotated[
+        int | None,
+        typer.Option(
+            "--since",
+            help="Rank by growth in % since this fiscal year, among companies with revenue of at least "
+            "--min-revenue in both years (1 million unless given).",
+        ),
+    ] = None,
     output: Annotated[
         Path | None, typer.Option("--output", "-o", help="Also save to .csv, .xlsx or .json.")
     ] = None,
 ) -> None:
-    """Rank every company of a country, listed or not, by one figure or ratio.
+    """Rank every company of a country, listed or not, by one figure or ratio, or by growth.
 
     Example: `eurofin screen EE`, `eurofin screen LV -m net_income -y 2024 --ascending`,
     `eurofin screen EE -m net_margin --min-revenue 10e6`,
-    `eurofin screen EE -m total_assets --consolidated -n 100 -o ee.xlsx`, `eurofin screen RO --sector 29`.
+    `eurofin screen EE -m total_assets --consolidated -n 100 -o ee.xlsx`, `eurofin screen RO --sector 29`,
+    `eurofin screen EE --since 2019 --min-revenue 50e6`.
     """
     with _friendly_errors():
         label = {"EE": "the Estonian", "LV": "the Latvian", "RO": "the Romanian"}.get(
@@ -1542,6 +1551,7 @@ def screen_command(
                 ascending=ascending,
                 min_revenue=min_revenue,
                 sector=sector,
+                since=since,
             )
         if frame.empty:
             err.print("No company reports this figure for that year (yet).")
@@ -1550,22 +1560,39 @@ def screen_command(
         unit = next((r.unit for r in RATIOS if r.name == metric), None)
         if sector is not None:
             kind += f" in activity {sector}*"
+        if since is not None and min_revenue is None:
+            min_revenue = GROWTH_MIN_REVENUE
         if min_revenue is not None:
             kind += f" with revenue of at least {min_revenue:,.0f}"
+            kind += " in both years" if since is not None else ""
         first = frame.iloc[0]
-        title = (
-            f"{country.upper()} {kind} by {metric}, fiscal year {first['fiscal_year']} ({first['currency']})"
-        )
+        title = f"{country.upper()} {kind} by "
+        if since is None:
+            title += f"{metric}, fiscal year {first['fiscal_year']} ({first['currency']})"
+            columns = ["#", "company", "id", metric, "closing date"]
+        else:
+            title += f"growth of {metric} from {since} to {first['fiscal_year']} ({first['currency']})"
+            columns = ["#", "company", "id", str(since), str(first["fiscal_year"]), "change", "%"]
+            texts = _growth_texts(frame.set_index("rank"), "amount", 1.0)
         table = Table(title=title, title_justify="left", header_style="bold")
-        for column in ("#", "company", "id", metric, "closing date"):
-            table.add_column(column, justify="right" if column in ("#", metric) else "left", overflow="fold")
+        for column in columns:
+            left = column in ("company", "id", "closing date")
+            table.add_column(column, justify="left" if left else "right", overflow="fold")
         for row in frame.to_dict(orient="records"):
             value = float(row["value"])
             shown = format_ratio(value, unit) if unit else f"{value:,.0f}"
-            table.add_row(
-                str(row["rank"]), str(row["company"]), str(row["id"]), shown, str(row["period_end"])
-            )
+            start = [str(row["rank"]), str(row["company"]), str(row["id"])]
+            if since is None:
+                table.add_row(*start, shown, str(row["period_end"]))
+            else:
+                grown = [str(text) for text in texts.loc[row["rank"]]]
+                table.add_row(*start, f"{float(row['start_value']):,.0f}", shown, *grown)
         out.print(table)
+        if since is not None:
+            err.print(
+                "Growth is not adjusted for inflation, and can come from a merger or a change of activity. "
+                "Companies whose growth cannot be measured are left out."
+            )
         if output is not None:
             suffix = output.suffix.lower()
             if suffix == ".csv":
