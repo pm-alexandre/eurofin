@@ -6,19 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
+## [0.8.0] - 2026-12-29
 
-- Rank a country's companies by growth: `screen("EE", since=2019)`, `eurofin screen EE --since 2019`,
-  or `since` in the MCP server.
-- Website: look up and compare the largest Estonian and Latvian companies online, without installing
-  anything. The figures are the ones eurofin returns, refreshed every week.
-
-### Fixed
-
-- Latvian companies: operating, investing and financing cash flows are no longer left out when only
-  the exchange-rate line was published with the opposite sign (Lidl Latvija, 2022 to 2024).
-- Name searches that differ only by a space or punctuation ("air liquide", "airliquide") no longer
-  share the same saved answer. Thanks to @xmacg198620.
+Any company by name, growth since a year, charts, Estonian sales by activity and country, and a
+plugin for Claude Code. eurofin also keeps working from the reports saved on your computer when
+filings.xbrl.org is down. The figures already shown do not
+change.
 
 ### Added
 
@@ -28,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   MCP server and with `open_company()`, now part of the public API. Romania still needs a number.
 - Growth since a year, as an amount and in %: `--growth` with `eurofin compare` and
   `eurofin history`, `growth()` in Python, `growth=true` in the MCP server.
+- Rank a country's companies by growth: `screen("EE", since=2019)`, `eurofin screen EE --since 2019`,
+  or `since` in the MCP server.
+- Website: look up and compare the largest Estonian and Latvian companies online, without installing
+  anything. The figures are the ones eurofin returns, refreshed every week.
 - Slovak companies can be searched by name (register of legal persons, RPO).
 - Charts: `chart()` in Python, or `-o file.png` (`.svg`, `.pdf`) with `eurofin compare` and
   `eurofin history`. Needs matplotlib: `pip install "eurofin[charts]"`. The footer says whose
@@ -49,6 +46,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Downloads from the Estonian register carry on from where they stopped when the server cuts them.
 - When nothing is saved, the error comes in under a minute if the server cannot be reached, and says
   what is happening. It is now a `SourceUnavailable` (an `EurofinError`) instead of an `httpx` error.
+
+### Fixed
+
+- Latvian companies: operating, investing and financing cash flows are no longer left out when only
+  the exchange-rate line was published with the opposite sign (Lidl Latvija, 2022 to 2024).
+- Name searches that differ only by a space or punctuation ("air liquide", "airliquide") no longer
+  share the same saved answer. Thanks to @xmacg198620.
 
 ## [0.7.1] - 2026-12-28
 
@@ -443,7 +447,8 @@ First public release.
   fiscal year they actually cover, instead of being dropped.
 - Rate limiting: the client honours `Retry-After` and backs off harder on HTTP 429.
 
-[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/pm-alexandre/eurofin/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/pm-alexandre/eurofin/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/pm-alexandre/eurofin/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/pm-alexandre/eurofin/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/pm-alexandre/eurofin/compare/v0.6.0...v0.6.1

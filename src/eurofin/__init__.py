@@ -5,7 +5,7 @@ Example:
     >>> Company("Vinci").financials().income_statement()  # doctest: +SKIP
 """
 
-__version__ = "0.7.1"
+__version__ = "0.8.0"
 
 from eurofin._growth import growth  # noqa: E402
 from eurofin.belgian import BelgianCompany  # noqa: E402

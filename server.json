@@ -8,12 +8,12 @@
     "url": "https://github.com/pm-alexandre/eurofin",
     "source": "github"
   },
-  "version": "0.7.1",
+  "version": "0.8.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "eurofin",
-      "version": "0.7.1",
+      "version": "0.8.0",
       "runtimeHint": "uvx",
       "packageArguments": [
         {
