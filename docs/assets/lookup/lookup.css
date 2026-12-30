@@ -1,0 +1,53 @@
+/* "Look up a company", on top of ../home/home.css. */
+.lookup section{margin-top:clamp(1.4rem,3vw,2.6rem)}
+.lookup h1{font-size:clamp(2.1rem,4.6vw,4.2rem);max-width:18ch}
+.lookup h2{font-size:clamp(1.3rem,2vw,1.7rem);margin-bottom:.9rem}
+[hidden]{display:none!important}
+#scope{margin-top:1rem;font-size:clamp(1.05rem,1.3vw,1.2rem);max-width:62ch}
+.finder{position:relative;max-width:46rem;margin-top:1.8rem}
+.finder label{display:block;font-weight:600;margin-bottom:.4rem}
+.finder input{width:100%;border:2px solid var(--ink);border-radius:3px;background:var(--paper);padding:.85rem 1rem;font-size:1.25rem}
+.finder input::placeholder{color:var(--soft);opacity:1}
+#found{position:absolute;z-index:5;left:0;right:0;top:100%;margin-top:.3rem;background:var(--paper);border:2px solid var(--ink);border-radius:3px;max-height:24rem;overflow-y:auto}
+#found li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 1rem;cursor:pointer;border-top:1px solid #DCEBDF}
+#found li:first-child{border-top:0}
+#found li span:last-child{color:var(--soft);white-space:nowrap}
+#found li[aria-selected=true]{background:var(--marker)}
+#found li[aria-selected=true] span:last-child{color:var(--ink)}
+#status{margin-top:.6rem;min-height:1.5em}
+.chosen{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.chosen li{display:flex;align-items:center;gap:.6rem;background:var(--paper);padding-left:.8rem;border-radius:3px;font-weight:600}
+.chosen i{width:.8rem;height:.8rem;border-radius:50%;flex:none}
+.chosen button{border:0;background:none;padding:.5rem .8rem;font-weight:500;color:var(--soft)}
+.chosen button:hover{color:var(--ink);text-decoration:underline}
+.panel{background:var(--paper);border-top:2px solid var(--ink);padding:1rem 1.2rem 1.4rem}
+.panel figure{margin:1.2rem .5rem .4rem}
+.panel figcaption{font-weight:680;font-size:1.15rem}
+#chart{position:relative}
+#chart svg{display:block;width:100%;height:auto;margin-top:.6rem;overflow:visible}
+#chart text{font-size:14px;fill:var(--soft)}
+#chart text.name{fill:var(--ink);font-weight:600}
+#chart .grid{stroke:#DCEBDF}
+#chart .zero{stroke:var(--ink)}
+#chart .cross{stroke:var(--soft);stroke-dasharray:3 3}
+#chart .line{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+#chart circle{stroke:#fff;stroke-width:2}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:3px;padding:.5rem .7rem;font-size:.9rem;line-height:1.45;min-width:9rem}
+.tip b{display:block}
+.tip span{display:flex;justify-content:space-between;gap:1rem}
+.lookup .ledger{padding:.6rem 0 1.2rem}
+.lookup td{width:auto;padding:.34rem .5rem;white-space:nowrap}
+.lookup tbody th{min-width:9rem;font-weight:520}
+.lookup thead th:not(:first-child){text-align:right}
+.do-it{border:1px solid var(--ink);background:none;border-radius:3px;padding:.5rem .9rem;font-weight:600}
+.do-it:hover{background:var(--marker)}
+#sources{font-size:.95rem;color:var(--soft)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem clamp(2rem,5vw,5rem);margin:clamp(2.5rem,5vw,4.5rem) 0}
+.more pre{padding:1.1rem 1.3rem;margin:1rem 0;line-height:1.7}
+.notes{display:grid;gap:.7rem;list-style:disc;padding-left:1.1rem}
+@media (max-width:900px){.more{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .panel{padding-inline:.7rem}
+  #chart text{font-size:21px}
+  .lookup tbody th{min-width:7.5rem}
+}

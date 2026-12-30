@@ -76,6 +76,9 @@ eurofin show LV:lidl         # Lidl's Latvian company, by name
 eurofin find tallink         # not sure where? search several sources at once
 ```
 
+**Nothing to install:** [look up an Estonian or Latvian company online](https://pm-alexandre.github.io/eurofin/lookup/),
+compare it with others and share the link.
+
 When several companies share a name, eurofin lists them instead of picking one. Denmark needs free
 credentials to search by name, and Romania takes numbers only.
 
@@ -98,6 +101,7 @@ compare(["Vinci", "Inditex", "Stellantis"], "operating_margin")  # any line item
 from eurofin import screen
 
 screen("EE", "revenue", year=2024, top=20)  # the 20 largest Estonian companies
+screen("EE", since=2019, min_revenue=50e6)  # the fastest-growing ones (version 0.8.0 or later)
 ```
 
 **Send it to a spreadsheet**

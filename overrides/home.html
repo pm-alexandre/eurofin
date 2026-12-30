@@ -53,7 +53,8 @@
       <div>
         <div class="actions">
           <button class="install" type="button" data-copy="pip install eurofin"><code>pip install eurofin</code><span class="do" aria-live="polite">Copy</span></button>
-          <a class="link" href="{{ colab }}">Try it in your browser</a>
+          <a class="link" href="{{ 'lookup/'|url }}">Look up a company online</a>
+          <a class="link" href="{{ colab }}">Try it in a notebook</a>
         </div>
         <p class="small">Free and open source, MIT licence.</p>
       </div>
@@ -182,7 +183,7 @@ compare(["Vinci", "Inditex", "Stellantis"], "revenue")</code></pre>
 over the last three years.</span></code></pre>
   </div>
   <div class="way" role="tabpanel" id="w-screen" aria-labelledby="t-screen">
-    <div><h3>For market studies</h3><p>In Estonia, Latvia and Romania, companies’ accounts are open data. Rank them by revenue, profit or margin, listed or not.</p><a class="link" href="{{ 'guides/estonian-company-accounts-python/'|url }}">Example with Estonian companies</a></div>
+    <div><h3>For market studies</h3><p>In Estonia, Latvia and Romania, companies’ accounts are open data. Rank them by revenue, profit or margin, listed or not. For Estonia and Latvia, you can also <a href="{{ 'lookup/'|url }}">look up a company online</a>.</p><a class="link" href="{{ 'guides/estonian-company-accounts-python/'|url }}">Example with Estonian companies</a></div>
     <pre><code>eurofin screen EE -n 20
 eurofin screen LV --metric net_income</code></pre>
   </div>

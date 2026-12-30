@@ -192,6 +192,7 @@ eurofin screen LV -m net_income --ascending       # largest Latvian losses, late
 eurofin screen EE -m total_assets -y 2024 --consolidated -n 100 -o ee-groups.xlsx
 eurofin screen LV -m net_margin --min-revenue 10e6  # ratios too, among companies above EUR 10m
 eurofin screen RO --sector 29                     # Romanian car makers and parts (activity code 29)
+eurofin screen EE --since 2019 --min-revenue 50e6  # fastest growth since 2019 (0.8.0 or later)
 ```
 
 See [Ranking companies](screening.md).

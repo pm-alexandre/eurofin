@@ -57,9 +57,16 @@ class DiskCache:
         self.directory = directory or default_cache_dir()
 
     def _path(self, key: str) -> Path:
-        safe = "".join(ch for ch in key if ch.isalnum() or ch in "-_")
-        if not safe:
+        if not any(ch.isalnum() for ch in key):
             raise ValueError(f"Invalid cache key: {key!r}")
+        # Percent-encode anything that is not filename-safe instead of dropping it:
+        # dropping it made distinct keys collide ("air liquide" vs "airliquide",
+        # "l'oreal" vs "loreal"), so one search could be served another's answer.
+        # "%" itself is encoded, so a literal "%20" cannot mimic an encoded space.
+        safe = "".join(
+            ch if ch.isalnum() or ch in "-_" else "".join(f"%{byte:02X}" for byte in ch.encode())
+            for ch in key
+        )
         return self.directory / "filings" / f"{safe}.json.gz"
 
     def get(self, key: str, *, max_age: float | None = None) -> dict[str, Any] | None:

@@ -66,6 +66,7 @@ newer annual reports are out or a country changes:
 uv run python scripts/make_site_data.py --offline   # report ids written in the script, from the cache
 uv run python scripts/make_site_data.py             # latest reports, needs the network
 uv run python scripts/make_site_map.py              # borders, only when a country is added
+uv run python scripts/make_lookup_data.py           # figures of the lookup page (not committed)
 ```
 
 The "as published" lines at the top (`Ventas`, `Liikevaihto`...) were read by hand in each

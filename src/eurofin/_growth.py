@@ -17,7 +17,7 @@ from eurofin.charts import currency_of
 from eurofin.ratios import RATIOS
 
 COLUMNS = ["start_year", "end_year", "change", "change_pct"]
-_TOLERANCE = 15  # days: 52 or 53 weeks, leap years
+SAME_LENGTH = 15  # days: 52 or 53 weeks, leap years
 _USAGE = "growth() reads the tables returned by compare(), history() and facts()"
 
 
@@ -98,7 +98,7 @@ def days_covered(records: pd.DataFrame) -> dict[int, int]:
 
 def _alike(days: dict[int, int], first: int, last: int) -> bool:
     """Whether two fiscal years last about as long: sales of 5 months do not compare with a year's."""
-    return first not in days or last not in days or abs(days[first] - days[last]) <= _TOLERANCE
+    return first not in days or last not in days or abs(days[first] - days[last]) <= SAME_LENGTH
 
 
 def _span(

@@ -1,0 +1,86 @@
+{#- "Look up a company": a standalone page in the style of home.html. The figures are written by
+    scripts/make_lookup_data.py when the site is published; docs/assets/lookup/lookup.js reads them. -#}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.meta.title }} | eurofin</title>
+  <meta name="description" content="{{ page.meta.description }}">
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:title" content="{{ page.meta.title }}">
+  <meta property="og:description" content="{{ page.meta.description }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/home/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#E3EFE4">
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/home/icon.svg'|url }}">
+  <link rel="preload" href="{{ 'assets/home/archivo.woff2'|url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ 'assets/home/home.css'|url }}">
+  <link rel="stylesheet" href="{{ 'assets/lookup/lookup.css'|url }}">
+</head>
+<body class="lookup">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="{{ '.'|url }}">eurofin</a>
+  <nav aria-label="Main">
+    <a href="{{ 'coverage/'|url }}" class="wide">Countries</a>
+    <a href="{{ 'getting-started/'|url }}">Documentation</a>
+    <a href="{{ config.repo_url }}">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" data-files="{{ 'assets/lookup/'|url }}">
+  <section class="ask-for">
+    <h1>Look up a company in Estonia or Latvia</h1>
+    <p id="scope">Accounts since 2019, from the official registers. Nothing to install.</p>
+    <div class="finder">
+      <label for="q">Company name or registry number</label>
+      <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Try selver, bolt or lidl" disabled>
+      <ul id="found" role="listbox" aria-label="Companies found" hidden></ul>
+    </div>
+    <p class="small" id="status" role="status">Loading the companies…</p>
+    <noscript><p>This page needs JavaScript. <a href="{{ 'getting-started/'|url }}">The quick start</a> shows how to read the same accounts with Python or the command line.</p></noscript>
+  </section>
+
+  <section class="answer" id="answer" hidden>
+    <ul class="chosen" id="chosen" aria-label="Companies shown"></ul>
+    <div class="panel">
+      <div class="kinds" role="group" aria-label="Figure" id="metrics"></div>
+      <figure><figcaption id="title"></figcaption><div id="chart"></div></figure>
+      <div class="ledger"><table id="table"><caption id="caption"></caption><thead></thead><tbody></tbody></table></div>
+      <div class="actions">
+        <button type="button" class="do-it" id="share">Copy link</button>
+        <button type="button" class="do-it" id="copy">Copy for Excel</button>
+        <span id="sources"></span>
+      </div>
+    </div>
+    <div class="more">
+      <div>
+        <h2>Read these figures with care</h2>
+        <ul class="notes">
+          <li>These are the accounts of each company alone. A group’s consolidated accounts can be very different.</li>
+          <li>A dash means the figure was not reported, or no report was found for that year. It does not mean zero. The last column also has a dash when the first year was a loss, zero or almost nothing.</li>
+          <li>A fiscal year is named after the year it closes in, or the year before if it closes in January or February. Some last less or more than 12 months.</li>
+          <li>Figures are shown as filed, and are not adjusted for inflation.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get the full accounts</h2>
+        <p>eurofin is free and open source. It also reads the balance sheet, the income statement and earlier years, for listed groups across Europe and unlisted companies in 11 countries.</p>
+        <pre><code id="command"></code></pre>
+        <p><a class="link" href="{{ 'getting-started/'|url }}">Read the quick start</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>eurofin is an independent open-source project, not affiliated with the companies or registers shown. If a figure looks wrong, <a href="{{ config.repo_url }}/issues">report it</a>.</p>
+  <p>Sources: <a href="https://avaandmed.ariregister.rik.ee/en/downloading-open-data">Estonian e-Business Register</a>, RIK (CC BY 4.0; figures selected and rounded to thousands of euros) and <a href="https://data.gov.lv/dati/lv/dataset/gada-parskatu-finansu-dati">Latvian Register of Enterprises</a> (CC0). <span id="updated"></span></p>
+</footer>
+<script src="{{ 'assets/lookup/lookup.js'|url }}" defer></script>
+</body>
+</html>

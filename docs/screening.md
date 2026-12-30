@@ -39,6 +39,30 @@ The result is a DataFrame, one row per company:
 Without `year`, the latest fiscal year most companies have filed for is used: annual reports
 are due by mid-year, so in December 2026 it is 2025, in March 2026 it is 2024.
 
+## The fastest-growing companies
+
+From version 0.8.0, `since=` ranks by growth in %, from that fiscal year to `year`:
+
+```python
+screen("EE", since=2019, min_revenue=50e6)  # Estonian companies above EUR 50m in both years
+screen("LV", "total_assets", since=2020, ascending=True)  # the largest falls
+```
+
+```bash
+eurofin screen EE --since 2019 --min-revenue 50e6
+```
+
+Four columns are added: `start_year`, `start_value`, `change` and `change_pct` (0.32 for +32 %).
+
+- `min_revenue` applies to **both years**, and is 1 million unless you give another amount: tiny
+  companies can grow a thousandfold and would fill the ranking.
+- Left out, because their growth cannot be measured: companies missing one of the two years, or
+  whose starting figure is zero or a loss, or whose currency or length of fiscal year changed.
+- Growth is not adjusted for inflation, and can come from a merger or a change of activity: check
+  the years in between with `eurofin history EE:10069659 revenue`.
+- Only line items can be ranked this way, not ratios. The Romanian data does not say how long a
+  fiscal year lasted, so a company's first, shorter year is not detected there.
+
 ## By sector (Romania)
 
 Romanian accounts carry the company's activity code (CAEN, the Romanian version of the EU's
