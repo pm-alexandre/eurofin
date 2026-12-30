@@ -65,7 +65,8 @@ eurofin items --source lv                  # the data column behind each line it
 - When a year's report was converted into data twice, the latest conversion is used.
 - When the published net income differs from profit before tax less taxes, both are shown as
   published and `check()` says so (for example after the 2017 tax reform, the deferred tax
-  released by some companies appears in no line).
+  released by some companies appears in no line). The exchange-rate
+  line may have either sign: some companies, such as Lidl from 2022 to 2024, publish it reversed.
 
 ## How the figures were checked
 

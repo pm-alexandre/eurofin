@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Latvian companies: operating, investing and financing cash flows are no longer left out when only
+  the exchange-rate line was published with the opposite sign (Lidl Latvija, 2022 to 2024).
+
 ### Added
 
 - Any company by name: `eurofin show LV:lidl` searches one country's registry, and a name alone is

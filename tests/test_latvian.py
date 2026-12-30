@@ -215,6 +215,25 @@ def test_cash_flows_that_do_not_add_up_are_left_out() -> None:
     assert cash_flow_status({}) == (False, False)
 
 
+def test_exchange_rate_effect_published_with_the_opposite_sign() -> None:
+    """Lidl Latvija, fiscal year 2024 (report 2089040): the three totals are right."""
+    from eurofin.latvian import cash_flow_status
+
+    flows = {
+        "cfo_im_net_operating_cash_flow": 40_708_200,
+        "cfi_net_investing_cash_flow": -36_469_296,
+        "cff_net_financing_cash_flow": -2_400_000,
+        "effect_of_exchange_rate_change": 357_104,  # cash fell by this amount
+        "net_increase": 1_481_800,
+        "at_beginning_of_year": 8_102_876,
+        "at_end_of_year": 9_584_676,
+    }
+    assert cash_flow_status({"cash_flow": flows}) == (True, True)
+    # A total that is wrong stays left out, whichever way the exchange effect is taken.
+    wrong = {**flows, "cfi_net_investing_cash_flow": 36_469_296}
+    assert cash_flow_status({"cash_flow": wrong}) == (False, True)
+
+
 def test_net_income_gap_is_noted_not_corrected(latvenergo: LatvianCompany) -> None:
     # 2011: profit before tax 658,880,886 lats less taxes is 645,423,309, the net income 658,499,229.
     fin = latvenergo.financials(start=2011, end=2011)
