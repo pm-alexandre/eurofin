@@ -61,12 +61,12 @@ eurofin items --source lv                  # the data column behind each line it
   read. The detailed lines are left out, because their sign differs from one report to the
   next. About one report in five has totals that do not add up to the change between its
   opening and closing cash: those totals are left out, with a note from `check()`, and so is a
-  change in cash that disagrees with the opening and closing balances.
+  change in cash that disagrees with the opening and closing balances. The exchange-rate line is
+  accepted with either sign, because some companies publish it reversed (Lidl from 2022 to 2024).
 - When a year's report was converted into data twice, the latest conversion is used.
 - When the published net income differs from profit before tax less taxes, both are shown as
   published and `check()` says so (for example after the 2017 tax reform, the deferred tax
-  released by some companies appears in no line). The exchange-rate
-  line may have either sign: some companies, such as Lidl from 2022 to 2024, publish it reversed.
+  released by some companies appears in no line).
 
 ## How the figures were checked
 
