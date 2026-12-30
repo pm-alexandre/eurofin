@@ -39,6 +39,19 @@ def test_cache_roundtrip_and_key_sanitising(tmp_path: Path) -> None:
         cache.set("../..", {})
 
 
+def test_cache_keys_differing_only_by_punctuation_do_not_collide(tmp_path: Path) -> None:
+    cache = DiskCache(tmp_path)
+    cache.set("wikidata-name-air liquide", {"companies": [["LEI1", "Air Liquide"]]})
+    cache.set("wikidata-name-airliquide", {"companies": [["LEI2", "Airliquide"]]})
+    cache.set("name l'oreal", {"n": 1})
+    cache.set("name lore%20al", {"n": 2})
+    assert cache.get("wikidata-name-air liquide") == {"companies": [["LEI1", "Air Liquide"]]}
+    assert cache.get("wikidata-name-airliquide") == {"companies": [["LEI2", "Airliquide"]]}
+    assert cache.get("name l'oreal") == {"n": 1}
+    assert cache.get("name lore%20al") == {"n": 2}
+    assert cache.get("name loreal") is None
+
+
 def test_corrupt_cache_file_is_ignored(tmp_path: Path) -> None:
     (tmp_path / "filings").mkdir()
     (tmp_path / "filings" / "7.json").write_text("{not json", encoding="utf-8")
